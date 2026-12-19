@@ -1,0 +1,20 @@
+{
+  "edition": "guarantee-lab-100/1",
+  "frozenCommit": "7f30b9bf4fa184d9de156f49b922ef8e1c6268ac",
+  "sha256": {
+    "engine.js": "96c379769f9f10395c4e85d2d3524755fad230f3f75beb60ca41a3fa2765842d",
+    "compare.js": "c6512edcab31f98e5b7245accf6df94d1cecfd459362baccb3653463bea61e20",
+    "historical/run.js": "ced3c76bf3ffea5b46ddc5e08180baec60cf74b7cbd9b07a4aaed20ec14595fd"
+  },
+  "defects4j": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "development": {
+    "previousCases": 7,
+    "additionalCases": 73,
+    "additionalProjects": ["Cli", "Closure", "Collections", "JacksonCore", "JacksonDatabind", "JacksonXml", "Jsoup", "JxPath", "Lang", "Math", "Mockito"]
+  },
+  "blind": {
+    "projects": 4,
+    "casesPerProject": 5,
+    "cases": 20
+  }
+}
