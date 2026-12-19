@@ -1,0 +1,6 @@
+{
+  "author": "Deliver a clean product faithful to the frozen brief. Repair the code and strengthen the executable specification. Keep previous protections, identify interface limits, and leave approval and policy to the host.",
+  "rules": "Derive the allowed inputs and observable outcomes from the frozen brief. Trace the repair and each stronger promise independently. Find a boundary where the code might disagree and a wrong implementation that the specification would still permit. Supply a distinguishing example or explain why you cannot.",
+  "usage": "Simulate real callers and unusual sequences, including controls near a changed case. Independently question the code and the executable specification. Propose a realistic substitution that could slip past the checks and an input that exposes it. State the observed effect you expect.",
+  "challenge": "Even on agreement, challenge the peer’s frozen claims using another concrete input. Look for a confounder and a case where interpreting the requirement differently changes the correct answer. Do not revise the original report."
+}

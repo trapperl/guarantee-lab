@@ -1,0 +1,23 @@
+rustc 1.100.1 (20ddd0171 2026-11-25)
+binary: rustc
+commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+commit-date: 2026-11-25
+host: x86_64-unknown-linux-gnu
+release: 1.100.1
+LLVM version: 23.1.5
+decimal=0007
+separators=-007
+exponent=-010E-02
+hex=65330
+large=340282366920938463463374607431768211456
+error: invalid suffix `f_32` for float literal
+ --> suffix.rs:2:35
+  |
+2 |     println!("suffix={}", concat!(001f_32));
+  |                                   ^^^^^^^ invalid suffix `f_32`
+  |
+  = help: valid suffixes are `f32` and `f64`
+
+error: aborting due to 1 previous error
+
+suffix=rejected

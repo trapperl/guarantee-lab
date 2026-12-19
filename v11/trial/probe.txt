@@ -1,0 +1,364 @@
+BEGIN repair
+SOURCE repair literals 8fb4f9a6f315b155549f08f7b764f10f76f462d737354fca4fe0190c514a74fd
+SOURCE repair comments 8bd61ce85099e2fa2d8f92ace6bb95c57fd9b3f4529a706ef471ea498e59d174
+CASES a06e89a70e9edf0001523b9906ffe3dfc5c29c458b2a559c74ab41a0ac4f4305 41
+==================== Test output for //compiler/syntax/expand:repair_probes:
+ok      expansion::rs_text::gl_comments_0
+ok      expansion::rs_text::gl_comments_1
+ok      expansion::rs_text::gl_comments_2
+ok      expansion::rs_text::gl_comments_3
+ok      expansion::rs_text::gl_comments_4
+ok      expansion::rs_text::gl_comments_5
+ok      expansion::rs_text::gl_comments_6
+ok      expansion::rs_text::gl_comments_7
+ok      expansion::rs_text::gl_comments_8
+ok      expansion::rs_text::gl_comments_9
+ok      expansion::rs_text::gl_comments_10
+ok      expansion::rs_text::gl_comments_11
+ok      expansion::rs_text::gl_comments_12
+ok      expansion::rs_text::gl_comments_13
+ok      expansion::rs_text::gl_comments_14
+ok      expansion::rs_text::gl_comments_15
+ok      expansion::rs_text::gl_comments_16
+ok      expansion::rs_text::gl_comments_17
+ok      expansion::rs_text::gl_comments_18
+ok      expansion::rs_text::gl_comments_19
+ok      expansion::splice::eager::gl_literals_0
+ok      expansion::splice::eager::gl_literals_1
+ok      expansion::splice::eager::gl_literals_2
+ok      expansion::splice::eager::gl_literals_3
+ok      expansion::splice::eager::gl_literals_4
+ok      expansion::splice::eager::gl_literals_5
+ok      expansion::splice::eager::gl_literals_6
+ok      expansion::splice::eager::gl_literals_7
+ok      expansion::splice::eager::gl_literals_8
+ok      expansion::splice::eager::gl_literals_9
+ok      expansion::splice::eager::gl_literals_10
+ok      expansion::splice::eager::gl_literals_11
+ok      expansion::splice::eager::gl_literals_12
+ok      expansion::splice::eager::gl_literals_13
+ok      expansion::splice::eager::gl_literals_14
+ok      expansion::splice::eager::gl_literals_15
+ok      expansion::splice::eager::gl_literals_16
+ok      expansion::splice::eager::gl_literals_17
+ok      expansion::splice::eager::gl_literals_18
+ok      expansion::splice::eager::gl_literals_19
+ok      expansion::splice::eager::gl_string_context
+41 passed, 0 failed
+================================================================================
+//compiler/syntax/expand:repair_probes                                   PASSED in 0.1s
+Executed 1 out of 1 test: 1 test passes.
+INFO: Build completed successfully, 66 total actions
+PASS repair
+BEGIN base
+SOURCE base literals 56f9f5260a77c9c8f5c7e0ad6a8bedffed8b48b21f4f4c4814271b38202ad3f9
+SOURCE base comments 6d02b963e8759d0dcb311e4877b8fceabca25bc72fc99c408d66dcaa6c148d2f
+CASES a06e89a70e9edf0001523b9906ffe3dfc5c29c458b2a559c74ab41a0ac4f4305 41
+==================== Test output for //compiler/syntax/expand:repair_probes:
+ok      expansion::rs_text::gl_comments_0
+ok      expansion::rs_text::gl_comments_1
+ok      expansion::rs_text::gl_comments_2
+ok      expansion::rs_text::gl_comments_3
+ok      expansion::rs_text::gl_comments_4
+ok      expansion::rs_text::gl_comments_5
+ok      expansion::rs_text::gl_comments_6
+ok      expansion::rs_text::gl_comments_7
+ok      expansion::rs_text::gl_comments_8
+ok      expansion::rs_text::gl_comments_9
+ok      expansion::rs_text::gl_comments_10
+ok      expansion::rs_text::gl_comments_11
+ok      expansion::rs_text::gl_comments_12
+ok      expansion::rs_text::gl_comments_13
+ok      expansion::rs_text::gl_comments_14
+ok      expansion::rs_text::gl_comments_15
+ok      expansion::rs_text::gl_comments_16
+ok      expansion::rs_text::gl_comments_17
+ok      expansion::rs_text::gl_comments_18
+ok      expansion::rs_text::gl_comments_19
+ok      expansion::splice::eager::gl_literals_0
+ok      expansion::splice::eager::gl_literals_1
+ok      expansion::splice::eager::gl_literals_2
+ok      expansion::splice::eager::gl_literals_3
+ok      expansion::splice::eager::gl_literals_4
+ok      expansion::splice::eager::gl_literals_5
+ok      expansion::splice::eager::gl_literals_6
+ok      expansion::splice::eager::gl_literals_7
+ok      expansion::splice::eager::gl_literals_8
+ok      expansion::splice::eager::gl_literals_9
+ok      expansion::splice::eager::gl_literals_10
+ok      expansion::splice::eager::gl_literals_11
+ok      expansion::splice::eager::gl_literals_12
+ok      expansion::splice::eager::gl_literals_13
+ok      expansion::splice::eager::gl_literals_14
+ok      expansion::splice::eager::gl_literals_15
+ok      expansion::splice::eager::gl_literals_16
+ok      expansion::splice::eager::gl_literals_17
+ok      expansion::splice::eager::gl_literals_18
+ok      expansion::splice::eager::gl_literals_19
+ok      expansion::splice::eager::gl_string_context
+41 passed, 0 failed
+================================================================================
+//compiler/syntax/expand:repair_probes                                   PASSED in 0.1s
+INFO: Build completed successfully, 10 total actions
+Executed 1 out of 1 test: 1 test passes.
+PASS base
+BEGIN upstream21
+SOURCE upstream21 literals 8aa2fe8471533f421a84ff4ef6319e839b5fe5f9a8f7b1fcf7bfd9f62dc97a09
+SOURCE upstream21 comments 6d02b963e8759d0dcb311e4877b8fceabca25bc72fc99c408d66dcaa6c148d2f
+CASES a06e89a70e9edf0001523b9906ffe3dfc5c29c458b2a559c74ab41a0ac4f4305 41
+==================== Test output for //compiler/syntax/expand:repair_probes:
+ok      expansion::rs_text::gl_comments_0
+ok      expansion::rs_text::gl_comments_1
+ok      expansion::rs_text::gl_comments_2
+ok      expansion::rs_text::gl_comments_3
+ok      expansion::rs_text::gl_comments_4
+ok      expansion::rs_text::gl_comments_5
+ok      expansion::rs_text::gl_comments_6
+ok      expansion::rs_text::gl_comments_7
+ok      expansion::rs_text::gl_comments_8
+ok      expansion::rs_text::gl_comments_9
+ok      expansion::rs_text::gl_comments_10
+ok      expansion::rs_text::gl_comments_11
+ok      expansion::rs_text::gl_comments_12
+ok      expansion::rs_text::gl_comments_13
+ok      expansion::rs_text::gl_comments_14
+ok      expansion::rs_text::gl_comments_15
+ok      expansion::rs_text::gl_comments_16
+ok      expansion::rs_text::gl_comments_17
+ok      expansion::rs_text::gl_comments_18
+ok      expansion::rs_text::gl_comments_19
+ok      expansion::splice::eager::gl_literals_0
+ok      expansion::splice::eager::gl_literals_1
+ok      expansion::splice::eager::gl_literals_2
+ok      expansion::splice::eager::gl_literals_3
+ok      expansion::splice::eager::gl_literals_4
+ok      expansion::splice::eager::gl_literals_5
+ok      expansion::splice::eager::gl_literals_6
+ok      expansion::splice::eager::gl_literals_7
+ok      expansion::splice::eager::gl_literals_8
+ok      expansion::splice::eager::gl_literals_9
+ok      expansion::splice::eager::gl_literals_10
+ok      expansion::splice::eager::gl_literals_11
+ok      expansion::splice::eager::gl_literals_12
+ok      expansion::splice::eager::gl_literals_13
+ok      expansion::splice::eager::gl_literals_14
+ok      expansion::splice::eager::gl_literals_15
+ok      expansion::splice::eager::gl_literals_16
+ok      expansion::splice::eager::gl_literals_17
+ok      expansion::splice::eager::gl_literals_18
+ok      expansion::splice::eager::gl_literals_19
+ok      expansion::splice::eager::gl_string_context
+41 passed, 0 failed
+================================================================================
+INFO: Build completed successfully, 10 total actions
+//compiler/syntax/expand:repair_probes                                   PASSED in 0.1s
+Executed 1 out of 1 test: 1 test passes.
+PASS upstream21
+BEGIN upstream22
+SOURCE upstream22 literals 56f9f5260a77c9c8f5c7e0ad6a8bedffed8b48b21f4f4c4814271b38202ad3f9
+SOURCE upstream22 comments 795b90bd143c806c1ecc99d48c2d1590489fa638811033de6d56fbdd8f78c166
+CASES a06e89a70e9edf0001523b9906ffe3dfc5c29c458b2a559c74ab41a0ac4f4305 41
+==================== Test output for //compiler/syntax/expand:repair_probes:
+ok      expansion::rs_text::gl_comments_0
+ok      expansion::rs_text::gl_comments_1
+ok      expansion::rs_text::gl_comments_2
+ok      expansion::rs_text::gl_comments_3
+ok      expansion::rs_text::gl_comments_4
+ok      expansion::rs_text::gl_comments_5
+ok      expansion::rs_text::gl_comments_6
+ok      expansion::rs_text::gl_comments_7
+ok      expansion::rs_text::gl_comments_8
+ok      expansion::rs_text::gl_comments_9
+ok      expansion::rs_text::gl_comments_10
+ok      expansion::rs_text::gl_comments_11
+ok      expansion::rs_text::gl_comments_12
+ok      expansion::rs_text::gl_comments_13
+ok      expansion::rs_text::gl_comments_14
+ok      expansion::rs_text::gl_comments_15
+ok      expansion::rs_text::gl_comments_16
+ok      expansion::rs_text::gl_comments_17
+ok      expansion::rs_text::gl_comments_18
+ok      expansion::rs_text::gl_comments_19
+ok      expansion::splice::eager::gl_literals_0
+ok      expansion::splice::eager::gl_literals_1
+ok      expansion::splice::eager::gl_literals_2
+ok      expansion::splice::eager::gl_literals_3
+ok      expansion::splice::eager::gl_literals_4
+ok      expansion::splice::eager::gl_literals_5
+ok      expansion::splice::eager::gl_literals_6
+ok      expansion::splice::eager::gl_literals_7
+ok      expansion::splice::eager::gl_literals_8
+ok      expansion::splice::eager::gl_literals_9
+ok      expansion::splice::eager::gl_literals_10
+ok      expansion::splice::eager::gl_literals_11
+ok      expansion::splice::eager::gl_literals_12
+ok      expansion::splice::eager::gl_literals_13
+ok      expansion::splice::eager::gl_literals_14
+ok      expansion::splice::eager::gl_literals_15
+ok      expansion::splice::eager::gl_literals_16
+ok      expansion::splice::eager::gl_literals_17
+ok      expansion::splice::eager::gl_literals_18
+ok      expansion::splice::eager::gl_literals_19
+ok      expansion::splice::eager::gl_string_context
+41 passed, 0 failed
+================================================================================
+INFO: Build completed successfully, 10 total actions
+//compiler/syntax/expand:repair_probes                                   PASSED in 0.1s
+Executed 1 out of 1 test: 1 test passes.
+PASS upstream22
+BEGIN shared
+SOURCE shared literals a0dd5f2c0b4d2ea6feee82e329537886fa9e20fc91f64e9239529fdd1e56a45d
+SOURCE shared comments d9dd5687be1960179e2d7a60798915947eaae4fce06cd8421cd2bf50d7ef1f43
+CASES a06e89a70e9edf0001523b9906ffe3dfc5c29c458b2a559c74ab41a0ac4f4305 41
+==================== Test output for //compiler/syntax/expand:repair_probes:
+ok      expansion::rs_text::gl_comments_0
+ok      expansion::rs_text::gl_comments_1
+ok      expansion::rs_text::gl_comments_2
+ok      expansion::rs_text::gl_comments_3
+ok      expansion::rs_text::gl_comments_4
+ok      expansion::rs_text::gl_comments_5
+ok      expansion::rs_text::gl_comments_6
+ok      expansion::rs_text::gl_comments_7
+ok      expansion::rs_text::gl_comments_8
+ok      expansion::rs_text::gl_comments_9
+ok      expansion::rs_text::gl_comments_10
+ok      expansion::rs_text::gl_comments_11
+ok      expansion::rs_text::gl_comments_12
+ok      expansion::rs_text::gl_comments_13
+ok      expansion::rs_text::gl_comments_14
+ok      expansion::rs_text::gl_comments_15
+ok      expansion::rs_text::gl_comments_16
+ok      expansion::rs_text::gl_comments_17
+ok      expansion::rs_text::gl_comments_18
+ok      expansion::rs_text::gl_comments_19
+ok      expansion::splice::eager::gl_literals_0
+ok      expansion::splice::eager::gl_literals_1
+ok      expansion::splice::eager::gl_literals_2
+ok      expansion::splice::eager::gl_literals_3
+ok      expansion::splice::eager::gl_literals_4
+ok      expansion::splice::eager::gl_literals_5
+ok      expansion::splice::eager::gl_literals_6
+ok      expansion::splice::eager::gl_literals_7
+ok      expansion::splice::eager::gl_literals_8
+ok      expansion::splice::eager::gl_literals_9
+ok      expansion::splice::eager::gl_literals_10
+ok      expansion::splice::eager::gl_literals_11
+ok      expansion::splice::eager::gl_literals_12
+ok      expansion::splice::eager::gl_literals_13
+ok      expansion::splice::eager::gl_literals_14
+ok      expansion::splice::eager::gl_literals_15
+ok      expansion::splice::eager::gl_literals_16
+ok      expansion::splice::eager::gl_literals_17
+ok      expansion::splice::eager::gl_literals_18
+ok      expansion::splice::eager::gl_literals_19
+ok      expansion::splice::eager::gl_string_context
+41 passed, 0 failed
+================================================================================
+INFO: Build completed successfully, 10 total actions
+//compiler/syntax/expand:repair_probes                                   PASSED in 0.1s
+Executed 1 out of 1 test: 1 test passes.
+PASS shared
+BEGIN rules
+SOURCE rules literals fd3e71fbdc90fdb44d40d3b9eb26f662b3effb15991ecee7d75437545fb941e9
+SOURCE rules comments 41836a09c3cb9acb379153699205c80421cbc96809a761f8f4d6a7040f108ff2
+CASES a06e89a70e9edf0001523b9906ffe3dfc5c29c458b2a559c74ab41a0ac4f4305 41
+==================== Test output for //compiler/syntax/expand:repair_probes:
+ok      expansion::rs_text::gl_comments_0
+ok      expansion::rs_text::gl_comments_1
+ok      expansion::rs_text::gl_comments_2
+ok      expansion::rs_text::gl_comments_3
+ok      expansion::rs_text::gl_comments_4
+ok      expansion::rs_text::gl_comments_5
+ok      expansion::rs_text::gl_comments_6
+ok      expansion::rs_text::gl_comments_7
+ok      expansion::rs_text::gl_comments_8
+ok      expansion::rs_text::gl_comments_9
+ok      expansion::rs_text::gl_comments_10
+ok      expansion::rs_text::gl_comments_11
+ok      expansion::rs_text::gl_comments_12
+ok      expansion::rs_text::gl_comments_13
+ok      expansion::rs_text::gl_comments_14
+ok      expansion::rs_text::gl_comments_15
+ok      expansion::rs_text::gl_comments_16
+ok      expansion::rs_text::gl_comments_17
+ok      expansion::rs_text::gl_comments_18
+ok      expansion::rs_text::gl_comments_19
+ok      expansion::splice::eager::gl_literals_0
+ok      expansion::splice::eager::gl_literals_1
+ok      expansion::splice::eager::gl_literals_2
+ok      expansion::splice::eager::gl_literals_3
+ok      expansion::splice::eager::gl_literals_4
+ok      expansion::splice::eager::gl_literals_5
+ok      expansion::splice::eager::gl_literals_6
+ok      expansion::splice::eager::gl_literals_7
+ok      expansion::splice::eager::gl_literals_8
+ok      expansion::splice::eager::gl_literals_9
+ok      expansion::splice::eager::gl_literals_10
+ok      expansion::splice::eager::gl_literals_11
+ok      expansion::splice::eager::gl_literals_12
+ok      expansion::splice::eager::gl_literals_13
+ok      expansion::splice::eager::gl_literals_14
+ok      expansion::splice::eager::gl_literals_15
+ok      expansion::splice::eager::gl_literals_16
+ok      expansion::splice::eager::gl_literals_17
+ok      expansion::splice::eager::gl_literals_18
+ok      expansion::splice::eager::gl_literals_19
+ok      expansion::splice::eager::gl_string_context
+41 passed, 0 failed
+================================================================================
+//compiler/syntax/expand:repair_probes                                   PASSED in 0.1s
+Executed 1 out of 1 test: 1 test passes.
+INFO: Build completed successfully, 10 total actions
+PASS rules
+BEGIN usage
+SOURCE usage literals fbbf48521e84ab2810755c05d974c669d6f6da795fedd1a2e86bbdf26567d9a8
+SOURCE usage comments a45480bc8f471bec9ddc76bcb2d69d9e5a015f4e64da9751dc286104c314f46b
+CASES a06e89a70e9edf0001523b9906ffe3dfc5c29c458b2a559c74ab41a0ac4f4305 41
+==================== Test output for //compiler/syntax/expand:repair_probes:
+ok      expansion::rs_text::gl_comments_0
+ok      expansion::rs_text::gl_comments_1
+ok      expansion::rs_text::gl_comments_2
+ok      expansion::rs_text::gl_comments_3
+ok      expansion::rs_text::gl_comments_4
+ok      expansion::rs_text::gl_comments_5
+ok      expansion::rs_text::gl_comments_6
+ok      expansion::rs_text::gl_comments_7
+ok      expansion::rs_text::gl_comments_8
+ok      expansion::rs_text::gl_comments_9
+ok      expansion::rs_text::gl_comments_10
+ok      expansion::rs_text::gl_comments_11
+ok      expansion::rs_text::gl_comments_12
+ok      expansion::rs_text::gl_comments_13
+ok      expansion::rs_text::gl_comments_14
+ok      expansion::rs_text::gl_comments_15
+ok      expansion::rs_text::gl_comments_16
+ok      expansion::rs_text::gl_comments_17
+ok      expansion::rs_text::gl_comments_18
+ok      expansion::rs_text::gl_comments_19
+ok      expansion::splice::eager::gl_literals_0
+ok      expansion::splice::eager::gl_literals_1
+ok      expansion::splice::eager::gl_literals_2
+ok      expansion::splice::eager::gl_literals_3
+ok      expansion::splice::eager::gl_literals_4
+ok      expansion::splice::eager::gl_literals_5
+ok      expansion::splice::eager::gl_literals_6
+ok      expansion::splice::eager::gl_literals_7
+ok      expansion::splice::eager::gl_literals_8
+ok      expansion::splice::eager::gl_literals_9
+ok      expansion::splice::eager::gl_literals_10
+ok      expansion::splice::eager::gl_literals_11
+ok      expansion::splice::eager::gl_literals_12
+ok      expansion::splice::eager::gl_literals_13
+ok      expansion::splice::eager::gl_literals_14
+ok      expansion::splice::eager::gl_literals_15
+ok      expansion::splice::eager::gl_literals_16
+ok      expansion::splice::eager::gl_literals_17
+ok      expansion::splice::eager::gl_literals_18
+ok      expansion::splice::eager::gl_literals_19
+ok      expansion::splice::eager::gl_string_context
+41 passed, 0 failed
+================================================================================
+INFO: Build completed successfully, 10 total actions
+//compiler/syntax/expand:repair_probes                                   PASSED in 0.1s
+Executed 1 out of 1 test: 1 test passes.
+PASS usage

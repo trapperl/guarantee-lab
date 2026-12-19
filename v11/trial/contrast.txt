@@ -1,0 +1,47 @@
+PROVING f778f41e56c46ee39a586c2b9ca4454c878c4ced026b49b82c8a558645ec9124
+==================== Test output for //compiler/syntax/expand/tests:expansion_tests_run:
+ok      expansion_tests::characters::comments_and_literals_may_hold_invisible_characters
+panicked at compiler/syntax/expand/tests/src/characters.rt:27:9:
+assertion failed: find_forbidden_in_rs(text) == Some(3)
+FAILED  expansion_tests::characters::the_others_are_found: panicked
+ok      expansion_tests::eased_words::each_word_is_a_name
+ok      expansion_tests::eased_words::a_word_outside_code_changes_nothing
+ok      expansion_tests::eased_words::a_longer_word_or_a_prefix_changes_nothing
+ok      expansion_tests::eased_words::other_texts_change_nothing
+ok      expansion_tests::eased_words::a_word_after_a_comment_is_found
+ok      expansion_tests::eased_words::slashes_in_a_string_or_a_block_start_no_comment
+ok      expansion_tests::eased_words::the_raw_form_is_respelled_in_as_many_bytes
+ok      expansion_tests::eased_words::a_number_before_the_dot_stays_whole
+ok      expansion_tests::eased_words::an_invisible_character_counts_as_a_change
+ok      expansion_tests::nesting::a_matcher_nests_deeply
+ok      expansion_tests::nesting::a_built_in_macro_finds_a_deep_value
+ok      expansion_tests::nesting::a_body_nests_deeply
+ok      expansion_tests::nesting::calls_nest_up_to_the_limit
+ok      expansion_tests::nesting::a_bound_in_parentheses_picks_no_other_rule
+ok      expansion_tests::nesting::nothing_runs_on_after_a_statement
+ok      expansion_tests::nesting::repetitions_follow_their_own_variables
+ok      expansion_tests::nesting::a_macro_writes_calls_in_any_position
+ok      expansion_tests::nesting::a_comment_in_a_claim_hides_no_item
+ok      expansion_tests::nesting::a_variable_named_prove_starts_no_claim
+ok      expansion_tests::nesting::a_macro_takes_no_inner_mark
+ok      expansion_tests::saved::saved_macros_ask_and_write_through_each_other
+ok      expansion_tests::saved::a_shared_macro_asks_through_a_later_one
+ok      expansion_tests::table_rows::a_condition_erases_one_row_wherever_it_is
+ok      expansion_tests::table_rows::a_table_of_any_length_stays_between_erased_items
+ok      expansion_tests::table_rows::another_kind_of_row_is_read
+ok      expansion_tests::table_rows::an_error_in_the_middle_is_found
+ok      expansion_tests::table_rows::brackets_have_to_match
+ok      expansion_tests::table_rows::a_table_goes_with_its_item
+ok      expansion_tests::table_rows::a_table_is_found_after_edits_before_it
+30 passed, 1 failed
+================================================================================
+==================== Test output for //compiler/syntax/expand/tests:expansion_tests_test:
+================================================================================
+==================== Test output for //compiler/syntax/expand:expansion_test:
+================================================================================
+INFO: Build completed, 1 test FAILED, 127 total actions
+//compiler/syntax/expand:expansion_test                                  PASSED in 0.0s
+//compiler/syntax/expand/tests:expansion_tests_test                      PASSED in 0.0s
+//compiler/syntax/expand/tests:expansion_tests_run                       FAILED in 1.1s
+Executed 3 out of 3 tests: 2 tests pass and 1 fails locally.
+##[error]Process completed with exit code 3.

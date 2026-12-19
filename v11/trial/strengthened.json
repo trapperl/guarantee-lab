@@ -1,0 +1,172 @@
+{
+  "literals": {
+    "rule": "Each test input represents one literal contribution to concat!. A number can have a separate minus sign. The expected string is its full contribution. Null means CannotConcatenate. After parsing, check the original spelling for an exact lowercase f32 or f64 suffix before removing underscores. The whole-number path requires a nonempty body starting with an ASCII digit and containing only ASCII digits and underscores. Repeated and trailing body underscores are allowed. Underscores within the suffix are invalid. Keep the sign and every digit in order, including leading zeros, without converting the body to u128. Ordinary integers retain their value formatting, including hexadecimal integers whose digits happen to end in f32 or f64. Existing floats retain their spelling, including exponent case and signs, with separators and suffix removed. Preserve string handling, rejection of invalid suffixes and nondecimal float suffixes, and rejection of numbers in string-only contexts. The decimal_byte contract covers one body byte given a first-position flag. Parsing, suffix recognition, the scan and construction of the result lie outside that contract.",
+    "cases": [
+      {
+        "input": "0007f64",
+        "expected": "0007"
+      },
+      {
+        "input": "-00_1__2_f32",
+        "expected": "-0012"
+      },
+      {
+        "input": "0_0f32",
+        "expected": "00"
+      },
+      {
+        "input": "7f64",
+        "expected": "7"
+      },
+      {
+        "input": "340282366920938463463374607431768211456f64",
+        "expected": "340282366920938463463374607431768211456"
+      },
+      {
+        "input": "0007u8",
+        "expected": "7"
+      },
+      {
+        "input": "-0007",
+        "expected": "-7"
+      },
+      {
+        "input": "0xff32",
+        "expected": "65330"
+      },
+      {
+        "input": "0x1_f64",
+        "expected": "8036"
+      },
+      {
+        "input": "0b1f32",
+        "expected": null
+      },
+      {
+        "input": "0o7f64",
+        "expected": null
+      },
+      {
+        "input": "12f320",
+        "expected": null
+      },
+      {
+        "input": "0007F64",
+        "expected": null
+      },
+      {
+        "input": "-003.1_0f32",
+        "expected": "-003.10"
+      },
+      {
+        "input": "01_2e+0_2f64",
+        "expected": "012e+02"
+      },
+      {
+        "input": "\"0007f64\"",
+        "expected": "0007f64"
+      },
+      {
+        "input": "001f_32",
+        "expected": null
+      },
+      {
+        "input": "00_12f_64",
+        "expected": null
+      },
+      {
+        "input": "-00_7__f64",
+        "expected": "-007"
+      },
+      {
+        "input": "-01_0E-0_2",
+        "expected": "-010E-02"
+      }
+    ]
+  },
+  "comments": {
+    "rule": "Return the zero-based byte offset of the earliest forbidden character in the original UTF-8 Rust source, or null if none exists. Use the enclosing lexical unit to classify each bare CR. The outer opener determines the kind of a nested block comment. Inner docs begin with //! or /*!. Outer line docs begin with /// except ////. Outer block docs begin with /** except /*** and /**/. A bare CR in a doc comment is forbidden. Skip a bare CR in an ordinary comment and keep checking the rest of that unit and the source in order. Preserve checks outside comments and for all other characters, including forbidden directional controls inside ordinary comments. The ordinary_comment contract classifies the three bytes following a leading slash. The caller identifies the unit and the slash, supplies zero for missing bytes, scans for forbidden characters and tracks their original offsets.",
+    "cases": [
+      {
+        "input": "//// ordinary\rtext",
+        "expected": null
+      },
+      {
+        "input": "/*** ordinary\rtext */",
+        "expected": null
+      },
+      {
+        "input": "//* ordinary\rtext",
+        "expected": null
+      },
+      {
+        "input": "/*/ ordinary\rtext */",
+        "expected": null
+      },
+      {
+        "input": "// ordinary\rtext",
+        "expected": null
+      },
+      {
+        "input": "/* ordinary\rtext */",
+        "expected": null
+      },
+      {
+        "input": "///\rtext",
+        "expected": 3
+      },
+      {
+        "input": "//!x\rtext",
+        "expected": 4
+      },
+      {
+        "input": "/**\rtext */",
+        "expected": 3
+      },
+      {
+        "input": "/*!x\rtext */",
+        "expected": 4
+      },
+      {
+        "input": "/**/\rtext",
+        "expected": 4
+      },
+      {
+        "input": "////a\rb\n///\u00e9\rc",
+        "expected": 13
+      },
+      {
+        "input": "//a\rb\n/***c\rd*/\n/*!\u00e9\rf*/",
+        "expected": 21
+      },
+      {
+        "input": "a\rb",
+        "expected": 1
+      },
+      {
+        "input": "\"x\ry\"",
+        "expected": 2
+      },
+      {
+        "input": "// \u202e",
+        "expected": 3
+      },
+      {
+        "input": "////\u00e9\rx\u202e\n///\r",
+        "expected": 8
+      },
+      {
+        "input": "/***\u00e9\rx\u202e*/\n///\ry",
+        "expected": 8
+      },
+      {
+        "input": "/* /*!inner\r*/ */",
+        "expected": null
+      },
+      {
+        "input": "///* item\rcontinued",
+        "expected": 9
+      }
+    ]
+  }
+}

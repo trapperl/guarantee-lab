@@ -1,4 +1,19 @@
-# Guarantee Lab v0.10
+# Guarantee Lab v0.11
+
+**Give one agent a repair and two others a chance to prove it wrong.** We ran this loop on [Rattle #21](https://github.com/anthropics/rattle/pull/21) and [#22](https://github.com/anthropics/rattle/pull/22). Starting from the original code, the author fixed two expansion problems, specified two helper functions and wrote 32 executable examples. The [repair passed 31 upstream tests and two theorem targets](https://github.com/trapperl/guarantee-lab/actions/runs/50449286000).
+
+Both reviewers independently found the same two gaps. Each then challenged the other's reasoning and proposed two more changes. We ran [six deliberately faulty substitutions](https://github.com/trapperl/guarantee-lab/actions/runs/50449543068) on disposable workers. The [31 original Rattle tests](https://github.com/trapperl/guarantee-lab/actions/runs/50450655134) caught one. The local helper contract checker caught a different one. The author's 32 examples missed all six. The strengthened set of 40 distinguished every one.
+
+Replay the experiment offline with Node 24. The report retains a compatibility question about a large literal, lists every changed answer and never grants release authority.
+
+```sh
+node v11/trial/replay.js
+node v11/cli.js prompts
+```
+
+[Agent workflow and MCP setup](v11/README.md) · [Trial, evidence and credits](v11/trial/README.md) · [Rattle patch](v11/trial/repair.patch) · [Reviewers' challenges](v11/trial/reviews.json) · [Strengthened specification](v11/trial/strengthened.json)
+
+## Change detection in v0.10
 
 **Can two AI agents catch a behavior change when tests and proofs pass?** Both spotted the same two intentional fixes in real Rattle PRs. They missed the changes with their original examples and found them after reading the edits. That makes a second round of questions worth keeping.
 
