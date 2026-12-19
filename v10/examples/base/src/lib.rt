@@ -1,0 +1,6 @@
+#[total]
+pub fn choose(x: u8, y: u8) -> u8
+    ensures member { result ≡ x ⊎ result ≡ y }
+{
+    x
+}

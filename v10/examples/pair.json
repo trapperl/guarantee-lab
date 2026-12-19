@@ -1,0 +1,58 @@
+{
+  "baseSnapshot": "7f861b975b5a27c7b1ea34e7905e73fd6ffda8e9b9eba18b01f8885da077e8b3",
+  "reviewId": "0659e4db905efe1b7dcb7a0f5ac5c96a003d36d0bb8866bbff03ace61d6e3684",
+  "reviewers": [
+    {
+      "role": "contract",
+      "agent": "example-contract",
+      "promptDigests": {
+        "draft": "285d21f78c31d139f17c609cca39f5754a52585a4ad71abf8fdffe37629d5a61",
+        "predict": "9aa49155f79652a77502c0e2a6dbc06b004f82a8af3baa5fd2c1b5d77ae53013",
+        "challenge": "d31db453d83cf3283dea77755fcca205f7d0f1a3fd0552b940a02c06fcecffcd"
+      },
+      "draft": {
+        "probe": "choose(255,0)",
+        "base": "255",
+        "limitation": "Both inputs are permitted results."
+      },
+      "predict": {
+        "probe": "choose(255,0)",
+        "base": "255",
+        "head": "0",
+        "category": "output",
+        "limitation": "Caller expectations are unresolved.",
+        "priorProbeChanged": true
+      },
+      "challenge": {
+        "probe": "choose(0,255)",
+        "challenge": "Reversing the order tests whether this is really a minimum."
+      }
+    },
+    {
+      "role": "usage",
+      "agent": "example-usage",
+      "promptDigests": {
+        "draft": "6c04e6d8b18035609f835f3150876bf77b87b32c5dc674ed4eb78eb82410d560",
+        "predict": "ec29e0ab492f895b77eaa4dcdf68d9d549a79a80e1b6e0f53ee47d5649fa9da7",
+        "challenge": "fd8dd8d30d216ce2c4817878dc0e1e6a49dd316fe87198c231d7d296f8e244c3"
+      },
+      "draft": {
+        "probe": "choose(10,20)",
+        "base": "10",
+        "limitation": "Both inputs are permitted results."
+      },
+      "predict": {
+        "probe": "choose(10,20)",
+        "base": "10",
+        "head": "20",
+        "category": "output",
+        "limitation": "Caller expectations are unresolved.",
+        "priorProbeChanged": true
+      },
+      "challenge": {
+        "probe": "choose(1,1)",
+        "challenge": "A tie hides the choice. Both should return 1."
+      }
+    }
+  ]
+}

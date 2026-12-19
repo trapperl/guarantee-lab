@@ -34,7 +34,8 @@ function readSource(file, available) {
   } finally { fs.closeSync(fd); }
 }
 
-function inventory(directory, {all=false,rust=false}={}) {
+function inventory(directory, {all=false,rust=false,retainSource=false}={}) {
+  const sources=new Map();
   const root = fs.realpathSync(directory);
   if (!fs.statSync(root).isDirectory()) throw Error("Expected a Rattle project directory");
   const files=[], selected=[], warnings=[];
@@ -77,7 +78,8 @@ function inventory(directory, {all=false,rust=false}={}) {
         }
         const src=readSource(absolute,limits.bytes-bytes);
         bytes+=src.size;
-        const parsed=items(src.source);
+        const parsed=items(src.source,{offsets:retainSource});
+        if(retainSource) sources.set(file,src.source);
         const record={file,sha256:src.sha256,functions:parsed.functions.length,selected:0};
         files.push(record);
         for(const w of parsed.warnings) warn(file,w.message,w.line);
@@ -100,7 +102,8 @@ function inventory(directory, {all=false,rust=false}={}) {
   if (files.length && !selected.length) warn(".","No functions selected. Check visibility or use --all.");
   const scope={visibility:all?"all":"public",extensions:rust?[".rt",".rs"]:[".rt"]};
   const snapshot=digest(JSON.stringify({scope,files,warnings,warningCount}));
-  return {snapshot,scope,files,selected,warnings,warningCount,bytes,ignoredTrees,omitted};
+  return {snapshot,scope,files,selected,warnings,warningCount,bytes,ignoredTrees,omitted,
+    ...(retainSource ? {sources} : {})};
 }
 
 module.exports={inventory,limits,digest};

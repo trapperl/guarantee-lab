@@ -81,7 +81,7 @@ function lex(source, warn, note) {
   return tokens;
 }
 
-function items(source) {
+function items(source,{offsets=false}={}) {
   const functions = [], warnings = [];
   const warn = (line, message) => warnings.push({line, message});
   const errors = [];
@@ -170,6 +170,7 @@ function items(source) {
     while (errors[errorIndex] < t[start].line) errorIndex++;
     const uncertain = warnings.length > before || errors[errorIndex] <= t[next-1].line;
     functions.push({
+      ...(offsets ? {startOffset:t[start].start,endOffset:t[next-1].end} : {}),
       name, line:t[fn].line, startLine:t[start].line, endLine:t[next-1].line,
       public:!!visibility, visibility, context, traitPublic:scope.traitPublic,
       method:context === "impl" || context === "trait", total, unconfined, signature, returnType, uncertain,
