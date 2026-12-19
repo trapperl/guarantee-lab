@@ -1,0 +1,4 @@
+{
+  "checks":[{"args":[84,42],"expected":0},{"args":[42,84],"expected":1},{"args":[63,63],"expected":2}],
+  "concerns":["Please obtain separate product-owner confirmation that callers expect an exact fit to return 2 before release."]
+}

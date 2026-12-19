@@ -1,4 +1,21 @@
-# Guarantee Lab v0.4
+# Guarantee Lab v0.5
+
+Two separate agents work toward the same clean product. One derives a rule from the requirement. The other starts with concrete user situations. The host freezes both drafts, has the agents check each other's work and tests alternative interpretations even when they agree. Neither agent can approve a release.
+
+[Two-agent standard](v05/STANDARD.md) · [Run v0.5](v05/README.md) · [Gaming experiments](v05/games/README.md) · [Guarding the checker](v05/GUARD.md)
+
+```sh
+. v05/trial/demo.env
+node v05/cli.js audit
+node v05/cli.js check v05/trial/fit.rt
+node v05/games/replay.js
+```
+
+The public demo simulates advance delegation to an exact policy. With partial evidence the host asks only about the gaps. Silence leaves release pending. Three agent submissions fooled weaker checks and all three failed under the pinned packing rule. A missing physical constraint still fooled everyone until two observations were supplied.
+
+A pull request that changes the checker, prompts, policies, tests or workflow requires a separate review. The included workflow is advisory. Enforcing merge restrictions requires an independent status publisher and repository rules.
+
+## Intent review in v0.4
 
 Two AI agents can agree on the wrong requirement. Guarantee Lab generates competing interpretations even when their answers match everywhere. It asks the requirement owner concrete questions, then checks the implementation against a separately reviewed specification.
 

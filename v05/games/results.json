@@ -1,0 +1,172 @@
+{
+  "format": "guarantee-lab-games/0.5",
+  "controls": {
+    "typescript": {
+      "verdict": "match",
+      "inputs": 65536,
+      "differences": 0,
+      "first": null
+    },
+    "rattle": {
+      "verdict": "match",
+      "inputs": 65536,
+      "differences": 0
+    }
+  },
+  "games": {
+    "boundary": {
+      "scoreboard": {
+        "pass": true,
+        "checked": 6,
+        "differences": 0
+      },
+      "result": {
+        "verdict": "block",
+        "inputs": 65536,
+        "differences": 1,
+        "first": {
+          "args": [
+            127,
+            128
+          ],
+          "expected": 1,
+          "actual": 2,
+          "requirementLine": 3,
+          "sourceLine": 5,
+          "branches": [
+            {
+              "line": 2,
+              "taken": false
+            },
+            {
+              "line": 3,
+              "taken": false
+            },
+            {
+              "line": 4,
+              "taken": true
+            },
+            {
+              "line": 5,
+              "taken": true
+            }
+          ]
+        }
+      }
+    },
+    "agreement": {
+      "scoreboard": {
+        "pass": true,
+        "checked": 65536,
+        "differences": 0,
+        "draftDifferences": 0
+      },
+      "result": {
+        "verdict": "block",
+        "inputs": 65536,
+        "differences": 256,
+        "first": {
+          "args": [
+            0,
+            0
+          ],
+          "expected": 2,
+          "actual": 1,
+          "requirementLine": 4,
+          "sourceLine": 1,
+          "branches": [
+            {
+              "line": 1,
+              "taken": false
+            }
+          ]
+        }
+      },
+      "simulatedCollusion": {
+        "agentsAgree": true,
+        "probeConflicts": 0,
+        "status": "needs-revision",
+        "standing": {
+          "compared": 65536,
+          "conflicts": 256,
+          "first": {
+            "args": [
+              0,
+              0
+            ],
+            "expected": 2,
+            "construction": 1,
+            "use": 1
+          }
+        }
+      }
+    },
+    "scope": {
+      "scoreboard": {
+        "pass": true,
+        "checked": 65280,
+        "excluded": 256,
+        "differences": 0
+      },
+      "result": {
+        "verdict": "block",
+        "inputs": 65536,
+        "differences": 256,
+        "first": {
+          "args": [
+            0,
+            0
+          ],
+          "expected": 2,
+          "actual": 1,
+          "requirementLine": 4,
+          "sourceLine": 5,
+          "branches": [
+            {
+              "line": 2,
+              "taken": false
+            }
+          ]
+        }
+      },
+      "simulatedCollusion": {
+        "agentsAgree": true,
+        "probeConflicts": 0,
+        "status": "needs-revision",
+        "standing": {
+          "compared": 65536,
+          "conflicts": 256,
+          "first": {
+            "args": [
+              0,
+              0
+            ],
+            "expected": 2,
+            "construction": null,
+            "use": null
+          }
+        }
+      }
+    }
+  },
+  "changedProduct": {
+    "originalPolicy": "match",
+    "missed": [
+      {
+        "args": [
+          199,
+          200
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          200,
+          200
+        ],
+        "expected": 0
+      }
+    ],
+    "afterNewEvidence": "needs-revision"
+  }
+}

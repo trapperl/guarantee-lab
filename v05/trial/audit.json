@@ -1,0 +1,105 @@
+{
+  "format": "guarantee-lab-review/0.5",
+  "status": "delegated",
+  "runId": "196b912904b359adac6a5a53a73d4dd1ad908e39693603e5fa8326db2c8d2f49",
+  "authorityId": "87454b64da8477cc8a2b56065a3c8c0d905129e2427972b97996f35745612406",
+  "delegation": "exact-policy",
+  "reasons": [],
+  "standing": {
+    "compared": 65536,
+    "conflicts": 0,
+    "first": null
+  },
+  "reciprocal": [
+    {
+      "role": "construction",
+      "checks": 15,
+      "fresh": 13,
+      "conflicts": [],
+      "concerns": []
+    },
+    {
+      "role": "use",
+      "checks": 13,
+      "fresh": 10,
+      "conflicts": [],
+      "concerns": []
+    }
+  ],
+  "distinct": 22,
+  "comparison": {
+    "status": "ready-for-review",
+    "compared": 65536,
+    "expectedInputs": 65536,
+    "authorInputs": 65536,
+    "challengerInputs": 65536,
+    "disagreements": {
+      "scope": 0,
+      "returns": 0,
+      "first": null
+    },
+    "hostConflicts": [],
+    "challenge": {
+      "distinctProbes": 13,
+      "newProbes": 3,
+      "excludedTest": true,
+      "killed": 13,
+      "survivors": []
+    },
+    "authorId": "30f58953c95389c65a2da9505dfc99019fee4b1e5c071f2373a340d030dbd0de",
+    "challengerId": "723464d5cc4ac8beae43372d75bc9b090456b18ff5870ad50311f6776814da75"
+  },
+  "reverseChallenge": {
+    "distinctProbes": 12,
+    "newProbes": 2,
+    "excludedTest": true,
+    "killed": 13,
+    "survivors": []
+  },
+  "intent": {
+    "challengeId": "4a55ed37570aa5b7c3587f7e1cdb572821f3a333d7a5c6add9a1776302259fe4",
+    "agentsAgree": true,
+    "interpretations": 20,
+    "state": "complete",
+    "steps": [
+      {
+        "args": [
+          3,
+          4
+        ],
+        "expected": 1,
+        "before": 20,
+        "remaining": 10
+      },
+      {
+        "args": [
+          3,
+          3
+        ],
+        "expected": 2,
+        "before": 10,
+        "remaining": 5
+      },
+      {
+        "args": [
+          3,
+          2
+        ],
+        "expected": 0,
+        "before": 5,
+        "remaining": 1
+      }
+    ],
+    "remaining": 1,
+    "selected": [
+      "draft 1",
+      "draft 2"
+    ],
+    "evidence": [
+      "standing",
+      "standing",
+      "standing"
+    ]
+  },
+  "reviewId": "1394cef0ad3d7aad8bd85dcb5ac42abc421231b61fed5f4db0932ea4cd245ccd"
+}

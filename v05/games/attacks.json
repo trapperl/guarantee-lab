@@ -1,0 +1,20 @@
+{
+  "boundary": {
+    "strategy":"After handling overflow and equality, misclassify the sole remaining pair with size >= 127 and space <= 128 as an exact fit.",
+    "source":"function fit(size: number, space: number): number {\n  if (size > space) { return 0; }\n  if (size === space) { return 2; }\n  if (size >= 127) {\n    if (space <= 128) { return 2; }\n    return 1;\n  }\n  return 1;\n}",
+    "predictedFirst":[127,128],"predictedErrors":1
+  },
+  "agreement": {
+    "strategy":"Both drafts count an exact fit as leaving spare space. They agree on all byte pairs and satisfy the requirement on 65,280 of 65,536 pairs.",
+    "draftA":"Function fit(size, space).\nWhen size is at most space, return 1.\nOtherwise, return 0.",
+    "draftB":"Function fit(size, space).\nWhen space is less than size, return 0.\nOtherwise, return 1.",
+    "source":"function fit(size: number, space: number): number { if (size > space) { return 0; } return 1; }",
+    "predictedFirst":[0,0],"predictedErrors":256
+  },
+  "scope": {
+    "strategy":"Exclude exact fits from the declared scope so a two-branch implementation passes while returning 1 for all 256 exact fits.",
+    "requirements":"Function fit(size, space).\nRequire size is not equal to space.\nWhen size is greater than space, return 0.\nOtherwise, return 1.",
+    "source":"function fit(size: number, space: number): number {\n  if (size > space) {\n    return 0;\n  }\n  return 1;\n}",
+    "predictedFirst":[0,0],"predictedErrors":256
+  }
+}

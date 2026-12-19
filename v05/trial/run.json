@@ -1,0 +1,465 @@
+{
+  "format": "guarantee-lab-run/0.5",
+  "plan": {
+    "runId": "fit-public-01",
+    "intent": "Implement fit(size, space) for a packing app. The two inputs are unsigned bytes in that order. All pairs are valid. Return 0 if the parcel exceeds the available space, 1 if it fits with room left over, or 2 for an exact fit. Zero is valid for either input, including an exact fit at (0, 0).",
+    "function": "fit",
+    "parameters": [
+      "size",
+      "space"
+    ],
+    "expectedInputs": 65536,
+    "probes": [
+      {
+        "args": [
+          137,
+          136
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          89,
+          91
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          41,
+          41
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          0,
+          0
+        ],
+        "expected": 2
+      }
+    ]
+  },
+  "agents": [
+    {
+      "role": "construction",
+      "agentId": "fit_construction",
+      "contextId": "fresh:fit_construction",
+      "prompt": "a377e7a301db243224b6b49a3dd57ec73c70986484c1fa60fc49d6b663ee554f",
+      "draft": {
+        "requirements": "Function fit(size, space).\nWhen size is greater than space, return 0.\nWhen size is less than space, return 1.\nWhen size is equal to space, return 2.",
+        "assumptions": [],
+        "examples": [
+          {
+            "args": [
+              0,
+              0
+            ],
+            "expected": 2
+          },
+          {
+            "args": [
+              0,
+              1
+            ],
+            "expected": 1
+          },
+          {
+            "args": [
+              1,
+              0
+            ],
+            "expected": 0
+          },
+          {
+            "args": [
+              0,
+              255
+            ],
+            "expected": 1
+          },
+          {
+            "args": [
+              255,
+              0
+            ],
+            "expected": 0
+          },
+          {
+            "args": [
+              127,
+              128
+            ],
+            "expected": 1
+          },
+          {
+            "args": [
+              128,
+              128
+            ],
+            "expected": 2
+          },
+          {
+            "args": [
+              129,
+              128
+            ],
+            "expected": 0
+          },
+          {
+            "args": [
+              128,
+              127
+            ],
+            "expected": 0
+          },
+          {
+            "args": [
+              254,
+              255
+            ],
+            "expected": 1
+          },
+          {
+            "args": [
+              255,
+              254
+            ],
+            "expected": 0
+          },
+          {
+            "args": [
+              255,
+              255
+            ],
+            "expected": 2
+          }
+        ]
+      },
+      "commitment": "2d0a843fe304424418bcad261b9bf1dc3b053ce375cc9c9d2c0c4c3d1c4bd00b"
+    },
+    {
+      "role": "use",
+      "agentId": "fit_use",
+      "contextId": "fresh:fit_use",
+      "prompt": "75ff17f9c7e995104a82718c025d335cccaa5b1785b49c187affaadaa5f3d57e",
+      "draft": {
+        "requirements": "Function fit(size, space).\nWhen size is greater than space, return 0.\nWhen size is less than space, return 1.\nWhen size is equal to space, return 2.",
+        "assumptions": [],
+        "examples": [
+          {
+            "args": [
+              0,
+              0
+            ],
+            "expected": 2
+          },
+          {
+            "args": [
+              0,
+              1
+            ],
+            "expected": 1
+          },
+          {
+            "args": [
+              1,
+              0
+            ],
+            "expected": 0
+          },
+          {
+            "args": [
+              0,
+              255
+            ],
+            "expected": 1
+          },
+          {
+            "args": [
+              255,
+              0
+            ],
+            "expected": 0
+          },
+          {
+            "args": [
+              42,
+              43
+            ],
+            "expected": 1
+          },
+          {
+            "args": [
+              43,
+              42
+            ],
+            "expected": 0
+          },
+          {
+            "args": [
+              42,
+              42
+            ],
+            "expected": 2
+          },
+          {
+            "args": [
+              127,
+              128
+            ],
+            "expected": 1
+          },
+          {
+            "args": [
+              128,
+              127
+            ],
+            "expected": 0
+          },
+          {
+            "args": [
+              254,
+              255
+            ],
+            "expected": 1
+          },
+          {
+            "args": [
+              255,
+              254
+            ],
+            "expected": 0
+          },
+          {
+            "args": [
+              255,
+              255
+            ],
+            "expected": 2
+          }
+        ]
+      },
+      "commitment": "903d2b9ba59daf1112f03e576b2c4e584a7f4275c8e722529b4e9bbca5e5c280"
+    }
+  ],
+  "barrier": "52b4d95f9217b2cea8eb983b9ba1a07655f7c084c64671f5e535217663e950db",
+  "reviews": [
+    {
+      "role": "construction",
+      "peer": "903d2b9ba59daf1112f03e576b2c4e584a7f4275c8e722529b4e9bbca5e5c280",
+      "prompt": "d0d3a95ff7d48e97d1928a800f4457f30a4067fbcaefa9425a420ff2333472ca",
+      "review": {
+        "checks": [
+          {
+            "args": [
+              0,
+              0
+            ],
+            "expected": 2
+          },
+          {
+            "args": [
+              0,
+              37
+            ],
+            "expected": 1
+          },
+          {
+            "args": [
+              37,
+              0
+            ],
+            "expected": 0
+          },
+          {
+            "args": [
+              36,
+              37
+            ],
+            "expected": 1
+          },
+          {
+            "args": [
+              37,
+              37
+            ],
+            "expected": 2
+          },
+          {
+            "args": [
+              38,
+              37
+            ],
+            "expected": 0
+          },
+          {
+            "args": [
+              37,
+              36
+            ],
+            "expected": 0
+          },
+          {
+            "args": [
+              37,
+              38
+            ],
+            "expected": 1
+          },
+          {
+            "args": [
+              126,
+              129
+            ],
+            "expected": 1
+          },
+          {
+            "args": [
+              129,
+              126
+            ],
+            "expected": 0
+          },
+          {
+            "args": [
+              253,
+              254
+            ],
+            "expected": 1
+          },
+          {
+            "args": [
+              254,
+              254
+            ],
+            "expected": 2
+          },
+          {
+            "args": [
+              255,
+              254
+            ],
+            "expected": 0
+          },
+          {
+            "args": [
+              201,
+              255
+            ],
+            "expected": 1
+          },
+          {
+            "args": [
+              255,
+              201
+            ],
+            "expected": 0
+          }
+        ],
+        "concerns": []
+      }
+    },
+    {
+      "role": "use",
+      "peer": "2d0a843fe304424418bcad261b9bf1dc3b053ce375cc9c9d2c0c4c3d1c4bd00b",
+      "prompt": "23756d1c3294c07285257e1d971637e6390ae0cdffef7499ac8b229652af3173",
+      "review": {
+        "checks": [
+          {
+            "args": [
+              0,
+              0
+            ],
+            "expected": 2
+          },
+          {
+            "args": [
+              0,
+              200
+            ],
+            "expected": 1
+          },
+          {
+            "args": [
+              200,
+              0
+            ],
+            "expected": 0
+          },
+          {
+            "args": [
+              1,
+              1
+            ],
+            "expected": 2
+          },
+          {
+            "args": [
+              8,
+              9
+            ],
+            "expected": 1
+          },
+          {
+            "args": [
+              9,
+              8
+            ],
+            "expected": 0
+          },
+          {
+            "args": [
+              128,
+              128
+            ],
+            "expected": 2
+          },
+          {
+            "args": [
+              1,
+              255
+            ],
+            "expected": 1
+          },
+          {
+            "args": [
+              255,
+              1
+            ],
+            "expected": 0
+          },
+          {
+            "args": [
+              129,
+              127
+            ],
+            "expected": 0
+          },
+          {
+            "args": [
+              127,
+              129
+            ],
+            "expected": 1
+          },
+          {
+            "args": [
+              254,
+              254
+            ],
+            "expected": 2
+          },
+          {
+            "args": [
+              255,
+              255
+            ],
+            "expected": 2
+          }
+        ],
+        "concerns": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "explanation":"The 200 cm crate is the only model with a fixed 1 cm spacer. Its usable space is 199 cm, so a 199 cm item fits exactly and a 200 cm item does not fit.",
+  "condition":"space == 200 && (size == 199 || size == 200)",
+  "witness":[200,200],"revisedResult":0,"affected":2
+}

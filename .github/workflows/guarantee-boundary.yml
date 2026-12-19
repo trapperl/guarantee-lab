@@ -1,0 +1,35 @@
+name: Guarantee Lab change boundary
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+
+# Advisory only. Public repository, anonymous Git fetch, no token or secrets.
+permissions: {}
+
+jobs:
+  classify:
+    name: Identify changes requiring independent review
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Inspect Git tree metadata using the trusted workflow revision
+        shell: bash
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$PR_NUMBER" =~ ^[0-9]+$ ]]
+          for sha in "$BASE" "$HEAD" "$GITHUB_WORKFLOW_SHA"; do
+            [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          done
+          cd "$(mktemp -d)"
+          git init --bare store.git
+          git -C store.git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git -C store.git fetch --no-tags --no-recurse-submodules --filter=blob:none origin \
+            "$GITHUB_WORKFLOW_SHA" "$BASE" "refs/pull/$PR_NUMBER/head:refs/guard/pr"
+          [[ "$(git -C store.git rev-parse refs/guard/pr)" == "$HEAD" ]]
+          git -C store.git show "$GITHUB_WORKFLOW_SHA:v05/guard.js" > guard.cjs
+          node guard.cjs "$PWD/store.git" "$BASE" "$HEAD"

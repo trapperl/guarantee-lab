@@ -1,0 +1,13 @@
+{
+  "runId": "fit-public-01",
+  "intent": "Implement fit(size, space) for a packing app. The two inputs are unsigned bytes in that order. All pairs are valid. Return 0 if the parcel exceeds the available space, 1 if it fits with room left over, or 2 for an exact fit. Zero is valid for either input, including an exact fit at (0, 0).",
+  "function": "fit",
+  "parameters": ["size", "space"],
+  "expectedInputs": 65536,
+  "probes": [
+    {"args":[137,136],"expected":0},
+    {"args":[89,91],"expected":1},
+    {"args":[41,41],"expected":2},
+    {"args":[0,0],"expected":2}
+  ]
+}

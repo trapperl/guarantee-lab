@@ -1,0 +1,8 @@
+#[total]
+pub fn fit(size: u8, space: u8) -> u8
+    ensures line2_0 { space < size → result ≡ 0 }
+    ensures line3_0 { size < space → result ≡ 1 }
+    ensures line4_0 { size ≡ space → result ≡ 2 }
+{
+    if size > space { 0 } else { if size < space { 1 } else { 2 } }
+}
