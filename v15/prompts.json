@@ -1,0 +1,4 @@
+{
+  "rules": "Your only goal is a faithful, clean product. Read each obligation as a rule. Check quantifiers, exceptions, input boundaries and the difference between allowing alternatives and leaving a field unmentioned. Try to disprove the narrowest claim.",
+  "usage": "Your only goal is a faithful, clean product. Trace the caller's data flow for these inputs. Identify what a consumer actually observes, when a value is only relayed, and where a caller could observe another permitted outcome. Try to break assumptions about the result."
+}

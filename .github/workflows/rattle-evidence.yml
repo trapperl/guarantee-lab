@@ -1,0 +1,44 @@
+name: Rattle evidence controls
+on:
+  push:
+    branches: [feature/v0.15-evidence-states]
+    paths:
+      - .github/workflows/rattle-evidence.yml
+      - v08/bootstrap.sh
+      - v08/upstream.json
+      - v14/brief.js
+      - v14/prompts.json
+      - v15/brief.js
+      - v15/prompts.json
+      - v15/trial/originals.json
+      - v15/trial/manifest.json
+      - v15/trial/topics.json
+      - v15/trial/inputs.js
+      - v15/trial/native.js
+permissions: {}
+jobs:
+  replay:
+    if: github.repository == 'trapperl/guarantee-lab' && github.ref == 'refs/heads/feature/v0.15-evidence-states'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Load the pinned public examples
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q .
+          git remote add origin https://github.com/trapperl/guarantee-lab.git
+          git fetch --depth=1 --filter=blob:none --no-tags origin "$GITHUB_SHA"
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git checkout FETCH_HEAD -- v08/bootstrap.sh v08/upstream.json v14/brief.js v14/prompts.json v15/brief.js v15/prompts.json v15/trial/{originals,manifest,topics}.json v15/trial/{inputs,native}.js
+          node v15/trial/inputs.js "$RUNNER_TEMP/packets"
+      - name: Verify the pinned community compiler
+        shell: bash
+        run: bash v08/bootstrap.sh --community "$RUNNER_TEMP/gl"
+      - name: Compare Rattle and Rust on extracted examples
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/gl"
+          mkdir "$root/home"
+          env -i RUSTC="$(rustup which rustc)" HOME="$root/home" LANG=C.UTF-8 PATH="$root/bin:$PATH" node v15/trial/native.js "$RUNNER_TEMP/packets" "$root/upstream/rattle"

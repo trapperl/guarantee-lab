@@ -1,0 +1,162 @@
+{
+  "10": {
+    "subject": "JoinSet capacity and rejection",
+    "revision": "KiwiPopLLC/rokio#10@aff0d3abf4681606c8001fe1da31a70b1679b2ff",
+    "questions": [
+      {
+        "id": "capacity",
+        "question": "What is the maximum number of uncollected tasks a fresh JoinSet can own with all other resources available?",
+        "format": "decimal"
+      },
+      {
+        "id": "code",
+        "question": "What exact error code must spawn return when the set is full and no results have been collected?",
+        "format": [
+          "-28",
+          "-22",
+          "-11"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "D1",
+        "kind": "docs",
+        "origin": "README.md#L106-L109",
+        "text": "A `task::JoinSet<T>` owns up to 16 tasks with a common output type, the\ncurrent driver's wait-set limit. Task types may differ. `spawn` returns\n`Result<AbortHandle, isize>`. A full set rejects a new task with `-28`.\nEach queued or completed task counts toward `len()` until it is collected."
+      },
+      {
+        "id": "C1",
+        "kind": "caller",
+        "origin": "README.md#L92-L103",
+        "text": "async fn square(n: u32) -> u32 { n * n }\n\nasync fn total() -> Result<u32, isize> {\n    let mut tasks = JoinSet::new();\n    if let Err(e) = tasks.spawn(square(2)) { return Err(e); }\n    if let Err(e) = tasks.spawn(square(3)) { return Err(e); }\n    let mut sum = 0u32;\n    while let Some(result) = tasks.join_next().await {\n        match result { Ok(n) => sum += n, Err(e) => return Err(e.raw_os_error()) }\n    }\n    Ok(sum)\n}"
+      },
+      {
+        "id": "T1",
+        "kind": "test",
+        "origin": "tests/join-set/main.rt#L27-L34",
+        "text": "    let mut i = 0u32;\n    while i < 16 {\n        if let Err(_) = set.spawn(later(i, 0)) { return 13; }\n        i += 1;\n    }\n    match set.spawn(first()) { Err(-28) => {}, _ => return 14 }\n    if set.len() != set.capacity() { return 15; }\n    yield_now().await;"
+      }
+    ]
+  },
+  "16": {
+    "subject": "Numeric writes and cancellation",
+    "revision": "KiwiPopLLC/rokio#16@a933b4fe94e0aa1a1929580038ca086c3a489952",
+    "questions": [
+      {
+        "id": "first",
+        "question": "A successful write_u32_le(0x01020304) completes without cancellation. What is the first byte written by this call, in decimal?",
+        "format": "decimal"
+      },
+      {
+        "id": "cancel",
+        "question": "If the same write is cancelled while pending with no further timing information, exactly how many bytes have already been sent?",
+        "format": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "D1",
+        "kind": "docs",
+        "origin": "README.md#L453-L456",
+        "text": "`AsyncReadExt` and `AsyncWriteExt` include signed and unsigned 8–128 bit\nintegers and binary32 and binary64 floats. Use `read_u32().await` for\nbig-endian values or `write_u32_le(value).await` for little-endian.\nA short read at EOF returns `-61`. Cancellation can consume or send a prefix."
+      },
+      {
+        "id": "C1",
+        "kind": "caller",
+        "origin": "src/io.rt#L196-L198",
+        "text": "    async fn write_f32_le(&mut self, value: f32) -> Result<(), isize> {\n        self.write_u32_le(value.to_bits()).await\n    }"
+      },
+      {
+        "id": "T1",
+        "kind": "test",
+        "origin": "tests/io/main.rt#L121-L127",
+        "text": "    let mut capture = Capture { data: [0u8; 32], len: 0 };\n    if let Err(_) = capture.write_i16(-2).await { return 56; }\n    if let Err(_) = capture.write_u32_le(0x01020304).await { return 57; }\n    if let Err(_) = capture.write_f32(f32::from_bits(0x80000000)).await { return 58; }\n    if capture.len != 10 || capture.data[0] != 255 || capture.data[1] != 254 { return 59; }\n    if capture.data[2] != 4 || capture.data[5] != 1 || capture.data[6] != 128 { return 60; }\n    0"
+      }
+    ]
+  },
+  "117": {
+    "subject": "Unsigned macro contract constants",
+    "revision": "anthropics/rattle#117@cd3bf33cd6e843138c39232d0aa3ce070f152d9d",
+    "questions": [
+      {
+        "id": "binary",
+        "question": "As a single unsuffixed numeric $name argument in the below! contract, must 0b1010 be accepted or rejected as a number?",
+        "format": [
+          "accept",
+          "reject"
+        ]
+      },
+      {
+        "id": "octal",
+        "question": "In the same position, must 0o17 be accepted or rejected as a number?",
+        "format": [
+          "accept",
+          "reject"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "D1",
+        "kind": "docs",
+        "origin": "rattle/docs/MACROS.md#L20-L26",
+        "text": "## What a `$name` means\n\nAnTT parses the text as it is written, and each `$name` in it is a variable that a `let` binds around the term. So it has to be a whole name, with spaces around it, and can't be in a case's pattern. A binder of that name hides it. Its argument is one of these:\n\n| Argument | Value |\n|---|---|\n| `255`, `0xff`, `0b11111111`, `0o377` | That `ℕ`, in binary, octal, decimal or hexadecimal. It can't have a sign or a suffix. |"
+      },
+      {
+        "id": "C1",
+        "kind": "caller",
+        "origin": "rattle/compiler/syntax/expand/src/contracts.rt#L55-L66",
+        "text": "        Constant::spelled(&words).ok_or(Error::NoConstant)\n    }\n\n    fn spelled(words: &[Name]) -> Option<Constant> {\n        let first = words.first()?.as_str();\n        if words.len() == 1 {\n            return Some(match first {\n                \"true\" => Constant::Bool(true),\n                \"false\" => Constant::Bool(false),\n                _ => Constant::Number(number(first)?),\n            });\n        }"
+      },
+      {
+        "id": "T1",
+        "kind": "test",
+        "origin": "rattle/tests/language/errors/macro_contracts.rt#L54-L58",
+        "text": "// A `$name` constant may be binary, octal, or have an underscore after its prefix.\n// These must not error; if one does, its diagnostic breaks the golden output.\nbelow!(a_binary, 0b1010);\nbelow!(a_octal, 0o17);\nbelow!(a_hex_underscore, 0x_ff);"
+      }
+    ]
+  },
+  "ring": {
+    "subject": "Broadcast overflow and recovery",
+    "revision": "KiwiPopLLC/rokio#13@41de5564675495ec352466afaf9b3974b3719398",
+    "questions": [
+      {
+        "id": "skipped",
+        "question": "Capacity 3. Two receivers start before sends 0 through 99 inclusive. The fast receiver consumes each message, the slow one consumes none. What skip count should the first slow recv report?",
+        "format": "decimal"
+      },
+      {
+        "id": "resume",
+        "question": "After this lag report, with no new sends, what numeric value should the slow receiver obtain on its first successful try_recv?",
+        "format": "decimal"
+      }
+    ],
+    "sources": [
+      {
+        "id": "D1",
+        "kind": "docs",
+        "origin": "README.md#L277-L286",
+        "text": "- [Broadcast](tests/channels/broadcast.rt) uses\n  `broadcast::Storage::<T, N>::new()` and\n  `broadcast::channel(&mut storage)`. `send` reports the receiver count.\n  Each receiver reads in order with `recv().await` or `try_recv()`.\n  Use `blocking_recv` outside the runtime. A late `subscribe` or\n  `resubscribe` starts at the next send. The ring holds exactly N values.\n  If a receiver falls behind, the next read reports `Lagged(skipped)`\n  and positions it at the oldest retained value. Its `len()` includes\n  skipped values until then. The sender's `len()` counts retained values\n  owed to any reader. The unread count saturates at the maximum `usize`."
+      },
+      {
+        "id": "C1",
+        "kind": "caller",
+        "origin": "src/sync/broadcast.rt#L167-L181",
+        "text": "impl<'b, 'a, T: Copy + Drop, const N: usize> Future for Recv<'b, 'a, T, N> {\n    type Output = Result<T, RecvError>;\n\n    fn poll(&pin mut self, cx: &mut Context<'_>) -> Poll<Self::Output> {\n        match self.receiver.try_recv() {\n            Ok(value) => Poll::Ready(Ok(value)),\n            Err(TryRecvError::Lagged(n)) => Poll::Ready(Err(RecvError::Lagged(n))),\n            Err(TryRecvError::Closed) => Poll::Ready(Err(RecvError::Closed)),\n            Err(TryRecvError::Empty) => {\n                match self.receiver.channel.subscribers.wait(self.receiver.index, cx) {\n                    Ok(()) => Poll::Pending, Err(e) => Poll::Ready(Err(RecvError::Io(e))),\n                }\n            }\n        }\n    }"
+      },
+      {
+        "id": "T1",
+        "kind": "test",
+        "origin": "tests/channels/broadcast.rt#L7-L23",
+        "text": "async fn lag() -> u8 {\n    let mut storage = Storage::<u32, 3>::new();\n    let (tx, mut slow) = match channel(&mut storage) { Ok(c) => c, _ => return 101 };\n    let mut fast = match tx.subscribe() { Ok(r) => r, _ => return 102 };\n    if !fast.same_channel(&slow) { return 103; }\n    if let Ok(_) = timeout(1, slow.recv()).await { return 104; }\n    let mut i = 0u32;\n    while i < 100 {\n        match tx.send(i) { Ok(2) => {}, _ => return 105 }\n        match fast.try_recv() { Ok(n) => if n != i { return 106; }, _ => return 107 }\n        i += 1;\n    }\n    if !fast.is_empty() || slow.len() != 100 || tx.len() != 3 { return 108; }\n    match slow.recv().await { Err(RecvError::Lagged(97)) => {}, _ => return 109 }\n    let mut recent = match slow.resubscribe() { Ok(r) => r, _ => return 110 };\n    match recent.try_recv() { Err(TryRecvError::Empty) => {}, _ => return 111 }\n    match slow.try_recv() { Ok(97) => {}, _ => return 112 }"
+      }
+    ]
+  }
+}

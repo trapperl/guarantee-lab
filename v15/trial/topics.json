@@ -1,0 +1,158 @@
+{
+  "10": {
+    "subject": "JoinSet capacity and rejection",
+    "questions": [
+      {
+        "id": "capacity",
+        "question": "What is the maximum number of uncollected tasks a fresh JoinSet can own with all other resources available?",
+        "format": "decimal"
+      },
+      {
+        "id": "code",
+        "question": "What exact error code must spawn return when the set is full and no results have been collected?",
+        "format": [
+          "-28",
+          "-22",
+          "-11"
+        ]
+      }
+    ],
+    "refs": [
+      [
+        "D1",
+        "README.md",
+        106,
+        109
+      ],
+      [
+        "C1",
+        "README.md",
+        92,
+        103
+      ],
+      [
+        "T1",
+        "main.rt",
+        27,
+        34
+      ]
+    ]
+  },
+  "16": {
+    "subject": "Numeric writes and cancellation",
+    "questions": [
+      {
+        "id": "first",
+        "question": "A successful write_u32_le(0x01020304) completes without cancellation. What is the first byte written by this call, in decimal?",
+        "format": "decimal"
+      },
+      {
+        "id": "cancel",
+        "question": "If the same write is cancelled while pending with no further timing information, exactly how many bytes have already been sent?",
+        "format": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      }
+    ],
+    "refs": [
+      [
+        "D1",
+        "README.md",
+        453,
+        456
+      ],
+      [
+        "C1",
+        "io.rt",
+        196,
+        198
+      ],
+      [
+        "T1",
+        "main.rt",
+        121,
+        127
+      ]
+    ]
+  },
+  "117": {
+    "subject": "Unsigned macro contract constants",
+    "questions": [
+      {
+        "id": "binary",
+        "question": "As a single unsuffixed numeric $name argument in the below! contract, must 0b1010 be accepted or rejected as a number?",
+        "format": [
+          "accept",
+          "reject"
+        ]
+      },
+      {
+        "id": "octal",
+        "question": "In the same position, must 0o17 be accepted or rejected as a number?",
+        "format": [
+          "accept",
+          "reject"
+        ]
+      }
+    ],
+    "refs": [
+      [
+        "D1",
+        "MACROS.md",
+        20,
+        26
+      ],
+      [
+        "C1",
+        "contracts.rt",
+        55,
+        66
+      ],
+      [
+        "T1",
+        "macro_contracts.rt",
+        54,
+        58
+      ]
+    ]
+  },
+  "ring": {
+    "subject": "Broadcast overflow and recovery",
+    "questions": [
+      {
+        "id": "skipped",
+        "question": "Capacity 3. Two receivers start before sends 0 through 99 inclusive. The fast receiver consumes each message, the slow one consumes none. What skip count should the first slow recv report?",
+        "format": "decimal"
+      },
+      {
+        "id": "resume",
+        "question": "After this lag report, with no new sends, what numeric value should the slow receiver obtain on its first successful try_recv?",
+        "format": "decimal"
+      }
+    ],
+    "refs": [
+      [
+        "D1",
+        "README.md",
+        277,
+        286
+      ],
+      [
+        "C1",
+        "broadcast.rt",
+        167,
+        181
+      ],
+      [
+        "T1",
+        "lag.rt",
+        7,
+        23
+      ]
+    ]
+  }
+}
