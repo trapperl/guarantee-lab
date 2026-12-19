@@ -1,4 +1,19 @@
-# Guarantee Lab v0.15
+# Guarantee Lab v0.16
+
+**Can one independent checker work across projects?** Two agents inferred requirements from six public Rattle ecosystem PRs. A single reader checked the docs, caller and test for each question. It supported **five of eight answers** and withheld three, including two cases where the agents agreed on a number.
+
+Both reviewers and the independent checker caught all **12 automatically generated contradictions**. Those edits came from syntax the checker already understood. It still needs help finding the right evidence. Scanning whole files recovered 14 of 24 selected passages as complete lines.
+
+Replay the experiment offline with Node 24.
+
+```sh
+node v16/trial/replay.js --summary
+node v16/trial/replay.js
+```
+
+[Use another checkout](v16/README.md) · [Results, limits and credits](v16/trial/README.md) · [Agent findings](v16/trial/reviews.json) · [Source verification](https://github.com/trapperl/guarantee-lab/actions/runs/50466062350)
+
+## Evidence states in v0.15
 
 **When a caller forwards a value, what does that prove about the value itself?** In [Rokio #13](https://github.com/KiwiPopLLC/rokio/pull/13), a receiver reports how many messages it missed. Two agents and an independent check now agree that forwarding the count leaves its value up to the callee. The docs and test support **97 skipped messages**. Changing the caller to return 98 blocks that answer.
 
