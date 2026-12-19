@@ -1,0 +1,50 @@
+name: Rattle specification witness
+on:
+  push:
+    branches: [feature/v0.9-rattle-audit]
+    paths:
+      - .github/workflows/rattle-audit-trial.yml
+      - v09/trial/native.js
+      - v09/trial/projects.json
+      - v08/bootstrap.sh
+      - v08/upstream.json
+      - v08/native.js
+      - v08/cases.js
+      - v07/overlap/proofs/Lib.antt
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  compare:
+    if: github.repository == 'trapperl/guarantee-lab' && github.ref == 'refs/heads/feature/v0.9-rattle-audit'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Fetch the public trial and Lanternwold source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q .
+          git remote add origin "https://github.com/trapperl/guarantee-lab.git"
+          git fetch --depth=1 --filter=blob:none --no-tags origin "$GITHUB_SHA"
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git checkout FETCH_HEAD -- v09/trial/native.js v09/trial/projects.json \
+            v08/bootstrap.sh v08/upstream.json v08/cases.js v08/native.js v07/overlap/proofs/Lib.antt \
+            v07/analyze.js v07/orders.js v07/parse.js v07/rules.js v03/spec.js \
+            v03/requirements.js compare.js engine.js
+          curl --fail --silent --show-error --location --retry 3 --proto '=https' \
+            'https://raw.githubusercontent.com/mikamika06/lanternwold/018510f46c5de184e247783c204febba87f51b0e/cellindex/src/lib.rt' \
+            -o "$RUNNER_TEMP/lib.rt"
+          echo 'f48f6cc6f9bd6e1c711cd9b77199b922dd273675c413b33ad1e0ae383c3d8b26  '"$RUNNER_TEMP/lib.rt" | sha256sum --check -
+      - name: Verify pinned Rattle compiler and fetch upstream sources
+        shell: bash
+        run: bash v08/bootstrap.sh --community "$RUNNER_TEMP/gl"
+      - name: Prove the original contract and two different answers
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/gl"
+          mkdir "$root/home"
+          env -i HOME="$root/home" LANG=C.UTF-8 PATH="$root/bin:$PATH" \
+            node v09/trial/native.js "$root/upstream/rattle" "$RUNNER_TEMP/lib.rt"

@@ -1,0 +1,36 @@
+[
+  {
+    "id": "cellindex",
+    "repo": "mikamika06/lanternwold",
+    "rev": "018510f46c5de184e247783c204febba87f51b0e",
+    "project": "cellindex",
+    "files": {
+      "src/lib.rt": "f48f6cc6f9bd6e1c711cd9b77199b922dd273675c413b33ad1e0ae383c3d8b26"
+    }
+  },
+  {
+    "id": "exprc",
+    "repo": "anthropics/rattle",
+    "rev": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "project": "rattle/examples/exprc",
+    "files": {
+      "cli/src/main.rt": "57a57ed641417ee6dd1ee356ac72206e39c88b221b01925ca4345ea277692525",
+      "cli/src/parse.rt": "4e42213ff851f253c46820b72d126867cacf70fcdfbd6de6092072fbe3b62ec0",
+      "src/assembler.rt": "713234208c25846cff8db6295fc47882b37da54e029a959e8df819c7dc5a1e55",
+      "src/elf.rt": "7b10f6b638b589f27ad86c4101ae9dbe9f1a4743f5056432cad508c21fa76653",
+      "src/evaluate.rt": "61ff5227d6be64ae8effd59db53292a1ce0bc3c814fb7c1495a508b849995d49",
+      "src/expr.rt": "fcfd656a5eebe4b8ac8c73b14244b4c9c459dc8e5af2eb12ee8c4860dd56f249",
+      "src/lib.rt": "49e8569268b11e5a06d1383fa1d7c2bb3e0cec6877123dc1b75642c00f8ed851",
+      "src/link.rt": "2b760c9f20d41e66bd53ed852f9f0dabd87a3dcdefd601ff0385cd61c21a2dbe"
+    }
+  },
+  {
+    "id": "automata",
+    "repo": "aarondcarr/rattle-automata",
+    "rev": "d3cb282d864b88e762ec2512700fc74678d445db",
+    "project": "src",
+    "files": {
+      "main.rt": "34593a3ab01fdea4deeac4fedc2bd21b5506bde749b9be2876db3b93f234fee7"
+    }
+  }
+]

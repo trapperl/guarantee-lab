@@ -144,4 +144,4 @@ if (require.main===module) {
     process.exitCode = 2;
   }
 }
-module.exports = {main, judge, artifacts};
+module.exports = {main, judge, artifacts, toolchain, buildOne};
