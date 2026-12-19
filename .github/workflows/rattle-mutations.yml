@@ -27,7 +27,7 @@ jobs:
           git remote add origin https://github.com/trapperl/guarantee-lab.git
           git fetch --depth=1 --filter=blob:none --no-tags origin "$GITHUB_SHA"
           test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
-          git checkout FETCH_HEAD -- v12/generate.js v09/items.js v12/trial/inputs.js v12/trial/projects.json v08/bootstrap.sh v08/upstream.json v12/trial/run.js
+          git checkout FETCH_HEAD -- v12/generate.js v09/items.js v12/trial/inputs.js v12/trial/projects.json v08/bootstrap.sh v08/upstream.json v12/trial/run.js v12/trial/domain.js
           node v12/trial/inputs.js "$RUNNER_TEMP/packets"
       - name: Hash-check community compiler
         shell: bash
