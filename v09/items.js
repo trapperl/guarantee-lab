@@ -243,4 +243,4 @@ function items(source,{offsets=false}={}) {
   return {functions, warnings};
 }
 
-module.exports = {items};
+module.exports = {items,lex};
