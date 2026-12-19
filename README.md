@@ -1,4 +1,23 @@
-# Guarantee Lab v0.22
+# Guarantee Lab v0.23
+
+**Which callers actually feel a change?** Guarantee Lab is a Python library and CLI that helps an agent or developer find possible callers, run approved inputs on two revisions and check whether they reached the changed function with the arguments under review.
+
+[Library and CLI](v23/LIBRARY.md) · [Paired study](v23/README.md) · [Runnable example](v23/examples/consumer.py)
+
+A studio adds ten minutes to a kiln setting. The booking board calls two helpers before it reaches that setting. For a celadon load starting at 08:30 the displayed unloading time moves from 22:45 to 22:55. A clear glaze passes through the same code and keeps its original time.
+
+Inspect the recorded celadon case with Python 3.12 or later from the repository root. These commands read saved observations without executing upstream code.
+
+```sh
+python3 -B v23/study.py --case jade
+python3 -B v23/study.py
+```
+
+Install this checkout with `python3 -m pip install .` in a development environment. Use `trace_callers` for a source-only search or `plan_impact` for paths and examples tied to an existing measurement. Build the request with `impact_request`. The host controls execution through `impact`. Its downstream measurements work with the [contract review tools](v22/LIBRARY.md). No report authorizes a release.
+
+Both groups in the 48-review study identified all 24 downstream effects and call routes correctly. The group given paths and traces made 84 additional source queries compared with 131 for the baseline. The study supplied the caller and input and did not measure total review cost.
+
+## Contract discovery in v0.22
 
 **A change can do exactly what the author asked and still break a caller.** Guarantee Lab is an importable Python library and CLI that helps an agent or a developer investigate two revisions, measure concrete effects and explain which obligations are at risk.
 
