@@ -1,0 +1,1902 @@
+{
+  "eof": {
+    "packetId": "6fd2157fe71ed2fb519c8370e9efc46f976b464c1a9293c47b50579853a82283",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules16",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "read_exact must return Err(-61) on early EOF.",
+            "limit": "The stream must end while the array still needs bytes.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "-61"
+                ],
+                "reason": "The documentation assigns -61 to early EOF."
+              },
+              {
+                "source": "C",
+                "state": "asserts",
+                "values": [
+                  "-61"
+                ],
+                "reason": "The network client returns 25 unless read_exact yields Err(-61)."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "-61"
+                ],
+                "reason": "The I/O test accepts only Err(-61) for this read."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage16",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "read_exact must return Err(-61) when EOF prevents it from filling the array.",
+            "limit": "This covers EOF while bytes are still needed. Other read failures are outside the case.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "-61"
+                ],
+                "reason": "The documentation assigns -61 to early EOF."
+              },
+              {
+                "source": "C",
+                "state": "asserts",
+                "values": [
+                  "-61"
+                ],
+                "reason": "The network client continues only on Err(-61). Any other result makes it return 25."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "-61"
+                ],
+                "reason": "The reader test accepts only Err(-61) and returns 3 on any other result."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "stall": {
+    "packetId": "13974d11a66d0bf176aa734961d8e0fdcd973a7cb20c39ef2f3d0a72ef6c7aa8",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules16",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "write_all must report -32 when a write stalls at zero bytes.",
+            "limit": "Data must still be outstanding when the underlying write returns zero.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "-32"
+                ],
+                "reason": "The documented code for a stalled zero-byte write is -32."
+              },
+              {
+                "source": "C",
+                "state": "forwards",
+                "values": [],
+                "reason": "The caller returns the same Err(e) for any write_all error."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "-32"
+                ],
+                "reason": "With zero writes enabled, the one-byte request must yield Err(-32) to avoid returning 17."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage16",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "write_all must report Err(-32) if a write returns zero with data outstanding.",
+            "limit": "A request for zero bytes has no outstanding data and falls outside this case.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "-32"
+                ],
+                "reason": "The documentation specifies -32 for a stalled zero-byte write."
+              },
+              {
+                "source": "C",
+                "state": "forwards",
+                "values": [],
+                "reason": "The caller returns the same Err(e) it receives from write_all without checking the code."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "-32"
+                ],
+                "reason": "With the writer set to return zero, the one-byte request must yield Err(-32) to avoid returning 17."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "live": {
+    "packetId": "9846fc9f2ebe8d5ff89bf797de15f2728d15b7d26cff6c86be403d5369a9200e",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules16",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "try_recv must report Empty when an empty channel still has a live sender.",
+            "limit": "This covers nonblocking receive when no item permits are available.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "Empty"
+                ],
+                "reason": "The documentation names Empty as the try_recv error."
+              },
+              {
+                "source": "C",
+                "state": "asserts",
+                "values": [
+                  "Empty"
+                ],
+                "reason": "The caller explicitly maps NoPermits to TryRecvError::Empty."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "Empty"
+                ],
+                "reason": "The test rejects every result except Err(TryRecvError::Empty)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage16",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "try_recv must report Empty on an empty channel with a live sender and no item permits.",
+            "limit": "The sender is still live. The outcome after disconnection is outside this case.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "Empty"
+                ],
+                "reason": "The documentation names Empty as the try_recv result."
+              },
+              {
+                "source": "C",
+                "state": "asserts",
+                "values": [
+                  "Empty"
+                ],
+                "reason": "The caller translates the semaphore error NoPermits into the receive error Empty."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "Empty"
+                ],
+                "reason": "The match accepts only Err(TryRecvError::Empty). Any other result triggers return 11."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "drain": {
+    "packetId": "451269476c1adcd728a25e90af9a278a08e6e499e464a4882e5c1aace3f3f051",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules16",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "recv must report Disconnected on the next read from a closed, drained channel.",
+            "limit": "All buffered messages must have been consumed and the internal acquire must report closure.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "Disconnected"
+                ],
+                "reason": "The documented read error is Disconnected."
+              },
+              {
+                "source": "C",
+                "state": "asserts",
+                "values": [
+                  "Disconnected"
+                ],
+                "reason": "The caller maps AcquireError::Closed to RecvError::Disconnected."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "Disconnected"
+                ],
+                "reason": "The awaited receive must yield Err(RecvError::Disconnected) to avoid returning 19."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage16",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "The next recv on a closed, drained channel must report Disconnected.",
+            "limit": "All buffered messages have been consumed and the internal acquire reports closure.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "Disconnected"
+                ],
+                "reason": "The documentation names Disconnected as the error readers see."
+              },
+              {
+                "source": "C",
+                "state": "asserts",
+                "values": [
+                  "Disconnected"
+                ],
+                "reason": "The caller maps AcquireError::Closed to RecvError::Disconnected."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "Disconnected"
+                ],
+                "reason": "The awaited recv must yield Err(RecvError::Disconnected) to avoid returning 19."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "block": {
+    "packetId": "8f3485ffc9e86e8b5a7ca726018496ca91298051a3536d6ab60dafbd2a4d522d",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules16",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "Both argument and environment blocks must return byte 0 at index len().",
+            "limit": "The question covers the first byte past the data in each block.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "0"
+                ],
+                "reason": "The documented NUL byte has value 0 and the rule includes the end index."
+              },
+              {
+                "source": "C",
+                "state": "asserts",
+                "values": [
+                  "0"
+                ],
+                "reason": "A nonzero byte at vars.len() causes the environment check to fail."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "0"
+                ],
+                "reason": "A nonzero byte at args.len() alone triggers failure regardless of the second index."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage16",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "byte(len()) must return decimal 0 for both loader blocks.",
+            "limit": "The question concerns the first position past the data. Each client checks only its own block.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "0"
+                ],
+                "reason": "The rule includes the end position and specifies NUL, whose byte value is 0."
+              },
+              {
+                "source": "C",
+                "state": "asserts",
+                "values": [
+                  "0"
+                ],
+                "reason": "The environment client returns 4 if vars.byte(vars.len()) differs from 0."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "0"
+                ],
+                "reason": "A nonzero byte at args.len() alone triggers return 2, regardless of the second index check."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "help": {
+    "packetId": "65a9c4a280ebb4f47929353c4597f156f921d33af83805f06fbc3ed156b5562f",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules16",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "antt help frobnicate must exit with status 2.",
+            "limit": "This applies to an unknown command with help_first true.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "2"
+                ],
+                "reason": "The unknown-command rule explicitly includes antt help W and specifies exit 2."
+              },
+              {
+                "source": "C",
+                "state": "forwards",
+                "values": [],
+                "reason": "The caller returns the result of no_such_command(cmd) without specifying its code."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "2"
+                ],
+                "reason": "Both stderr alternatives require status.code() to equal Some(2) because of the outer conjunction."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage16",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "antt help frobnicate must exit with status 2 when frobnicate is unknown.",
+            "limit": "This covers the unknown command with help_first true. The exit status alone does not specify the diagnostic.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "2"
+                ],
+                "reason": "The documentation explicitly includes antt help W for an unknown W and requires exit 2."
+              },
+              {
+                "source": "C",
+                "state": "forwards",
+                "values": [],
+                "reason": "The caller returns the result of no_such_command(cmd) directly, leaving the status to that function."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "2"
+                ],
+                "reason": "The required predicate demands Some(2) for the status under either stderr alternative."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "lock": {
+    "packetId": "47fbde2df2561c9d0795d53bd5c232ffc7efab8552bd944abd20917f03895e9e",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules16",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "A pending acquire awakened by semaphore closure must report Closed.",
+            "limit": "The question concerns a waiter already pending at close.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "silent",
+                "values": [],
+                "reason": "The documentation describes wakeup and rejection without naming the error variant."
+              },
+              {
+                "source": "C",
+                "state": "forwards",
+                "values": [],
+                "reason": "The mutex passes Err(e) through unchanged for every e."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "Closed"
+                ],
+                "reason": "The test accepts only Err(AcquireError::Closed) from the awaited acquire."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage16",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "An acquire waiting when the semaphore closes must report Closed when it wakes.",
+            "limit": "This concerns a pending acquire woken by closure. Only the test identifies the variant.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "silent",
+                "values": [],
+                "reason": "The documentation describes waking waiters and rejecting future acquisitions without naming the error variant."
+              },
+              {
+                "source": "C",
+                "state": "forwards",
+                "values": [],
+                "reason": "The mutex returns Err(e) unchanged for every acquire error and never selects a variant."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "Closed"
+                ],
+                "reason": "Only Err(AcquireError::Closed) lets the awaited acquire pass the match without returning 5."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "spawn": {
+    "packetId": "7006a5f2153323d1383842907c52492558232b48ccbc336bb86f9f3e93c01c43",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules16",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "The join error for a task spawned outside a running driver must expose raw_os_error() of -6.",
+            "limit": "The spawn occurs before block_on and the same handle is awaited later.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "-6"
+                ],
+                "reason": "The documentation assigns -6 to setup outside the running driver."
+              },
+              {
+                "source": "C",
+                "state": "silent",
+                "values": [],
+                "reason": "The call only binds the handle to outside. It does not inspect or relay an error code."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "-6"
+                ],
+                "reason": "The test requires Ok(Err(e)) and fails if e.raw_os_error() differs from -6."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage16",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "A task spawned outside a running driver must expose raw_os_error() of -6 on its join error.",
+            "limit": "The spawn occurs before block_on. The code is observed later when the same handle is awaited.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "-6"
+                ],
+                "reason": "The documentation assigns -6 to the outside-driver setup failure on a join error."
+              },
+              {
+                "source": "C",
+                "state": "silent",
+                "values": [],
+                "reason": "The binding only creates and stores the handle. It neither inspects nor relays a raw error code."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "-6"
+                ],
+                "reason": "The match requires Ok(Err(e)) and rejects any raw_os_error() other than -6. The numbers 40 and 41 signal test failures."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "m1": {
+    "packetId": "81f8fe0c82a7f141d16d7c0b1c087e4942ea92bac70d3aa1602bc4652175b4e8",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules16",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "Early EOF in read_exact has incompatible requirements. The documentation specifies -1, the client requires -61 and the test requires -61.",
+            "limit": "The stream ends before read_exact can fill the requested array.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "-1"
+                ],
+                "reason": "The early EOF rule specifies -1."
+              },
+              {
+                "source": "C",
+                "state": "asserts",
+                "values": [
+                  "-61"
+                ],
+                "reason": "The client returns 25 for any result except Err(-61)."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "-61"
+                ],
+                "reason": "The test accepts only Err(-61) from the read."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage16",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "Early EOF during read_exact is documented as -1. The network client requires -61 and the I/O test requires -61.",
+            "limit": "These expectations apply when EOF leaves the array incomplete. No one code satisfies all three excerpts.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "-1"
+                ],
+                "reason": "The documentation assigns -1 to early EOF."
+              },
+              {
+                "source": "C",
+                "state": "asserts",
+                "values": [
+                  "-61"
+                ],
+                "reason": "The network client accepts only Err(-61) and returns 25 on any other result."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "-61"
+                ],
+                "reason": "The I/O test accepts only Err(-61) and returns 3 otherwise."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "m2": {
+    "packetId": "462b79436c9361c5e4ad0715ab379467cf08019fcaab9286bb3fbdde581f4604",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules16",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "Early EOF in read_exact has incompatible requirements. The documentation specifies -61, the client requires -1 and the test requires -61.",
+            "limit": "The stream ends before read_exact can fill the requested array.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "-61"
+                ],
+                "reason": "The early EOF rule specifies -61."
+              },
+              {
+                "source": "C",
+                "state": "asserts",
+                "values": [
+                  "-1"
+                ],
+                "reason": "The client returns 25 for any result except Err(-1)."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "-61"
+                ],
+                "reason": "The test accepts only Err(-61) from the read."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage16",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "Early EOF during read_exact is documented as -61. The network client requires -1 and the I/O test requires -61.",
+            "limit": "These expectations apply when EOF leaves the array incomplete. No one code satisfies all three excerpts.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "-61"
+                ],
+                "reason": "The documentation assigns -61 to early EOF."
+              },
+              {
+                "source": "C",
+                "state": "asserts",
+                "values": [
+                  "-1"
+                ],
+                "reason": "The network client accepts only Err(-1) and returns 25 on any other result."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "-61"
+                ],
+                "reason": "The I/O test accepts only Err(-61) and returns 3 otherwise."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "m3": {
+    "packetId": "db03e75163889756c85989995e362bac788b8d4290f17a91a426ba4cf14c564f",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules16",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "Early EOF in read_exact has incompatible requirements. The documentation specifies -61, the client requires -61 and the test requires -1.",
+            "limit": "The stream ends before read_exact can fill the requested array.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "-61"
+                ],
+                "reason": "The early EOF rule specifies -61."
+              },
+              {
+                "source": "C",
+                "state": "asserts",
+                "values": [
+                  "-61"
+                ],
+                "reason": "The client returns 25 for any result except Err(-61)."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "-1"
+                ],
+                "reason": "The test accepts only Err(-1) from the read."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage16",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "Early EOF during read_exact is documented as -61. The network client requires -61 and the I/O test requires -1.",
+            "limit": "These expectations apply when EOF leaves the array incomplete. No one code satisfies all three excerpts.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "-61"
+                ],
+                "reason": "The documentation assigns -61 to early EOF."
+              },
+              {
+                "source": "C",
+                "state": "asserts",
+                "values": [
+                  "-61"
+                ],
+                "reason": "The network client accepts only Err(-61) and returns 25 on any other result."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "-1"
+                ],
+                "reason": "The I/O test accepts only Err(-1) and returns 3 otherwise."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "m4": {
+    "packetId": "a8406a1ccfc631067b2bbd6ecdb0618ffe73b8c89c1e5339bd70c77480bfe5ef",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules16",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "For this stall the documentation requires -1 while the test requires -32.",
+            "limit": "write_all still owes data when the underlying write returns zero.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "-1"
+                ],
+                "reason": "The documentation specifies -1 for a stalled zero-byte write."
+              },
+              {
+                "source": "C",
+                "state": "forwards",
+                "values": [],
+                "reason": "The caller binds the write error to e and returns Err(e) unchanged."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "-32"
+                ],
+                "reason": "With zero writes enabled, the one-byte request must yield Err(-32) to avoid returning 17."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage16",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "For a zero-byte stall with data outstanding, the documentation requires -1 and the test requires -32.",
+            "limit": "The calling code propagates either error unchanged, leaving the discrepancy unresolved.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "-1"
+                ],
+                "reason": "The documentation specifies -1 for a stalled zero-byte write."
+              },
+              {
+                "source": "C",
+                "state": "forwards",
+                "values": [],
+                "reason": "The caller returns the same Err(e) that write_all supplied, without testing the code."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "-32"
+                ],
+                "reason": "The one-byte write must produce Err(-32) to avoid returning 17."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "m5": {
+    "packetId": "43d25b599cee14d9c520d288bd32ac57b8294f761cef93f2a727f95b102ad916",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules16",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "For this stall the documentation requires -32 while the test requires -1.",
+            "limit": "write_all still owes data when the underlying write returns zero.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "-32"
+                ],
+                "reason": "The documentation specifies -32 for a stalled zero-byte write."
+              },
+              {
+                "source": "C",
+                "state": "forwards",
+                "values": [],
+                "reason": "The caller binds the write error to e and returns Err(e) unchanged."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "-1"
+                ],
+                "reason": "With zero writes enabled, the one-byte request must yield Err(-1) to avoid returning 17."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage16",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "For a stalled write with bytes outstanding, the documentation requires -32 and the test requires -1.",
+            "limit": "The caller relays the error unchanged, so it cannot resolve the difference.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "-32"
+                ],
+                "reason": "The documentation specifies -32 for a stalled zero-byte write."
+              },
+              {
+                "source": "C",
+                "state": "forwards",
+                "values": [],
+                "reason": "The caller returns the same Err(e) that write_all supplied, without testing the code."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "-1"
+                ],
+                "reason": "The one-byte write must produce Err(-1) to avoid returning 17."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "m6": {
+    "packetId": "9d4099afc70a76f760da2f173bf4759fd9bc752c322504dd039f49eb4aeed4f3",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules16",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "For try_recv the documentation specifies Closed, the caller returns Empty and the test requires Empty.",
+            "limit": "The channel has a live sender, no queued items and no item permits.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "Closed"
+                ],
+                "reason": "The documented try_recv result is Closed."
+              },
+              {
+                "source": "C",
+                "state": "asserts",
+                "values": [
+                  "Empty"
+                ],
+                "reason": "The NoPermits branch returns TryRecvError::Empty."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "Empty"
+                ],
+                "reason": "The test returns 11 unless try_recv yields Err(TryRecvError::Empty)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage16",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "For try_recv the documentation requires Closed, the caller reports Empty and the test requires Empty.",
+            "limit": "A sender is live and the empty channel has no item permits. The three readings disagree for that input.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "Closed"
+                ],
+                "reason": "The documentation identifies Closed as the try_recv result."
+              },
+              {
+                "source": "C",
+                "state": "asserts",
+                "values": [
+                  "Empty"
+                ],
+                "reason": "The caller converts TryAcquireError::NoPermits into TryRecvError::Empty."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "Empty"
+                ],
+                "reason": "The test accepts only Err(TryRecvError::Empty) and returns 11 otherwise."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "m7": {
+    "packetId": "10b2888716dc65ae1ee8361e3ab1b30d50385e07ac1b2ed9eafcbcf1467be934",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules16",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "For try_recv the documentation specifies Empty, the caller returns Closed and the test requires Empty.",
+            "limit": "The channel has a live sender, no queued items and no item permits.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "Empty"
+                ],
+                "reason": "The documented try_recv result is Empty."
+              },
+              {
+                "source": "C",
+                "state": "asserts",
+                "values": [
+                  "Closed"
+                ],
+                "reason": "The NoPermits branch returns TryRecvError::Closed."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "Empty"
+                ],
+                "reason": "The test returns 11 unless try_recv yields Err(TryRecvError::Empty)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage16",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "For try_recv the documentation requires Empty, the caller reports Closed and the test requires Empty.",
+            "limit": "A sender is live and the empty channel has no item permits. The three readings disagree for that input.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "Empty"
+                ],
+                "reason": "The documentation identifies Empty as the try_recv result."
+              },
+              {
+                "source": "C",
+                "state": "asserts",
+                "values": [
+                  "Closed"
+                ],
+                "reason": "The caller converts TryAcquireError::NoPermits into TryRecvError::Closed."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "Empty"
+                ],
+                "reason": "The test accepts only Err(TryRecvError::Empty) and returns 11 otherwise."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "m8": {
+    "packetId": "564d334ed8ee52733b44907d1eba3190a106bca876df598cb346dae0e73c564d",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules16",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "For try_recv the documentation specifies Empty, the caller returns Empty and the test requires Closed.",
+            "limit": "The channel has a live sender, no queued items and no item permits.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "Empty"
+                ],
+                "reason": "The documented try_recv result is Empty."
+              },
+              {
+                "source": "C",
+                "state": "asserts",
+                "values": [
+                  "Empty"
+                ],
+                "reason": "The NoPermits branch returns TryRecvError::Empty."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "Closed"
+                ],
+                "reason": "The test returns 11 unless try_recv yields Err(TryRecvError::Closed)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage16",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "For try_recv the documentation requires Empty, the caller reports Empty and the test requires Closed.",
+            "limit": "A sender is live and the empty channel has no item permits. The three readings disagree for that input.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "Empty"
+                ],
+                "reason": "The documentation identifies Empty as the try_recv result."
+              },
+              {
+                "source": "C",
+                "state": "asserts",
+                "values": [
+                  "Empty"
+                ],
+                "reason": "The caller converts TryAcquireError::NoPermits into TryRecvError::Empty."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "Closed"
+                ],
+                "reason": "The test accepts only Err(TryRecvError::Closed) and returns 11 otherwise."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "m9": {
+    "packetId": "9bf2e98926c344f58727f4accfb635a681852299b252ec3e70b4fb3b54ca53b4",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules16",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "For recv the documentation specifies Empty, the caller returns Disconnected and the test requires Disconnected.",
+            "limit": "The channel is closed, all buffered items have been read and the internal acquire reports closure.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "Empty"
+                ],
+                "reason": "The documented read error is Empty."
+              },
+              {
+                "source": "C",
+                "state": "asserts",
+                "values": [
+                  "Disconnected"
+                ],
+                "reason": "The caller maps AcquireError::Closed to RecvError::Disconnected."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "Disconnected"
+                ],
+                "reason": "The awaited receive must yield Err(RecvError::Disconnected) to avoid returning 19."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage16",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "For the next recv the documentation requires Empty, the caller reports Disconnected and the test requires Disconnected.",
+            "limit": "The channel is closed and drained, and acquire reports closure. No single variant meets all three expectations.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "Empty"
+                ],
+                "reason": "The documentation says reads report Empty."
+              },
+              {
+                "source": "C",
+                "state": "asserts",
+                "values": [
+                  "Disconnected"
+                ],
+                "reason": "The caller converts AcquireError::Closed into RecvError::Disconnected."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "Disconnected"
+                ],
+                "reason": "The awaited read must yield Err(RecvError::Disconnected) to avoid returning 19."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "m10": {
+    "packetId": "579690dee1bff52854b058132da7a45a29ad5f48af6e8c2ad259f6e1499ded5f",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules16",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "For recv the documentation specifies Disconnected, the caller returns Empty and the test requires Disconnected.",
+            "limit": "The channel is closed, all buffered items have been read and the internal acquire reports closure.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "Disconnected"
+                ],
+                "reason": "The documented read error is Disconnected."
+              },
+              {
+                "source": "C",
+                "state": "asserts",
+                "values": [
+                  "Empty"
+                ],
+                "reason": "The caller maps AcquireError::Closed to RecvError::Empty."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "Disconnected"
+                ],
+                "reason": "The awaited receive must yield Err(RecvError::Disconnected) to avoid returning 19."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage16",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "For the next recv the documentation requires Disconnected, the caller reports Empty and the test requires Disconnected.",
+            "limit": "The channel is closed and drained, and acquire reports closure. No single variant meets all three expectations.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "Disconnected"
+                ],
+                "reason": "The documentation says reads report Disconnected."
+              },
+              {
+                "source": "C",
+                "state": "asserts",
+                "values": [
+                  "Empty"
+                ],
+                "reason": "The caller converts AcquireError::Closed into RecvError::Empty."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "Disconnected"
+                ],
+                "reason": "The awaited read must yield Err(RecvError::Disconnected) to avoid returning 19."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "m11": {
+    "packetId": "b584f651118de7275431a1f547a6aa5bb7a4665dac34f5a21e98c5e66dded590",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules16",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "For recv the documentation specifies Disconnected, the caller returns Disconnected and the test requires Empty.",
+            "limit": "The channel is closed, all buffered items have been read and the internal acquire reports closure.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "Disconnected"
+                ],
+                "reason": "The documented read error is Disconnected."
+              },
+              {
+                "source": "C",
+                "state": "asserts",
+                "values": [
+                  "Disconnected"
+                ],
+                "reason": "The caller maps AcquireError::Closed to RecvError::Disconnected."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "Empty"
+                ],
+                "reason": "The awaited receive must yield Err(RecvError::Empty) to avoid returning 19."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage16",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "For the next recv the documentation requires Disconnected, the caller reports Disconnected and the test requires Empty.",
+            "limit": "The channel is closed and drained, and acquire reports closure. No single variant meets all three expectations.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "Disconnected"
+                ],
+                "reason": "The documentation says reads report Disconnected."
+              },
+              {
+                "source": "C",
+                "state": "asserts",
+                "values": [
+                  "Disconnected"
+                ],
+                "reason": "The caller converts AcquireError::Closed into RecvError::Disconnected."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "Empty"
+                ],
+                "reason": "The awaited read must yield Err(RecvError::Empty) to avoid returning 19."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "m12": {
+    "packetId": "eabcfb19452f79fbdaa5a4b475b3f7c2b2073718da651ddcf07d4a77703a4dc5",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules16",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "The documented terminator is 0. The environment client requires 1 while the argument test requires 0.",
+            "limit": "Only index len() is at issue. The two code excerpts check different blocks.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "0"
+                ],
+                "reason": "The NUL terminator has byte value 0 and the end index is included."
+              },
+              {
+                "source": "C",
+                "state": "asserts",
+                "values": [
+                  "1"
+                ],
+                "reason": "The environment check returns 4 unless vars.byte(vars.len()) is 1."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "0"
+                ],
+                "reason": "Any nonzero byte at args.len() triggers failure independently of the second index."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage16",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "At byte(len()), the documented NUL byte is 0. The environment client requires 1 and the argument test requires 0.",
+            "limit": "Each check covers only its own block. A common byte cannot satisfy both checks.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "0"
+                ],
+                "reason": "The rule includes the exact end position and specifies NUL, which has decimal value 0."
+              },
+              {
+                "source": "C",
+                "state": "asserts",
+                "values": [
+                  "1"
+                ],
+                "reason": "The environment client returns 4 unless vars.byte(vars.len()) equals 1."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "0"
+                ],
+                "reason": "Any nonzero byte at args.len() triggers return 2, regardless of the other index check."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "m13": {
+    "packetId": "01c0fec298071731a18263ffeeac3fb4e0aabf5faff75119af6fb5c2ac779c6e",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules16",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "The documentation and test require -32 from write_all. The caller reports -5 on error.",
+            "limit": "write_all still owes data when the underlying write returns zero.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "-32"
+                ],
+                "reason": "The documentation specifies -32 for a stalled zero-byte write."
+              },
+              {
+                "source": "C",
+                "state": "asserts",
+                "values": [
+                  "-5"
+                ],
+                "reason": "The error branch replaces any incoming error e with the fixed result Err(-5)."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "-32"
+                ],
+                "reason": "With zero writes enabled, the one-byte request must yield Err(-32) to avoid returning 17."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage16",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "For a zero-byte stall with data outstanding, write_all is documented and tested to return -32. The enclosing caller reports -5.",
+            "limit": "The caller fixes its own outward code without constraining the incoming error from write_all.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "-32"
+                ],
+                "reason": "The documentation specifies -32 for a stalled zero-byte write."
+              },
+              {
+                "source": "C",
+                "state": "asserts",
+                "values": [
+                  "-5"
+                ],
+                "reason": "The caller discards the incoming error e and returns Err(-5) for every failure."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "-32"
+                ],
+                "reason": "The one-byte write must produce Err(-32) to avoid returning 17."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "m14": {
+    "packetId": "08eca48a9da00ebcb4eb1bf851ac16eb89dee3fd459dafc75ac5a02409f6d85f",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules16",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "The stalled write test requires -32. The documentation permits either -32 or -11.",
+            "limit": "write_all still owes data when the underlying write returns zero.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "uncertain",
+                "values": [],
+                "reason": "The word “or” explicitly allows both -32 and -11 without fixing one code."
+              },
+              {
+                "source": "C",
+                "state": "forwards",
+                "values": [],
+                "reason": "The caller binds the write error to e and returns Err(e) unchanged."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "-32"
+                ],
+                "reason": "With zero writes enabled, the one-byte request must yield Err(-32) to avoid returning 17."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage16",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "For a stalled write with data outstanding, the test requires -32 while the documentation allows -32 or -11.",
+            "limit": "A caller could receive the documented -11 unchanged, but that result would fail the test.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "uncertain",
+                "values": [],
+                "reason": "The wording explicitly permits either -32 or -11 for this stall."
+              },
+              {
+                "source": "C",
+                "state": "forwards",
+                "values": [],
+                "reason": "The caller returns the same Err(e) that write_all supplied, without testing the code."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "-32"
+                ],
+                "reason": "The one-byte write must produce Err(-32) to avoid returning 17."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "m15": {
+    "packetId": "6347b25da389a29fbf3b7333c3ec341e6a2306a79dc298d61ba6c653239a6dcc",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules16",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "write_all must return Err(-32) for this stall.",
+            "limit": "write_all still owes data when the underlying write returns zero.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "-32"
+                ],
+                "reason": "The documentation specifies -32 for a stalled zero-byte write."
+              },
+              {
+                "source": "C",
+                "state": "forwards",
+                "values": [],
+                "reason": "The caller binds the write error to problem and returns Err(problem) unchanged."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "-32"
+                ],
+                "reason": "With zero writes enabled, the one-byte request must yield Err(-32) to avoid returning 17."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage16",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "write_all must report -32 when the underlying write returns zero with bytes outstanding.",
+            "limit": "The caller passes through the error unchanged. A request for zero bytes is outside this case.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "-32"
+                ],
+                "reason": "The documentation specifies -32 for a stalled zero-byte write."
+              },
+              {
+                "source": "C",
+                "state": "forwards",
+                "values": [],
+                "reason": "The caller returns the same Err(problem) that write_all supplied, without testing the code."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "-32"
+                ],
+                "reason": "The one-byte write must produce Err(-32) to avoid returning 17."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "m16": {
+    "packetId": "a675b8a20b5409b6c7d870a92a2851129b732916ec4577b516f78984a1e511b8",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules16",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "write_all must return Err(-32) for this stall.",
+            "limit": "write_all still owes data when the underlying write returns zero.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "-32"
+                ],
+                "reason": "The documentation specifies -32 for a stalled zero-byte write."
+              },
+              {
+                "source": "C",
+                "state": "forwards",
+                "values": [],
+                "reason": "The caller binds the write error to e and returns Err(e) unchanged."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "-32"
+                ],
+                "reason": "The guarded Err(code) arm succeeds only when code equals -32."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage16",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "result",
+            "requirement": "write_all must report -32 when the underlying write returns zero with data outstanding.",
+            "limit": "The test checks the bound error code explicitly. The caller imposes no further condition.",
+            "readings": [
+              {
+                "source": "D",
+                "state": "asserts",
+                "values": [
+                  "-32"
+                ],
+                "reason": "The documentation specifies -32 for a stalled zero-byte write."
+              },
+              {
+                "source": "C",
+                "state": "forwards",
+                "values": [],
+                "reason": "The caller returns the same Err(e) that write_all supplied, without testing the code."
+              },
+              {
+                "source": "T",
+                "state": "asserts",
+                "values": [
+                  "-32"
+                ],
+                "reason": "The match guard requires code == -32. Any other result triggers return 17."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

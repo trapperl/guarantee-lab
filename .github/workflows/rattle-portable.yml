@@ -1,0 +1,41 @@
+name: Portable Rattle source checks
+on:
+  push:
+    branches: [feature/v0.16-portable-checks]
+    paths:
+      - .github/workflows/rattle-portable.yml
+      - 'v16/**/*.js'
+      - 'v16/**/*.json'
+      - v15/brief.js
+      - v15/prompts.json
+      - v15/infer.js
+      - v14/brief.js
+      - v14/prompts.json
+permissions: {}
+jobs:
+  reproduce:
+    if: github.repository == 'trapperl/guarantee-lab' && github.ref == 'refs/heads/feature/v0.16-portable-checks'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the reader and public trial only
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q .
+          git remote add origin https://github.com/trapperl/guarantee-lab.git
+          git fetch --depth=1 --filter=blob:none --no-tags origin "$GITHUB_SHA"
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git checkout FETCH_HEAD -- v03/mcp.js v09/{project,items}.js v10/pair.js v14/{brief,cli,edit,infer}.js v14/prompts.json v15/{brief,cli,infer,mcp}.js v15/prompts.json v16
+          frozen=be962db5b65401a123717ea2c49bb4c1fbeccb3a
+          git fetch --depth=1 --filter=blob:none --no-tags origin "$frozen"
+          git diff --exit-code "$frozen" "$GITHUB_SHA" -- v16/{extract,scan,checks,infer}.js v15/{brief,infer}.js v15/prompts.json v14/{brief.js,prompts.json}
+      - name: Verify the sources and replay the independent reviews
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          node v16/trial/inputs.js "$RUNNER_TEMP/public-inputs"
+          node v16/trial/replay.js --sources "$RUNNER_TEMP/public-inputs" > "$RUNNER_TEMP/results.json"
+          node -e 'const r=require(process.argv[1]); if(!r.gitSourcesVerified) process.exit(1); console.log(r.summary);' "$RUNNER_TEMP/results.json"
+          node --test v16/*.test.js v16/trial/*.test.js

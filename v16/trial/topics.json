@@ -1,0 +1,343 @@
+{
+  "eof": {
+    "pr": 5,
+    "subject": "Early end of a stream",
+    "questions": [
+      {
+        "id": "result",
+        "question": "When read_exact cannot fill the requested array because the stream ends early, what signed error code should reach the reader? Both selected clients exercise that failure.",
+        "format": [
+          "-1",
+          "-5",
+          "-6",
+          "-11",
+          "-12",
+          "-22",
+          "-28",
+          "-32",
+          "-35",
+          "-61",
+          "-110"
+        ]
+      }
+    ],
+    "refs": [
+      {
+        "id": "D",
+        "kind": "docs",
+        "file": "README.md",
+        "from": 95,
+        "to": 95,
+        "start": 39,
+        "end": 65
+      },
+      {
+        "id": "C",
+        "kind": "caller",
+        "file": "net.rt",
+        "from": 57,
+        "to": 57
+      },
+      {
+        "id": "T",
+        "kind": "test",
+        "file": "main.rt",
+        "from": 50,
+        "to": 50
+      }
+    ]
+  },
+  "stall": {
+    "pr": 5,
+    "subject": "Stalled writer",
+    "questions": [
+      {
+        "id": "result",
+        "question": "When a write_all still owes data and the underlying write stalls by returning zero, what signed error code is reported? The selected test sets writer.zero to true immediately before the call.",
+        "format": [
+          "-1",
+          "-5",
+          "-6",
+          "-11",
+          "-12",
+          "-22",
+          "-28",
+          "-32",
+          "-35",
+          "-61",
+          "-110"
+        ]
+      }
+    ],
+    "refs": [
+      {
+        "id": "D",
+        "kind": "docs",
+        "file": "README.md",
+        "from": 103,
+        "to": 103,
+        "start": 25,
+        "end": 68
+      },
+      {
+        "id": "C",
+        "kind": "caller",
+        "file": "ext.rt",
+        "from": 86,
+        "to": 86
+      },
+      {
+        "id": "T",
+        "kind": "test",
+        "file": "main.rt",
+        "from": 72,
+        "to": 72
+      }
+    ]
+  },
+  "live": {
+    "pr": 8,
+    "subject": "MPSC nonblocking receive",
+    "questions": [
+      {
+        "id": "result",
+        "question": "A channel is empty, a sender is live and the item semaphore has no permits. Which error variant (last name only) must try_recv report?",
+        "format": [
+          "Empty",
+          "Closed",
+          "Disconnected",
+          "NoPermits",
+          "Capacity",
+          "Io"
+        ]
+      }
+    ],
+    "refs": [
+      {
+        "id": "D",
+        "kind": "docs",
+        "file": "README.md",
+        "from": 168,
+        "to": 168,
+        "start": 43,
+        "end": 69
+      },
+      {
+        "id": "C",
+        "kind": "caller",
+        "file": "mpsc.rt",
+        "from": 146,
+        "to": 146
+      },
+      {
+        "id": "T",
+        "kind": "test",
+        "file": "main.rt",
+        "from": 51,
+        "to": 51
+      }
+    ]
+  },
+  "drain": {
+    "pr": 8,
+    "subject": "MPSC receive after draining",
+    "questions": [
+      {
+        "id": "result",
+        "question": "A channel is closed and its buffered messages have all been read. The internal acquire reports closure. Which error variant (last name only) must recv report on the next read?",
+        "format": [
+          "Empty",
+          "Closed",
+          "Disconnected",
+          "NoPermits",
+          "Capacity",
+          "Io"
+        ]
+      }
+    ],
+    "refs": [
+      {
+        "id": "D",
+        "kind": "docs",
+        "file": "README.md",
+        "from": 171,
+        "to": 171,
+        "start": 2,
+        "end": 30
+      },
+      {
+        "id": "C",
+        "kind": "caller",
+        "file": "mpsc.rt",
+        "from": 155,
+        "to": 155
+      },
+      {
+        "id": "T",
+        "kind": "test",
+        "file": "main.rt",
+        "from": 60,
+        "to": 60
+      }
+    ]
+  },
+  "block": {
+    "pr": 12,
+    "subject": "Loader byte access",
+    "questions": [
+      {
+        "id": "result",
+        "question": "For the loader's argument and environment blocks, what decimal byte should byte(len()) return at the first position past the data? The client and the test use two different blocks.",
+        "format": "decimal"
+      }
+    ],
+    "refs": [
+      {
+        "id": "D",
+        "kind": "docs",
+        "file": "process.rt",
+        "from": 15,
+        "to": 15
+      },
+      {
+        "id": "C",
+        "kind": "caller",
+        "file": "main.rt",
+        "from": 24,
+        "to": 24
+      },
+      {
+        "id": "T",
+        "kind": "test",
+        "file": "main.rt",
+        "from": 17,
+        "to": 17
+      }
+    ]
+  },
+  "help": {
+    "pr": 41,
+    "subject": "AnTT exit status",
+    "questions": [
+      {
+        "id": "result",
+        "question": "For antt help frobnicate, where frobnicate is unknown and help_first is true, what decimal process exit code is required? The test requires the selected is_usage_error predicate to hold.",
+        "format": "decimal"
+      }
+    ],
+    "refs": [
+      {
+        "id": "D",
+        "kind": "docs",
+        "file": "lib.rs",
+        "from": 196,
+        "to": 197
+      },
+      {
+        "id": "C",
+        "kind": "caller",
+        "file": "lib.rs",
+        "from": 5965,
+        "to": 5965
+      },
+      {
+        "id": "T",
+        "kind": "test",
+        "file": "cli_flags.rs",
+        "from": 25,
+        "to": 25
+      }
+    ]
+  },
+  "lock": {
+    "pr": 7,
+    "subject": "Waiting on a closed semaphore",
+    "questions": [
+      {
+        "id": "result",
+        "question": "When a pending acquire wakes because the semaphore closed, what error variant (last name only) must it report? The selected mutex client matches on its acquire result.",
+        "format": [
+          "Empty",
+          "Closed",
+          "Disconnected",
+          "NoPermits",
+          "Capacity",
+          "Io"
+        ]
+      }
+    ],
+    "refs": [
+      {
+        "id": "D",
+        "kind": "docs",
+        "file": "README.md",
+        "from": 130,
+        "to": 130,
+        "start": 10,
+        "end": 65
+      },
+      {
+        "id": "C",
+        "kind": "caller",
+        "file": "lock.rt",
+        "from": 29,
+        "to": 29
+      },
+      {
+        "id": "T",
+        "kind": "test",
+        "file": "main.rt",
+        "from": 17,
+        "to": 17
+      }
+    ]
+  },
+  "spawn": {
+    "pr": 9,
+    "subject": "Spawn before runtime entry",
+    "questions": [
+      {
+        "id": "result",
+        "question": "What signed raw_os_error code is expected when task::spawn is called outside a running driver, before block_on? The selected test later awaits the same outside handle.",
+        "format": [
+          "-1",
+          "-5",
+          "-6",
+          "-11",
+          "-12",
+          "-22",
+          "-28",
+          "-32",
+          "-35",
+          "-61",
+          "-110"
+        ]
+      }
+    ],
+    "refs": [
+      {
+        "id": "D",
+        "kind": "docs",
+        "file": "README.md",
+        "from": 81,
+        "to": 82,
+        "start": 16,
+        "end": 116
+      },
+      {
+        "id": "C",
+        "kind": "caller",
+        "file": "main.rt",
+        "from": 115,
+        "to": 115
+      },
+      {
+        "id": "T",
+        "kind": "test",
+        "file": "main.rt",
+        "from": 116,
+        "to": 118
+      }
+    ]
+  }
+}

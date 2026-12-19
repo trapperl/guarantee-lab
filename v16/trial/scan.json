@@ -1,0 +1,181 @@
+{
+  "files": 16,
+  "passes": 19,
+  "candidates": 153,
+  "truncated": false,
+  "sample": 24,
+  "fullLineHits": 14,
+  "completePackets": [
+    "block"
+  ],
+  "evidence": [
+    {
+      "name": "eof",
+      "source": "D",
+      "kind": "docs",
+      "hit": false,
+      "scopedReading": "asserts"
+    },
+    {
+      "name": "eof",
+      "source": "C",
+      "kind": "caller",
+      "hit": true,
+      "scopedReading": "asserts"
+    },
+    {
+      "name": "eof",
+      "source": "T",
+      "kind": "test",
+      "hit": true,
+      "scopedReading": "asserts"
+    },
+    {
+      "name": "stall",
+      "source": "D",
+      "kind": "docs",
+      "hit": false,
+      "scopedReading": "asserts"
+    },
+    {
+      "name": "stall",
+      "source": "C",
+      "kind": "caller",
+      "hit": true,
+      "scopedReading": "forwards"
+    },
+    {
+      "name": "stall",
+      "source": "T",
+      "kind": "test",
+      "hit": true,
+      "scopedReading": "asserts"
+    },
+    {
+      "name": "live",
+      "source": "D",
+      "kind": "docs",
+      "hit": false,
+      "scopedReading": "asserts"
+    },
+    {
+      "name": "live",
+      "source": "C",
+      "kind": "caller",
+      "hit": true,
+      "scopedReading": "asserts"
+    },
+    {
+      "name": "live",
+      "source": "T",
+      "kind": "test",
+      "hit": true,
+      "scopedReading": "asserts"
+    },
+    {
+      "name": "drain",
+      "source": "D",
+      "kind": "docs",
+      "hit": false,
+      "scopedReading": "asserts"
+    },
+    {
+      "name": "drain",
+      "source": "C",
+      "kind": "caller",
+      "hit": true,
+      "scopedReading": "asserts"
+    },
+    {
+      "name": "drain",
+      "source": "T",
+      "kind": "test",
+      "hit": true,
+      "scopedReading": "asserts"
+    },
+    {
+      "name": "block",
+      "source": "D",
+      "kind": "docs",
+      "hit": true,
+      "scopedReading": "asserts"
+    },
+    {
+      "name": "block",
+      "source": "C",
+      "kind": "caller",
+      "hit": true,
+      "scopedReading": "asserts"
+    },
+    {
+      "name": "block",
+      "source": "T",
+      "kind": "test",
+      "hit": true,
+      "scopedReading": "asserts"
+    },
+    {
+      "name": "help",
+      "source": "D",
+      "kind": "docs",
+      "hit": false,
+      "scopedReading": "unknown"
+    },
+    {
+      "name": "help",
+      "source": "C",
+      "kind": "caller",
+      "hit": true,
+      "scopedReading": "forwards"
+    },
+    {
+      "name": "help",
+      "source": "T",
+      "kind": "test",
+      "hit": false,
+      "scopedReading": "unknown"
+    },
+    {
+      "name": "lock",
+      "source": "D",
+      "kind": "docs",
+      "hit": false,
+      "scopedReading": "unknown"
+    },
+    {
+      "name": "lock",
+      "source": "C",
+      "kind": "caller",
+      "hit": true,
+      "scopedReading": "forwards"
+    },
+    {
+      "name": "lock",
+      "source": "T",
+      "kind": "test",
+      "hit": true,
+      "scopedReading": "asserts"
+    },
+    {
+      "name": "spawn",
+      "source": "D",
+      "kind": "docs",
+      "hit": false,
+      "scopedReading": "unknown"
+    },
+    {
+      "name": "spawn",
+      "source": "C",
+      "kind": "caller",
+      "hit": false,
+      "scopedReading": "unknown"
+    },
+    {
+      "name": "spawn",
+      "source": "T",
+      "kind": "test",
+      "hit": false,
+      "scopedReading": "unknown"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "m13": {
+    "base": "stall",
+    "source": "C",
+    "before": "return Err(e);",
+    "after": "return Err(-5);"
+  },
+  "m14": {
+    "base": "stall",
+    "source": "D",
+    "before": "`-32`.",
+    "after": "`-32` or `-11`."
+  },
+  "m15": {
+    "base": "stall",
+    "source": "C",
+    "before": "Err(e) = writer.write_all(&buf, n).await { return Err(e);",
+    "after": "Err(problem) = writer.write_all(&buf, n).await { return Err(problem);"
+  },
+  "m16": {
+    "base": "stall",
+    "source": "T",
+    "before": "Err(-32)",
+    "after": "Err(code) if code == -32"
+  }
+}
