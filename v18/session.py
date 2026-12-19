@@ -161,6 +161,7 @@ class AgentSession:
         require(type(args) is dict and all(type(k) is str for k in args), "Expected keyword arguments")
         try:
             require(len(dump(args)) <= 262144, "Request too large")
+            args = deepcopy(args)
         except (TypeError, RecursionError) as error:
             raise ValueError("Expected JSON arguments") from error
         fn = catalog[name][0]
@@ -169,4 +170,4 @@ class AgentSession:
         except TypeError as error:
             raise ValueError(f"{name}{signature(fn)}: {error}") from None
         _fresh(self._review)
-        return deepcopy(fn(**deepcopy(args)))
+        return deepcopy(fn(**args))
