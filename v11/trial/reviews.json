@@ -1,0 +1,122 @@
+{
+  "rules": {
+    "review": [
+      {
+        "feature": "literals",
+        "codeFinding": "No defect identified. The minus is handled separately and exact suffix validation precedes conversion.",
+        "specFinding": "No check separates suffix validation from premature underscore removal. The byte contract cannot settle this.",
+        "probe": {
+          "input": "001f_32",
+          "expected": null
+        },
+        "mutation": {
+          "find": "if is_in_concat && let Some(digits) = whole_float(spelling) {",
+          "replace": "if is_in_concat && let Some(digits) = whole_float(&spelling.replace(\"_\", \"\")) {"
+        },
+        "uncertainty": "Tokenization and parser acceptance, including overflow, need replay. String-only mode is outside the case schema."
+      },
+      {
+        "feature": "comments",
+        "codeFinding": "No defect identified. The scanner resumes after each allowed byte.",
+        "specFinding": "The promise covers opener classification. No test checks a later forbidden character inside the same ordinary comment after an allowed CR.",
+        "probe": {
+          "input": "////é\rx\u202e\n///\r",
+          "expected": 8
+        },
+        "mutation": {
+          "find": "position = position.saturating_add(1);",
+          "replace": "position = end;"
+        },
+        "uncertainty": "Comment units and forbidden byte detection depend on syntax."
+      }
+    ],
+    "challenge": [
+      {
+        "feature": "literals",
+        "challenge": "The parser could reject embedded suffix underscores. Distinguish multiple legal trailing separators from that invalid spelling.",
+        "probe": {
+          "input": "-00_7__f64",
+          "expected": "-007"
+        },
+        "mutation": {
+          "find": "if digits.is_empty() {",
+          "replace": "if digits.is_empty() || digits.ends_with(\"__\") {"
+        },
+        "mutatedExpected": null
+      },
+      {
+        "feature": "comments",
+        "challenge": "An inner doc-looking block inside an ordinary comment should not control the outer unit. Verify nested block handling.",
+        "probe": {
+          "input": "/* /*!inner\r*/ */",
+          "expected": null
+        },
+        "mutation": {
+          "find": "b'\\r' => byte_at(unit, 0) == b'/'",
+          "replace": "b'\\r' => byte_at(unit, 0) == b'/' && !unit[..unit.len() - character.len()].windows(3).any(|w| w == b\"/*!\")"
+        },
+        "mutatedExpected": 11
+      }
+    ]
+  },
+  "usage": {
+    "review": [
+      {
+        "feature": "literals",
+        "codeFinding": "No defect identified. Spelling is checked only in concat mode and Joining handles the minus.",
+        "specFinding": "Separators inside a suffix are untested. String-only contexts are absent from the table.",
+        "probe": {
+          "input": "00_12f_64",
+          "expected": null
+        },
+        "mutation": {
+          "find": "whole_float(spelling)",
+          "replace": "whole_float(&spelling.replace(\"_\", \"\"))"
+        },
+        "uncertainty": "The parser must admit the numeric token with suffix f_64."
+      },
+      {
+        "feature": "comments",
+        "codeFinding": "No defect identified. Resuming one byte after an allowed CR preserves further checks.",
+        "specFinding": "No bidi control follows an allowed CR inside the same unit. Skipping to the unit end would report the later doc CR.",
+        "probe": {
+          "input": "/***é\rx\u202e*/\n///\ry",
+          "expected": 8
+        },
+        "mutation": {
+          "find": "position = position.saturating_add(1);",
+          "replace": "position = end;"
+        },
+        "uncertainty": "The scanner depends on syntax recognizing the complete block comment."
+      }
+    ],
+    "challenge": [
+      {
+        "feature": "literals",
+        "challenge": "The parser might reject malformed suffixes earlier. Preserve valid unsuffixed scientific notation.",
+        "probe": {
+          "input": "-01_0E-0_2",
+          "expected": "-010E-02"
+        },
+        "mutation": {
+          "find": "matches!(suffix, \"\" | \"f32\" | \"f64\")",
+          "replace": "matches!(suffix, \"f32\" | \"f64\")"
+        },
+        "mutatedExpected": null
+      },
+      {
+        "feature": "comments",
+        "challenge": "A Markdown bullet after three slashes tests the opener alone. This time the helper's line clause should catch the fault.",
+        "probe": {
+          "input": "///* item\rcontinued",
+          "expected": 9
+        },
+        "mutation": {
+          "find": "if fourth == second || fourth == 47 { 1 } else { 0 }",
+          "replace": "if fourth == 42 || fourth == 47 { 1 } else { 0 }"
+        },
+        "mutatedExpected": null
+      }
+    ]
+  }
+}

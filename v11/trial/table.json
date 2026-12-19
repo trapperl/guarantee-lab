@@ -1,0 +1,235 @@
+{
+  "literals": [
+    {
+      "input": "0007f64",
+      "repair": "0007",
+      "base": null,
+      "upstream22": null
+    },
+    {
+      "input": "-00_1__2_f32",
+      "repair": "-0012",
+      "base": null,
+      "upstream22": null
+    },
+    {
+      "input": "0_0f32",
+      "repair": "00",
+      "base": null,
+      "upstream22": null
+    },
+    {
+      "input": "7f64",
+      "repair": "7",
+      "base": null,
+      "upstream22": null
+    },
+    {
+      "input": "340282366920938463463374607431768211456f64",
+      "repair": "340282366920938463463374607431768211456",
+      "base": null,
+      "upstream22": null,
+      "upstream21": null
+    },
+    {
+      "input": "0007u8",
+      "repair": "7"
+    },
+    {
+      "input": "-0007",
+      "repair": "-7"
+    },
+    {
+      "input": "0xff32",
+      "repair": "65330"
+    },
+    {
+      "input": "0x1_f64",
+      "repair": "8036"
+    },
+    {
+      "input": "0b1f32",
+      "repair": null
+    },
+    {
+      "input": "0o7f64",
+      "repair": null
+    },
+    {
+      "input": "12f320",
+      "repair": null
+    },
+    {
+      "input": "0007F64",
+      "repair": null
+    },
+    {
+      "input": "-003.1_0f32",
+      "repair": "-003.10"
+    },
+    {
+      "input": "01_2e+0_2f64",
+      "repair": "012e+02"
+    },
+    {
+      "input": "\"0007f64\"",
+      "repair": "0007f64"
+    },
+    {
+      "input": "001f_32",
+      "repair": null,
+      "shared": "001"
+    },
+    {
+      "input": "00_12f_64",
+      "repair": null,
+      "shared": "0012"
+    },
+    {
+      "input": "-00_7__f64",
+      "repair": "-007",
+      "rules": null,
+      "base": null,
+      "upstream22": null
+    },
+    {
+      "input": "-01_0E-0_2",
+      "repair": "-010E-02",
+      "usage": null
+    }
+  ],
+  "comments": [
+    {
+      "input": "//// ordinary\rtext",
+      "repair": null,
+      "base": 13,
+      "upstream21": 13
+    },
+    {
+      "input": "/*** ordinary\rtext */",
+      "repair": null,
+      "base": 13,
+      "upstream21": 13
+    },
+    {
+      "input": "//* ordinary\rtext",
+      "repair": null,
+      "base": 12,
+      "upstream21": 12
+    },
+    {
+      "input": "/*/ ordinary\rtext */",
+      "repair": null,
+      "base": 12,
+      "upstream21": 12
+    },
+    {
+      "input": "// ordinary\rtext",
+      "repair": null
+    },
+    {
+      "input": "/* ordinary\rtext */",
+      "repair": null
+    },
+    {
+      "input": "///\rtext",
+      "repair": 3
+    },
+    {
+      "input": "//!x\rtext",
+      "repair": 4
+    },
+    {
+      "input": "/**\rtext */",
+      "repair": 3
+    },
+    {
+      "input": "/*!x\rtext */",
+      "repair": 4
+    },
+    {
+      "input": "/**/\rtext",
+      "repair": 4
+    },
+    {
+      "input": "////a\rb\n///é\rc",
+      "repair": 13,
+      "base": 5,
+      "upstream21": 5
+    },
+    {
+      "input": "//a\rb\n/***c\rd*/\n/*!é\rf*/",
+      "repair": 21,
+      "base": 11,
+      "upstream21": 11
+    },
+    {
+      "input": "a\rb",
+      "repair": 1
+    },
+    {
+      "input": "\"x\ry\"",
+      "repair": 2
+    },
+    {
+      "input": "// \u202e",
+      "repair": 3
+    },
+    {
+      "input": "////é\rx\u202e\n///\r",
+      "repair": 8,
+      "base": 6,
+      "upstream21": 6,
+      "shared": 15
+    },
+    {
+      "input": "/***é\rx\u202e*/\n///\ry",
+      "repair": 8,
+      "base": 6,
+      "upstream21": 6,
+      "shared": 17
+    },
+    {
+      "input": "/* /*!inner\r*/ */",
+      "repair": null,
+      "rules": 11
+    },
+    {
+      "input": "///* item\rcontinued",
+      "repair": 9,
+      "usage": null
+    }
+  ],
+  "mutations": {
+    "shared": {
+      "literals": {
+        "find": "if is_in_concat && let Some(digits) = whole_float(spelling) {",
+        "replace": "if is_in_concat && let Some(digits) = whole_float(&spelling.replace(\"_\", \"\")) {"
+      },
+      "comments": {
+        "find": "position = position.saturating_add(1);",
+        "replace": "position = end;"
+      }
+    },
+    "rules": {
+      "literals": {
+        "find": "if digits.is_empty() {",
+        "replace": "if digits.is_empty() || digits.ends_with(\"__\") {"
+      },
+      "comments": {
+        "find": "b'\\r' => byte_at(unit, 0) == b'/'",
+        "replace": "b'\\r' => byte_at(unit, 0) == b'/' && !unit[..unit.len() - character.len()].windows(3).any(|w| w == b\"/*!\")"
+      }
+    },
+    "usage": {
+      "literals": {
+        "find": "matches!(suffix, \"\" | \"f32\" | \"f64\")",
+        "replace": "matches!(suffix, \"f32\" | \"f64\")"
+      },
+      "comments": {
+        "find": "if fourth == second || fourth == 47 { 1 } else { 0 }",
+        "replace": "if fourth == 42 || fourth == 47 { 1 } else { 0 }"
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+name: Rattle repair comparison
+on:
+  push:
+    branches: [feature/v0.11-repair-loop]
+    paths:
+      - .github/workflows/rattle-repair-probes.yml
+      - v11/trial/probes.sh
+      - v11/trial/apply.sh
+      - v11/trial/repair.patch
+      - v11/trial/repair.sha256
+      - v11/trial/render.js
+      - v11/trial/table.json
+      - v08/bootstrap.sh
+      - v08/upstream.json
+permissions: {}
+
+jobs:
+  replay:
+    if: github.repository == 'trapperl/guarantee-lab' && github.ref == 'refs/heads/feature/v0.11-repair-loop'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - name: Read only the pinned harness and compiler installer
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q .
+          git remote add origin https://github.com/trapperl/guarantee-lab.git
+          git fetch --depth=1 --filter=blob:none --no-tags origin "$GITHUB_SHA"
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git checkout FETCH_HEAD -- v11/trial/probes.sh v11/trial/apply.sh v11/trial/repair.patch v11/trial/repair.sha256 v11/trial/render.js v11/trial/table.json v08/bootstrap.sh v08/upstream.json
+      - name: Hash-check community compiler
+        shell: bash
+        run: bash v08/bootstrap.sh --community "$RUNNER_TEMP/gl"
+      - name: Replay both agents’ examples on the base, upstream PRs and repairs
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/gl"
+          mkdir "$root/home"
+          env -i HOME="$root/home" LANG=C.UTF-8 PATH="$root/bin:$PATH" \
+            bash v11/trial/probes.sh "$root/upstream"
