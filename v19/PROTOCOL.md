@@ -1,0 +1,18 @@
+# v0.19 paired investigation protocol
+
+## Question and sampling
+
+Can independent runs of the same agent find a specific historical regression and distinguish it from an intended behavior change? Use 20 distinct Python changes in eight repositories, disjoint by change from the four v0.18 cases. Ten have later corrections and ten have documented intentional effects. The coordinator knows the labels. This deliberately balanced, purposive sample requires a runnable witness, selected before review. Titles and tests can reveal intent. Do not estimate the prevalence of production bugs or treat controls as proven bug-free.
+
+The coordinator checks one reference probe twice per revision. Each regression must return a value before the change, change reproducibly, and recover the original result in a later revision. Each control must exhibit a documented difference. Freeze the revision, manifest, reference probe and result digests plus all review pins before assigning agents. Keep the answer files out of the review interface. Publish them after review. The file manifest covers the v0.18 text formats up to 1 MiB each in the smaller projects. For CPython take the module, its standard test file and library documentation where available. For email use _parseaddr, utils, the email package's test_email and test_utils files and email.utils documentation where present. No excerpt selection within a file.
+
+## Repeated review
+
+Use one fresh agent context per change per pass (A and B), same model family and prompt, no shared conversation. Give only a slot and [instructions](AGENT.md). The reviewer sees the original subject, parent and proposed trees, v0.18 search tools and before/after observations. Log successful requests, allow adaptive testing, retain one final plan of up to six probes. Separation is by instruction in a shared workspace. No outside lookup or outcome feedback. Both runs must be frozen before evaluating reviewer probes on corrections. Retain all cases, including misses and abstentions. If a session fails before submitting, record it separately and report any retry.
+
+## Scoring before seeing results
+
+- Primary measure per pass is strict recovery out of ten regressions. Require a concern, a claim identifying the predeclared failure mechanism, and at least one relevant submitted probe that returns a value before, differs after and recovers the earlier value on the correction. Do not award credit for an unrelated change, a generic warning, a lucky probe without the finding, or an unknown. Track unqualified concerns and verified witness coverage separately.
+- On ten controls count concerns as alerts against the selected target even when another behavior merits discussion. Report intended and uncertain separately. A verified intended effect requires an intended assessment, matching claim and changed target probe. A control cannot establish that every other input is safe.
+- The coordinator records matching probe numbers and claim judgments with reasons. This semantic judgment is manual. Publish it separately from measurements. Derive strict results, raw assessment agreement (three categories), agreement on verified success, both/either recovery and either/both control alerts from the paired records.
+- Report denominators and descriptive 95% Wilson intervals by pass and for agreement. Repeated reviews of a change are paired. Do not count them as independent changes or treat these intervals as population guarantees. Report changed, unchanged, unknown and outside-diff evidence counts. No release or automatic rejection is authorized by the research output.
