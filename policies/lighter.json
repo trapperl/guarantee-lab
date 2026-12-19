@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "id": "lighter-v1",
+  "function": "lighter",
+  "parameters": ["left", "right"],
+  "rows": [
+    {"when": [["left", ">=", "right"]], "allow": ["left"]},
+    {"when": [["left", "<", "right"]], "allow": ["right"]}
+  ]
+}

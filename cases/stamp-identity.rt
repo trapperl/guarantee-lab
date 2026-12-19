@@ -1,0 +1,7 @@
+#[total]
+pub fn stamp(foreground: u8, background: u8) -> u8
+    ensures palette { (result ≡ foreground) ⊎ (result ≡ background) }
+    ensures preferred { result ≡ background → foreground ≡ background }
+{
+    if foreground != background { foreground } else { background }
+}

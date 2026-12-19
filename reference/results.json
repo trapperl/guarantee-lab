@@ -1,0 +1,101 @@
+{
+  "python": "3.12.16",
+  "pillow": "13.0.0",
+  "node": "v24.24.0",
+  "native_rattle": "not run",
+  "met_expectations": true,
+  "cases": [
+    {
+      "reference": "darker",
+      "synthetic_swap": null,
+      "pairs": 65536,
+      "local_contract_pass": true,
+      "differences": {
+        "pillow_vs_math": 0,
+        "code_vs_math": 0,
+        "contract_vs_math": 0,
+        "code_vs_pillow": 0,
+        "contract_vs_pillow": 0
+      },
+      "first_difference": null,
+      "unexpected_pairs": 0,
+      "met_expectations": true
+    },
+    {
+      "reference": "darker",
+      "synthetic_swap": "lighter",
+      "pairs": 65536,
+      "local_contract_pass": true,
+      "differences": {
+        "pillow_vs_math": 0,
+        "code_vs_math": 65280,
+        "contract_vs_math": 65280,
+        "code_vs_pillow": 65280,
+        "contract_vs_pillow": 65280
+      },
+      "first_difference": {
+        "inputs": [
+          0,
+          1
+        ],
+        "math": 0,
+        "pillow": 0,
+        "interpreted": 1,
+        "permitted": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "unexpected_pairs": 0,
+      "met_expectations": true
+    },
+    {
+      "reference": "lighter",
+      "synthetic_swap": null,
+      "pairs": 65536,
+      "local_contract_pass": true,
+      "differences": {
+        "pillow_vs_math": 0,
+        "code_vs_math": 0,
+        "contract_vs_math": 0,
+        "code_vs_pillow": 0,
+        "contract_vs_pillow": 0
+      },
+      "first_difference": null,
+      "unexpected_pairs": 0,
+      "met_expectations": true
+    },
+    {
+      "reference": "lighter",
+      "synthetic_swap": "darker",
+      "pairs": 65536,
+      "local_contract_pass": true,
+      "differences": {
+        "pillow_vs_math": 0,
+        "code_vs_math": 65280,
+        "contract_vs_math": 65280,
+        "code_vs_pillow": 65280,
+        "contract_vs_pillow": 65280
+      },
+      "first_difference": {
+        "inputs": [
+          0,
+          1
+        ],
+        "math": 1,
+        "pillow": 1,
+        "interpreted": 0,
+        "permitted": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "unexpected_pairs": 0,
+      "met_expectations": true
+    }
+  ]
+}

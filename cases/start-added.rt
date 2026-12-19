@@ -1,0 +1,6 @@
+#[total]
+pub fn start(low: u8, high: u8) -> u8
+    ensures endpoint { result ≡ low }
+{
+    low
+}

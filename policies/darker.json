@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "id": "darker-v1",
+  "function": "darker",
+  "parameters": ["left", "right"],
+  "rows": [
+    {"when": [["left", "<=", "right"]], "allow": ["left"]},
+    {"when": [["left", ">", "right"]], "allow": ["right"]}
+  ]
+}

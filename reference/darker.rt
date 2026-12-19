@@ -1,0 +1,7 @@
+#[total]
+pub fn darker(left: u8, right: u8) -> u8
+    ensures first { left ≤ right → result ≡ left }
+    ensures second { right < left → result ≡ right }
+{
+    if left <= right { left } else { right }
+}

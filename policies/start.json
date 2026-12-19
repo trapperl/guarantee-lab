@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "id": "start-v1",
+  "function": "start",
+  "parameters": ["low", "high"],
+  "rows": [
+    {"when": [["low", "<", "high"]], "allow": ["low"]},
+    {"when": [["low", ">=", "high"]], "exclude": true}
+  ]
+}

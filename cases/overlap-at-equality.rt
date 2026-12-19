@@ -1,0 +1,7 @@
+#[total]
+pub fn order(left: u8, right: u8) -> u8
+    ensures earlier { left ≤ right → result ≡ 1 }
+    ensures later { right ≤ left → result ≡ 2 }
+{
+    if left <= right { 1 } else { 2 }
+}

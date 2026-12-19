@@ -1,0 +1,8 @@
+#[total]
+pub fn start(low: u8, high: u8) -> u8
+    requires ordered { low < high }
+    requires inverted { high ≤ low }
+    ensures endpoint { result ≡ low }
+{
+    low
+}

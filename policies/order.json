@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "id": "order-v1",
+  "function": "order",
+  "parameters": ["left", "right"],
+  "rows": [
+    {"when": [["left", "==", "right"]], "allow": [0]},
+    {"when": [["left", "<", "right"]], "allow": [1]},
+    {"when": [["left", ">", "right"]], "allow": [2]}
+  ]
+}

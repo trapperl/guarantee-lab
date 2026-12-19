@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "id": "shape-v1",
+  "function": "shape",
+  "parameters": ["width", "height"],
+  "rows": [
+    {"when": [["width", "==", 0]], "exclude": true},
+    {"when": [["width", ">", 0], ["height", "==", 0]], "exclude": true},
+    {"when": [["width", ">", 0], ["height", ">", 0], ["width", "<", "height"]], "allow": [1]},
+    {"when": [["width", ">", 0], ["height", ">", 0], ["width", "==", "height"]], "allow": [2]},
+    {"when": [["width", ">", 0], ["height", ">", 0], ["width", ">", "height"]], "allow": [3]}
+  ]
+}

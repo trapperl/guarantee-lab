@@ -1,0 +1,6 @@
+#[total]
+pub fn preview(first: u8, second: u8) -> u8
+    ensures palette { result ≡ first }
+{
+    first
+}

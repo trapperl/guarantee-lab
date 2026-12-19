@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "stamp-v1",
+  "function": "stamp",
+  "parameters": ["foreground", "background"],
+  "rows": [
+    {"when": [], "allow": ["foreground"]}
+  ]
+}

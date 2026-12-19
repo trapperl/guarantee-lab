@@ -1,26 +1,63 @@
-# Guarantee Lab · Rattle prototype 0.1
+# Guarantee Lab v0.2
 
-An offline review tool for one small decision at a time. It asks three questions.
+Check whether a small Rattle function **and its contract** agree with an independent policy. Guarantee Lab considers every pair of two unsigned bytes and every possible byte result. It runs offline with Node.js 20 or later and has no package dependencies.
 
-1. Which answers does this contract allow?
-2. Does this function give an allowed answer?
-3. Would this revision change a decision the owner already approved?
+A sensor should turn on when its reading reaches a threshold. If the code and the contract both use `>` instead of `>=`, they agree with each other. The policy comparison catches all **256** equal-input cases they get wrong.
 
-**Start here.** Open `Guarantee-Lab.html` in a modern browser with JavaScript enabled. Try **refusing everyone**. The function violates zero rules under the original limits. Choose **Test stricter rules** to reveal the missing promise. Reset, require full bookings when they fit, then decide what to do during a shortage. The demo starts with a proposed policy and leaves the choice to you.
+[Policy specification](Guarantee-Lab-Spec.md) · [17-case benchmark](benchmark.json) · [Saved results](results.json) · [Interactive demo](#interactive-demo)
+
+This research prototype interprets a limited Rattle fragment locally. A pass covers the modeled function. Native Rattle and AnTT proofs have not run.
+
+## Try the boundary example
+
+Use Node.js 20 or later. No package installation is needed. Run these commands from this directory.
+
+```sh
+node check.js cases/threshold-agree-wrong.rt
+node compare.js policies/indicator.json cases/threshold-agree-wrong.rt
+node compare.js policies/indicator.json cases/threshold-correct.rt
+node compare.js policies/preview.json cases/palette-choice.rt
+```
+
+1. The first command passes because both the implementation and its contract switch on only above the threshold.
+2. The second intentionally exits 1. The separately supplied policy catches the same mistake at all 256 equal input pairs. Look at `witnesses.bodyOutsidePolicy`.
+3. The third exits 0 after the correction.
+4. The fourth exits 0 because either shade is permitted. The original local check still records multiple choices. The top-level verdict evaluates this freedom against the supplied policy.
+
+The checker does not infer a policy from the candidate. The reviewer supplies it separately. For example, the timestamp fixture deliberately assigns 0 to a tie, 1 to an earlier left value and 2 to a later one. These are sample choices.
+
+## Reproduce the policy benchmark
+
+```sh
+node --test compare.test.js tests/*.test.js
+node benchmark.js > fresh-results.json
+```
+
+The benchmark returns 0 when all expected outcomes and checked counts agree, including deliberate failures. See [the saved results](results.json) and [the expected cases](benchmark.json). The first eight cases preserve an independently authored set of local expectations in [independent.json](independent.json). That file describes 0.1 classifications. The separate manifest describes policy verdicts.
+
+The unsupported addition example tests the language boundary before comparison. It has no executable policy in this format. Every other fixture has an explicit decision table. To try a new case, add a separate JSON policy and a supported .rt file and run `node compare.js policy.json candidate.rt`. The CLI writes JSON on standard output and never changes its inputs.
+
+The optional [Pillow experiment](reference/README.md) requires Python and Pillow. It uses synthetic 8-bit channels and has its own results. The core commands above require neither Python nor Pillow.
+
+## Interactive demo
+
+The browser demo illustrates the original contract check. Use the command line above for the separate policy comparison.
+
+Open `Guarantee-Lab.html` in a modern browser with JavaScript enabled. Try **refusing everyone**. The function violates zero rules under the original limits. Choose **Test stricter rules** to reveal the missing promise. Reset, require full bookings when they fit, then decide what to do during a shortage. The demo starts with a proposed policy and leaves the choice to you.
 
 Use **Edit source** to check another function in the supported fragment. Save the working source with **Save .rt**. The **Export report** button downloads a JSON record of the exact source, counts and first examples. The example text and proposed changes are authored in advance. The results are recomputed on every change. Everything runs locally without an account, installed packages or an AI service.
 
-## What this version establishes
+### How the local contract check works
 
 The local interpreter computes the permitted set for every included input pair using 256-bit masks. Bit i represents permission to return i. Conjunction intersects sets, disjunction unions them and implication takes the union of the complement of its premise with its conclusion. A separate evaluation computes the body’s actual return. The code never executes a submitted file as JavaScript.
 
-With no preconditions, 256 × 256 input pairs and 256 possible returns cover **16,777,216 triples**. Checking the contract separately from the implementation reveals outcomes another implementation could choose. The checker treats multiple outcomes as a review item because the example calls for a deterministic policy. Some APIs intentionally allow choices.
+With no preconditions, 256 × 256 input pairs and 256 possible returns cover **16,777,216 triples**. Checking the contract separately from the implementation reveals outcomes another implementation could choose. The original contract-only checker treats multiple outcomes as a review item because the example calls for a deterministic policy. Some APIs intentionally allow choices.
 
 **Boundaries.** This is an independent finite interpretation of a small Rattle fragment. The host where we developed it did not run the native compiler or AnTT. Acceptance here cannot establish that a file parses, type-checks or proves in upstream Rattle. It does not prove the interpreter correct or verify an executable. This example computes the number of seats to grant for a single request and a supplied availability count. It knows nothing about concurrent sales, storage, retries, customer identity, timing or the freshness of inventory. A uniquely specified policy can still be wrong.
 
-## Repeatable checks
+## Checking the contract alone
 
-The command-line tool uses Node.js 20 or later with no dependencies. Run from the unpacked project directory.
+The command-line tool uses Node.js 20 or later with no dependencies. Run from the project root.
 
 ```sh
 node check.js examples/weak_reject.rt
@@ -75,7 +112,7 @@ The separate Python adapter in [native/README.md](native/README.md) stages one t
 
 ```sh
 node report/build.js
-node --test tests/*.test.js
+node --test compare.test.js tests/*.test.js
 python3 tests/oracle.py
 python3 -B -m unittest discover -s native -v
 ```

@@ -1,0 +1,19 @@
+[
+  {"case":"shape-complete",       "policy":"shape",     "verdict":"match",      "differingPairs":0},
+  {"case":"stamp-identity",       "policy":"stamp",     "verdict":"match",      "differingPairs":0},
+  {"case":"threshold-gap",        "policy":"indicator", "verdict":"block",      "differingPairs":256,"check":"extraChoices"},
+  {"case":"palette-choice",       "policy":"preview",   "verdict":"match",      "differingPairs":0},
+  {"case":"threshold-boundary",   "policy":"indicator", "verdict":"block",      "differingPairs":256,"check":"bodyOutsidePolicy"},
+  {"case":"overlap-at-equality",  "policy":"order",     "verdict":"block",      "differingPairs":256,"check":"missingChoices"},
+  {"case":"inverted-interval",    "policy":"start",     "verdict":"block",      "differingPairs":32640,"check":"scopeLost"},
+  {"case":"unsupported-addition", "policy":null,        "verdict":"unassessed", "differingPairs":null},
+  {"case":"threshold-correct",    "policy":"indicator", "verdict":"match",      "differingPairs":0},
+  {"case":"threshold-agree-wrong","policy":"indicator", "verdict":"block",      "differingPairs":256,"check":"bodyOutsidePolicy"},
+  {"case":"threshold-hidden-tie", "policy":"indicator", "verdict":"block",      "differingPairs":256,"check":"scopeLost"},
+  {"case":"preview-narrowed",     "policy":"preview",   "verdict":"review",     "differingPairs":65280,"check":"missingChoices"},
+  {"case":"start-added",          "policy":"start",     "verdict":"review",     "differingPairs":32896,"check":"scopeAdded"},
+  {"case":"darker",               "policy":"darker",    "verdict":"match",      "differingPairs":0, "reference":true},
+  {"case":"lighter",              "policy":"lighter",   "verdict":"match",      "differingPairs":0, "reference":true},
+  {"case":"darker-swapped",       "policy":"darker",    "verdict":"block",      "differingPairs":65280,"check":"bodyOutsidePolicy"},
+  {"case":"lighter-swapped",      "policy":"lighter",   "verdict":"block",      "differingPairs":65280,"check":"bodyOutsidePolicy"}
+]

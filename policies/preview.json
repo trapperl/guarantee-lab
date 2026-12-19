@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "preview-v1",
+  "function": "preview",
+  "parameters": ["first", "second"],
+  "rows": [
+    {"when": [], "allow": ["first", "second"]}
+  ]
+}

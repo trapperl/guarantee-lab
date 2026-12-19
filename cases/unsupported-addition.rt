@@ -1,0 +1,8 @@
+#[total]
+pub fn shift(position: u8, limit: u8) -> u8
+    requires room { position < limit }
+    ensures increased { position < result }
+    ensures bounded { result ≤ limit }
+{
+    position + 1
+}

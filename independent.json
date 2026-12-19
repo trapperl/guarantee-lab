@@ -1,0 +1,58 @@
+[
+  {
+    "id": "shape-complete",
+    "intent": "For positive image dimensions, label portrait as 1, square as 2 and landscape as 3.",
+    "source": "#[total]\npub fn shape(width: u8, height: u8) -> u8\n    requires dimensions { (0 < width) × (0 < height) }\n    ensures portrait { width < height → result ≡ 1 }\n    ensures square { width ≡ height → result ≡ 2 }\n    ensures landscape { height < width → result ≡ 3 }\n{\n    if width < height { 1 } else { if width == height { 2 } else { 3 } }\n}\n",
+    "expected": "pass",
+    "why": "Strict ordering and equality divide all 65,025 positive pairs into three disjoint cases. The code returns the prescribed label in each case."
+  },
+  {
+    "id": "stamp-identity",
+    "intent": "A stamp should always copy the foreground color, even when both colors are identical.",
+    "source": "#[total]\npub fn stamp(foreground: u8, background: u8) -> u8\n    ensures palette { (result ≡ foreground) ⊎ (result ≡ background) }\n    ensures preferred { result ≡ background → foreground ≡ background }\n{\n    if foreground != background { foreground } else { background }\n}\n",
+    "expected": "pass",
+    "why": "The palette admits two choices when colors differ, but choosing the background then contradicts the second clause. When colors coincide, both names refer to the same value."
+  },
+  {
+    "id": "threshold-gap",
+    "intent": "Display a 1 whenever a sensor reaches or exceeds its threshold, and a 0 below it.",
+    "source": "#[total]\npub fn indicator(reading: u8, threshold: u8) -> u8\n    ensures below { reading < threshold → result ≡ 0 }\n    ensures above { threshold < reading → result ≡ 1 }\n{\n    if reading >= threshold { 1 } else { 0 }\n}\n",
+    "expected": "multiple-outputs",
+    "why": "For all 256 equal pairs, neither strict inequality holds. Every byte is then legal, including 2. The current body still follows the intended rule."
+  },
+  {
+    "id": "palette-choice",
+    "intent": "The artist explicitly permits either of two input shades for the preview.",
+    "source": "#[total]\npub fn preview(first: u8, second: u8) -> u8\n    ensures palette { (result ≡ first) ⊎ (result ≡ second) }\n{\n    first\n}\n",
+    "expected": "multiple-outputs",
+    "why": "The 65,280 unequal pairs each allow exactly two shades. This freedom is intentional. Requiring a unique outcome would call for a policy review even though always choosing the first shade satisfies the artist."
+  },
+  {
+    "id": "threshold-boundary",
+    "intent": "Display a 1 when a reading reaches or exceeds the threshold and a 0 otherwise.",
+    "source": "#[total]\npub fn indicator(reading: u8, threshold: u8) -> u8\n    ensures below { reading < threshold → result ≡ 0 }\n    ensures reached { threshold ≤ reading → result ≡ 1 }\n{\n    if reading > threshold { 1 } else { 0 }\n}\n",
+    "expected": "code-violation",
+    "why": "Equality must return 1, but the strict comparison returns 0 for all 256 equal pairs. The contract always has one answer."
+  },
+  {
+    "id": "overlap-at-equality",
+    "intent": "Encode the ordering of two timestamps with an unambiguous tie rule.",
+    "source": "#[total]\npub fn order(left: u8, right: u8) -> u8\n    ensures earlier { left ≤ right → result ≡ 1 }\n    ensures later { right ≤ left → result ≡ 2 }\n{\n    if left <= right { 1 } else { 2 }\n}\n",
+    "expected": "contradiction",
+    "why": "For each of the 256 ties, both rules apply and require different labels. No implementation can satisfy them. Code violations at those inputs follow from that contradiction."
+  },
+  {
+    "id": "inverted-interval",
+    "intent": "Return the start of a nonempty interval.",
+    "source": "#[total]\npub fn start(low: u8, high: u8) -> u8\n    requires ordered { low < high }\n    requires inverted { high ≤ low }\n    ensures endpoint { result ≡ low }\n{\n    low\n}\n",
+    "expected": "empty-domain",
+    "why": "Each precondition is separately satisfiable. Their conjunction excludes every input, so zero observed violations would be vacuous."
+  },
+  {
+    "id": "unsupported-addition",
+    "intent": "Raise a drawing coordinate by one within a range that leaves room for the increment.",
+    "source": "#[total]\npub fn shift(position: u8, limit: u8) -> u8\n    requires room { position < limit }\n    ensures increased { position < result }\n    ensures bounded { result ≤ limit }\n{\n    position + 1\n}\n",
+    "expected": "unsupported",
+    "why": "The arithmetic in the function body lies outside the published fragment. This case must be rejected as unsupported before drawing a conclusion about its behavior."
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "id": "indicator-v1",
+  "function": "indicator",
+  "parameters": ["reading", "threshold"],
+  "rows": [
+    {"when": [["reading", ">=", "threshold"]], "allow": [1]},
+    {"when": [["reading", "<", "threshold"]], "allow": [0]}
+  ]
+}

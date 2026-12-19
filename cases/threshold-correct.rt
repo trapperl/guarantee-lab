@@ -1,0 +1,7 @@
+#[total]
+pub fn indicator(reading: u8, threshold: u8) -> u8
+    ensures below { reading < threshold → result ≡ 0 }
+    ensures reached { threshold ≤ reading → result ≡ 1 }
+{
+    if reading >= threshold { 1 } else { 0 }
+}

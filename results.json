@@ -1,0 +1,766 @@
+{
+  "format": "guarantee-lab-pilot/1",
+  "node": "v24.24.0",
+  "nativeProof": "not-run",
+  "fixtureCount": 17,
+  "expectationsMet": 17,
+  "byVerdict": {
+    "match": 6,
+    "block": 8,
+    "unassessed": 1,
+    "review": 2
+  },
+  "ok": true,
+  "results": [
+    {
+      "id": "shape-complete",
+      "ok": true,
+      "localPrimary": "pass",
+      "expected": "match",
+      "verdict": "match",
+      "differingPairs": 0,
+      "counts": {
+        "scopeLost": 0,
+        "scopeAdded": 0,
+        "extraChoices": 0,
+        "missingChoices": 0,
+        "bodyOutsidePolicy": 0
+      },
+      "witnesses": {},
+      "localIssues": [],
+      "localPass": true,
+      "localWitnesses": {
+        "excluded": {
+          "args": [
+            0,
+            0
+          ],
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "stamp-identity",
+      "ok": true,
+      "localPrimary": "pass",
+      "expected": "match",
+      "verdict": "match",
+      "differingPairs": 0,
+      "counts": {
+        "scopeLost": 0,
+        "scopeAdded": 0,
+        "extraChoices": 0,
+        "missingChoices": 0,
+        "bodyOutsidePolicy": 0
+      },
+      "witnesses": {},
+      "localIssues": [],
+      "localPass": true,
+      "localWitnesses": {}
+    },
+    {
+      "id": "threshold-gap",
+      "ok": true,
+      "localPrimary": "multiple-outputs",
+      "expected": "block",
+      "verdict": "block",
+      "differingPairs": 256,
+      "counts": {
+        "scopeLost": 0,
+        "scopeAdded": 0,
+        "extraChoices": 256,
+        "missingChoices": 0,
+        "bodyOutsidePolicy": 0
+      },
+      "witnesses": {
+        "extraChoices": {
+          "expected": [
+            1
+          ],
+          "candidate": {
+            "args": [
+              0,
+              0
+            ],
+            "returned": 1,
+            "permitted": [
+              [
+                0,
+                255
+              ]
+            ],
+            "failed": []
+          },
+          "output": 0
+        }
+      },
+      "localIssues": [
+        "multiple-outputs"
+      ],
+      "localPass": false,
+      "localWitnesses": {
+        "ambiguous": {
+          "args": [
+            0,
+            0
+          ],
+          "returned": 1,
+          "permitted": [
+            [
+              0,
+              255
+            ]
+          ],
+          "failed": []
+        }
+      }
+    },
+    {
+      "id": "palette-choice",
+      "ok": true,
+      "localPrimary": "multiple-outputs",
+      "expected": "match",
+      "verdict": "match",
+      "differingPairs": 0,
+      "counts": {
+        "scopeLost": 0,
+        "scopeAdded": 0,
+        "extraChoices": 0,
+        "missingChoices": 0,
+        "bodyOutsidePolicy": 0
+      },
+      "witnesses": {},
+      "localIssues": [
+        "multiple-outputs"
+      ],
+      "localPass": false,
+      "localWitnesses": {
+        "ambiguous": {
+          "args": [
+            0,
+            1
+          ],
+          "returned": 0,
+          "permitted": [
+            [
+              0,
+              1
+            ]
+          ],
+          "failed": []
+        }
+      }
+    },
+    {
+      "id": "threshold-boundary",
+      "ok": true,
+      "localPrimary": "code-violation",
+      "expected": "block",
+      "verdict": "block",
+      "differingPairs": 256,
+      "counts": {
+        "scopeLost": 0,
+        "scopeAdded": 0,
+        "extraChoices": 0,
+        "missingChoices": 0,
+        "bodyOutsidePolicy": 256
+      },
+      "witnesses": {
+        "bodyOutsidePolicy": {
+          "expected": [
+            1
+          ],
+          "candidate": {
+            "args": [
+              0,
+              0
+            ],
+            "returned": 0,
+            "permitted": [
+              [
+                1,
+                1
+              ]
+            ],
+            "failed": [
+              "reached"
+            ]
+          },
+          "output": 0
+        }
+      },
+      "localIssues": [
+        "code-violation"
+      ],
+      "localPass": false,
+      "localWitnesses": {
+        "violation": {
+          "args": [
+            0,
+            0
+          ],
+          "returned": 0,
+          "permitted": [
+            [
+              1,
+              1
+            ]
+          ],
+          "failed": [
+            "reached"
+          ]
+        }
+      }
+    },
+    {
+      "id": "overlap-at-equality",
+      "ok": true,
+      "localPrimary": "contradiction",
+      "expected": "block",
+      "verdict": "block",
+      "differingPairs": 256,
+      "counts": {
+        "scopeLost": 0,
+        "scopeAdded": 0,
+        "extraChoices": 0,
+        "missingChoices": 256,
+        "bodyOutsidePolicy": 256
+      },
+      "witnesses": {
+        "missingChoices": {
+          "expected": [
+            0
+          ],
+          "candidate": {
+            "args": [
+              0,
+              0
+            ],
+            "returned": 1,
+            "permitted": [],
+            "failed": [
+              "later"
+            ]
+          },
+          "output": 0
+        },
+        "bodyOutsidePolicy": {
+          "expected": [
+            0
+          ],
+          "candidate": {
+            "args": [
+              0,
+              0
+            ],
+            "returned": 1,
+            "permitted": [],
+            "failed": [
+              "later"
+            ]
+          },
+          "output": 1
+        }
+      },
+      "localIssues": [
+        "contradiction",
+        "code-violation"
+      ],
+      "localPass": false,
+      "localWitnesses": {
+        "impossible": {
+          "args": [
+            0,
+            0
+          ],
+          "returned": 1,
+          "permitted": [],
+          "failed": [
+            "later"
+          ]
+        },
+        "violation": {
+          "args": [
+            0,
+            0
+          ],
+          "returned": 1,
+          "permitted": [],
+          "failed": [
+            "later"
+          ]
+        }
+      }
+    },
+    {
+      "id": "inverted-interval",
+      "ok": true,
+      "localPrimary": "empty-domain",
+      "expected": "block",
+      "verdict": "block",
+      "differingPairs": 32640,
+      "counts": {
+        "scopeLost": 32640,
+        "scopeAdded": 0,
+        "extraChoices": 0,
+        "missingChoices": 0,
+        "bodyOutsidePolicy": 0
+      },
+      "witnesses": {
+        "scopeLost": {
+          "expected": [
+            0
+          ],
+          "candidate": {
+            "args": [
+              0,
+              1
+            ],
+            "excluded": true
+          }
+        }
+      },
+      "localIssues": [
+        "empty-domain"
+      ],
+      "localPass": false,
+      "localWitnesses": {
+        "excluded": {
+          "args": [
+            0,
+            0
+          ],
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "unsupported-addition",
+      "ok": true,
+      "localPrimary": "unsupported",
+      "expected": "unassessed",
+      "verdict": "unassessed",
+      "differingPairs": null,
+      "reason": "Line 7 · Unsupported character \"+\".",
+      "localIssues": [
+        "unsupported"
+      ],
+      "localPass": null
+    },
+    {
+      "id": "threshold-correct",
+      "ok": true,
+      "localPrimary": "pass",
+      "expected": "match",
+      "verdict": "match",
+      "differingPairs": 0,
+      "counts": {
+        "scopeLost": 0,
+        "scopeAdded": 0,
+        "extraChoices": 0,
+        "missingChoices": 0,
+        "bodyOutsidePolicy": 0
+      },
+      "witnesses": {},
+      "localIssues": [],
+      "localPass": true,
+      "localWitnesses": {}
+    },
+    {
+      "id": "threshold-agree-wrong",
+      "ok": true,
+      "localPrimary": "pass",
+      "expected": "block",
+      "verdict": "block",
+      "differingPairs": 256,
+      "counts": {
+        "scopeLost": 0,
+        "scopeAdded": 0,
+        "extraChoices": 256,
+        "missingChoices": 256,
+        "bodyOutsidePolicy": 256
+      },
+      "witnesses": {
+        "missingChoices": {
+          "expected": [
+            1
+          ],
+          "candidate": {
+            "args": [
+              0,
+              0
+            ],
+            "returned": 0,
+            "permitted": [
+              [
+                0,
+                0
+              ]
+            ],
+            "failed": []
+          },
+          "output": 1
+        },
+        "extraChoices": {
+          "expected": [
+            1
+          ],
+          "candidate": {
+            "args": [
+              0,
+              0
+            ],
+            "returned": 0,
+            "permitted": [
+              [
+                0,
+                0
+              ]
+            ],
+            "failed": []
+          },
+          "output": 0
+        },
+        "bodyOutsidePolicy": {
+          "expected": [
+            1
+          ],
+          "candidate": {
+            "args": [
+              0,
+              0
+            ],
+            "returned": 0,
+            "permitted": [
+              [
+                0,
+                0
+              ]
+            ],
+            "failed": []
+          },
+          "output": 0
+        }
+      },
+      "localIssues": [],
+      "localPass": true,
+      "localWitnesses": {}
+    },
+    {
+      "id": "threshold-hidden-tie",
+      "ok": true,
+      "localPrimary": "pass",
+      "expected": "block",
+      "verdict": "block",
+      "differingPairs": 256,
+      "counts": {
+        "scopeLost": 256,
+        "scopeAdded": 0,
+        "extraChoices": 0,
+        "missingChoices": 0,
+        "bodyOutsidePolicy": 0
+      },
+      "witnesses": {
+        "scopeLost": {
+          "expected": [
+            1
+          ],
+          "candidate": {
+            "args": [
+              0,
+              0
+            ],
+            "excluded": true
+          }
+        }
+      },
+      "localIssues": [],
+      "localPass": true,
+      "localWitnesses": {
+        "excluded": {
+          "args": [
+            0,
+            0
+          ],
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "preview-narrowed",
+      "ok": true,
+      "localPrimary": "pass",
+      "expected": "review",
+      "verdict": "review",
+      "differingPairs": 65280,
+      "counts": {
+        "scopeLost": 0,
+        "scopeAdded": 0,
+        "extraChoices": 0,
+        "missingChoices": 65280,
+        "bodyOutsidePolicy": 0
+      },
+      "witnesses": {
+        "missingChoices": {
+          "expected": [
+            0,
+            1
+          ],
+          "candidate": {
+            "args": [
+              0,
+              1
+            ],
+            "returned": 0,
+            "permitted": [
+              [
+                0,
+                0
+              ]
+            ],
+            "failed": []
+          },
+          "output": 1
+        }
+      },
+      "localIssues": [],
+      "localPass": true,
+      "localWitnesses": {}
+    },
+    {
+      "id": "start-added",
+      "ok": true,
+      "localPrimary": "pass",
+      "expected": "review",
+      "verdict": "review",
+      "differingPairs": 32896,
+      "counts": {
+        "scopeLost": 0,
+        "scopeAdded": 32896,
+        "extraChoices": 0,
+        "missingChoices": 0,
+        "bodyOutsidePolicy": 0
+      },
+      "witnesses": {
+        "scopeAdded": {
+          "expected": null,
+          "candidate": {
+            "args": [
+              0,
+              0
+            ],
+            "returned": 0,
+            "permitted": [
+              [
+                0,
+                0
+              ]
+            ],
+            "failed": []
+          }
+        }
+      },
+      "localIssues": [],
+      "localPass": true,
+      "localWitnesses": {}
+    },
+    {
+      "id": "darker",
+      "ok": true,
+      "localPrimary": "pass",
+      "expected": "match",
+      "verdict": "match",
+      "differingPairs": 0,
+      "counts": {
+        "scopeLost": 0,
+        "scopeAdded": 0,
+        "extraChoices": 0,
+        "missingChoices": 0,
+        "bodyOutsidePolicy": 0
+      },
+      "witnesses": {},
+      "localIssues": [],
+      "localPass": true,
+      "localWitnesses": {}
+    },
+    {
+      "id": "lighter",
+      "ok": true,
+      "localPrimary": "pass",
+      "expected": "match",
+      "verdict": "match",
+      "differingPairs": 0,
+      "counts": {
+        "scopeLost": 0,
+        "scopeAdded": 0,
+        "extraChoices": 0,
+        "missingChoices": 0,
+        "bodyOutsidePolicy": 0
+      },
+      "witnesses": {},
+      "localIssues": [],
+      "localPass": true,
+      "localWitnesses": {}
+    },
+    {
+      "id": "darker-swapped",
+      "ok": true,
+      "localPrimary": "pass",
+      "expected": "block",
+      "verdict": "block",
+      "differingPairs": 65280,
+      "counts": {
+        "scopeLost": 0,
+        "scopeAdded": 0,
+        "extraChoices": 65280,
+        "missingChoices": 65280,
+        "bodyOutsidePolicy": 65280
+      },
+      "witnesses": {
+        "missingChoices": {
+          "expected": [
+            0
+          ],
+          "candidate": {
+            "args": [
+              0,
+              1
+            ],
+            "returned": 1,
+            "permitted": [
+              [
+                1,
+                1
+              ]
+            ],
+            "failed": []
+          },
+          "output": 0
+        },
+        "extraChoices": {
+          "expected": [
+            0
+          ],
+          "candidate": {
+            "args": [
+              0,
+              1
+            ],
+            "returned": 1,
+            "permitted": [
+              [
+                1,
+                1
+              ]
+            ],
+            "failed": []
+          },
+          "output": 1
+        },
+        "bodyOutsidePolicy": {
+          "expected": [
+            0
+          ],
+          "candidate": {
+            "args": [
+              0,
+              1
+            ],
+            "returned": 1,
+            "permitted": [
+              [
+                1,
+                1
+              ]
+            ],
+            "failed": []
+          },
+          "output": 1
+        }
+      },
+      "localIssues": [],
+      "localPass": true,
+      "localWitnesses": {}
+    },
+    {
+      "id": "lighter-swapped",
+      "ok": true,
+      "localPrimary": "pass",
+      "expected": "block",
+      "verdict": "block",
+      "differingPairs": 65280,
+      "counts": {
+        "scopeLost": 0,
+        "scopeAdded": 0,
+        "extraChoices": 65280,
+        "missingChoices": 65280,
+        "bodyOutsidePolicy": 65280
+      },
+      "witnesses": {
+        "missingChoices": {
+          "expected": [
+            1
+          ],
+          "candidate": {
+            "args": [
+              0,
+              1
+            ],
+            "returned": 0,
+            "permitted": [
+              [
+                0,
+                0
+              ]
+            ],
+            "failed": []
+          },
+          "output": 1
+        },
+        "extraChoices": {
+          "expected": [
+            1
+          ],
+          "candidate": {
+            "args": [
+              0,
+              1
+            ],
+            "returned": 0,
+            "permitted": [
+              [
+                0,
+                0
+              ]
+            ],
+            "failed": []
+          },
+          "output": 0
+        },
+        "bodyOutsidePolicy": {
+          "expected": [
+            1
+          ],
+          "candidate": {
+            "args": [
+              0,
+              1
+            ],
+            "returned": 0,
+            "permitted": [
+              [
+                0,
+                0
+              ]
+            ],
+            "failed": []
+          },
+          "output": 0
+        }
+      },
+      "localIssues": [],
+      "localPass": true,
+      "localWitnesses": {}
+    }
+  ]
+}
