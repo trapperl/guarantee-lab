@@ -1,0 +1,67 @@
+{
+  "format": "guarantee-lab-review/0.4",
+  "status": "ready-for-review",
+  "previous": {
+    "status": "ready-for-review",
+    "compared": 65536,
+    "expectedInputs": 65536,
+    "authorInputs": 65536,
+    "challengerInputs": 65536,
+    "disagreements": {
+      "scope": 0,
+      "returns": 0,
+      "first": null
+    },
+    "hostConflicts": [],
+    "challenge": {
+      "distinctProbes": 12,
+      "newProbes": 7,
+      "excludedTest": true,
+      "killed": 9,
+      "survivors": []
+    },
+    "authorId": "4fea7de5bb43326683512e03eaa972e66ea98bbd9733430aeb3b2b0b54b8c250",
+    "challengerId": "89188eba649ca9651153620579524b4c1a0aedd5ad36e8935348379a0bedcebe"
+  },
+  "intent": {
+    "challengeId": "369421003e8650f8fe8964cb10194033580e807e4649a1d54f75a9facaddd517",
+    "agentsAgree": true,
+    "interpretations": 14,
+    "state": "complete",
+    "steps": [
+      {
+        "args": [
+          3,
+          2
+        ],
+        "expected": 0,
+        "before": 14,
+        "remaining": 7
+      },
+      {
+        "args": [
+          2,
+          2
+        ],
+        "expected": 2,
+        "before": 7,
+        "remaining": 2
+      },
+      {
+        "args": [
+          0,
+          1
+        ],
+        "expected": 0,
+        "before": 2,
+        "remaining": 1
+      }
+    ],
+    "remaining": 1,
+    "selected": [
+      "draft 1",
+      "draft 2"
+    ]
+  },
+  "reviewId": "08dcc3c7376cf104ae63b5441c8506556c5ed884bedf5a839b35e97dc5f42130"
+}

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Owner interview · Guarantee Lab</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#18342f;--quiet:#49645e;--line:#ced8cf;--green:#085941;--dark:#134438;--paper:#f6f7f1;--mono:ui-monospace,Consolas,monospace}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.48 system-ui,sans-serif}
+main,header,footer{width:min(100% - 48px,1030px);margin:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding:26px 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:700;letter-spacing:-.6px}
+.tag,.label{font:600 12px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.tag{background:#dcebe1;border-radius:30px;padding:7px 13px;color:var(--green)}
+main{padding:44px 0 34px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(38px,5vw,58px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:0 0 12px}
+.intro p{max-width:700px;color:var(--quiet)}
+.grid{display:grid;grid-template-columns:1.8fr 1fr;gap:25px;align-items:start;margin-top:32px}
+section,aside{border:1px solid var(--line);border-radius:18px;padding:30px;background:#fff}
+section{box-shadow:0 8px 24px #10372906}
+aside{background:transparent;padding:24px}
+.label{color:var(--green)}
+h2{font-size:22px;letter-spacing:-.55px;line-height:1.36;overflow-wrap:anywhere}
+section h2{margin:12px 0 22px;font-size:clamp(22px,3vw,29px)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cell{padding:17px 20px;background:#eaf1e9;border-radius:12px;min-width:0}
+.cell span{color:var(--quiet);font:14px var(--mono);overflow-wrap:anywhere}
+.cell strong{display:block;font:normal 41px/1.1 Georgia,serif;margin-top:6px;font-variant-numeric:tabular-nums}
+label{display:block;font-weight:650;margin:24px 0 8px}
+input,button{font:inherit;min-height:46px;color:inherit;border-radius:9px;border:1px solid #a6b8b0;background:white;min-width:0}
+input{width:100%;flex:1;padding:9px 14px;font:19px var(--mono)}
+button{padding:10px 16px;cursor:pointer;font-weight:600;font-size:15px}
+button:hover{background:#eff3ee}
+button:focus-visible,input:focus-visible{outline:3px solid #bf8312;outline-offset:3px}
+.primary{background:var(--green);border-color:var(--green);color:white;min-width:132px}
+.primary:hover{background:#003d2c}
+.primary:disabled,button:disabled{opacity:.45;cursor:default}
+.link{color:var(--green);border:none;background:transparent;padding:0;min-height:32px;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.link:hover{background:none;color:var(--ink)}
+small,.note,footer{font-size:14px;color:var(--quiet)}
+small{display:block;margin-top:8px}
+.secondary{justify-content:flex-start;gap:24px;margin-top:14px;flex-wrap:wrap}
+.note{padding-top:16px;border-top:1px solid var(--line);margin-top:20px}
+footer{border-top:1px solid var(--line);padding:20px 0 36px;flex-wrap:wrap}
+ol{list-style:none;padding:0;margin:12px 0}
+li{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding:12px 0;font:14px var(--mono);overflow-wrap:anywhere}
+li span{flex:1}
+#count{font:15px var(--mono)}
+#empty{margin:20px 0 8px}
+#message{margin-top:10px;color:#9b310d;font-size:14px}
+#download{width:100%;margin-top:20px}
+#note{margin-top:10px}
+#finish p{color:var(--quiet);margin-bottom:20px}
+[hidden]{display:none!important}
+@media(max-width:730px){.grid{grid-template-columns:1fr;gap:14px;margin-top:24px}section,aside{padding:21px}main{padding:27px 0}header{padding:16px 0}main,header,footer{width:calc(100% - 30px)}.brand{font-size:17px}.tag{font-size:10px}.cell{padding:14px}.primary{min-width:100px}.secondary{gap:14px}.row{gap:12px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#085941"/><path d="M8 10v12h6M24 10v12h-6M11 14l4 4 7-9" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg>Guarantee Lab</div>
+<div class="tag">Owner interview</div>
+</header>
+<main>
+<div class="intro">
+<h1>Decide the expected behavior</h1>
+<p>Use the original requirement to answer one example at a time. Your answers determine which question comes next.</p>
+</div>
+<div class="grid">
+<section>
+<div id="question">
+<div class="label" id="number"></div>
+<h2 id="heading" tabindex="-1"></h2>
+<div class="fields"><div class="cell"><span id="a"></span><strong id="x"></strong></div><div class="cell"><span id="b"></span><strong id="y"></strong></div></div>
+<form id="form" novalidate>
+<label for="answer">Expected return value</label>
+<div class="row"><input autocomplete="off" id="answer" type="text" inputmode="numeric" aria-describedby="range message"><button class="primary" type="submit">Continue →</button></div>
+<small id="range">Enter a whole number from 0 to 255.</small>
+<div id="message" role="alert"></div>
+<div class="row secondary"><button type="button" class="link" id="exclude">Outside scope</button><button type="button" class="link" id="unsure">I’m unsure</button></div>
+</form>
+<p class="note">Choose “Outside scope” only if the requirement makes no promise for these inputs. “I’m unsure” pauses the interview.</p>
+</div>
+<div id="finish" hidden>
+<div class="label" id="endLabel"></div>
+<h2 tabindex="-1" id="endHeading"></h2><p id="endBody"></p>
+<button id="resume">Resume interview</button>
+</div>
+<noscript>This local form requires JavaScript.</noscript>
+</section>
+<aside>
+<div class="row"><h2>Your answers</h2><span id="count"></span></div>
+<p class="note" id="empty">No answers recorded yet.</p>
+<ol id="history"></ol>
+<p class="note" id="change" hidden>Editing an answer clears the questions that followed it.</p>
+<button type="button" id="download">Save responses</button>
+<p class="note" id="note">The form works offline. Save a JSON file before closing this tab to keep your progress.</p>
+</aside>
+</div>
+</main>
+<footer><span>Guarantee Lab v0.4</span><span id="reference"></span></footer>
+<script type="application/json" id="data"><!-- FORM_DATA --></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("data").textContent);
+const record = data.start;
+const historyRows = record.answers;
+let current = data.root;
+let paused = false;
+$("a").textContent=data.parameters[0];
+$("b").textContent=data.parameters[1];
+$("reference").textContent="Interview "+record.challengeId.slice(0,12);
+function edit(k) {
+  historyRows.splice(k);
+  current = data.root;
+  for (const item of historyRows) current=current.next[item.expected];
+  paused=false;
+  render(true);
+}
+function render(focus) {
+  const size=historyRows.length;
+  $("count").textContent=String(size);
+  $("empty").hidden=size>0;
+  $("change").hidden=!size;
+  $("history").replaceChildren();
+  historyRows.forEach((item,k) => {
+    const li=document.createElement("li"), text=document.createElement("span"), button=document.createElement("button");
+    text.textContent="("+item.args.join(", ")+") → "+(item.expected===null?"excluded":item.expected);
+    button.type="button";
+    button.textContent="Edit";
+    button.className="link";
+    button.setAttribute("aria-label","Edit answer "+(k+1));
+    button.addEventListener("click",()=>edit(k));
+    li.append(text,button);
+    $("history").append(li);
+  });
+  const done=!current || paused;
+  $("question").hidden=done;
+  $("finish").hidden=!done;
+  $("download").textContent=done && !paused?"Save answers as JSON":"Save progress as JSON";
+  $("download").classList.toggle("primary",done);
+  $("message").textContent="";
+  $("answer").value="";
+  if (done) {
+    $("endLabel").textContent=paused?"Paused":"Review handoff";
+    $("endHeading").textContent=paused?"This question is still open":"Your answers are recorded";
+    $("endBody").textContent=paused?"No answer was assumed. Resume here or save the file to continue in the terminal.":"Save the JSON file and give it to the reviewer. The host will check whether the requirements need revision. This form cannot approve the software.";
+    $("resume").hidden=!paused;
+    if (focus) $("endHeading").focus();
+  } else {
+    $("number").textContent="Question "+String(size+1).padStart(2,"0");
+    $("heading").textContent="What should "+data.fn+" return?";
+    $("x").textContent=current.args[0];
+    $("y").textContent=current.args[1];
+    if (focus) $("heading").focus();
+  }
+}
+function submit(expected) {
+  if (paused || !current) return;
+  historyRows.push({id:current.id,args:current.args,expected});
+  current=current.next[expected];
+  render(true);
+}
+$("form").addEventListener("submit",event => {
+  event.preventDefault();
+  const v=$("answer").value.trim();
+  if (!/^(0|[1-9]\d{0,2})$/.test(v) || Number(v)>255) {
+    $("message").textContent="Use a whole number from 0 to 255, or pause if you’re unsure.";
+    $("answer").focus();
+    return;
+  }
+  submit(Number(v));
+});
+$("exclude").onclick=()=>submit(null);
+$("unsure").onclick=()=>{paused=true;render(true);};
+$("resume").onclick=()=>{paused=false;render(true);};
+$("download").onclick=()=>{
+  const blob=new Blob([JSON.stringify(record,null,2)+"\n"],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=url;
+  link.download="owner-"+record.challengeId.slice(0,12)+".json";
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+};
+render(false);
+</script>
+</body>
+</html>

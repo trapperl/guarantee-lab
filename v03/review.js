@@ -85,7 +85,7 @@ function audit(bundle) {
   // Bind the whole review, including the exact brief, cases and both generated
   // specs. A trusted host selects the ID separately. Agreement cannot set it.
   if (ready) report.reviewId=digest(JSON.stringify([bundle,left.id,right.id]));
-  return {report,author:left};
+  return {report,author:left,challenger:right};
 }
 
 function locked(file,id) {

@@ -1,0 +1,353 @@
+{
+  "format": "guarantee-lab-public-interview/0.4",
+  "setup": "Two identical copies of each public controlled draft, without examples or assumptions.",
+  "answers": "Simulated from the historical policy for each case. A null answer excludes the input.",
+  "limitation": "These known cases exercise question selection and elimination. No person approved a policy and no gate was pinned.",
+  "summary": {
+    "cases": 7,
+    "fullPolicyMatches": 7,
+    "included": 198781,
+    "excluded": 259971,
+    "candidates": 111,
+    "questions": 28,
+    "remaining": 7
+  },
+  "rows": [
+    {
+      "id": "d3-bisect",
+      "policyId": "d3-bisect-v1",
+      "included": 512,
+      "excluded": 65024,
+      "fullPolicyMatch": true,
+      "candidates": 26,
+      "questions": 6,
+      "remaining": 1,
+      "steps": [
+        {
+          "args": [
+            3,
+            4
+          ],
+          "expected": 3,
+          "before": 26,
+          "remaining": 16
+        },
+        {
+          "args": [
+            2,
+            3
+          ],
+          "expected": 2,
+          "before": 16,
+          "remaining": 11
+        },
+        {
+          "args": [
+            3,
+            2
+          ],
+          "expected": 1,
+          "before": 11,
+          "remaining": 7
+        },
+        {
+          "args": [
+            2,
+            1
+          ],
+          "expected": 0,
+          "before": 7,
+          "remaining": 3
+        },
+        {
+          "args": [
+            0,
+            0
+          ],
+          "expected": null,
+          "before": 3,
+          "remaining": 2
+        },
+        {
+          "args": [
+            3,
+            3
+          ],
+          "expected": 2,
+          "before": 2,
+          "remaining": 1
+        }
+      ]
+    },
+    {
+      "id": "date-overlap",
+      "policyId": "date-overlap-v1",
+      "included": 34048,
+      "excluded": 31488,
+      "fullPolicyMatch": true,
+      "candidates": 16,
+      "questions": 4,
+      "remaining": 1,
+      "steps": [
+        {
+          "args": [
+            34,
+            2
+          ],
+          "expected": 0,
+          "before": 16,
+          "remaining": 8
+        },
+        {
+          "args": [
+            166,
+            167
+          ],
+          "expected": 1,
+          "before": 8,
+          "remaining": 3
+        },
+        {
+          "args": [
+            0,
+            0
+          ],
+          "expected": null,
+          "before": 3,
+          "remaining": 2
+        },
+        {
+          "args": [
+            34,
+            34
+          ],
+          "expected": 0,
+          "before": 2,
+          "remaining": 1
+        }
+      ]
+    },
+    {
+      "id": "empty-prefix",
+      "policyId": "empty-prefix-v1",
+      "included": 65536,
+      "excluded": 0,
+      "fullPolicyMatch": true,
+      "candidates": 13,
+      "questions": 2,
+      "remaining": 1,
+      "steps": [
+        {
+          "args": [
+            2,
+            2
+          ],
+          "expected": 1,
+          "before": 13,
+          "remaining": 6
+        },
+        {
+          "args": [
+            3,
+            2
+          ],
+          "expected": 0,
+          "before": 6,
+          "remaining": 1
+        }
+      ]
+    },
+    {
+      "id": "png-transparency",
+      "policyId": "png-transparency-v1",
+      "included": 258,
+      "excluded": 65278,
+      "fullPolicyMatch": true,
+      "candidates": 16,
+      "questions": 5,
+      "remaining": 1,
+      "steps": [
+        {
+          "args": [
+            255,
+            2
+          ],
+          "expected": 2,
+          "before": 16,
+          "remaining": 10
+        },
+        {
+          "args": [
+            1,
+            1
+          ],
+          "expected": 255,
+          "before": 10,
+          "remaining": 6
+        },
+        {
+          "args": [
+            0,
+            0
+          ],
+          "expected": null,
+          "before": 6,
+          "remaining": 3
+        },
+        {
+          "args": [
+            2,
+            0
+          ],
+          "expected": null,
+          "before": 3,
+          "remaining": 2
+        },
+        {
+          "args": [
+            1,
+            2
+          ],
+          "expected": null,
+          "before": 2,
+          "remaining": 1
+        }
+      ]
+    },
+    {
+      "id": "ramda-swap",
+      "policyId": "ramda-swap-v1",
+      "included": 65025,
+      "excluded": 511,
+      "fullPolicyMatch": true,
+      "candidates": 17,
+      "questions": 4,
+      "remaining": 1,
+      "steps": [
+        {
+          "args": [
+            1,
+            1
+          ],
+          "expected": 0,
+          "before": 17,
+          "remaining": 9
+        },
+        {
+          "args": [
+            3,
+            2
+          ],
+          "expected": 1,
+          "before": 9,
+          "remaining": 4
+        },
+        {
+          "args": [
+            0,
+            1
+          ],
+          "expected": null,
+          "before": 4,
+          "remaining": 2
+        },
+        {
+          "args": [
+            1,
+            0
+          ],
+          "expected": null,
+          "before": 2,
+          "remaining": 1
+        }
+      ]
+    },
+    {
+      "id": "underscore-index",
+      "policyId": "underscore-index-v1",
+      "included": 32896,
+      "excluded": 32640,
+      "fullPolicyMatch": true,
+      "candidates": 8,
+      "questions": 3,
+      "remaining": 1,
+      "steps": [
+        {
+          "args": [
+            3,
+            2
+          ],
+          "expected": 3,
+          "before": 8,
+          "remaining": 3
+        },
+        {
+          "args": [
+            0,
+            0
+          ],
+          "expected": 0,
+          "before": 3,
+          "remaining": 2
+        },
+        {
+          "args": [
+            0,
+            1
+          ],
+          "expected": null,
+          "before": 2,
+          "remaining": 1
+        }
+      ]
+    },
+    {
+      "id": "utf8-signature",
+      "policyId": "utf8-signature-v1",
+      "included": 506,
+      "excluded": 65030,
+      "fullPolicyMatch": true,
+      "candidates": 15,
+      "questions": 4,
+      "remaining": 1,
+      "steps": [
+        {
+          "args": [
+            4,
+            1
+          ],
+          "expected": 3,
+          "before": 15,
+          "remaining": 8
+        },
+        {
+          "args": [
+            3,
+            0
+          ],
+          "expected": 0,
+          "before": 8,
+          "remaining": 4
+        },
+        {
+          "args": [
+            0,
+            0
+          ],
+          "expected": null,
+          "before": 4,
+          "remaining": 2
+        },
+        {
+          "args": [
+            3,
+            2
+          ],
+          "expected": null,
+          "before": 2,
+          "remaining": 1
+        }
+      ]
+    }
+  ]
+}

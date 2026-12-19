@@ -44,7 +44,7 @@ function createDispatcher(session) {
       return ok({
         protocolVersion:protocols.includes(protocolVersion) ? protocolVersion : protocols[0],
         capabilities:{tools:{listChanged:false}},
-        serverInfo:{name:"guarantee-lab", version:"0.3.0"}
+        serverInfo:{name:"guarantee-lab", version:session.version ?? "0.3.0"}
       });
     }
     if (phase !== "ready") return error(id, -32002, "Server not initialized");

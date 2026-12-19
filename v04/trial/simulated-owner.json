@@ -1,0 +1,30 @@
+{
+  "version": "guarantee-lab-intent/1",
+  "challengeId": "369421003e8650f8fe8964cb10194033580e807e4649a1d54f75a9facaddd517",
+  "answers": [
+    {
+      "id": "f9cb42783ce92f6d97204f561f562b9234102dedef84b20227c6ff5862f175ff",
+      "args": [
+        3,
+        2
+      ],
+      "expected": 0
+    },
+    {
+      "id": "7ae61385edf0e325fbda755a7b960d46db54eb44da018af3106e49f664fe893d",
+      "args": [
+        2,
+        2
+      ],
+      "expected": 2
+    },
+    {
+      "id": "a78f4d4eda2489c9e09150216a93149e114ea0f7dcec02d6fbe72dddd95caa13",
+      "args": [
+        0,
+        1
+      ],
+      "expected": 0
+    }
+  ]
+}

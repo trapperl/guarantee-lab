@@ -1,4 +1,19 @@
-# Guarantee Lab v0.3
+# Guarantee Lab v0.4
+
+Two AI agents can agree on the wrong requirement. Guarantee Lab generates competing interpretations even when their answers match everywhere. It asks the requirement owner concrete questions, then checks the implementation against a separately reviewed specification.
+
+[Owner interview and AI setup](v04/README.md) · [Warehouse audit](v04/trial/audit.json) · [Public replay](v04/public-results.json)
+
+```sh
+node v04/owner-page.js v03/trial/review.json warehouse.html
+node v04/cli.js ask v03/trial/review.json
+```
+
+Open the generated offline form or continue in the terminal. The warehouse example produced 14 distinct interpretations despite unanimous agents. Three simulated answers left one. The host withholds a review ID when answers are missing, inconsistent or point to a different rule.
+
+Use `node v04/mcp.js` for agent work and the [v0.4 host gate](v04/README.md#ai-agents-and-the-release-host) for reviewed checks. Earlier tools remain available for reproducing past experiments.
+
+## Source checks in v0.3
 
 Turn short requirements into a decision table and a Rattle reference function. Check standalone Python, JavaScript, TypeScript and Rattle source. An AI agent can request a counterexample, fix the implementation and retry under the same spec ID.
 
