@@ -1,0 +1,4255 @@
+{
+  "ash": {
+    "a": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "jmespath/parser.py",
+          "275",
+          "352"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests/compliance/slice.json",
+          "112",
+          "178"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "visit_projection"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "jmespath/visitor.py",
+          "134",
+          "213"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "jmespath/__init__.py",
+          "1",
+          "11"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "jmespath/parser.py",
+          "144",
+          "201"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "jmespath/parser.py",
+          "294",
+          "317"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "[0]["
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "slice"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "jmespath/parser.py",
+          "361",
+          "391"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "jmespath/parser.py",
+          "40",
+          "78"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "bb1042e7f0ec3a1658e1d431589b36fc7f92f2a7064677ce42d55cde5f8f9dee",
+        "trusted": true
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/specification.rst",
+          "267",
+          "306"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/specification.rst",
+          "338",
+          "359"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "omitted"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "a05dd8f62ee7d28c5d5b64d8d541873a9b7fcf7b3754cde586d235d681a80583",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "a05dd8f62ee7d28c5d5b64d8d541873a9b7fcf7b3754cde586d235d681a80583",
+        "trusted": true
+      }
+    ],
+    "b": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "jmespath/parser.py",
+          "282",
+          "361"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests/compliance/slice.json",
+          "104",
+          "177"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "jmespath/parser.py",
+          "165",
+          "244"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "visit_slice"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "jmespath/visitor.py",
+          "121",
+          "199"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "jmespath/parser.py",
+          "291",
+          "315"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "jmespath/parser.py",
+          "366",
+          "397"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "[0][0]"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "jmespath/__init__.py",
+          "1",
+          "11"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "jmespath/visitor.py",
+          "195",
+          "207"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "docs/specification.rst",
+          "342",
+          "369"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "slice"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "docs/specification.rst",
+          "240",
+          "310"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "jmespath/parser.py",
+          "41",
+          "88"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "jmespath/parser.py",
+          "160",
+          "190"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "null values"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "138f6be75f95ef87c09eee2f98d8163fb585b037e9466b90c00145929ccc8239",
+        "trusted": true
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "df105fa2ae4ae7e6d7ba81817d071a35ea4b2bb497cb5ca28714ab322ec115de",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "df105fa2ae4ae7e6d7ba81817d071a35ea4b2bb497cb5ca28714ab322ec115de",
+        "trusted": true
+      }
+    ]
+  },
+  "birch": {
+    "a": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/email/_parseaddr.py",
+          "41",
+          "115"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/email/_parseaddr.py",
+          "40",
+          "110"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/email/_parseaddr.py",
+          "111",
+          "187"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/email/utils.py",
+          "184",
+          "237"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/test/test_email/test_email.py",
+          "2590",
+          "2668"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/email/_parseaddr.py",
+          "130",
+          "174"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/email/utils.py",
+          "37",
+          "46"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/test/test_email/test_utils.py",
+          "1",
+          "45"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/test/test_email/test_email.py",
+          "2668",
+          "2718"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "d1e21f0f286cfe0b06fd80b816ba639552afb9f6099f11bdfa3ab8097f339ca5",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "c974f188e726431d5d8173c5726a9f863746d0ebe6d36b8eab64ab456ccb41c4",
+        "trusted": true
+      }
+    ],
+    "b": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/test/test_email/test_utils.py",
+          "1",
+          "45"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/email/utils.py",
+          "180",
+          "210"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/email/_parseaddr.py",
+          "37",
+          "114"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/email/utils.py",
+          "198",
+          "237"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/email/_parseaddr.py",
+          "115",
+          "192"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/test/test_email/test_email.py",
+          "2600",
+          "2679"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "parsedate"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/email/_parseaddr.py",
+          "129",
+          "172"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/email/_parseaddr.py",
+          "45",
+          "84"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/email/utils.py",
+          "35",
+          "47"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "f6e2632b5692b4e584f24432e3195f5aa62d7a7435f4f8df0cf724ed5ea19c67",
+        "trusted": true
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "21b111c9d41738f5a18a9a810cc268b9e0ec69451eb0f64b0b57c52e48e6710d",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "21b111c9d41738f5a18a9a810cc268b9e0ec69451eb0f64b0b57c52e48e6710d",
+        "trusted": true
+      }
+    ]
+  },
+  "cedar": {
+    "a": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "more_itertools/more.py",
+          "800",
+          "878"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/more.py",
+          "800",
+          "878"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/test_more.py",
+          "721",
+          "798"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "3022aa1f70d85c1d14337dc4061308ca0beba84fdef240e9be099403c54d68b3",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "3022aa1f70d85c1d14337dc4061308ca0beba84fdef240e9be099403c54d68b3",
+        "trusted": true
+      }
+    ],
+    "b": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/more.py",
+          "799",
+          "878"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "more_itertools/more.py",
+          "813",
+          "874"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/test_more.py",
+          "720",
+          "793"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "f0a51d1e2b0aff6b284c4c07192ece33f83445df7bb5dbeccf963b109b76601c",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "f0a51d1e2b0aff6b284c4c07192ece33f83445df7bb5dbeccf963b109b76601c",
+        "trusted": true
+      }
+    ]
+  },
+  "dune": {
+    "a": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "camelize"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "inflection/__init__.py",
+          "145",
+          "185"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "test_inflection.py",
+          "324",
+          "375"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "12870ac6fa7a890532fa105c844f8f67a58ef92d4bce026b9095684f2d759d52",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "12870ac6fa7a890532fa105c844f8f67a58ef92d4bce026b9095684f2d759d52",
+        "trusted": true
+      }
+    ],
+    "b": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "camelize"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "inflection/__init__.py",
+          "140",
+          "178"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "test_inflection.py",
+          "328",
+          "386"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "inflection/__init__.py",
+          "147",
+          "171"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "80bcb19467d64f8b99ff8381320719e2ab3bee24eff6a06a99409c37e637b727",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "80bcb19467d64f8b99ff8381320719e2ab3bee24eff6a06a99409c37e637b727",
+        "trusted": true
+      }
+    ]
+  },
+  "elm": {
+    "a": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "jmespath/visitor.py",
+          "1",
+          "80"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "jmespath/visitor.py",
+          "81",
+          "160"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "jmespath/visitor.py",
+          "70",
+          "136"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "long"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "def search"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "'le'"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "2.7"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "ordering"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/specification.rst",
+          "597",
+          "644"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "setup.py",
+          "14",
+          "30"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "jmespath/functions.py",
+          "1",
+          "50"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "integer"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "loads("
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "lte"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "jmespath/lexer.py",
+          "1",
+          "12"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "jmespath/lexer.py",
+          "149",
+          "172"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "jmespath/visitor.py",
+          "160",
+          "187"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/specification.rst",
+          "667",
+          "675"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "visit_literal"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "Python 2"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "f5dc7fc49c5492f1205a92b8b8d9c0526f080fb8527a69a62f1ab597ca1d1031",
+        "trusted": true
+      },
+      {
+        "action": "search",
+        "params": [
+          "decimal"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "jmespath/visitor.py",
+          "217",
+          "219"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "jmespath/visitor.py",
+          "245",
+          "257"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "'lte'"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "c119fd5a5ca255b1557d2887dd1529c7a4143a4d583a7df88e279a8f4bf296a8",
+        "trusted": true
+      }
+    ],
+    "b": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "jmespath/visitor.py",
+          "1",
+          "80"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "jmespath/visitor.py",
+          "81",
+          "160"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "jmespath/visitor.py",
+          "70",
+          "130"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "ordering"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/specification.rst",
+          "592",
+          "656"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "long"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "lte"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "def search"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "Python :: 2"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "number"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "setup.py",
+          "22",
+          "32"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "jmespath/compat.py",
+          "1",
+          "53"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "jmespath/functions.py",
+          "1",
+          "61"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "json.loads"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "'lte'"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "'le'"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "jmespath/__init__.py",
+          "1",
+          "12"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "jmespath/parser.py",
+          "504",
+          "512"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "loads("
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "jmespath/visitor.py",
+          "161",
+          "190"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "2.7"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          " > "
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          " < "
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "jmespath/lexer.py",
+          "1",
+          "14"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "jmespath/lexer.py",
+          "144",
+          "164"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/compliance/boolean.json",
+          "203",
+          "258"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/specification.rst",
+          "665",
+          "676"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/compliance/filters.json",
+          "436",
+          "462"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "6857d3a57ef853c389e8c587ce64c25d476d2b5c32002b1fef2dd74abb0a5e70",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "85a888c8262f1cbf594d5ba41646ef2318dead59fc4cfeef159559ea31c42da5",
+        "trusted": true
+      }
+    ]
+  },
+  "fern": {
+    "a": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "semver.py",
+          "1",
+          "80"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "semver.py",
+          "1",
+          "80"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests/semver_test.py",
+          "90",
+          "160"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "semver.py",
+          "81",
+          "120"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "a17e27b30976afd6fa5411ddf303a4a997ae5a8de2f03c6f804c5a1f3114a39c",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "a17e27b30976afd6fa5411ddf303a4a997ae5a8de2f03c6f804c5a1f3114a39c",
+        "trusted": true
+      }
+    ],
+    "b": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests/semver_test.py",
+          "95",
+          "168"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "semver.py",
+          "1",
+          "80"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "semver.py",
+          "1",
+          "80"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "43dceb5e2e5a7cb20056dab28e6a2d392acae510dea98a197f663459e34832b7",
+        "trusted": true
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "semver.py",
+          "81",
+          "116"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "4de79c7d325fde287f854d8e2175cc0531b2ad815b3acea02ec9496f920af46d",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "4de79c7d325fde287f854d8e2175cc0531b2ad815b3acea02ec9496f920af46d",
+        "trusted": true
+      }
+    ]
+  },
+  "grove": {
+    "a": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "ndiff"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "splitlines"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "_mdiff"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/difflib.py",
+          "737",
+          "790"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/difflib.py",
+          "983",
+          "1056"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/difflib.rst",
+          "646",
+          "687"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/test/test_difflib.py",
+          "85",
+          "102"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "76d98e97af73f1a4c0d9785e0ff362a7ff787057fa189c11d711a961e9434fbd",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "76d98e97af73f1a4c0d9785e0ff362a7ff787057fa189c11d711a961e9434fbd",
+        "trusted": true
+      }
+    ],
+    "b": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/difflib.rst",
+          "58",
+          "118"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/difflib.py",
+          "820",
+          "892"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/difflib.py",
+          "974",
+          "1042"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "ndiff"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/difflib.py",
+          "1027",
+          "1055"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/difflib.py",
+          "735",
+          "745"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/test/test_difflib.py",
+          "80",
+          "105"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/difflib.py",
+          "1331",
+          "1369"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/difflib.rst",
+          "217",
+          "251"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "07e91de73941faee47e08a50915b91d14b3d82a03cccc2483907eb246856bc15",
+        "trusted": true
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/difflib.py",
+          "1050",
+          "1065"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/difflib.py",
+          "988",
+          "1009"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "single-line"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/difflib.rst",
+          "666",
+          "681"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "531b6692dc44210a822cd83fa0d182b20a10d790c013555522630e7788edead2",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "531b6692dc44210a822cd83fa0d182b20a10d790c013555522630e7788edead2",
+        "trusted": true
+      }
+    ]
+  },
+  "hill": {
+    "a": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "semver.py",
+          "45",
+          "120"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "semver.py",
+          "45",
+          "120"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests.py",
+          "1",
+          "80"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.rst",
+          "1",
+          "80"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "semver.py",
+          "1",
+          "44"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "7a796a1525a0d724a13280451db89c2f308581e7bd801d10dfdd1ece56a576b8",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "7a796a1525a0d724a13280451db89c2f308581e7bd801d10dfdd1ece56a576b8",
+        "trusted": true
+      }
+    ],
+    "b": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "semver.py",
+          "70",
+          "130"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "semver.py",
+          "1",
+          "75"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "semver.py",
+          "77",
+          "101"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests.py",
+          "1",
+          "80"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.rst",
+          "1",
+          "48"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "match"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "957272ed53a645c7ecbe841d146da56c622c2bf3980236de606324b43b4db784",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "957272ed53a645c7ecbe841d146da56c622c2bf3980236de606324b43b4db784",
+        "trusted": true
+      }
+    ]
+  },
+  "iris": {
+    "a": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "inflection.py",
+          "343",
+          "384"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_inflection.py",
+          "168",
+          "220"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_inflection.py",
+          "320",
+          "340"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "inflection.py",
+          "174",
+          "215"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "inflection.py",
+          "397",
+          "426"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "ordinalize"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "test_inflection.py",
+          "183",
+          "221"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "inflection.py",
+          "354",
+          "376"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "ad919a69cc499687e337c4c0bec20b82d3dcbe769058ad680c647ebd101915bd",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "a1390106c914518f49a2ea9d2194ab54e93a6f02fe2be98f263cf11ec0dca0eb",
+        "trusted": true
+      }
+    ],
+    "b": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "inflection.py",
+          "335",
+          "413"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "inflection.py",
+          "176",
+          "215"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_inflection.py",
+          "145",
+          "222"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "inflection.py",
+          "350",
+          "389"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "test_inflection.py",
+          "330",
+          "351"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "inflection.py",
+          "204",
+          "269"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "inflection.py",
+          "397",
+          "418"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "test_inflection.py",
+          "183",
+          "247"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "7e47bff5de088d163ada175bdc758f0f709ba190850d9f86413ad06cb0aa33c3",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "7e47bff5de088d163ada175bdc758f0f709ba190850d9f86413ad06cb0aa33c3",
+        "trusted": true
+      }
+    ]
+  },
+  "jade": {
+    "a": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/test_more.py",
+          "1130",
+          "1176"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "interleave_evenly"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "more_itertools/more.py",
+          "1304",
+          "1378"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/more.py",
+          "1326",
+          "1355"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/test_more.py",
+          "1210",
+          "1237"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/more.pyi",
+          "273",
+          "277"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "8559eaf22cba61f49576e6fee2f717965a06d398177128460d80d1326a5ba8d4",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "8559eaf22cba61f49576e6fee2f717965a06d398177128460d80d1326a5ba8d4",
+        "trusted": true
+      }
+    ],
+    "b": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "interleave_evenly"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/test_more.py",
+          "1122",
+          "1187"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "more_itertools/more.py",
+          "1328",
+          "1360"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/more.py",
+          "1304",
+          "1367"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/test_more.py",
+          "1210",
+          "1236"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/more.pyi",
+          "273",
+          "279"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests/test_more.py",
+          "1169",
+          "1178"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "5883b2734ea3ae8844cef0f321274c386889865df7bee637cdf5429ea0417d1f",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "7754c3c003f2d57ce86cb00477cd9c0d3a2754ca795870df9f246fbc06fbbcd7",
+        "trusted": true
+      }
+    ]
+  },
+  "kite": {
+    "a": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/test/test_textwrap.py",
+          "640",
+          "718"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/textwrap.rst",
+          "90",
+          "169"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/textwrap.py",
+          "55",
+          "134"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/textwrap.py",
+          "157",
+          "236"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/textwrap.py",
+          "237",
+          "316"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/textwrap.py",
+          "317",
+          "395"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/textwrap.rst",
+          "180",
+          "254"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/textwrap.rst",
+          "15",
+          "65"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/textwrap.py",
+          "395",
+          "427"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "hyphen"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "drop_whitespace"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/test/test_textwrap.py",
+          "170",
+          "219"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "shorten"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/test/test_textwrap.py",
+          "365",
+          "412"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "6c74d82a47c4092c116826fc58e7372725c5b35fd8a94130f47e85af80c0f270",
+        "trusted": true
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "8661509a0bc9feefd55aedbaa11cd915e505b040a8985f18f08197c346efbeee",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "8661509a0bc9feefd55aedbaa11cd915e505b040a8985f18f08197c346efbeee",
+        "trusted": true
+      }
+    ],
+    "b": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/textwrap.py",
+          "70",
+          "145"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/test/test_textwrap.py",
+          "643",
+          "715"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/textwrap.rst",
+          "120",
+          "199"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/textwrap.py",
+          "195",
+          "266"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/textwrap.py",
+          "267",
+          "346"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/textwrap.py",
+          "347",
+          "419"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/textwrap.rst",
+          "35",
+          "85"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/textwrap.rst",
+          "235",
+          "293"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "shorten"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/textwrap.rst",
+          "199",
+          "218"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "trailing"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "6825e70523080cf483ef9d74d0eece0645f06c6d55c318a16050cf2e35ff6756",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "eff86b14e7ba05a444d2e13e3391fc238f03a4f9f334fc0b32a326e0e3cc3ea2",
+        "trusted": true
+      }
+    ]
+  },
+  "leaf": {
+    "a": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "src/humanize/filesize.py",
+          "1",
+          "80"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "src/humanize/filesize.py",
+          "1",
+          "80"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.md",
+          "150",
+          "178"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "src/humanize/filesize.py",
+          "81",
+          "101"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests/test_filesize.py",
+          "1",
+          "68"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/test_filesize.py",
+          "1",
+          "37"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "2ded17e4985b49932fba9f6c76df4cb3c083f67cc29fb1f48ed57176ed3c4f7e",
+        "trusted": true
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "475df1cae0df1e2c39672fc9fa388d404414f7d1412c5edcb64d5982794e19f5",
+        "trusted": true
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "6931c1c54842cf9c3bba4ec292ecae81a1cd33494c6726a088575c16b37bc0e8",
+        "trusted": true
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "2134a2569c7a3afc8157e8e8ffde5eceafe49cf4178ca0c91eaa1a021cb0af61",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "2134a2569c7a3afc8157e8e8ffde5eceafe49cf4178ca0c91eaa1a021cb0af61",
+        "trusted": true
+      }
+    ],
+    "b": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "src/humanize/filesize.py",
+          "1",
+          "80"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "src/humanize/filesize.py",
+          "1",
+          "80"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "src/humanize/filesize.py",
+          "78",
+          "101"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests/test_filesize.py",
+          "1",
+          "68"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "naturalsize"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "18350245fdb0115db17cf91619150b394880d4d737388f88c9bbb22abf754f53",
+        "trusted": true
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "06c3cbcc77755ce0d23f8cc922e2de3a8cc691391046717aa7739b5837cd8da9",
+        "trusted": true
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "d4b9962397a098375ccdf9f7313dd244afb45db93400dca039c53d7fb0aaf878",
+        "trusted": true
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "83b40eb5770a604b93d856a0016450fc9e7d088200ae5a28f59021f73f2e0a05",
+        "trusted": true
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "824b760223665cd191238d377fd4e98ff5e81fcfe094c7a02aa1f0551ec64185",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "824b760223665cd191238d377fd4e98ff5e81fcfe094c7a02aa1f0551ec64185",
+        "trusted": true
+      }
+    ]
+  },
+  "mint": {
+    "a": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Doc/library/statistics.rst",
+          "575",
+          "632"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/statistics.py",
+          "801",
+          "877"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/test/test_statistics.py",
+          "2455",
+          "2528"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/statistics.py",
+          "842",
+          "867"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "a862637b31084a3de54cef144d3494abc2e9c185cd9552ec8499be1278709e6f",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "a862637b31084a3de54cef144d3494abc2e9c185cd9552ec8499be1278709e6f",
+        "trusted": true
+      }
+    ],
+    "b": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/statistics.py",
+          "819",
+          "885"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/test/test_statistics.py",
+          "2450",
+          "2525"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Doc/library/statistics.rst",
+          "575",
+          "635"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/statistics.py",
+          "842",
+          "867"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "ad339cc0a7a7d8ce9f6622ff05345a5243d3f0c9bbf0caaa8f994eea6bed2569",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "ad339cc0a7a7d8ce9f6622ff05345a5243d3f0c9bbf0caaa8f994eea6bed2569",
+        "trusted": true
+      }
+    ]
+  },
+  "nut": {
+    "a": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/colorsys.rst",
+          "1",
+          "60"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/colorsys.py",
+          "68",
+          "118"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/colorsys.py",
+          "69",
+          "119"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/test/test_colorsys.py",
+          "41",
+          "90"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "2d6391549d5cd9a97736fabdd13e755a7f493396a7424f1bf89c745071b3d95a",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "2d6391549d5cd9a97736fabdd13e755a7f493396a7424f1bf89c745071b3d95a",
+        "trusted": true
+      }
+    ],
+    "b": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/colorsys.py",
+          "71",
+          "127"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/colorsys.py",
+          "71",
+          "127"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/colorsys.rst",
+          "1",
+          "60"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/test/test_colorsys.py",
+          "1",
+          "78"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "1f51224c2fc86d4d1b1bda89415d8c0ec7884eeb5b58d74fce2ce06003869020",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "9a4f7028226f643ac1ca26335c4d26c95c209626fe35a4089a259dd160a6687e",
+        "trusted": true
+      }
+    ]
+  },
+  "oak": {
+    "a": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "wcwidth/wcwidth.py",
+          "136",
+          "215"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests/test_emojis.py",
+          "1",
+          "80"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests/test_emojis.py",
+          "81",
+          "160"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests/test_emojis.py",
+          "161",
+          "240"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "docs/specs.rst",
+          "1",
+          "58"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests/emoji-variation-sequences.txt",
+          "12",
+          "20"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "wcwidth/wcwidth.py",
+          "159",
+          "196"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "wcwidth/table_vs16.py",
+          "6",
+          "21"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "NUL"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests/test_core.py",
+          "112",
+          "132"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests/emoji-variation-sequences.txt",
+          "1",
+          "13"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "80c8281327576abb6fb339b3f5f3ca097d338356cabf26919ad901a4000c77e4",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "80c8281327576abb6fb339b3f5f3ca097d338356cabf26919ad901a4000c77e4",
+        "trusted": true
+      }
+    ],
+    "b": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "wcwidth/wcwidth.py",
+          "150",
+          "217"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests/test_emojis.py",
+          "90",
+          "165"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests/test_emojis.py",
+          "166",
+          "243"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests/emoji-variation-sequences.txt",
+          "10",
+          "32"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "docs/specs.rst",
+          "1",
+          "58"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "wcwidth/wcwidth.py",
+          "159",
+          "198"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "wcwidth/table_vs16.py",
+          "7",
+          "17"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "f725c1ad94bf95fc84506b6ded41de8fae995a49fe51d595e00466e9fc7c1d39",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "f725c1ad94bf95fc84506b6ded41de8fae995a49fe51d595e00466e9fc7c1d39",
+        "trusted": true
+      }
+    ]
+  },
+  "pine": {
+    "a": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/mimetypes.rst",
+          "19",
+          "71"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/mimetypes.py",
+          "84",
+          "162"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/test/test_mimetypes.py",
+          "1",
+          "78"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "162b7ba0cfb136786bfc084b4ffc6eecc218ca31156c123ad1e9c002bc5929e5",
+        "trusted": true
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "96518917faa7b220e48528a2566dd944f9a94ce166c2dd1902dd9791f7948bc3",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "96518917faa7b220e48528a2566dd944f9a94ce166c2dd1902dd9791f7948bc3",
+        "trusted": true
+      }
+    ],
+    "b": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/mimetypes.rst",
+          "25",
+          "60"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/mimetypes.py",
+          "90",
+          "166"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/mimetypes.py",
+          "100",
+          "165"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/test/test_mimetypes.py",
+          "10",
+          "80"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/mimetypes.py",
+          "281",
+          "332"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "b4c2dd1b51cf93e65defd86aeb3ca43966eaf9f6884ef825957756f113f270b4",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "129bb886ea733f8371b97409f06e8c2dd8347877a31e3864211545b0289b2f19",
+        "trusted": true
+      }
+    ]
+  },
+  "quartz": {
+    "a": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "toml.py",
+          "304",
+          "383"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "toml.py",
+          "466",
+          "545"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "toml.py",
+          "546",
+          "625"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "toml.py",
+          "256",
+          "303"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "toml.py",
+          "313",
+          "355"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "toml.py",
+          "501",
+          "524"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "toml.py",
+          "55",
+          "92"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "zero"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "26c4dc13ee6fa6f0c7fab8785a82894b89e9a979c577917d265bdb0d40d2ae11",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "26c4dc13ee6fa6f0c7fab8785a82894b89e9a979c577917d265bdb0d40d2ae11",
+        "trusted": true
+      }
+    ],
+    "b": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "toml.py",
+          "275",
+          "350"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "toml.py",
+          "351",
+          "419"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "toml.py",
+          "466",
+          "543"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "toml.py",
+          "544",
+          "612"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "toml.py",
+          "313",
+          "353"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "toml.py",
+          "502",
+          "527"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "7e7b123fc23916855525be8063c88d5ab828747d1757cc624c2308a762597458",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "7e7b123fc23916855525be8063c88d5ab828747d1757cc624c2308a762597458",
+        "trusted": true
+      }
+    ]
+  },
+  "reef": {
+    "a": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/recipes.pyi",
+          "65",
+          "139"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "more_itertools/recipes.py",
+          "280",
+          "324"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "more_itertools/recipes.pyi",
+          "140",
+          "182"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/recipes.py",
+          "280",
+          "299"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "more_itertools/recipes.py",
+          "427",
+          "495"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "more_itertools/recipes.py",
+          "564",
+          "641"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "more_itertools/recipes.py",
+          "965",
+          "1044"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/recipes.py",
+          "1000",
+          "1032"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "more_itertools/recipes.py",
+          "875",
+          "954"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/recipes.py",
+          "880",
+          "958"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "more_itertools/recipes.pyi",
+          "90",
+          "96"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "more_itertools/recipes.py",
+          "35",
+          "83"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "polynomial_eval"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "more_itertools/recipes.py",
+          "1095",
+          "1149"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/recipes.py",
+          "1090",
+          "1144"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "more_itertools/recipes.pyi",
+          "182",
+          "187"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "5c6e1ef28a0a1af775f21a50260e1ee342717c377105452e170ccdc1415f451a",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "5c6e1ef28a0a1af775f21a50260e1ee342717c377105452e170ccdc1415f451a",
+        "trusted": true
+      }
+    ],
+    "b": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "more_itertools/recipes.pyi",
+          "60",
+          "130"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "listOfLists"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "more_itertools/recipes.py",
+          "278",
+          "325"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/recipes.py",
+          "276",
+          "320"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "more_itertools/recipes.py",
+          "35",
+          "60"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "def flatten"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "more_itertools/__init__.py",
+          "1",
+          "4"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "def iter_index"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "3efacfd056f98f2fcb62b5de5c0bcceae665e985105323e320aeb70c3303de9e",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "3efacfd056f98f2fcb62b5de5c0bcceae665e985105323e320aeb70c3303de9e",
+        "trusted": true
+      }
+    ]
+  },
+  "sage": {
+    "a": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "semver.py",
+          "1",
+          "80"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "1.0.0-0"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "prerelease"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "semver.py",
+          "10",
+          "50"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "semver.py",
+          "150",
+          "182"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests.py",
+          "189",
+          "220"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "92c8b65218dfa97253c2baace3ce5c1f17731796a4a02d6f76eeb7018a4b1981",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "92c8b65218dfa97253c2baace3ce5c1f17731796a4a02d6f76eeb7018a4b1981",
+        "trusted": true
+      }
+    ],
+    "b": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "semver.py",
+          "1",
+          "80"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "semver.py",
+          "1",
+          "80"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "prerelease"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests.py",
+          "183",
+          "218"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "semver.py",
+          "148",
+          "182"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "8ed151bdc911dba06559cf5b566faf6276faac8bd2a9fd429cde9acae6c5ede4",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "8ed151bdc911dba06559cf5b566faf6276faac8bd2a9fd429cde9acae6c5ede4",
+        "trusted": true
+      }
+    ]
+  },
+  "tide": {
+    "a": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "exactly_n"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/more.py",
+          "3055",
+          "3093"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests/test_more.py",
+          "3667",
+          "3720"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "more_itertools/more.py",
+          "3055",
+          "3100"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/more.pyi",
+          "571",
+          "578"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "f9c9d0ce779ff67142e66ac05c25fc4df32a98145ee25a9760708abdc119266a",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "f9c9d0ce779ff67142e66ac05c25fc4df32a98145ee25a9760708abdc119266a",
+        "trusted": true
+      }
+    ],
+    "b": [
+      {
+        "action": "brief",
+        "params": [],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "more_itertools/more.py",
+          "3048",
+          "3107"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests/test_more.py",
+          "3667",
+          "3710"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "search",
+        "params": [
+          "exactly_n"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/more.pyi",
+          "568",
+          "581"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/more.py",
+          "3068",
+          "3084"
+        ],
+        "plan_hash": null,
+        "trusted": false
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "80eb6234a86bdd980f871170ed3e4552e9ce537b757700ccdae569f0aa8eea69",
+        "trusted": true
+      },
+      {
+        "action": "check",
+        "params": [],
+        "plan_hash": "1e8fcf6cfb50d6c598b343a6c4f684705ae69f9486cd0fd2a27a4d2c31105714",
+        "trusted": true
+      },
+      {
+        "action": "submit",
+        "params": [],
+        "plan_hash": "1e8fcf6cfb50d6c598b343a6c4f684705ae69f9486cd0fd2a27a4d2c31105714",
+        "trusted": true
+      }
+    ]
+  }
+}

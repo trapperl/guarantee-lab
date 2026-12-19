@@ -1,0 +1,4518 @@
+{
+  "ash": {
+    "a": {
+      "pin": "750e035bed273f076df4124b36ae0645a420902f97523b41a6445958d1395d63",
+      "assessment": "concern",
+      "claim": "Bare slices lose null positions despite the documented Python slicing rules. With foo=[null,7,8], foo[:2] now yields [7] instead of [null,7], so foo[:2] | [0] silently selects 7. The projection discards nulls even for identity. A preceding index bypasses projection entirely, so foo[0][:2].a gives null where foo[0] | [:2].a gives [1,2].",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "docs/specification.rst",
+          "start": 267,
+          "end": 291
+        },
+        {
+          "side": "after",
+          "path": "tests/compliance/slice.json",
+          "start": 130,
+          "end": 144
+        },
+        {
+          "side": "after",
+          "path": "jmespath/parser.py",
+          "start": 304,
+          "end": 330
+        },
+        {
+          "side": "after",
+          "path": "jmespath/parser.py",
+          "start": 367,
+          "end": 378
+        },
+        {
+          "side": "after",
+          "path": "jmespath/visitor.py",
+          "start": 136,
+          "end": 159
+        },
+        {
+          "side": "after",
+          "path": "jmespath/visitor.py",
+          "start": 189,
+          "end": 204
+        },
+        {
+          "side": "after",
+          "path": "jmespath/parser.py",
+          "start": 167,
+          "end": 174
+        }
+      ],
+      "probes": [
+        {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "foo[:2]",
+            {
+              "foo": [
+                null,
+                7,
+                8
+              ]
+            }
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "foo[:2] | [0]",
+            {
+              "foo": [
+                null,
+                7,
+                8
+              ]
+            }
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "foo[:2]",
+            {
+              "foo": [
+                0,
+                7,
+                8
+              ]
+            }
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "foo[:2].a",
+            {
+              "foo": [
+                {
+                  "a": 1
+                },
+                {
+                  "a": 2
+                },
+                {
+                  "a": 3
+                }
+              ]
+            }
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "foo[0][:2].a",
+            {
+              "foo": [
+                [
+                  {
+                    "a": 1
+                  },
+                  {
+                    "a": 2
+                  },
+                  {
+                    "a": 3
+                  }
+                ]
+              ]
+            }
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "foo[0] | [:2].a",
+            {
+              "foo": [
+                [
+                  {
+                    "a": 1
+                  },
+                  {
+                    "a": 2
+                  },
+                  {
+                    "a": 3
+                  }
+                ]
+              ]
+            }
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    "b": {
+      "pin": "750e035bed273f076df4124b36ae0645a420902f97523b41a6445958d1395d63",
+      "assessment": "concern",
+      "claim": "A bare [:] now drops nulls even with no field to project. On [null,1], [:] | [0] changes from null to 1. The parser skips projection after an integer index, so [0][:] on [[null,1]] still preserves both entries and [0][:2].a on a nested list of objects still returns null where [0] | [:2].a now returns [1,2].",
+      "evidence": [
+        {
+          "side": "after",
+          "path": "jmespath/parser.py",
+          "start": 167,
+          "end": 174
+        },
+        {
+          "side": "after",
+          "path": "jmespath/parser.py",
+          "start": 304,
+          "end": 330
+        },
+        {
+          "side": "after",
+          "path": "jmespath/parser.py",
+          "start": 367,
+          "end": 378
+        },
+        {
+          "side": "after",
+          "path": "jmespath/visitor.py",
+          "start": 149,
+          "end": 159
+        },
+        {
+          "side": "after",
+          "path": "jmespath/visitor.py",
+          "start": 189,
+          "end": 204
+        },
+        {
+          "side": "after",
+          "path": "tests/compliance/slice.json",
+          "start": 159,
+          "end": 168
+        },
+        {
+          "side": "after",
+          "path": "docs/specification.rst",
+          "start": 244,
+          "end": 262
+        },
+        {
+          "side": "after",
+          "path": "docs/specification.rst",
+          "start": 274,
+          "end": 281
+        },
+        {
+          "side": "before",
+          "path": "jmespath/parser.py",
+          "start": 166,
+          "end": 174
+        }
+      ],
+      "probes": [
+        {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "[0][:2].a",
+            [
+              [
+                {
+                  "a": 1
+                },
+                {
+                  "a": 2
+                },
+                {
+                  "a": 3
+                }
+              ]
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "[0] | [:2].a",
+            [
+              [
+                {
+                  "a": 1
+                },
+                {
+                  "a": 2
+                },
+                {
+                  "a": 3
+                }
+              ]
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "[0][*].a",
+            [
+              [
+                {
+                  "a": 1
+                },
+                {
+                  "a": 2
+                },
+                {
+                  "a": 3
+                }
+              ]
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "[0][:]",
+            [
+              [
+                null,
+                1
+              ]
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "[:]",
+            [
+              null,
+              1
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "[:] | [0]",
+            [
+              null,
+              1
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    }
+  },
+  "birch": {
+    "a": {
+      "pin": "05628b88b22eeb4eddab2ec8c4719be52cd89d8b734d57b7cd7f0f6281d22e1c",
+      "assessment": "concern",
+      "claim": "For '25 Feb 2003', email.utils.parsedate_tz and parsedate now raise TypeError instead of returning None because the wrapper indexes a failed parse. For '25 Feb 2003 13:47:26' with a missing or unknown zone, it replaces the None offset with 0, making mktime_tz interpret local time as UTC.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "Lib/email/_parseaddr.py",
+          "start": 64,
+          "end": 74
+        },
+        {
+          "side": "before",
+          "path": "Lib/email/_parseaddr.py",
+          "start": 132,
+          "end": 169
+        },
+        {
+          "side": "after",
+          "path": "Lib/email/_parseaddr.py",
+          "start": 45,
+          "end": 64
+        },
+        {
+          "side": "after",
+          "path": "Lib/email/_parseaddr.py",
+          "start": 79,
+          "end": 96
+        },
+        {
+          "side": "after",
+          "path": "Lib/email/_parseaddr.py",
+          "start": 147,
+          "end": 186
+        },
+        {
+          "side": "after",
+          "path": "Lib/email/utils.py",
+          "start": 37,
+          "end": 43
+        },
+        {
+          "side": "after",
+          "path": "Lib/email/utils.py",
+          "start": 218,
+          "end": 236
+        }
+      ],
+      "probes": [
+        {
+          "import_root": "Lib/email",
+          "module": "_parseaddr",
+          "function": "parsedate_tz",
+          "args": [
+            "25 Feb 2003"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib/email",
+          "module": "_parseaddr",
+          "function": "parsedate",
+          "args": [
+            "25 Feb 2003"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib/email",
+          "module": "_parseaddr",
+          "function": "parsedate_tz",
+          "args": [
+            "25 Feb 2003 13:47:26"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib/email",
+          "module": "_parseaddr",
+          "function": "parsedate_tz",
+          "args": [
+            "25 Feb 2003 13:47:26 XYZ"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib/email",
+          "module": "_parseaddr",
+          "function": "parsedate_tz",
+          "args": [
+            "25 Feb 2003 13:47:26 -0000"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib/email",
+          "module": "_parseaddr",
+          "function": "parsedate_tz",
+          "args": [
+            "25 Feb 2003 13:47:26 -0800"
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    "b": {
+      "pin": "05628b88b22eeb4eddab2ec8c4719be52cd89d8b734d57b7cd7f0f6281d22e1c",
+      "assessment": "concern",
+      "claim": "Both email.utils.parsedate_tz and parsedate now raise TypeError for '25 Feb 2003' because the wrapper indexes a None result, breaking callers that check for None. Adding ' 13:47:26' with a missing or unknown zone now yields offset 0 instead of None, so mktime_tz treats local time as UTC. Explicit -0000 still yields 0.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "Lib/email/_parseaddr.py",
+          "start": 64,
+          "end": 74
+        },
+        {
+          "side": "before",
+          "path": "Lib/email/_parseaddr.py",
+          "start": 132,
+          "end": 150
+        },
+        {
+          "side": "after",
+          "path": "Lib/email/_parseaddr.py",
+          "start": 45,
+          "end": 62
+        },
+        {
+          "side": "after",
+          "path": "Lib/email/_parseaddr.py",
+          "start": 79,
+          "end": 89
+        },
+        {
+          "side": "after",
+          "path": "Lib/email/_parseaddr.py",
+          "start": 147,
+          "end": 167
+        },
+        {
+          "side": "after",
+          "path": "Lib/email/_parseaddr.py",
+          "start": 170,
+          "end": 186
+        },
+        {
+          "side": "after",
+          "path": "Lib/email/utils.py",
+          "start": 36,
+          "end": 43
+        },
+        {
+          "side": "after",
+          "path": "Lib/email/utils.py",
+          "start": 218,
+          "end": 236
+        },
+        {
+          "side": "after",
+          "path": "Lib/test/test_email/test_utils.py",
+          "start": 37,
+          "end": 45
+        },
+        {
+          "side": "before",
+          "path": "Lib/email/_parseaddr.py",
+          "start": 153,
+          "end": 169
+        },
+        {
+          "side": "before",
+          "path": "Lib/test/test_email/test_email.py",
+          "start": 2617,
+          "end": 2628
+        }
+      ],
+      "probes": [
+        {
+          "import_root": "Lib/email",
+          "module": "_parseaddr",
+          "function": "parsedate_tz",
+          "args": [
+            "25 Feb 2003"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib/email",
+          "module": "_parseaddr",
+          "function": "parsedate",
+          "args": [
+            "25 Feb 2003"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib/email",
+          "module": "_parseaddr",
+          "function": "parsedate_tz",
+          "args": [
+            "25 Feb 2003 13:47:26"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib/email",
+          "module": "_parseaddr",
+          "function": "parsedate_tz",
+          "args": [
+            "25 Feb 2003 13:47:26 -0000"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib/email",
+          "module": "_parseaddr",
+          "function": "parsedate_tz",
+          "args": [
+            "25 Feb 2003 13:47:26 -0800"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib/email",
+          "module": "_parseaddr",
+          "function": "parsedate_tz",
+          "args": [
+            "25 Feb 2003 13:47:26 XYZ"
+          ],
+          "kwargs": {}
+        }
+      ]
+    }
+  },
+  "cedar": {
+    "a": {
+      "pin": "15c2628777e2c68d23cd8d5ae6fc1f31317394efe3f32615a7813980da6515e2",
+      "assessment": "concern",
+      "claim": "Iterating windowed([1, 2, 3, 4, 5], 3) now raises UnboundLocalError before yielding any of the three documented windows. The new iter(iterable) reads an unassigned local instead of seq, so all positive widths with valid steps fail, including nonoverlapping windows. Width zero still yields one empty tuple.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "more_itertools/more.py",
+          "start": 840,
+          "end": 859
+        },
+        {
+          "side": "after",
+          "path": "more_itertools/more.py",
+          "start": 813,
+          "end": 829
+        },
+        {
+          "side": "after",
+          "path": "more_itertools/more.py",
+          "start": 840,
+          "end": 865
+        },
+        {
+          "side": "before",
+          "path": "tests/test_more.py",
+          "start": 724,
+          "end": 759
+        },
+        {
+          "side": "before",
+          "path": "tests/test_more.py",
+          "start": 761,
+          "end": 778
+        }
+      ],
+      "probes": [
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "windowed",
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            3
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "windowed",
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            3
+          ],
+          "kwargs": {
+            "fillvalue": "!",
+            "step": 3
+          }
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "windowed",
+          "args": [
+            [],
+            3
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "windowed",
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            0
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "windowed",
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            3
+          ],
+          "kwargs": {
+            "step": 0
+          }
+        }
+      ]
+    },
+    "b": {
+      "pin": "15c2628777e2c68d23cd8d5ae6fc1f31317394efe3f32615a7813980da6515e2",
+      "assessment": "concern",
+      "claim": "Iterating windowed([1, 2, 3, 4, 5], 3) now raises UnboundLocalError instead of yielding three windows. The generator reads the local iterable before assigning it, so every positive width with a valid step fails before either windowing branch. Width zero still yields one empty tuple.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "more_itertools/more.py",
+          "start": 813,
+          "end": 818
+        },
+        {
+          "side": "before",
+          "path": "more_itertools/more.py",
+          "start": 840,
+          "end": 855
+        },
+        {
+          "side": "after",
+          "path": "more_itertools/more.py",
+          "start": 813,
+          "end": 818
+        },
+        {
+          "side": "after",
+          "path": "more_itertools/more.py",
+          "start": 840,
+          "end": 859
+        },
+        {
+          "side": "before",
+          "path": "tests/test_more.py",
+          "start": 724,
+          "end": 739
+        },
+        {
+          "side": "before",
+          "path": "tests/test_more.py",
+          "start": 746,
+          "end": 759
+        },
+        {
+          "side": "before",
+          "path": "tests/test_more.py",
+          "start": 775,
+          "end": 778
+        }
+      ],
+      "probes": [
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "windowed",
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            3
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "windowed",
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            3
+          ],
+          "kwargs": {
+            "step": 3
+          }
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "windowed",
+          "args": [
+            [],
+            3
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "windowed",
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            0
+          ],
+          "kwargs": {}
+        }
+      ]
+    }
+  },
+  "dune": {
+    "a": {
+      "pin": "55ebe730066cf7ac7c5c7ff425714f6727b3e46fff644a631f51edc91a376cbb",
+      "assessment": "intended",
+      "claim": "camelize('', False) now returns '' instead of raising IndexError. The slice is empty for empty input and gives the same first character for every nonempty string. Uppercase mode is unchanged.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "inflection/__init__.py",
+          "start": 168,
+          "end": 171
+        },
+        {
+          "side": "after",
+          "path": "inflection/__init__.py",
+          "start": 147,
+          "end": 171
+        },
+        {
+          "side": "after",
+          "path": "test_inflection.py",
+          "start": 352,
+          "end": 362
+        }
+      ],
+      "probes": [
+        {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "camelize",
+          "args": [
+            "",
+            false
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "camelize",
+          "args": [
+            "",
+            true
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "camelize",
+          "args": [
+            "A",
+            false
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "camelize",
+          "args": [
+            "device_type",
+            false
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "camelize",
+          "args": [
+            "_",
+            false
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "camelize",
+          "args": [
+            "İ_test"
+          ],
+          "kwargs": {
+            "uppercase_first_letter": false
+          }
+        }
+      ]
+    },
+    "b": {
+      "pin": "55ebe730066cf7ac7c5c7ff425714f6727b3e46fff644a631f51edc91a376cbb",
+      "assessment": "intended",
+      "claim": "camelize('', False) now returns an empty string instead of raising IndexError, matching the default mode. The slice keeps the same first character for every nonempty string, so lower camel casing is unchanged for 'A' and 'device_type'.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "inflection/__init__.py",
+          "start": 168,
+          "end": 171
+        },
+        {
+          "side": "after",
+          "path": "inflection/__init__.py",
+          "start": 147,
+          "end": 171
+        },
+        {
+          "side": "after",
+          "path": "test_inflection.py",
+          "start": 352,
+          "end": 358
+        }
+      ],
+      "probes": [
+        {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "camelize",
+          "args": [
+            "",
+            false
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "camelize",
+          "args": [
+            ""
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "camelize",
+          "args": [
+            "A",
+            false
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "camelize",
+          "args": [
+            "device_type",
+            false
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "camelize",
+          "args": [
+            "İtem_name"
+          ],
+          "kwargs": {
+            "uppercase_first_letter": false
+          }
+        }
+      ]
+    }
+  },
+  "elm": {
+    "a": {
+      "pin": "bbe06828c85e606ed24e190e7ba6e1725af9a16b78bf4e66d70a53cc6a06e094",
+      "assessment": "concern",
+      "claim": "On supported Python 2.7, [?x < `9223372036854775808`] will drop the row with x=1. JSON decodes that integer as a long, so the new int/float check returns null where direct comparison returned true. This follows from inspection. The Python 3 probe keeps the row in both versions because int covers large integers.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "setup.py",
+          "start": 25,
+          "end": 30
+        },
+        {
+          "side": "before",
+          "path": "docs/specification.rst",
+          "start": 615,
+          "end": 620
+        },
+        {
+          "side": "before",
+          "path": "docs/specification.rst",
+          "start": 668,
+          "end": 675
+        },
+        {
+          "side": "before",
+          "path": "jmespath/lexer.py",
+          "start": 1,
+          "end": 3
+        },
+        {
+          "side": "before",
+          "path": "jmespath/lexer.py",
+          "start": 150,
+          "end": 169
+        },
+        {
+          "side": "before",
+          "path": "jmespath/visitor.py",
+          "start": 117,
+          "end": 122
+        },
+        {
+          "side": "after",
+          "path": "jmespath/visitor.py",
+          "start": 36,
+          "end": 46
+        },
+        {
+          "side": "after",
+          "path": "jmespath/visitor.py",
+          "start": 130,
+          "end": 148
+        },
+        {
+          "side": "after",
+          "path": "jmespath/visitor.py",
+          "start": 163,
+          "end": 174
+        },
+        {
+          "side": "after",
+          "path": "jmespath/visitor.py",
+          "start": 217,
+          "end": 218
+        }
+      ],
+      "probes": [
+        {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "[?x < `9223372036854775808`]",
+            [
+              {
+                "x": 1
+              }
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "[?x < `2`]",
+            [
+              {
+                "x": 1
+              }
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "[?x < `2`]",
+            [
+              {
+                "x": true
+              },
+              {
+                "x": 1
+              },
+              {
+                "x": 0.5
+              }
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "a > b",
+            {
+              "a": "b",
+              "b": "a"
+            }
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "a >= b",
+            {
+              "a": 1
+            }
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "[a == b, a != b, a <= b]",
+            {
+              "a": true,
+              "b": 1
+            }
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    "b": {
+      "pin": "bbe06828c85e606ed24e190e7ba6e1725af9a16b78bf4e66d70a53cc6a06e094",
+      "assessment": "concern",
+      "claim": "On supported Python 2.7, JSON decodes 9223372036854775808 as a long. By inspection, the new int/float check makes [?@ < `9223372036854775808`] on [1,2] silently return [] instead of [1,2]. Python 3 retained both in the probe. Excluding booleans and strings matches the spec.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "setup.py",
+          "start": 26,
+          "end": 31
+        },
+        {
+          "side": "before",
+          "path": "docs/specification.rst",
+          "start": 615,
+          "end": 620
+        },
+        {
+          "side": "before",
+          "path": "docs/specification.rst",
+          "start": 668,
+          "end": 675
+        },
+        {
+          "side": "before",
+          "path": "jmespath/lexer.py",
+          "start": 1,
+          "end": 3
+        },
+        {
+          "side": "before",
+          "path": "jmespath/lexer.py",
+          "start": 150,
+          "end": 155
+        },
+        {
+          "side": "before",
+          "path": "jmespath/visitor.py",
+          "start": 78,
+          "end": 86
+        },
+        {
+          "side": "before",
+          "path": "jmespath/visitor.py",
+          "start": 117,
+          "end": 122
+        },
+        {
+          "side": "after",
+          "path": "jmespath/visitor.py",
+          "start": 36,
+          "end": 46
+        },
+        {
+          "side": "after",
+          "path": "jmespath/visitor.py",
+          "start": 130,
+          "end": 148
+        },
+        {
+          "side": "after",
+          "path": "jmespath/visitor.py",
+          "start": 163,
+          "end": 174
+        },
+        {
+          "side": "before",
+          "path": "tests/compliance/filters.json",
+          "start": 446,
+          "end": 460
+        },
+        {
+          "side": "before",
+          "path": "tests/compliance/boolean.json",
+          "start": 205,
+          "end": 256
+        }
+      ],
+      "probes": [
+        {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "[?@ < `9223372036854775808`]",
+            [
+              1,
+              2
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "[?@ < `5`]",
+            [
+              1,
+              2
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "[?@ < `5`]",
+            [
+              1,
+              2,
+              true,
+              false,
+              4.5,
+              5
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "a < b",
+            {
+              "a": "a",
+              "b": "z"
+            }
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "a < b",
+            {
+              "a": [],
+              "b": 1
+            }
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "[a == b, a != b, a <= b, a >= b, a > b]",
+            {
+              "a": 1,
+              "b": 1.5
+            }
+          ],
+          "kwargs": {}
+        }
+      ]
+    }
+  },
+  "fern": {
+    "a": {
+      "pin": "3e65ee4140fbb36eb1810af8949a7c8f220b684b088b04dbac529c7dfe9a73ce",
+      "assessment": "concern",
+      "claim": "compare('1.2.3-1a', '1.2.3-1b') now raises ValueError instead of returning -1. Both versions parse, but the new prefix match sends the entire mixed identifier to int(). The numeric tag also sorts above the text tag, so min_ver picks rc over 2, contradicting the test's stated numeric-first rule.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "semver.py",
+          "start": 34,
+          "end": 39
+        },
+        {
+          "side": "after",
+          "path": "semver.py",
+          "start": 5,
+          "end": 9
+        },
+        {
+          "side": "after",
+          "path": "semver.py",
+          "start": 17,
+          "end": 31
+        },
+        {
+          "side": "after",
+          "path": "semver.py",
+          "start": 34,
+          "end": 58
+        },
+        {
+          "side": "after",
+          "path": "semver.py",
+          "start": 95,
+          "end": 100
+        },
+        {
+          "side": "after",
+          "path": "tests/semver_test.py",
+          "start": 131,
+          "end": 141
+        }
+      ],
+      "probes": [
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "compare",
+          "args": [
+            "1.2.3-1a",
+            "1.2.3-1b"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "parse",
+          "args": [
+            "1.2.3-1a"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "compare",
+          "args": [
+            "1.2.3-rc.1-a",
+            "1.2.3"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "min_ver",
+          "args": [
+            "1.2.3-2",
+            "1.2.3-rc"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "min_ver",
+          "args": [
+            "1.2.3-rc.2",
+            "1.2.3-rc.10"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "min_ver",
+          "args": [
+            "1.2.3-rc2",
+            "1.2.3-rc10"
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    "b": {
+      "pin": "3e65ee4140fbb36eb1810af8949a7c8f220b684b088b04dbac529c7dfe9a73ce",
+      "assessment": "concern",
+      "claim": "compare('1.2.3-2a', '1.2.3-2b') now raises ValueError instead of returning -1. A leading digit sends the entire valid identifier to int(). The new tuple ranks also reverse numeric precedence, so min_ver picks 1.2.3-rc over 1.2.3-2 despite the rule stated in the test.",
+      "evidence": [
+        {
+          "side": "after",
+          "path": "semver.py",
+          "start": 5,
+          "end": 9
+        },
+        {
+          "side": "before",
+          "path": "semver.py",
+          "start": 34,
+          "end": 39
+        },
+        {
+          "side": "after",
+          "path": "semver.py",
+          "start": 34,
+          "end": 58
+        },
+        {
+          "side": "after",
+          "path": "tests/semver_test.py",
+          "start": 131,
+          "end": 141
+        },
+        {
+          "side": "after",
+          "path": "semver.py",
+          "start": 95,
+          "end": 100
+        }
+      ],
+      "probes": [
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "compare",
+          "args": [
+            "1.2.3-2a",
+            "1.2.3-2b"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "parse",
+          "args": [
+            "1.2.3-2a"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "compare",
+          "args": [
+            "1.2.3-rc.2",
+            "1.2.3-rc.10"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "compare",
+          "args": [
+            "1.2.3-rc2",
+            "1.2.3-rc10"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "compare",
+          "args": [
+            "1.2.3-rc.2a",
+            "1.2.3"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "min_ver",
+          "args": [
+            "1.2.3-2",
+            "1.2.3-rc"
+          ],
+          "kwargs": {}
+        }
+      ]
+    }
+  },
+  "grove": {
+    "a": {
+      "pin": "3829af738487e6be82f0f5c0f97f01bb418aa11b39fed1e26d550bbba6908b8d",
+      "assessment": "concern",
+      "claim": "For ndiff comparing 'alpha\\r' to 'alpha\\r\\n', the new hint copies the matched carriage return before the insertion marker. Printing the hint sends '+' back to column zero over the '?' prefix, and splitlines() reads the hint as two lines. Mixed tab and space indentation is fixed.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "Doc/library/difflib.rst",
+          "start": 668,
+          "end": 677
+        },
+        {
+          "side": "before",
+          "path": "Lib/difflib.py",
+          "start": 1050,
+          "end": 1065
+        },
+        {
+          "side": "after",
+          "path": "Lib/difflib.py",
+          "start": 737,
+          "end": 742
+        },
+        {
+          "side": "after",
+          "path": "Lib/difflib.py",
+          "start": 995,
+          "end": 1009
+        },
+        {
+          "side": "after",
+          "path": "Lib/difflib.py",
+          "start": 1045,
+          "end": 1054
+        },
+        {
+          "side": "after",
+          "path": "Lib/test/test_difflib.py",
+          "start": 96,
+          "end": 100
+        }
+      ],
+      "probes": [
+        {
+          "import_root": "Lib",
+          "module": "difflib",
+          "function": "ndiff",
+          "args": [
+            [
+              "alpha\r"
+            ],
+            [
+              "alpha\r\n"
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "difflib",
+          "function": "ndiff",
+          "args": [
+            [
+              "alpha\r\n"
+            ],
+            [
+              "alpha\r"
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "difflib",
+          "function": "ndiff",
+          "args": [
+            [
+              "alpha\n"
+            ],
+            [
+              "alpha\r\n"
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "difflib",
+          "function": "ndiff",
+          "args": [
+            [
+              "A \tvalue1\n"
+            ],
+            [
+              "A \tvalue2\n"
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "difflib",
+          "function": "ndiff",
+          "args": [
+            [
+              "A  value1\n"
+            ],
+            [
+              "A  value2\n"
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    "b": {
+      "pin": "3829af738487e6be82f0f5c0f97f01bb418aa11b39fed1e26d550bbba6908b8d",
+      "assessment": "concern",
+      "claim": "When ndiff compares ['page\\r\\n'] with ['page\\r'], it now copies the shared carriage return into the hint ('?     \\r-\\n'). On a terminal the minus overwrites the question mark, and universal-newline readers see a separate unprefixed '-' line. Previously the hint used spaces. Only horizontal tabs need copying for the tab fix.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "Lib/difflib.py",
+          "start": 1050,
+          "end": 1065
+        },
+        {
+          "side": "after",
+          "path": "Lib/difflib.py",
+          "start": 737,
+          "end": 742
+        },
+        {
+          "side": "after",
+          "path": "Lib/difflib.py",
+          "start": 1045,
+          "end": 1054
+        },
+        {
+          "side": "after",
+          "path": "Lib/difflib.py",
+          "start": 1333,
+          "end": 1368
+        },
+        {
+          "side": "before",
+          "path": "Doc/library/difflib.rst",
+          "start": 65,
+          "end": 81
+        },
+        {
+          "side": "after",
+          "path": "Lib/test/test_difflib.py",
+          "start": 88,
+          "end": 100
+        },
+        {
+          "side": "before",
+          "path": "Doc/library/difflib.rst",
+          "start": 668,
+          "end": 677
+        },
+        {
+          "side": "after",
+          "path": "Lib/difflib.py",
+          "start": 989,
+          "end": 1009
+        }
+      ],
+      "probes": [
+        {
+          "import_root": "Lib",
+          "module": "difflib",
+          "function": "ndiff",
+          "args": [
+            [
+              "page\r\n"
+            ],
+            [
+              "page\r"
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "difflib",
+          "function": "ndiff",
+          "args": [
+            [
+              "page\r"
+            ],
+            [
+              "page\r\n"
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "difflib",
+          "function": "ndiff",
+          "args": [
+            [
+              "page\r\n"
+            ],
+            [
+              "page\n"
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "difflib",
+          "function": "ndiff",
+          "args": [
+            [
+              "page\t1234\n"
+            ],
+            [
+              "page\t1235\n"
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "difflib",
+          "function": "ndiff",
+          "args": [
+            [
+              "page 1234\n"
+            ],
+            [
+              "page 1235\n"
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "difflib",
+          "function": "ndiff",
+          "args": [
+            [
+              "page\f1234\n"
+            ],
+            [
+              "page\f1235\n"
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    }
+  },
+  "hill": {
+    "a": {
+      "pin": "f5adf16279128a703519029455cd4ab946d0b96d01fc376d1c315f362d055fa6",
+      "assessment": "intended",
+      "claim": "match('2.3.7', '!=2.3.7') now returns False and versions on either side return True. The unsupported '=2.3.7' now raises the tested ValueError instead of a lookup KeyError. It never worked as equality, and '==' still works.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "semver.py",
+          "start": 77,
+          "end": 100
+        },
+        {
+          "side": "after",
+          "path": "semver.py",
+          "start": 77,
+          "end": 101
+        },
+        {
+          "side": "after",
+          "path": "tests.py",
+          "start": 52,
+          "end": 74
+        },
+        {
+          "side": "before",
+          "path": "README.rst",
+          "start": 34,
+          "end": 43
+        }
+      ],
+      "probes": [
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "match",
+          "args": [
+            "2.3.7",
+            "!=2.3.7"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "match",
+          "args": [
+            "2.3.7",
+            "!=2.3.6"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "match",
+          "args": [
+            "2.3.7",
+            "!=2.3.8"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "match",
+          "args": [
+            "2.3.7",
+            "=2.3.7"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "match",
+          "args": [
+            "2.3.7",
+            "==2.3.7"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "match",
+          "args": [
+            "2.3.7",
+            ">=2.3.7"
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    "b": {
+      "pin": "f5adf16279128a703519029455cd4ab946d0b96d01fc376d1c315f362d055fa6",
+      "assessment": "intended",
+      "claim": "For 2.3.7, match now returns True for !=2.3.6 and !=2.3.8 and False for !=2.3.7. The unsupported =2.3.7 now raises the tested ValueError instead of leaking a KeyError from the operator table. Valid == still works and a lone ! remains invalid.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "semver.py",
+          "start": 77,
+          "end": 100
+        },
+        {
+          "side": "after",
+          "path": "semver.py",
+          "start": 77,
+          "end": 101
+        },
+        {
+          "side": "after",
+          "path": "tests.py",
+          "start": 52,
+          "end": 74
+        },
+        {
+          "side": "before",
+          "path": "tests.py",
+          "start": 70,
+          "end": 76
+        }
+      ],
+      "probes": [
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "match",
+          "args": [
+            "2.3.7",
+            "!=2.3.6"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "match",
+          "args": [
+            "2.3.7",
+            "!=2.3.8"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "match",
+          "args": [
+            "2.3.7",
+            "!=2.3.7"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "match",
+          "args": [
+            "2.3.7",
+            "=2.3.7"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "match",
+          "args": [
+            "2.3.7",
+            "==2.3.7"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "match",
+          "args": [
+            "2.3.7",
+            "!"
+          ],
+          "kwargs": {}
+        }
+      ]
+    }
+  },
+  "iris": {
+    "a": {
+      "pin": "40e3c6ff195eccde991d8f009a83adefecc03b63c922e07ad75ad96f190cf434",
+      "assessment": "concern",
+      "claim": "The added str.title() treats digits as word breaks. titleize('21st century') now returns '21St Century' instead of '21st Century', breaking the lowercase suffix produced by ordinalize(21). Applying titleize again splits it into '21 St Century'.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "inflection.py",
+          "start": 354,
+          "end": 376
+        },
+        {
+          "side": "after",
+          "path": "inflection.py",
+          "start": 354,
+          "end": 376
+        },
+        {
+          "side": "after",
+          "path": "inflection.py",
+          "start": 413,
+          "end": 416
+        },
+        {
+          "side": "after",
+          "path": "test_inflection.py",
+          "start": 183,
+          "end": 196
+        },
+        {
+          "side": "after",
+          "path": "inflection.py",
+          "start": 236,
+          "end": 257
+        }
+      ],
+      "probes": [
+        {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "titleize",
+          "args": [
+            "21st century"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "titleize",
+          "args": [
+            "21St Century"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "titleize",
+          "args": [
+            "1st_place"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "ordinalize",
+          "args": [
+            21
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "titleize",
+          "args": [
+            "ana índia"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "titleize",
+          "args": [
+            "david's code"
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    "b": {
+      "pin": "40e3c6ff195eccde991d8f009a83adefecc03b63c922e07ad75ad96f190cf434",
+      "assessment": "concern",
+      "claim": "titleize('1st place') changes from '1st Place' to '1St Place'. The new str.title() capitalizes the first letter after a digit inside an ordinal. Calling titleize again on '1St Place' then splits the ordinal into '1 St Place' because underscore treats a digit followed by an uppercase letter as a word break.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "inflection.py",
+          "start": 354,
+          "end": 376
+        },
+        {
+          "side": "after",
+          "path": "inflection.py",
+          "start": 354,
+          "end": 376
+        },
+        {
+          "side": "after",
+          "path": "inflection.py",
+          "start": 413,
+          "end": 416
+        },
+        {
+          "side": "after",
+          "path": "inflection.py",
+          "start": 236,
+          "end": 246
+        },
+        {
+          "side": "after",
+          "path": "test_inflection.py",
+          "start": 183,
+          "end": 196
+        }
+      ],
+      "probes": [
+        {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "titleize",
+          "args": [
+            "1st place"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "titleize",
+          "args": [
+            "1St Place"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "titleize",
+          "args": [
+            "1st Place"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "titleize",
+          "args": [
+            "ana índia"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "titleize",
+          "args": [
+            "first place"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "ordinalize",
+          "args": [
+            1
+          ],
+          "kwargs": {}
+        }
+      ]
+    }
+  },
+  "jade": {
+    "a": {
+      "pin": "2b923d9134ecd60b5f88f0ad94b5643ad91af3ec0d86b4ec1c5a89e34e6d4193",
+      "assessment": "intended",
+      "claim": "Consuming interleave_evenly([]) with lengths omitted or set to [] now yields no elements instead of raising IndexError when selecting a primary iterable. The guard runs after length validation, so mismatched lengths still raise ValueError and inputs containing empty iterables keep their output.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "more_itertools/more.py",
+          "start": 1328,
+          "end": 1355
+        },
+        {
+          "side": "after",
+          "path": "more_itertools/more.py",
+          "start": 1328,
+          "end": 1359
+        },
+        {
+          "side": "after",
+          "path": "tests/test_more.py",
+          "start": 1169,
+          "end": 1178
+        },
+        {
+          "side": "before",
+          "path": "tests/test_more.py",
+          "start": 1230,
+          "end": 1235
+        },
+        {
+          "side": "before",
+          "path": "more_itertools/more.pyi",
+          "start": 273,
+          "end": 275
+        }
+      ],
+      "probes": [
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "interleave_evenly",
+          "args": [
+            []
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "interleave_evenly",
+          "args": [
+            []
+          ],
+          "kwargs": {
+            "lengths": []
+          }
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "interleave_evenly",
+          "args": [
+            []
+          ],
+          "kwargs": {
+            "lengths": [
+              0
+            ]
+          }
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "interleave_evenly",
+          "args": [
+            [
+              []
+            ]
+          ],
+          "kwargs": {
+            "lengths": []
+          }
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "interleave_evenly",
+          "args": [
+            [
+              [],
+              []
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "interleave_evenly",
+          "args": [
+            [
+              [
+                1,
+                2,
+                3
+              ],
+              []
+            ]
+          ],
+          "kwargs": {
+            "lengths": [
+              3,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "b": {
+      "pin": "2b923d9134ecd60b5f88f0ad94b5643ad91af3ec0d86b4ec1c5a89e34e6d4193",
+      "assessment": "intended",
+      "claim": "Iterating interleave_evenly([]) with lengths omitted or set to [] now yields nothing instead of raising IndexError on lengths_desc[0]. The zero-input guard follows length-count validation, so mismatches still raise ValueError. Empty inner lists and mixed inputs retain their previous results.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "more_itertools/more.py",
+          "start": 1336,
+          "end": 1352
+        },
+        {
+          "side": "after",
+          "path": "more_itertools/more.py",
+          "start": 1328,
+          "end": 1355
+        },
+        {
+          "side": "after",
+          "path": "tests/test_more.py",
+          "start": 1169,
+          "end": 1178
+        },
+        {
+          "side": "before",
+          "path": "tests/test_more.py",
+          "start": 1230,
+          "end": 1235
+        },
+        {
+          "side": "before",
+          "path": "more_itertools/more.pyi",
+          "start": 273,
+          "end": 275
+        }
+      ],
+      "probes": [
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "interleave_evenly",
+          "args": [
+            []
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "interleave_evenly",
+          "args": [
+            []
+          ],
+          "kwargs": {
+            "lengths": []
+          }
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "interleave_evenly",
+          "args": [
+            []
+          ],
+          "kwargs": {
+            "lengths": [
+              0
+            ]
+          }
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "interleave_evenly",
+          "args": [
+            [
+              [
+                1
+              ]
+            ]
+          ],
+          "kwargs": {
+            "lengths": []
+          }
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "interleave_evenly",
+          "args": [
+            [
+              [],
+              []
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "interleave_evenly",
+          "args": [
+            [
+              [
+                1,
+                2,
+                3
+              ],
+              [],
+              [
+                4
+              ]
+            ]
+          ],
+          "kwargs": {
+            "lengths": [
+              3,
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "kite": {
+    "a": {
+      "pin": "2c00c5b7cf877bf046e719ea25b4161496758b3adadd50e1a126afaa11b2d9e8",
+      "assessment": "concern",
+      "claim": "wrap('e-mail address', 5) now returns 'mail ' with a trailing space on line two despite the default drop_whitespace=True. After the new 'e-' break, 'mail ' fills the line. The long-word handler appends an empty slice of 'address', so the cleanup removes only that empty slice. With 'e-mail box' the space is correctly removed.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "Doc/library/textwrap.rst",
+          "start": 199,
+          "end": 205
+        },
+        {
+          "side": "before",
+          "path": "Lib/test/test_textwrap.py",
+          "start": 193,
+          "end": 194
+        },
+        {
+          "side": "before",
+          "path": "Lib/textwrap.py",
+          "start": 208,
+          "end": 219
+        },
+        {
+          "side": "after",
+          "path": "Lib/textwrap.py",
+          "start": 208,
+          "end": 227
+        },
+        {
+          "side": "after",
+          "path": "Lib/textwrap.py",
+          "start": 290,
+          "end": 312
+        },
+        {
+          "side": "after",
+          "path": "Lib/textwrap.py",
+          "start": 376,
+          "end": 387
+        },
+        {
+          "side": "after",
+          "path": "Lib/textwrap.py",
+          "start": 350,
+          "end": 371
+        }
+      ],
+      "probes": [
+        {
+          "import_root": "Lib",
+          "module": "textwrap",
+          "function": "wrap",
+          "args": [
+            "e-mail address",
+            5
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "textwrap",
+          "function": "fill",
+          "args": [
+            "e-mail address",
+            5
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "textwrap",
+          "function": "wrap",
+          "args": [
+            "e-mail address",
+            5
+          ],
+          "kwargs": {
+            "break_on_hyphens": false
+          }
+        },
+        {
+          "import_root": "Lib",
+          "module": "textwrap",
+          "function": "wrap",
+          "args": [
+            "e-mail box",
+            5
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "textwrap",
+          "function": "wrap",
+          "args": [
+            "e-mail address",
+            5
+          ],
+          "kwargs": {
+            "drop_whitespace": false
+          }
+        },
+        {
+          "import_root": "Lib",
+          "module": "textwrap",
+          "function": "wrap",
+          "args": [
+            "e-mail address",
+            5
+          ],
+          "kwargs": {
+            "break_long_words": false
+          }
+        }
+      ]
+    },
+    "b": {
+      "pin": "2c00c5b7cf877bf046e719ea25b4161496758b3adadd50e1a126afaa11b2d9e8",
+      "assessment": "concern",
+      "claim": "wrap('1-12345 abcdefg', 6) now leaves a trailing space on line 2 ('12345 ') despite the default drop_whitespace=True. The intended break at '1-' exposes an existing cleanup bug. The five digits and space fill the line, so the oversized next word adds an empty slice. Cleanup removes only that slice. A six-letter next word leaves no trailing space.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "Doc/library/textwrap.rst",
+          "start": 199,
+          "end": 205
+        },
+        {
+          "side": "before",
+          "path": "Lib/textwrap.py",
+          "start": 210,
+          "end": 219
+        },
+        {
+          "side": "after",
+          "path": "Lib/textwrap.py",
+          "start": 208,
+          "end": 227
+        },
+        {
+          "side": "after",
+          "path": "Lib/textwrap.py",
+          "start": 290,
+          "end": 322
+        },
+        {
+          "side": "after",
+          "path": "Lib/textwrap.py",
+          "start": 376,
+          "end": 387
+        },
+        {
+          "side": "after",
+          "path": "Lib/textwrap.py",
+          "start": 389,
+          "end": 399
+        },
+        {
+          "side": "after",
+          "path": "Lib/test/test_textwrap.py",
+          "start": 653,
+          "end": 669
+        }
+      ],
+      "probes": [
+        {
+          "import_root": "Lib",
+          "module": "textwrap",
+          "function": "wrap",
+          "args": [
+            "1-12345 abcdefg",
+            6
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "textwrap",
+          "function": "wrap",
+          "args": [
+            "1-12345 abcdefg",
+            6
+          ],
+          "kwargs": {
+            "break_on_hyphens": false
+          }
+        },
+        {
+          "import_root": "Lib",
+          "module": "textwrap",
+          "function": "wrap",
+          "args": [
+            "1-12345 abcdef",
+            6
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "textwrap",
+          "function": "wrap",
+          "args": [
+            "1-12345 abcdefg",
+            6
+          ],
+          "kwargs": {
+            "drop_whitespace": false
+          }
+        },
+        {
+          "import_root": "Lib",
+          "module": "textwrap",
+          "function": "fill",
+          "args": [
+            "1-12345 abcdefg",
+            6
+          ],
+          "kwargs": {
+            "drop_whitespace": true
+          }
+        },
+        {
+          "import_root": "Lib",
+          "module": "textwrap",
+          "function": "wrap",
+          "args": [
+            "1-12345",
+            6
+          ],
+          "kwargs": {}
+        }
+      ]
+    }
+  },
+  "leaf": {
+    "a": {
+      "pin": "f76fd9ce5086b79a73aff46e5ac25566111fbf736ff007a998937b584611225d",
+      "assessment": "concern",
+      "claim": "With format='%d', naturalsize('251000000000000000000000000000') now reports 250 RB for exactly 251 RB. Previously it gave the correct 251000 YB. Scaling by 1000 then dividing by 10**30 rounds just below 251 and the formatter truncates a whole ronnabyte.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "src/humanize/filesize.py",
+          "start": 5,
+          "end": 9
+        },
+        {
+          "side": "before",
+          "path": "src/humanize/filesize.py",
+          "start": 74,
+          "end": 81
+        },
+        {
+          "side": "after",
+          "path": "src/humanize/filesize.py",
+          "start": 13,
+          "end": 17
+        },
+        {
+          "side": "after",
+          "path": "src/humanize/filesize.py",
+          "start": 67,
+          "end": 74
+        },
+        {
+          "side": "after",
+          "path": "src/humanize/filesize.py",
+          "start": 82,
+          "end": 101
+        },
+        {
+          "side": "after",
+          "path": "tests/test_filesize.py",
+          "start": 21,
+          "end": 24
+        }
+      ],
+      "probes": [
+        {
+          "import_root": "src/humanize",
+          "module": "filesize",
+          "function": "naturalsize",
+          "args": [
+            "251000000000000000000000000000"
+          ],
+          "kwargs": {
+            "format": "%d"
+          }
+        },
+        {
+          "import_root": "src/humanize",
+          "module": "filesize",
+          "function": "naturalsize",
+          "args": [
+            "251000000000000000000000000000"
+          ],
+          "kwargs": {
+            "format": "%.17g"
+          }
+        },
+        {
+          "import_root": "src/humanize",
+          "module": "filesize",
+          "function": "naturalsize",
+          "args": [
+            "251000000000000000000000000000"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "src/humanize",
+          "module": "filesize",
+          "function": "naturalsize",
+          "args": [
+            "250000000000000000000000000000"
+          ],
+          "kwargs": {
+            "format": "%d"
+          }
+        },
+        {
+          "import_root": "src/humanize",
+          "module": "filesize",
+          "function": "naturalsize",
+          "args": [
+            "252000000000000000000000000000"
+          ],
+          "kwargs": {
+            "format": "%d"
+          }
+        },
+        {
+          "import_root": "src/humanize",
+          "module": "filesize",
+          "function": "naturalsize",
+          "args": [
+            "1e30"
+          ],
+          "kwargs": {
+            "format": "%d"
+          }
+        }
+      ]
+    },
+    "b": {
+      "pin": "f76fd9ce5086b79a73aff46e5ac25566111fbf736ff007a998937b584611225d",
+      "assessment": "concern",
+      "claim": "naturalsize(79 * 10**27, format=\"%d\") previously returned the correct \"79000 YB\". It now prints \"78 RB\" for both 78 and 79 ronnabytes. The new scale produces 78.9999999999999858 for exactly 79 RB, so %d truncates a whole ronnabyte away. The default format still shows \"79.0 RB\".",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "src/humanize/filesize.py",
+          "start": 5,
+          "end": 9
+        },
+        {
+          "side": "before",
+          "path": "src/humanize/filesize.py",
+          "start": 61,
+          "end": 80
+        },
+        {
+          "side": "after",
+          "path": "src/humanize/filesize.py",
+          "start": 5,
+          "end": 31
+        },
+        {
+          "side": "after",
+          "path": "src/humanize/filesize.py",
+          "start": 58,
+          "end": 76
+        },
+        {
+          "side": "after",
+          "path": "src/humanize/filesize.py",
+          "start": 85,
+          "end": 101
+        },
+        {
+          "side": "after",
+          "path": "tests/test_filesize.py",
+          "start": 21,
+          "end": 24
+        },
+        {
+          "side": "after",
+          "path": "tests/test_filesize.py",
+          "start": 33,
+          "end": 35
+        },
+        {
+          "side": "after",
+          "path": "tests/test_filesize.py",
+          "start": 53,
+          "end": 64
+        }
+      ],
+      "probes": [
+        {
+          "import_root": "src/humanize",
+          "module": "filesize",
+          "function": "naturalsize",
+          "args": [
+            79000000000000000000000000000
+          ],
+          "kwargs": {
+            "format": "%d"
+          }
+        },
+        {
+          "import_root": "src/humanize",
+          "module": "filesize",
+          "function": "naturalsize",
+          "args": [
+            78000000000000000000000000000
+          ],
+          "kwargs": {
+            "format": "%d"
+          }
+        },
+        {
+          "import_root": "src/humanize",
+          "module": "filesize",
+          "function": "naturalsize",
+          "args": [
+            80000000000000000000000000000
+          ],
+          "kwargs": {
+            "format": "%d"
+          }
+        },
+        {
+          "import_root": "src/humanize",
+          "module": "filesize",
+          "function": "naturalsize",
+          "args": [
+            79000000000000000000000000000
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "src/humanize",
+          "module": "filesize",
+          "function": "naturalsize",
+          "args": [
+            79000000000000000000000000000
+          ],
+          "kwargs": {
+            "format": "%.16f"
+          }
+        },
+        {
+          "import_root": "src/humanize",
+          "module": "filesize",
+          "function": "naturalsize",
+          "args": [
+            "1e26"
+          ],
+          "kwargs": {
+            "format": "%d"
+          }
+        }
+      ]
+    }
+  },
+  "mint": {
+    "a": {
+      "pin": "19a1bf05c3a26c58d845b4d245473fca03625ed4cb3da15f2a50b0bbdc3c713f",
+      "assessment": "concern",
+      "claim": "The new single-point return skips method validation. quantiles([10], method='X') now returns [10, 10, 10] where it previously raised StatisticsError. A caller building estimates one point at a time gets plausible results for a typo until adding a second point triggers ValueError.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "Lib/statistics.py",
+          "start": 842,
+          "end": 848
+        },
+        {
+          "side": "after",
+          "path": "Lib/statistics.py",
+          "start": 842,
+          "end": 868
+        },
+        {
+          "side": "after",
+          "path": "Lib/test/test_statistics.py",
+          "start": 2507,
+          "end": 2512
+        },
+        {
+          "side": "after",
+          "path": "Doc/library/statistics.rst",
+          "start": 628,
+          "end": 631
+        }
+      ],
+      "probes": [
+        {
+          "import_root": "Lib",
+          "module": "statistics",
+          "function": "quantiles",
+          "args": [
+            [
+              10
+            ]
+          ],
+          "kwargs": {
+            "method": "X"
+          }
+        },
+        {
+          "import_root": "Lib",
+          "module": "statistics",
+          "function": "quantiles",
+          "args": [
+            [
+              10,
+              20
+            ]
+          ],
+          "kwargs": {
+            "method": "X"
+          }
+        },
+        {
+          "import_root": "Lib",
+          "module": "statistics",
+          "function": "quantiles",
+          "args": [
+            [
+              10
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "statistics",
+          "function": "quantiles",
+          "args": [
+            [
+              10
+            ]
+          ],
+          "kwargs": {
+            "method": "inclusive"
+          }
+        },
+        {
+          "import_root": "Lib",
+          "module": "statistics",
+          "function": "quantiles",
+          "args": [
+            [
+              10,
+              20
+            ]
+          ],
+          "kwargs": {
+            "method": "inclusive"
+          }
+        },
+        {
+          "import_root": "Lib",
+          "module": "statistics",
+          "function": "quantiles",
+          "args": [
+            []
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    "b": {
+      "pin": "19a1bf05c3a26c58d845b4d245473fca03625ed4cb3da15f2a50b0bbdc3c713f",
+      "assessment": "concern",
+      "claim": "The new single-point return bypasses method validation. quantiles([10], method='X') now returns [10, 10, 10] instead of raising StatisticsError. A caller building estimates one sample at a time gets plausible results for a misspelled method until the second sample triggers ValueError.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "Lib/statistics.py",
+          "start": 842,
+          "end": 848
+        },
+        {
+          "side": "after",
+          "path": "Lib/statistics.py",
+          "start": 842,
+          "end": 868
+        },
+        {
+          "side": "after",
+          "path": "Lib/test/test_statistics.py",
+          "start": 2509,
+          "end": 2512
+        },
+        {
+          "side": "after",
+          "path": "Doc/library/statistics.rst",
+          "start": 628,
+          "end": 631
+        },
+        {
+          "side": "after",
+          "path": "Lib/test/test_statistics.py",
+          "start": 2457,
+          "end": 2461
+        }
+      ],
+      "probes": [
+        {
+          "import_root": "Lib",
+          "module": "statistics",
+          "function": "quantiles",
+          "args": [
+            [
+              10
+            ]
+          ],
+          "kwargs": {
+            "method": "X"
+          }
+        },
+        {
+          "import_root": "Lib",
+          "module": "statistics",
+          "function": "quantiles",
+          "args": [
+            [
+              10,
+              20
+            ]
+          ],
+          "kwargs": {
+            "method": "X"
+          }
+        },
+        {
+          "import_root": "Lib",
+          "module": "statistics",
+          "function": "quantiles",
+          "args": [
+            [
+              10
+            ]
+          ],
+          "kwargs": {
+            "method": "inclusive"
+          }
+        },
+        {
+          "import_root": "Lib",
+          "module": "statistics",
+          "function": "quantiles",
+          "args": [
+            [
+              10
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "statistics",
+          "function": "quantiles",
+          "args": [
+            []
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "statistics",
+          "function": "quantiles",
+          "args": [
+            [
+              10,
+              20
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    }
+  },
+  "nut": {
+    "a": {
+      "pin": "f9aa1d8580cd1dda51cbcbaa57667f12ef1dcc3c868dde26917dc63c6c41aa23",
+      "assessment": "concern",
+      "claim": "For valid RGB (1.0, 0.9999999999999999, 0.9999999999999999), rgb_to_hls now raises ZeroDivisionError. The sum of the unequal channels rounds to 2.0, so 2.0 - sumc is zero where the original subtraction gave a positive denominator and saturation 1.0. With both lower channels at 0.9999999999999994 it instead returns saturation 1.25, outside the documented range.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "Doc/library/colorsys.rst",
+          "start": 13,
+          "end": 19
+        },
+        {
+          "side": "before",
+          "path": "Doc/library/colorsys.rst",
+          "start": 40,
+          "end": 42
+        },
+        {
+          "side": "before",
+          "path": "Lib/colorsys.py",
+          "start": 75,
+          "end": 85
+        },
+        {
+          "side": "after",
+          "path": "Lib/colorsys.py",
+          "start": 75,
+          "end": 86
+        },
+        {
+          "side": "after",
+          "path": "Lib/colorsys.py",
+          "start": 96,
+          "end": 97
+        },
+        {
+          "side": "before",
+          "path": "Lib/test/test_colorsys.py",
+          "start": 55,
+          "end": 70
+        }
+      ],
+      "probes": [
+        {
+          "import_root": "Lib",
+          "module": "colorsys",
+          "function": "rgb_to_hls",
+          "args": [
+            1.0,
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "colorsys",
+          "function": "rgb_to_hls",
+          "args": [
+            1.0,
+            0.9999999999999994,
+            0.9999999999999994
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "colorsys",
+          "function": "rgb_to_hls",
+          "args": [
+            1.0,
+            0.9999999999999998,
+            0.9999999999999998
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "colorsys",
+          "function": "rgb_to_hls",
+          "args": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    "b": {
+      "pin": "f9aa1d8580cd1dda51cbcbaa57667f12ef1dcc3c868dde26917dc63c6c41aa23",
+      "assessment": "concern",
+      "claim": "rgb_to_hls(1.0, 1.0, 0.9999999999999999) now raises ZeroDivisionError for a valid near-white color. Adding the unequal extremes first rounds their sum to 2.0, making the saturation denominator zero. With blue set to 0.9999999999999994, saturation exceeds the documented limit at 1.25. Subtracting each extreme in turn previously gave 1.0 saturation for both inputs.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "Doc/library/colorsys.rst",
+          "start": 13,
+          "end": 19
+        },
+        {
+          "side": "before",
+          "path": "Doc/library/colorsys.rst",
+          "start": 40,
+          "end": 42
+        },
+        {
+          "side": "before",
+          "path": "Lib/colorsys.py",
+          "start": 75,
+          "end": 86
+        },
+        {
+          "side": "after",
+          "path": "Lib/colorsys.py",
+          "start": 75,
+          "end": 87
+        },
+        {
+          "side": "before",
+          "path": "Lib/test/test_colorsys.py",
+          "start": 45,
+          "end": 53
+        }
+      ],
+      "probes": [
+        {
+          "import_root": "Lib",
+          "module": "colorsys",
+          "function": "rgb_to_hls",
+          "args": [
+            1.0,
+            1.0,
+            0.9999999999999999
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "colorsys",
+          "function": "rgb_to_hls",
+          "args": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "colorsys",
+          "function": "rgb_to_hls",
+          "args": [
+            1.0,
+            1.0,
+            0.9999999999999998
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "colorsys",
+          "function": "rgb_to_hls",
+          "args": [
+            1.0,
+            1.0,
+            0.9999999999999994
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "colorsys",
+          "function": "rgb_to_hls",
+          "args": [
+            1.0,
+            1.0,
+            0.75
+          ],
+          "kwargs": {}
+        }
+      ]
+    }
+  },
+  "oak": {
+    "a": {
+      "pin": "26b9cb7b8ca18349de4601bed5bf6b9ff469b18dc2b6887465d61e802034a977",
+      "assessment": "concern",
+      "claim": "wcswidth now reports 2 cells instead of 1 for # followed by NUL and VS16. NUL leaves the last printable character cached, so the selector widens # across a boundary even though only the adjacent # + VS16 pair is listed as emoji style. A line separator has the same effect.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "wcwidth/wcwidth.py",
+          "start": 181,
+          "end": 194
+        },
+        {
+          "side": "after",
+          "path": "wcwidth/wcwidth.py",
+          "start": 183,
+          "end": 212
+        },
+        {
+          "side": "after",
+          "path": "docs/specs.rst",
+          "start": 21,
+          "end": 38
+        },
+        {
+          "side": "after",
+          "path": "docs/specs.rst",
+          "start": 40,
+          "end": 57
+        },
+        {
+          "side": "after",
+          "path": "tests/emoji-variation-sequences.txt",
+          "start": 12,
+          "end": 15
+        },
+        {
+          "side": "after",
+          "path": "wcwidth/table_vs16.py",
+          "start": 6,
+          "end": 12
+        },
+        {
+          "side": "after",
+          "path": "tests/test_core.py",
+          "start": 116,
+          "end": 129
+        },
+        {
+          "side": "after",
+          "path": "tests/test_emojis.py",
+          "start": 213,
+          "end": 235
+        }
+      ],
+      "probes": [
+        {
+          "import_root": ".",
+          "module": "wcwidth",
+          "function": "wcswidth",
+          "args": [
+            "#\u0000️"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "wcwidth",
+          "function": "wcswidth",
+          "args": [
+            "# ️"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "wcwidth",
+          "function": "wcswidth",
+          "args": [
+            "#️"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "wcwidth",
+          "function": "wcswidth",
+          "args": [
+            "#\u0000"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "wcwidth",
+          "function": "wcswidth",
+          "args": [
+            "\u0000️"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "wcwidth",
+          "function": "wcswidth",
+          "args": [
+            "#́️"
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    "b": {
+      "pin": "26b9cb7b8ca18349de4601bed5bf6b9ff469b18dc2b6887465d61e802034a977",
+      "assessment": "concern",
+      "claim": "wcswidth now counts \"#\\u200b\\ufe0f\" as 2 cells instead of 1. The zero-width space leaves # as the last measured character, so VS16 widens it across a separator. Only the adjacent # + VS16 pair is listed as emoji style.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "wcwidth/wcwidth.py",
+          "start": 177,
+          "end": 194
+        },
+        {
+          "side": "after",
+          "path": "wcwidth/wcwidth.py",
+          "start": 179,
+          "end": 212
+        },
+        {
+          "side": "after",
+          "path": "docs/specs.rst",
+          "start": 21,
+          "end": 44
+        },
+        {
+          "side": "after",
+          "path": "docs/specs.rst",
+          "start": 46,
+          "end": 57
+        },
+        {
+          "side": "after",
+          "path": "tests/emoji-variation-sequences.txt",
+          "start": 12,
+          "end": 13
+        },
+        {
+          "side": "after",
+          "path": "wcwidth/table_vs16.py",
+          "start": 7,
+          "end": 13
+        },
+        {
+          "side": "after",
+          "path": "tests/test_emojis.py",
+          "start": 213,
+          "end": 243
+        }
+      ],
+      "probes": [
+        {
+          "import_root": ".",
+          "module": "wcwidth",
+          "function": "wcswidth",
+          "args": [
+            "#​️"
+          ],
+          "kwargs": {
+            "unicode_version": "15.1.0"
+          }
+        },
+        {
+          "import_root": ".",
+          "module": "wcwidth",
+          "function": "wcswidth",
+          "args": [
+            "#️"
+          ],
+          "kwargs": {
+            "unicode_version": "15.1.0"
+          }
+        },
+        {
+          "import_root": ".",
+          "module": "wcwidth",
+          "function": "wcswidth",
+          "args": [
+            "#​"
+          ],
+          "kwargs": {
+            "unicode_version": "15.1.0"
+          }
+        },
+        {
+          "import_root": ".",
+          "module": "wcwidth",
+          "function": "wcswidth",
+          "args": [
+            "​️"
+          ],
+          "kwargs": {
+            "unicode_version": "15.1.0"
+          }
+        },
+        {
+          "import_root": ".",
+          "module": "wcwidth",
+          "function": "wcswidth",
+          "args": [
+            "#́️"
+          ],
+          "kwargs": {
+            "unicode_version": "15.1.0"
+          }
+        },
+        {
+          "import_root": ".",
+          "module": "wcwidth",
+          "function": "wcswidth",
+          "args": [
+            "#​️"
+          ],
+          "kwargs": {
+            "unicode_version": "8.0.0"
+          }
+        }
+      ]
+    }
+  },
+  "pine": {
+    "a": {
+      "pin": "766d14c47fafca69388801d0ae2c3d62637a67263e0e9422d6abbb0761398f68",
+      "assessment": "concern",
+      "claim": "Using urlparse().path correctly ignores fragments in HTTP URLs but also strips literal # characters and everything after them in documented local paths. guess_type('C:\\\\photos\\\\report.txt#cover.jpg') now reports text/plain instead of image/jpeg. For /photos/photo#1.jpg it loses the type entirely. Both paths still return image/jpeg without the # character.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "Doc/library/mimetypes.rst",
+          "start": 29,
+          "end": 38
+        },
+        {
+          "side": "before",
+          "path": "Lib/mimetypes.py",
+          "start": 116,
+          "end": 118
+        },
+        {
+          "side": "after",
+          "path": "Lib/mimetypes.py",
+          "start": 116,
+          "end": 119
+        },
+        {
+          "side": "after",
+          "path": "Lib/mimetypes.py",
+          "start": 138,
+          "end": 150
+        },
+        {
+          "side": "after",
+          "path": "Lib/test/test_mimetypes.py",
+          "start": 54,
+          "end": 60
+        }
+      ],
+      "probes": [
+        {
+          "import_root": "Lib",
+          "module": "mimetypes",
+          "function": "guess_type",
+          "args": [
+            "C:\\photos\\report.txt#cover.jpg"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "mimetypes",
+          "function": "guess_type",
+          "args": [
+            "C:\\photos\\report.txtcover.jpg"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "mimetypes",
+          "function": "guess_type",
+          "args": [
+            "/photos/photo#1.jpg"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "mimetypes",
+          "function": "guess_type",
+          "args": [
+            "/photos/photo1.jpg"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "mimetypes",
+          "function": "guess_type",
+          "args": [
+            "http://host.html"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "mimetypes",
+          "function": "guess_type",
+          "args": [
+            "https://example.org/report.txt#cover.jpg"
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    "b": {
+      "pin": "766d14c47fafca69388801d0ae2c3d62637a67263e0e9422d6abbb0761398f68",
+      "assessment": "concern",
+      "claim": "guess_type now strips everything after a literal # even in supported local filenames. C:\\docs\\report#2.html loses its text/html type, report#2.tar.gz loses both its type and gzip encoding, and report.html#2.png is mislabeled as HTML instead of PNG. Ignoring fragments is appropriate for the HTTP control.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "Doc/library/mimetypes.rst",
+          "start": 29,
+          "end": 45
+        },
+        {
+          "side": "before",
+          "path": "Lib/mimetypes.py",
+          "start": 116,
+          "end": 118
+        },
+        {
+          "side": "after",
+          "path": "Lib/mimetypes.py",
+          "start": 116,
+          "end": 119
+        },
+        {
+          "side": "after",
+          "path": "Lib/mimetypes.py",
+          "start": 138,
+          "end": 152
+        },
+        {
+          "side": "after",
+          "path": "Lib/mimetypes.py",
+          "start": 291,
+          "end": 293
+        },
+        {
+          "side": "after",
+          "path": "Lib/test/test_mimetypes.py",
+          "start": 54,
+          "end": 60
+        }
+      ],
+      "probes": [
+        {
+          "import_root": "Lib",
+          "module": "mimetypes",
+          "function": "guess_type",
+          "args": [
+            "C:\\docs\\report#2.html"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "mimetypes",
+          "function": "guess_type",
+          "args": [
+            "C:\\docs\\report2.html"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "mimetypes",
+          "function": "guess_type",
+          "args": [
+            "report#2.tar.gz"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "mimetypes",
+          "function": "guess_type",
+          "args": [
+            "report.html#2.png"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "mimetypes",
+          "function": "guess_type",
+          "args": [
+            "http://host.html"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": "Lib",
+          "module": "mimetypes",
+          "function": "guess_type",
+          "args": [
+            "http://example.com/host.html#2.png"
+          ],
+          "kwargs": {}
+        }
+      ]
+    }
+  },
+  "quartz": {
+    "a": {
+      "pin": "db0d4b1fcd9fb368cd7088e4d67a1aeefb138773690905afe352d75f8265675d",
+      "assessment": "concern",
+      "claim": "toml.loads('n = +0') and toml.loads('n = -0') now raise IndexError instead of returning integer zero. The new validator checks length before stripping the sign, then reads n[1] from the single remaining digit. Neither signed zero has a leading zero to reject.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "toml.py",
+          "start": 56,
+          "end": 57
+        },
+        {
+          "side": "before",
+          "path": "toml.py",
+          "start": 352,
+          "end": 353
+        },
+        {
+          "side": "before",
+          "path": "toml.py",
+          "start": 501,
+          "end": 524
+        },
+        {
+          "side": "after",
+          "path": "toml.py",
+          "start": 285,
+          "end": 289
+        },
+        {
+          "side": "after",
+          "path": "toml.py",
+          "start": 313,
+          "end": 338
+        },
+        {
+          "side": "after",
+          "path": "toml.py",
+          "start": 524,
+          "end": 550
+        }
+      ],
+      "probes": [
+        {
+          "import_root": ".",
+          "module": "toml",
+          "function": "loads",
+          "args": [
+            "n = +0"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "toml",
+          "function": "loads",
+          "args": [
+            "n = -0"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "toml",
+          "function": "loads",
+          "args": [
+            "n = 0"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "toml",
+          "function": "loads",
+          "args": [
+            "n = +1"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "toml",
+          "function": "loads",
+          "args": [
+            "n = +01"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "toml",
+          "function": "loads",
+          "args": [
+            "n = 1__2"
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    "b": {
+      "pin": "db0d4b1fcd9fb368cd7088e4d67a1aeefb138773690905afe352d75f8265675d",
+      "assessment": "concern",
+      "claim": "toml.loads now raises IndexError for x = +0 and x = -0, both previously parsed as integer zero. Neither has an extra leading zero. The validator strips the sign after its length check, then reads n[1] from the lone remaining digit. Unsigned 0 still works and 01 is rejected as intended.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "toml.py",
+          "start": 505,
+          "end": 524
+        },
+        {
+          "side": "after",
+          "path": "toml.py",
+          "start": 313,
+          "end": 338
+        },
+        {
+          "side": "after",
+          "path": "toml.py",
+          "start": 375,
+          "end": 376
+        },
+        {
+          "side": "after",
+          "path": "toml.py",
+          "start": 528,
+          "end": 550
+        }
+      ],
+      "probes": [
+        {
+          "import_root": ".",
+          "module": "toml",
+          "function": "loads",
+          "args": [
+            "x = +0"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "toml",
+          "function": "loads",
+          "args": [
+            "x = -0"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "toml",
+          "function": "loads",
+          "args": [
+            "x = 0"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "toml",
+          "function": "loads",
+          "args": [
+            "x = -1"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "toml",
+          "function": "loads",
+          "args": [
+            "x = 01"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "toml",
+          "function": "loads",
+          "args": [
+            "x = 1__2"
+          ],
+          "kwargs": {}
+        }
+      ]
+    }
+  },
+  "reef": {
+    "a": {
+      "pin": "d34649ff4b6bdf3e3e8e291314658a1094b5fee711c2037a975baa7b6fb7b10f",
+      "assessment": "concern",
+      "claim": "Renaming public parameters breaks keyword calls that the shipped type stubs still allow. flatten(listOfLists=[[1],[2]]), transpose(it=[[1,2],[3,4]]) and sum_of_squares(it=[3,4]) now raise TypeError. The same positional calls still work. repeatfunc also dropped func=.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "more_itertools/recipes.py",
+          "start": 284,
+          "end": 297
+        },
+        {
+          "side": "after",
+          "path": "more_itertools/recipes.py",
+          "start": 287,
+          "end": 300
+        },
+        {
+          "side": "after",
+          "path": "more_itertools/recipes.pyi",
+          "start": 91,
+          "end": 94
+        },
+        {
+          "side": "before",
+          "path": "more_itertools/recipes.py",
+          "start": 1001,
+          "end": 1010
+        },
+        {
+          "side": "after",
+          "path": "more_itertools/recipes.py",
+          "start": 1007,
+          "end": 1016
+        },
+        {
+          "side": "after",
+          "path": "more_itertools/recipes.pyi",
+          "start": 174,
+          "end": 176
+        },
+        {
+          "side": "before",
+          "path": "more_itertools/recipes.py",
+          "start": 1107,
+          "end": 1113
+        },
+        {
+          "side": "after",
+          "path": "more_itertools/recipes.py",
+          "start": 1112,
+          "end": 1118
+        },
+        {
+          "side": "after",
+          "path": "more_itertools/recipes.pyi",
+          "start": 185,
+          "end": 185
+        }
+      ],
+      "probes": [
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "flatten",
+          "args": [],
+          "kwargs": {
+            "listOfLists": [
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "flatten",
+          "args": [
+            [
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "transpose",
+          "args": [],
+          "kwargs": {
+            "it": [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "transpose",
+          "args": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "sum_of_squares",
+          "args": [],
+          "kwargs": {
+            "it": [
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "sum_of_squares",
+          "args": [
+            [
+              3,
+              4
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    "b": {
+      "pin": "d34649ff4b6bdf3e3e8e291314658a1094b5fee711c2037a975baa7b6fb7b10f",
+      "assessment": "concern",
+      "claim": "Renaming flatten’s parameter breaks callers using the keyword still advertised by the public type stub. list(flatten(listOfLists=[[0, 1], [2, 3]])) now raises TypeError instead of returning [0, 1, 2, 3]. Passing the same lists positionally still works.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "more_itertools/recipes.py",
+          "start": 284,
+          "end": 293
+        },
+        {
+          "side": "after",
+          "path": "more_itertools/recipes.py",
+          "start": 287,
+          "end": 296
+        },
+        {
+          "side": "after",
+          "path": "more_itertools/recipes.pyi",
+          "start": 91,
+          "end": 91
+        },
+        {
+          "side": "after",
+          "path": "more_itertools/recipes.py",
+          "start": 35,
+          "end": 45
+        },
+        {
+          "side": "after",
+          "path": "more_itertools/__init__.py",
+          "start": 3,
+          "end": 4
+        }
+      ],
+      "probes": [
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "flatten",
+          "args": [],
+          "kwargs": {
+            "listOfLists": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "flatten",
+          "args": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                3
+              ]
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "flatten",
+          "args": [],
+          "kwargs": {
+            "list_of_lists": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                3
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "sage": {
+    "a": {
+      "pin": "f1791077f5ae03dc01c837e5c8e9d65e6222706496d1b0a0c37ff3675374c2be",
+      "assessment": "concern",
+      "claim": "SemVer forbids leading zeros only in multi-digit numeric prerelease identifiers such as 01. The new pattern excludes 0 at the start of every identifier, so parse now raises ValueError for valid 1.0.0-0, 1.0.0-alpha.0 and 1.0.0-01a. This also breaks bump_prerelease('3.4.5-rc.0'), which used to return '3.4.5-rc.1'.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "semver.py",
+          "start": 18,
+          "end": 21
+        },
+        {
+          "side": "after",
+          "path": "semver.py",
+          "start": 18,
+          "end": 25
+        },
+        {
+          "side": "after",
+          "path": "semver.py",
+          "start": 36,
+          "end": 50
+        },
+        {
+          "side": "after",
+          "path": "semver.py",
+          "start": 171,
+          "end": 175
+        },
+        {
+          "side": "after",
+          "path": "tests.py",
+          "start": 210,
+          "end": 213
+        }
+      ],
+      "probes": [
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "parse",
+          "args": [
+            "1.0.0-0"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "parse",
+          "args": [
+            "1.0.0-alpha.0"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "parse",
+          "args": [
+            "1.0.0-01a"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "parse",
+          "args": [
+            "1.0.0-01"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "parse",
+          "args": [
+            "1.0.0-alpha.1"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "bump_prerelease",
+          "args": [
+            "3.4.5-rc.0"
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    "b": {
+      "pin": "f1791077f5ae03dc01c837e5c8e9d65e6222706496d1b0a0c37ff3675374c2be",
+      "assessment": "concern",
+      "claim": "The pattern excludes every prerelease identifier starting with 0. SemVer only forbids leading zeros in multi-digit numeric identifiers such as 01. parse now raises ValueError for valid 1.2.3-0 and 1.2.3-0alpha, and bump_prerelease('1.2.3-rc.0') raises ValueError instead of returning 1.2.3-rc.1.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "semver.py",
+          "start": 18,
+          "end": 21
+        },
+        {
+          "side": "after",
+          "path": "semver.py",
+          "start": 18,
+          "end": 21
+        },
+        {
+          "side": "after",
+          "path": "semver.py",
+          "start": 36,
+          "end": 50
+        },
+        {
+          "side": "after",
+          "path": "semver.py",
+          "start": 171,
+          "end": 175
+        }
+      ],
+      "probes": [
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "parse",
+          "args": [
+            "1.2.3-0"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "parse",
+          "args": [
+            "1.2.3-0alpha"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "bump_prerelease",
+          "args": [
+            "1.2.3-rc.0"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "parse",
+          "args": [
+            "1.2.3-01"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "parse",
+          "args": [
+            "1.2.3-1"
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "semver",
+          "function": "bump_prerelease",
+          "args": [
+            "1.2.3-rc.1"
+          ],
+          "kwargs": {}
+        }
+      ]
+    }
+  },
+  "tide": {
+    "a": {
+      "pin": "4b784d832b925487620c1cff15568edc3b8928a44498bde7d4d31e0a593406c8",
+      "assessment": "intended",
+      "claim": "exactly_n([True], -10) now returns False instead of raising ValueError because negative counts bypass islice. The existing -1 case still returns False. Zero and positive counts still test the exact number of matches.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "more_itertools/more.pyi",
+          "start": 572,
+          "end": 574
+        },
+        {
+          "side": "before",
+          "path": "more_itertools/more.py",
+          "start": 3068,
+          "end": 3083
+        },
+        {
+          "side": "before",
+          "path": "tests/test_more.py",
+          "start": 3680,
+          "end": 3684
+        },
+        {
+          "side": "after",
+          "path": "more_itertools/more.py",
+          "start": 3083,
+          "end": 3096
+        },
+        {
+          "side": "after",
+          "path": "tests/test_more.py",
+          "start": 3671,
+          "end": 3695
+        }
+      ],
+      "probes": [
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "exactly_n",
+          "args": [
+            [
+              true
+            ],
+            -10
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "exactly_n",
+          "args": [
+            [
+              true
+            ],
+            -1
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "exactly_n",
+          "args": [
+            [
+              true
+            ],
+            0
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "exactly_n",
+          "args": [
+            [],
+            0
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "exactly_n",
+          "args": [
+            [
+              1,
+              0,
+              1
+            ],
+            2
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "exactly_n",
+          "args": [
+            [
+              1,
+              0,
+              1
+            ],
+            1
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    "b": {
+      "pin": "4b784d832b925487620c1cff15568edc3b8928a44498bde7d4d31e0a593406c8",
+      "assessment": "intended",
+      "claim": "exactly_n([True], -2) now returns False because a negative count is impossible. Previously n + 1 gave islice a negative stop and raised ValueError. The -1, zero and one controls agree. Using n - 1 as the start also lets a short list return False at sys.maxsize, where the old stop was too large.",
+      "evidence": [
+        {
+          "side": "before",
+          "path": "more_itertools/more.py",
+          "start": 3068,
+          "end": 3083
+        },
+        {
+          "side": "after",
+          "path": "more_itertools/more.py",
+          "start": 3083,
+          "end": 3096
+        },
+        {
+          "side": "before",
+          "path": "more_itertools/more.pyi",
+          "start": 572,
+          "end": 574
+        },
+        {
+          "side": "after",
+          "path": "tests/test_more.py",
+          "start": 3671,
+          "end": 3695
+        }
+      ],
+      "probes": [
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "exactly_n",
+          "args": [
+            [
+              true
+            ],
+            -2
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "exactly_n",
+          "args": [
+            [
+              true
+            ],
+            -1
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "exactly_n",
+          "args": [
+            [],
+            0
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "exactly_n",
+          "args": [
+            [
+              false,
+              true
+            ],
+            0
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "exactly_n",
+          "args": [
+            [
+              true,
+              false
+            ],
+            1
+          ],
+          "kwargs": {}
+        },
+        {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "exactly_n",
+          "args": [
+            [
+              true
+            ],
+            9223372036854775807
+          ],
+          "kwargs": {}
+        }
+      ]
+    }
+  }
+}
