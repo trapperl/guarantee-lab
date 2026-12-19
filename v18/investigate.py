@@ -127,6 +127,19 @@ def main():
     verdict = sub.add_parser("assess", help="Attach cited verdicts without executing project code")
     verdict.add_argument("measurement", type=Path)
     verdict.add_argument("response", type=Path)
+    uses = sub.add_parser("callers", help="Find definitions, tests and possible callers")
+    uses.add_argument("function")
+    uses.add_argument("--limit", type=int, default=20)
+    propose = sub.add_parser("suggest", help="Propose tests from source or pinned seeds")
+    propose.add_argument("request", nargs="?", type=Path)
+    propose.add_argument("--limit", type=int, default=18)
+    follow = sub.add_parser("challenge", help="Propose follow-up tests after measurement")
+    follow.add_argument("measurement", type=Path)
+    follow.add_argument("--hypothesis", required=True)
+    follow.add_argument("--limit", type=int, default=18)
+    select = sub.add_parser("select", help="Select candidate numbers into a measurement request")
+    select.add_argument("proposal", type=Path)
+    select.add_argument("ids", nargs="+", type=int)
     a = p.parse_args()
     review = Review(a.before, a.after, a.intent)
     if a.action == "brief":
@@ -135,13 +148,29 @@ def main():
         result = review.search(a.term)
     elif a.action == "show":
         result = review.excerpt(a.side, a.path, a.start, a.end)
+    elif a.action in ("suggest", "challenge", "callers", "select"):
+        if __package__:
+            from .callers import callers
+            from .discovery import suggest, challenge, select_probes
+        else:
+            from callers import callers
+            from discovery import suggest, challenge, select_probes
+        if a.action == "callers":
+            result = callers(review, a.function, limit=a.limit)
+        elif a.action == "suggest":
+            result = suggest(review, read(a.request, limit=4 * 1024**2) if a.request else None, limit=a.limit)
+        elif a.action == "challenge":
+            result = challenge(review, read(a.measurement, limit=4 * 1024**2),
+                               a.hypothesis, limit=a.limit)
+        else:
+            result = select_probes(review, read(a.proposal, limit=12 * 1024**2), a.ids)
     elif a.action in ("measure", "assess"):
         if __package__:
             from .effects import assess, measure
         else:
             from effects import assess, measure
         if a.action == "measure":
-            result = measure(review, read(a.request), trusted=a.trust_code)
+            result = measure(review, read(a.request, limit=4 * 1024**2), trusted=a.trust_code)
         else:
             result = assess(review, read(a.measurement, limit=4 * 1024**2), read(a.response))
     else:
