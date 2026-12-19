@@ -1,0 +1,11 @@
+#[total]
+pub fn swap_changes(length: u8, left: u8, right: u8) -> u8
+    ensures same { (left ≡ right) → (result ≡ 0) }
+    ensures invalid_left { (length ≤ left) → (result ≡ 0) }
+    ensures invalid_right { (length ≤ right) → (result ≡ 0) }
+    ensures forward { ((left < right) × (right < length)) → (result ≡ 1) }
+    ensures backward { ((right < left) × (left < length)) → (result ≡ 1) }
+{
+    let high = if left < right { right } else { left };
+    if high >= length || left == right { 0 } else { 1 }
+}

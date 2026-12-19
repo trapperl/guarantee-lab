@@ -1,0 +1,7 @@
+Function overlaps(a, b, c, d, inclusive).
+Require a is at most b.
+Require c is at most d.
+Require inclusive is at most 1.
+When inclusive is equal to 0 and a is less than d and c is less than b, return 1.
+When inclusive is equal to 1 and a is at most d and c is at most b, return 1.
+Otherwise, return 0.

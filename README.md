@@ -1,4 +1,19 @@
-# Guarantee Lab v0.6
+# Guarantee Lab v0.7
+
+Write a Rattle contract, check what it leaves open and trace an incorrect result to a line of code. Suppose two appointments touch at 11. When touching is allowed, a scheduling app should report no conflict. Here the first implementation incorrectly reports one.
+
+```sh
+node v07/rattle.js inspect v07/examples/overlap/bug.rt 9 11 11 13 0
+node v07/rattle.js check --against v07/examples/overlap/rules.txt v07/overlap/src/lib.rt
+```
+
+The first command intentionally exits 1. The second compares the repaired Rattle implementation to a reference generated from the requirement. The local preview supports up to five byte inputs. It found a missing promise for 5,657,856 inputs even when the body returned every intended answer.
+
+Two Rattle models also reproduced known date-fns and Ramda defects on 24,335 public inputs per revision. The original source disagreed 4,544 times and the fixes agreed on every tested input. These results come from the JavaScript preview. Native Rattle proofs remain unrun and the preview cannot authorize a release.
+
+[Rattle workflow and agent tools](v07/README.md) · [Native build](v07/README.md#native-build) · [Two-agent trial and public regressions](v07/trial/README.md)
+
+## Change review in v0.6
 
 Write a small requirement, check the code and see exactly where it disagrees. Here an inventory system should reorder when stock is **at most** the threshold. A single comparison misses all 256 ties. The same command verifies the repair.
 

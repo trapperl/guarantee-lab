@@ -1,0 +1,3 @@
+Function swap_changes(length, left, right).
+When left is at least length or right is at least length, return 0.
+When left is below length and right is below length and left is not equal to right, return 1.

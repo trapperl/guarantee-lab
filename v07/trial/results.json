@@ -1,0 +1,582 @@
+{
+  "format": "guarantee-lab-rattle/0.7",
+  "preview": true,
+  "releaseAuthorized": false,
+  "nativeProof": "not-run",
+  "review": [
+    {
+      "role": "rule",
+      "examples": 16,
+      "checks": 17,
+      "fresh": 16
+    },
+    {
+      "role": "use",
+      "examples": 16,
+      "checks": 16,
+      "fresh": 15
+    }
+  ],
+  "distinctFresh": 31,
+  "agreement": {
+    "format": "guarantee-lab-rattle/0.7",
+    "preview": true,
+    "releaseAuthorized": false,
+    "nativeProof": "not-run",
+    "fn": "overlaps",
+    "params": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "inclusive"
+    ],
+    "sourceId": "07f5409eff7dc2fd91a0b87300d3e62e65a69ee6588668e06efc77803fb2c785",
+    "verdict": "match",
+    "referenceId": "558ac3c011b24bf8e98bc260116ba8a4a37815c882f8445eab9e011c63a64ca5",
+    "referenceInputs": 2164293632,
+    "addedResults": 0,
+    "classes": 2163,
+    "inScopeClasses": 206,
+    "covered": 1099511627776,
+    "inputs": 2164293632,
+    "excluded": 1097347334144,
+    "counts": {
+      "ambiguous": 0,
+      "unconstrained": 0,
+      "contradiction": 0,
+      "violations": 0,
+      "scopeLost": 0,
+      "scopeAdded": 0,
+      "extraChoices": 0,
+      "missingExpected": 0,
+      "wrongReturn": 0
+    },
+    "activity": [
+      {
+        "label": "strictyes",
+        "line": 6,
+        "inputs": 715784320
+      },
+      {
+        "label": "strictno",
+        "line": 7,
+        "inputs": 366362496
+      },
+      {
+        "label": "inclusiveyes",
+        "line": 8,
+        "inputs": 721442176
+      },
+      {
+        "label": "inclusiveno",
+        "line": 9,
+        "inputs": 360704640
+      }
+    ],
+    "emptyClauses": [],
+    "witnesses": {},
+    "questions": []
+  },
+  "englishId": "dda741a76869324c729fb04cb47621d9ca099fafd77202f272b2802639092086",
+  "controls": {
+    "gap": {
+      "standalone": "review",
+      "againstReference": "block",
+      "counts": {
+        "ambiguous": 5657856,
+        "unconstrained": 5657856,
+        "contradiction": 0,
+        "violations": 0,
+        "scopeLost": 0,
+        "scopeAdded": 0,
+        "extraChoices": 5657856,
+        "missingExpected": 0,
+        "wrongReturn": 0
+      },
+      "first": {
+        "args": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "included": true,
+        "actual": 0,
+        "active": [],
+        "failed": [],
+        "trace": [
+          {
+            "kind": "branch",
+            "line": 10,
+            "taken": false
+          },
+          {
+            "kind": "branch",
+            "line": 13,
+            "taken": false
+          },
+          {
+            "kind": "branch",
+            "line": 16,
+            "taken": false
+          },
+          {
+            "kind": "return",
+            "line": 16,
+            "value": 0
+          }
+        ],
+        "allowedCount": 256,
+        "sample": [
+          0,
+          1,
+          2
+        ],
+        "expected": 0,
+        "referenceClauses": [
+          {
+            "label": "strict",
+            "line": 8
+          }
+        ],
+        "alternative": 1
+      }
+    },
+    "bug": {
+      "standalone": "block",
+      "againstReference": "block",
+      "counts": {
+        "ambiguous": 0,
+        "unconstrained": 0,
+        "contradiction": 0,
+        "violations": 5657856,
+        "scopeLost": 0,
+        "scopeAdded": 0,
+        "extraChoices": 0,
+        "missingExpected": 0,
+        "wrongReturn": 5657856
+      },
+      "first": {
+        "args": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "included": true,
+        "actual": 1,
+        "active": [
+          {
+            "label": "strictno",
+            "line": 7
+          }
+        ],
+        "failed": [
+          {
+            "label": "strictno",
+            "line": 7
+          }
+        ],
+        "trace": [
+          {
+            "kind": "branch",
+            "line": 11,
+            "taken": true
+          },
+          {
+            "kind": "branch",
+            "line": 12,
+            "taken": true
+          },
+          {
+            "kind": "return",
+            "line": 12,
+            "value": 1
+          }
+        ],
+        "allowedCount": 1,
+        "sample": [
+          0
+        ],
+        "expected": 0,
+        "referenceClauses": [
+          {
+            "label": "strict",
+            "line": 8
+          }
+        ]
+      }
+    },
+    "agreement": {
+      "standalone": "match",
+      "againstReference": "block",
+      "counts": {
+        "ambiguous": 0,
+        "unconstrained": 0,
+        "contradiction": 0,
+        "violations": 0,
+        "scopeLost": 0,
+        "scopeAdded": 0,
+        "extraChoices": 5657856,
+        "missingExpected": 5657856,
+        "wrongReturn": 5657856
+      },
+      "first": {
+        "args": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "included": true,
+        "actual": 1,
+        "active": [
+          {
+            "label": "strictyes",
+            "line": 6
+          }
+        ],
+        "failed": [],
+        "trace": [
+          {
+            "kind": "branch",
+            "line": 11,
+            "taken": true
+          },
+          {
+            "kind": "branch",
+            "line": 12,
+            "taken": true
+          },
+          {
+            "kind": "return",
+            "line": 12,
+            "value": 1
+          }
+        ],
+        "allowedCount": 1,
+        "sample": [
+          1
+        ],
+        "expected": 0,
+        "referenceClauses": [
+          {
+            "label": "strict",
+            "line": 8
+          }
+        ],
+        "alternative": 1
+      }
+    }
+  },
+  "swap": {
+    "format": "guarantee-lab-rattle/0.7",
+    "preview": true,
+    "releaseAuthorized": false,
+    "nativeProof": "not-run",
+    "fn": "swap_changes",
+    "params": [
+      "length",
+      "left",
+      "right"
+    ],
+    "sourceId": "981ec1e46599858c53293640b210516b7d52af9e259b620dad4a6a2aef3630aa",
+    "verdict": "match",
+    "referenceId": "f7b2b61c35ce7255de4f1b83c9db9138f68448e7328112504b2a8a17887d8380",
+    "referenceInputs": 16777216,
+    "addedResults": 0,
+    "classes": 51,
+    "inScopeClasses": 51,
+    "covered": 16777216,
+    "inputs": 16777216,
+    "excluded": 0,
+    "counts": {
+      "ambiguous": 0,
+      "unconstrained": 0,
+      "contradiction": 0,
+      "violations": 0,
+      "scopeLost": 0,
+      "scopeAdded": 0,
+      "extraChoices": 0,
+      "missingExpected": 0,
+      "wrongReturn": 0
+    },
+    "activity": [
+      {
+        "label": "same",
+        "line": 3,
+        "inputs": 65536
+      },
+      {
+        "label": "invalid_left",
+        "line": 4,
+        "inputs": 8421376
+      },
+      {
+        "label": "invalid_right",
+        "line": 5,
+        "inputs": 8421376
+      },
+      {
+        "label": "forward",
+        "line": 6,
+        "inputs": 2763520
+      },
+      {
+        "label": "backward",
+        "line": 7,
+        "inputs": 2763520
+      }
+    ],
+    "emptyClauses": [],
+    "witnesses": {},
+    "questions": []
+  },
+  "swapControl": {
+    "counts": {
+      "ambiguous": 0,
+      "unconstrained": 0,
+      "contradiction": 0,
+      "violations": 65280,
+      "scopeLost": 0,
+      "scopeAdded": 0,
+      "extraChoices": 0,
+      "missingExpected": 0,
+      "wrongReturn": 65280
+    },
+    "first": {
+      "args": [
+        1,
+        0,
+        1
+      ],
+      "included": true,
+      "actual": 1,
+      "active": [
+        {
+          "label": "invalid_right",
+          "line": 5
+        }
+      ],
+      "failed": [
+        {
+          "label": "invalid_right",
+          "line": 5
+        }
+      ],
+      "trace": [
+        {
+          "kind": "branch",
+          "line": 9,
+          "taken": true
+        },
+        {
+          "kind": "branch",
+          "line": 10,
+          "taken": false
+        },
+        {
+          "kind": "return",
+          "line": 10,
+          "value": 1
+        }
+      ],
+      "allowedCount": 1,
+      "sample": [
+        0
+      ],
+      "expected": 0,
+      "referenceClauses": [
+        {
+          "label": "rule_3",
+          "line": 4
+        }
+      ]
+    }
+  },
+  "upstream": {
+    "date": {
+      "project": "date-fns/date-fns",
+      "endpoints": [
+        0,
+        1,
+        9,
+        10,
+        34,
+        35,
+        99,
+        100,
+        120,
+        150,
+        180,
+        255
+      ],
+      "inputs": 12168,
+      "beforeMismatches": 4038,
+      "afterMismatches": 0,
+      "first": {
+        "args": [
+          0,
+          9,
+          1,
+          9,
+          0
+        ],
+        "expected": 1,
+        "before": 0,
+        "after": 1
+      },
+      "modes": {
+        "strict": {
+          "inputs": 6084,
+          "beforeMismatches": 1869,
+          "afterMismatches": 0,
+          "first": {
+            "args": [
+              0,
+              9,
+              1,
+              9,
+              0
+            ],
+            "expected": 1,
+            "before": 0,
+            "after": 1
+          }
+        },
+        "inclusive": {
+          "inputs": 6084,
+          "beforeMismatches": 2169,
+          "afterMismatches": 0,
+          "first": {
+            "args": [
+              0,
+              1,
+              1,
+              9,
+              1
+            ],
+            "expected": 1,
+            "before": 0,
+            "after": 1
+          }
+        }
+      },
+      "sources": {
+        "before": {
+          "revision": "a49902e17c89f84642c30e52bc8d67d56dbe6afe",
+          "files": {
+            "src/toDate/index.ts": "917f2775fec6f2feb3754c99276d01c774dbd30db5cedf221a07a3671b2e6803",
+            "src/areIntervalsOverlapping/index.ts": "05d2c043bd1f054c9d7b5c55fdf62fee03db5abd4fbe9c5d305a16682141a973"
+          },
+          "sortLines": [
+            {
+              "line": 74,
+              "text": "].sort();"
+            },
+            {
+              "line": 78,
+              "text": "].sort();"
+            }
+          ]
+        },
+        "after": {
+          "revision": "9ac551ce5c4f87b298c75cc961f50f9019b3f38b",
+          "files": {
+            "src/toDate/index.ts": "917f2775fec6f2feb3754c99276d01c774dbd30db5cedf221a07a3671b2e6803",
+            "src/areIntervalsOverlapping/index.ts": "456f2e838dae7733ba140c0df29a94f221ff26af22ab0e7a1e3acb75d18ef983"
+          },
+          "sortLines": [
+            {
+              "line": 74,
+              "text": "].sort((a, b) => a - b);"
+            },
+            {
+              "line": 78,
+              "text": "].sort((a, b) => a - b);"
+            }
+          ]
+        }
+      }
+    },
+    "swap": {
+      "project": "ramda/ramda",
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        32,
+        63,
+        127,
+        128,
+        254,
+        255
+      ],
+      "inputs": 12167,
+      "beforeMismatches": 506,
+      "afterMismatches": 0,
+      "first": {
+        "args": [
+          1,
+          0,
+          1
+        ],
+        "expected": 0,
+        "before": 1,
+        "after": 0
+      },
+      "sources": {
+        "before": {
+          "revision": "5c8f6e6baab263685df807a94ce9ffbce9df1404",
+          "files": {
+            "source/swap.js": "74028f3d25257d1723325f04677cedc51e6b2bea15ee6eaf92f809249782ac1d"
+          },
+          "boundsLines": [
+            {
+              "line": 30,
+              "text": "if (positiveIndexA < 0 || positiveIndexA > length) {return result;}"
+            },
+            {
+              "line": 31,
+              "text": "if (positiveIndexB < 0 || positiveIndexB > length) {return result;}"
+            }
+          ]
+        },
+        "after": {
+          "revision": "f64d990d06110b1a33e37bc57ea475fd7a095977",
+          "files": {
+            "source/swap.js": "6fee01afce688d211500afe79e5a47488dccc3c3aa056bd10764fc65cbadd265"
+          },
+          "boundsLines": [
+            {
+              "line": 30,
+              "text": "if (positiveIndexA < 0 || positiveIndexA >= length) {return result;}"
+            },
+            {
+              "line": 31,
+              "text": "if (positiveIndexB < 0 || positiveIndexB >= length) {return result;}"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

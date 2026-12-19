@@ -1,0 +1,16 @@
+#[total]
+pub fn overlaps(a: u8, b: u8, c: u8, d: u8, inclusive: u8) -> u8
+    requires first { (a ≤ b) }
+    requires second { (c ≤ d) }
+    requires mode { ((inclusive ≡ 0) ⊎ (inclusive ≡ 1)) }
+    ensures strictyes { (((inclusive ≡ 0) × ((a < d) × (c < b))) → (result ≡ 1)) }
+    ensures strictno { (((inclusive ≡ 0) × ((d ≤ a) ⊎ (b ≤ c))) → (result ≡ 0)) }
+    ensures inclusiveyes { (((inclusive ≡ 1) × ((a ≤ d) × (c ≤ b))) → (result ≡ 1)) }
+    ensures inclusiveno { (((inclusive ≡ 1) × ((d < a) ⊎ (b < c))) → (result ≡ 0)) }
+{
+    if inclusive == 0 {
+        if a <= d && c <= b { 1 } else { 0 }
+    } else {
+        if a <= d && c <= b { 1 } else { 0 }
+    }
+}
