@@ -4,7 +4,7 @@ Check whether a small Rattle function **and its contract** agree with an indepen
 
 A sensor should turn on when its reading reaches a threshold. If the code and the contract both use `>` instead of `>=`, they agree with each other. The policy comparison catches all **256** equal-input cases they get wrong.
 
-[Policy specification](Guarantee-Lab-Spec.md) · [17-case pilot](benchmark.json) · [7 historical regressions](historical/README.md) · [Saved results](results.json) · [Interactive demo](#interactive-demo)
+[Policy specification](Guarantee-Lab-Spec.md) · [17-case pilot](benchmark.json) · [100 historical regressions](corpus/README.md) · [Pilot results](results.json) · [Interactive demo](#interactive-demo)
 
 This research prototype interprets a limited Rattle fragment locally. A pass covers the modeled function. Native Rattle and AnTT proofs have not run.
 
@@ -41,7 +41,14 @@ The optional [Pillow experiment](reference/README.md) requires Python and Pillow
 
 ## Historical regressions
 
-Run `node historical/run.js` to check seven pairs of reduced examples from six projects. Each pair uses the same policy before and after a documented bug fix. The [case guide](historical/README.md) links the original fixes, describes the modeled inputs and explains how to rerun the independent references. The authored pilot and these historical results are scored separately.
+[Guarantee Lab 100](corpus/README.md) covers **100 documented bugs across 21 projects**. The frozen checker blocked the modeled bug and accepted the modeled repair in all 80 development pairs. Twenty cases from four other projects remain private and unscored. The cases supply explicit policies and small behavioral models. The score measures agreement within those models.
+
+```sh
+node corpus/run.js Cli-21
+node corpus/run.js
+```
+
+[Case catalog](corpus/INDEX.md) · [Development results](corpus/results.json) · [Blind procedure](corpus/BLIND.md) · [Original seven](historical/README.md)
 
 ## Interactive demo
 

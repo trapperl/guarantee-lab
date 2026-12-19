@@ -1,0 +1,1385 @@
+{
+  "edition": "guarantee-lab-100/1",
+  "split": "development",
+  "unit": "modeled regression pair",
+  "nativeProof": "not-run",
+  "upstreamJavaTests": "not-run",
+  "blind": "not-run",
+  "previous": {
+    "format": "guarantee-lab-historical/1",
+    "scope": "paired reductions of published fixes",
+    "nativeProof": "not-run",
+    "count": 7,
+    "reproduced": 7,
+    "projects": 6,
+    "beforeBlocked": 7,
+    "afterMatched": 7,
+    "syntheticDriftBlocked": 7,
+    "ok": true,
+    "results": [
+      {
+        "id": "d3-bisect",
+        "inputs": 512,
+        "excluded": 65024,
+        "before": {
+          "verdict": "block",
+          "differences": 7
+        },
+        "after": {
+          "verdict": "match",
+          "differences": 0
+        },
+        "syntheticDrift": {
+          "localPass": true,
+          "verdict": "block",
+          "differences": 7
+        },
+        "first": {
+          "args": [
+            2,
+            0
+          ],
+          "before": 2,
+          "after": 0
+        },
+        "upstreamExample": {
+          "args": [
+            3,
+            1
+          ],
+          "before": 3,
+          "after": 0
+        },
+        "fix": "4e126a75c1c4fea42a047dc702fd973a7be661ef"
+      },
+      {
+        "id": "date-overlap",
+        "inputs": 34048,
+        "excluded": 31488,
+        "before": {
+          "verdict": "block",
+          "differences": 10640
+        },
+        "after": {
+          "verdict": "match",
+          "differences": 0
+        },
+        "syntheticDrift": {
+          "localPass": true,
+          "verdict": "block",
+          "differences": 10640
+        },
+        "first": {
+          "args": [
+            34,
+            35
+          ],
+          "before": 0,
+          "after": 1
+        },
+        "upstreamExample": {
+          "args": [
+            120,
+            150
+          ],
+          "before": 0,
+          "after": 1
+        },
+        "fix": "9ac551ce5c4f87b298c75cc961f50f9019b3f38b"
+      },
+      {
+        "id": "empty-prefix",
+        "inputs": 65536,
+        "excluded": 0,
+        "before": {
+          "verdict": "block",
+          "differences": 32640
+        },
+        "after": {
+          "verdict": "match",
+          "differences": 0
+        },
+        "syntheticDrift": {
+          "localPass": true,
+          "verdict": "block",
+          "differences": 32640
+        },
+        "first": {
+          "args": [
+            1,
+            0
+          ],
+          "before": 1,
+          "after": 0
+        },
+        "upstreamExample": {
+          "args": [
+            1,
+            0
+          ],
+          "before": 1,
+          "after": 0
+        },
+        "fix": "442a894d1efb2664648cb05eae6fb8b54c810a6b"
+      },
+      {
+        "id": "png-transparency",
+        "inputs": 258,
+        "excluded": 65278,
+        "before": {
+          "verdict": "block",
+          "differences": 1
+        },
+        "after": {
+          "verdict": "match",
+          "differences": 0
+        },
+        "syntheticDrift": {
+          "localPass": true,
+          "verdict": "block",
+          "differences": 1
+        },
+        "first": {
+          "args": [
+            1,
+            1
+          ],
+          "before": 1,
+          "after": 255
+        },
+        "upstreamExample": {
+          "args": [
+            1,
+            1
+          ],
+          "before": 1,
+          "after": 255
+        },
+        "fix": "2150f088edfa7e4c3ee071110024c7b965c31659"
+      },
+      {
+        "id": "ramda-swap",
+        "inputs": 65025,
+        "excluded": 511,
+        "before": {
+          "verdict": "block",
+          "differences": 255
+        },
+        "after": {
+          "verdict": "match",
+          "differences": 0
+        },
+        "syntheticDrift": {
+          "localPass": true,
+          "verdict": "block",
+          "differences": 255
+        },
+        "first": {
+          "args": [
+            1,
+            1
+          ],
+          "before": 1,
+          "after": 0
+        },
+        "upstreamExample": {
+          "args": [
+            1,
+            1
+          ],
+          "before": 1,
+          "after": 0
+        },
+        "fix": "f64d990d06110b1a33e37bc57ea475fd7a095977"
+      },
+      {
+        "id": "underscore-index",
+        "inputs": 32896,
+        "excluded": 32640,
+        "before": {
+          "verdict": "block",
+          "differences": 32640
+        },
+        "after": {
+          "verdict": "match",
+          "differences": 0
+        },
+        "syntheticDrift": {
+          "localPass": true,
+          "verdict": "block",
+          "differences": 32640
+        },
+        "first": {
+          "args": [
+            1,
+            0
+          ],
+          "before": 0,
+          "after": 1
+        },
+        "upstreamExample": {
+          "args": [
+            2,
+            1
+          ],
+          "before": 1,
+          "after": 2
+        },
+        "fix": "eade422174c8eaf5f54af68f48bce701cf7674cc"
+      },
+      {
+        "id": "utf8-signature",
+        "inputs": 506,
+        "excluded": 65030,
+        "before": {
+          "verdict": "block",
+          "differences": 252
+        },
+        "after": {
+          "verdict": "match",
+          "differences": 0
+        },
+        "syntheticDrift": {
+          "localPass": true,
+          "verdict": "block",
+          "differences": 252
+        },
+        "first": {
+          "args": [
+            4,
+            1
+          ],
+          "before": 0,
+          "after": 3
+        },
+        "upstreamExample": {
+          "args": [
+            7,
+            1
+          ],
+          "before": 0,
+          "after": 3
+        },
+        "fix": "4234827e99eb73adbd387e15619cd6290f80f655"
+      }
+    ]
+  },
+  "additional": {
+    "count": 73,
+    "passed": 73,
+    "failed": 0,
+    "counts": {
+      "miss": 0,
+      "falseBlock": 0,
+      "unassessed": 0,
+      "wrongWitness": 0,
+      "incorrectFix": 0,
+      "noControl": 0
+    },
+    "projects": 11,
+    "inputs": 446,
+    "results": [
+      {
+        "id": "Cli-5",
+        "inputs": 4,
+        "passed": true,
+        "issues": [],
+        "controls": 3,
+        "before": {
+          "verdict": "block",
+          "outside": 1
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Cli-10",
+        "inputs": 4,
+        "passed": true,
+        "issues": [],
+        "controls": 3,
+        "before": {
+          "verdict": "block",
+          "outside": 1
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Cli-11",
+        "inputs": 6,
+        "passed": true,
+        "issues": [],
+        "controls": 5,
+        "before": {
+          "verdict": "block",
+          "outside": 1
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Cli-12",
+        "inputs": 4,
+        "passed": true,
+        "issues": [],
+        "controls": 2,
+        "before": {
+          "verdict": "block",
+          "outside": 2
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Cli-15",
+        "inputs": 6,
+        "passed": true,
+        "issues": [],
+        "controls": 5,
+        "before": {
+          "verdict": "block",
+          "outside": 1
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Cli-17",
+        "inputs": 3,
+        "passed": true,
+        "issues": [],
+        "controls": 2,
+        "before": {
+          "verdict": "block",
+          "outside": 1
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Cli-19",
+        "inputs": 4,
+        "passed": true,
+        "issues": [],
+        "controls": 3,
+        "before": {
+          "verdict": "block",
+          "outside": 1
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Cli-21",
+        "inputs": 4,
+        "passed": true,
+        "issues": [],
+        "controls": 2,
+        "before": {
+          "verdict": "block",
+          "outside": 2
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Closure-10",
+        "inputs": 4,
+        "passed": true,
+        "issues": [],
+        "controls": 2,
+        "before": {
+          "verdict": "block",
+          "outside": 2
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Closure-18",
+        "inputs": 4,
+        "passed": true,
+        "issues": [],
+        "controls": 3,
+        "before": {
+          "verdict": "block",
+          "outside": 1
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Closure-20",
+        "inputs": 6,
+        "passed": true,
+        "issues": [],
+        "controls": 2,
+        "before": {
+          "verdict": "block",
+          "outside": 4
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Closure-38",
+        "inputs": 8,
+        "passed": true,
+        "issues": [],
+        "controls": 7,
+        "before": {
+          "verdict": "block",
+          "outside": 1
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Closure-57",
+        "inputs": 6,
+        "passed": true,
+        "issues": [],
+        "controls": 5,
+        "before": {
+          "verdict": "block",
+          "outside": 1
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Closure-62",
+        "inputs": 16,
+        "passed": true,
+        "issues": [],
+        "controls": 14,
+        "before": {
+          "verdict": "block",
+          "outside": 2
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Collections-1",
+        "inputs": 9,
+        "passed": true,
+        "issues": [],
+        "controls": 6,
+        "before": {
+          "verdict": "block",
+          "outside": 3
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Collections-2",
+        "inputs": 10,
+        "passed": true,
+        "issues": [],
+        "controls": 5,
+        "before": {
+          "verdict": "block",
+          "outside": 5
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Collections-3",
+        "inputs": 9,
+        "passed": true,
+        "issues": [],
+        "controls": 4,
+        "before": {
+          "verdict": "block",
+          "outside": 5
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Collections-4",
+        "inputs": 6,
+        "passed": true,
+        "issues": [],
+        "controls": 4,
+        "before": {
+          "verdict": "block",
+          "outside": 2
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Collections-5",
+        "inputs": 6,
+        "passed": true,
+        "issues": [],
+        "controls": 3,
+        "before": {
+          "verdict": "block",
+          "outside": 3
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Collections-6",
+        "inputs": 6,
+        "passed": true,
+        "issues": [],
+        "controls": 3,
+        "before": {
+          "verdict": "block",
+          "outside": 3
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Collections-7",
+        "inputs": 8,
+        "passed": true,
+        "issues": [],
+        "controls": 5,
+        "before": {
+          "verdict": "block",
+          "outside": 3
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "JacksonCore-3",
+        "inputs": 4,
+        "passed": true,
+        "issues": [],
+        "controls": 2,
+        "before": {
+          "verdict": "block",
+          "outside": 2
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "JacksonCore-5",
+        "inputs": 4,
+        "passed": true,
+        "issues": [],
+        "controls": 3,
+        "before": {
+          "verdict": "block",
+          "outside": 1
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "JacksonCore-6",
+        "inputs": 4,
+        "passed": true,
+        "issues": [],
+        "controls": 2,
+        "before": {
+          "verdict": "block",
+          "outside": 2
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "JacksonCore-7",
+        "inputs": 4,
+        "passed": true,
+        "issues": [],
+        "controls": 2,
+        "before": {
+          "verdict": "block",
+          "outside": 2
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "JacksonCore-8",
+        "inputs": 2,
+        "passed": true,
+        "issues": [],
+        "controls": 1,
+        "before": {
+          "verdict": "block",
+          "outside": 1
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "JacksonCore-9",
+        "inputs": 8,
+        "passed": true,
+        "issues": [],
+        "controls": 6,
+        "before": {
+          "verdict": "block",
+          "outside": 2
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "JacksonDatabind-1",
+        "inputs": 2,
+        "passed": true,
+        "issues": [],
+        "controls": 1,
+        "before": {
+          "verdict": "block",
+          "outside": 1
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "JacksonDatabind-3",
+        "inputs": 4,
+        "passed": true,
+        "issues": [],
+        "controls": 2,
+        "before": {
+          "verdict": "block",
+          "outside": 2
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "JacksonDatabind-6",
+        "inputs": 4,
+        "passed": true,
+        "issues": [],
+        "controls": 3,
+        "before": {
+          "verdict": "block",
+          "outside": 1
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "JacksonDatabind-7",
+        "inputs": 4,
+        "passed": true,
+        "issues": [],
+        "controls": 2,
+        "before": {
+          "verdict": "block",
+          "outside": 2
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "JacksonDatabind-9",
+        "inputs": 4,
+        "passed": true,
+        "issues": [],
+        "controls": 2,
+        "before": {
+          "verdict": "block",
+          "outside": 2
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "JacksonXml-2",
+        "inputs": 4,
+        "passed": true,
+        "issues": [],
+        "controls": 3,
+        "before": {
+          "verdict": "block",
+          "outside": 1
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "JacksonXml-3",
+        "inputs": 4,
+        "passed": true,
+        "issues": [],
+        "controls": 2,
+        "before": {
+          "verdict": "block",
+          "outside": 2
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "JacksonXml-4",
+        "inputs": 3,
+        "passed": true,
+        "issues": [],
+        "controls": 2,
+        "before": {
+          "verdict": "block",
+          "outside": 1
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "JacksonXml-5",
+        "inputs": 2,
+        "passed": true,
+        "issues": [],
+        "controls": 1,
+        "before": {
+          "verdict": "block",
+          "outside": 1
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Jsoup-4",
+        "inputs": 6,
+        "passed": true,
+        "issues": [],
+        "controls": 5,
+        "before": {
+          "verdict": "block",
+          "outside": 1
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Jsoup-8",
+        "inputs": 2,
+        "passed": true,
+        "issues": [],
+        "controls": 1,
+        "before": {
+          "verdict": "block",
+          "outside": 1
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Jsoup-10",
+        "inputs": 4,
+        "passed": true,
+        "issues": [],
+        "controls": 3,
+        "before": {
+          "verdict": "block",
+          "outside": 1
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Jsoup-13",
+        "inputs": 6,
+        "passed": true,
+        "issues": [],
+        "controls": 5,
+        "before": {
+          "verdict": "block",
+          "outside": 1
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Jsoup-14",
+        "inputs": 6,
+        "passed": true,
+        "issues": [],
+        "controls": 4,
+        "before": {
+          "verdict": "block",
+          "outside": 2
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Jsoup-16",
+        "inputs": 8,
+        "passed": true,
+        "issues": [],
+        "controls": 2,
+        "before": {
+          "verdict": "block",
+          "outside": 6
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Jsoup-17",
+        "inputs": 4,
+        "passed": true,
+        "issues": [],
+        "controls": 1,
+        "before": {
+          "verdict": "block",
+          "outside": 3
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Jsoup-18",
+        "inputs": 6,
+        "passed": true,
+        "issues": [],
+        "controls": 2,
+        "before": {
+          "verdict": "block",
+          "outside": 4
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Jsoup-22",
+        "inputs": 9,
+        "passed": true,
+        "issues": [],
+        "controls": 6,
+        "before": {
+          "verdict": "block",
+          "outside": 3
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "JxPath-1",
+        "inputs": 4,
+        "passed": true,
+        "issues": [],
+        "controls": 3,
+        "before": {
+          "verdict": "block",
+          "outside": 1
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "JxPath-14",
+        "inputs": 15,
+        "passed": true,
+        "issues": [],
+        "controls": 12,
+        "before": {
+          "verdict": "block",
+          "outside": 3
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "JxPath-15",
+        "inputs": 4,
+        "passed": true,
+        "issues": [],
+        "controls": 3,
+        "before": {
+          "verdict": "block",
+          "outside": 1
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "JxPath-20",
+        "inputs": 9,
+        "passed": true,
+        "issues": [],
+        "controls": 3,
+        "before": {
+          "verdict": "block",
+          "outside": 6
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "JxPath-21",
+        "inputs": 3,
+        "passed": true,
+        "issues": [],
+        "controls": 2,
+        "before": {
+          "verdict": "block",
+          "outside": 1
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Lang-1",
+        "inputs": 10,
+        "passed": true,
+        "issues": [],
+        "controls": 7,
+        "before": {
+          "verdict": "block",
+          "outside": 3
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Lang-5",
+        "inputs": 16,
+        "passed": true,
+        "issues": [],
+        "controls": 10,
+        "before": {
+          "verdict": "block",
+          "outside": 6
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Lang-14",
+        "inputs": 9,
+        "passed": true,
+        "issues": [],
+        "controls": 7,
+        "before": {
+          "verdict": "block",
+          "outside": 2
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Lang-16",
+        "inputs": 4,
+        "passed": true,
+        "issues": [],
+        "controls": 2,
+        "before": {
+          "verdict": "block",
+          "outside": 2
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Lang-19",
+        "inputs": 6,
+        "passed": true,
+        "issues": [],
+        "controls": 3,
+        "before": {
+          "verdict": "block",
+          "outside": 3
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Lang-24",
+        "inputs": 8,
+        "passed": true,
+        "issues": [],
+        "controls": 6,
+        "before": {
+          "verdict": "block",
+          "outside": 2
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Lang-31",
+        "inputs": 9,
+        "passed": true,
+        "issues": [],
+        "controls": 7,
+        "before": {
+          "verdict": "block",
+          "outside": 2
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Math-4",
+        "inputs": 8,
+        "passed": true,
+        "issues": [],
+        "controls": 6,
+        "before": {
+          "verdict": "block",
+          "outside": 2
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Math-5",
+        "inputs": 6,
+        "passed": true,
+        "issues": [],
+        "controls": 5,
+        "before": {
+          "verdict": "block",
+          "outside": 1
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Math-11",
+        "inputs": 6,
+        "passed": true,
+        "issues": [],
+        "controls": 3,
+        "before": {
+          "verdict": "block",
+          "outside": 3
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Math-17",
+        "inputs": 12,
+        "passed": true,
+        "issues": [],
+        "controls": 6,
+        "before": {
+          "verdict": "block",
+          "outside": 6
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Math-26",
+        "inputs": 8,
+        "passed": true,
+        "issues": [],
+        "controls": 6,
+        "before": {
+          "verdict": "block",
+          "outside": 2
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Math-27",
+        "inputs": 4,
+        "passed": true,
+        "issues": [],
+        "controls": 2,
+        "before": {
+          "verdict": "block",
+          "outside": 2
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Math-34",
+        "inputs": 6,
+        "passed": true,
+        "issues": [],
+        "controls": 4,
+        "before": {
+          "verdict": "block",
+          "outside": 2
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Math-35",
+        "inputs": 15,
+        "passed": true,
+        "issues": [],
+        "controls": 11,
+        "before": {
+          "verdict": "block",
+          "outside": 4
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Mockito-2",
+        "inputs": 9,
+        "passed": true,
+        "issues": [],
+        "controls": 6,
+        "before": {
+          "verdict": "block",
+          "outside": 3
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Mockito-6",
+        "inputs": 6,
+        "passed": true,
+        "issues": [],
+        "controls": 4,
+        "before": {
+          "verdict": "block",
+          "outside": 2
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Mockito-12",
+        "inputs": 5,
+        "passed": true,
+        "issues": [],
+        "controls": 3,
+        "before": {
+          "verdict": "block",
+          "outside": 2
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Mockito-15",
+        "inputs": 4,
+        "passed": true,
+        "issues": [],
+        "controls": 2,
+        "before": {
+          "verdict": "block",
+          "outside": 2
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Mockito-18",
+        "inputs": 3,
+        "passed": true,
+        "issues": [],
+        "controls": 2,
+        "before": {
+          "verdict": "block",
+          "outside": 1
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Mockito-22",
+        "inputs": 8,
+        "passed": true,
+        "issues": [],
+        "controls": 7,
+        "before": {
+          "verdict": "block",
+          "outside": 1
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Mockito-24",
+        "inputs": 4,
+        "passed": true,
+        "issues": [],
+        "controls": 2,
+        "before": {
+          "verdict": "block",
+          "outside": 2
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      },
+      {
+        "id": "Mockito-29",
+        "inputs": 4,
+        "passed": true,
+        "issues": [],
+        "controls": 3,
+        "before": {
+          "verdict": "block",
+          "outside": 1
+        },
+        "after": {
+          "verdict": "match",
+          "outside": 0
+        }
+      }
+    ]
+  },
+  "total": {
+    "cases": 80,
+    "projects": 17,
+    "passed": 80,
+    "failed": 0
+  }
+}
