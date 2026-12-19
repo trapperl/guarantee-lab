@@ -1,4 +1,21 @@
-# Guarantee Lab v0.18
+# Guarantee Lab v0.19
+
+**Give a code reviewer a way to test a claim.** Guarantee Lab searches two Python source trees, pins evidence to exact lines and runs the same input on both revisions. The host supplies a human or an agent. Execution is opt-in.
+
+[Use the Python library](v19/LIBRARY.md) · [Read the reliability study](v19/README.md) · [Inspect the 20 changes](v19/CASES.md) · [See the reviewer instructions](v19/AGENT.md)
+
+In 40 blinded reviews across eight repositories, two passes each recovered **8 of 10 historical regressions**. The two passes agreed on all 20 assessments. Both also flagged six of ten intentional changes. Two of those alerts exposed separate effects corrected in later upstream code. This evidence supports investigating concrete examples with a reviewer in the loop.
+
+Replay the recorded study without installing a package or executing upstream checkouts. Use Python 3.12.
+
+```sh
+python3 -B v19/study.py
+python3 -B -m unittest discover -s v19 -v
+```
+
+To import the engine into a project, install this checkout with `python3 -m pip install .` in a development environment. Try `python3 -B v19/examples/consumer.py` for a complete example.
+
+## Repository investigation in v0.18
 
 **Which inputs expose a promise that a code change breaks?** Guarantee Lab helps an investigator search two source trees, cite the evidence and run the same concrete examples on each revision.
 
