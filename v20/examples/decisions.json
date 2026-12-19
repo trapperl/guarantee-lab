@@ -1,0 +1,74 @@
+{
+  "decisions": [
+    {
+      "evidence": [
+        {
+          "end": 5,
+          "path": "watering.py",
+          "side": "after",
+          "start": 1
+        },
+        {
+          "end": 10,
+          "path": "test_watering.py",
+          "side": "after",
+          "start": 9
+        }
+      ],
+      "probe": 1,
+      "reason": "The new whole-minute format explicitly includes '2m'. Converting it to 120 seconds follows the same rule as the new test for '3m'.",
+      "verdict": "intended"
+    },
+    {
+      "evidence": [
+        {
+          "end": 6,
+          "path": "watering.py",
+          "side": "after",
+          "start": 1
+        },
+        {
+          "end": 4,
+          "path": "watering.py",
+          "side": "before",
+          "start": 1
+        },
+        {
+          "end": 5,
+          "path": "README.md",
+          "side": "after",
+          "start": 3
+        }
+      ],
+      "probe": 4,
+      "reason": "The new fallback treats integer zero as missing, so a bed set to skip watering instead runs for the default 45 seconds. The documented integer setting zero disables the timer, and only None represents an absent reading.",
+      "verdict": "regression"
+    },
+    {
+      "evidence": [
+        {
+          "end": 5,
+          "path": "watering.py",
+          "side": "after",
+          "start": 2
+        },
+        {
+          "end": 5,
+          "path": "README.md",
+          "side": "after",
+          "start": 3
+        },
+        {
+          "end": 10,
+          "path": "test_watering.py",
+          "side": "after",
+          "start": 4
+        }
+      ],
+      "probe": 5,
+      "reason": "Zero is a valid nonnegative duration, so accepting '0m' as zero seconds extends the whole-minute format while preserving the documented way to disable watering for the day.",
+      "verdict": "intended"
+    }
+  ],
+  "measurement": "774a20a153eefe6907a7863ad62ea965355e1c4a86b84145da305aef55bb66bf"
+}

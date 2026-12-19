@@ -1,0 +1,4462 @@
+{
+  "ash": {
+    "version": "0.20",
+    "pin": "750e035bed273f076df4124b36ae0645a420902f97523b41a6445958d1395d63",
+    "intent": "Implement JEP-10, slice projections",
+    "status": "measured",
+    "request_hash": "ddb26b551f16a69bf8e58b609edf68c3006959c2481aa108e25f2d7c5253af0a",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "foo[:2]",
+            {
+              "foo": [
+                null,
+                7,
+                8
+              ]
+            }
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            null,
+            7
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            7
+          ]
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 2,
+        "call": {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "foo[:2] | [0]",
+            {
+              "foo": [
+                null,
+                7,
+                8
+              ]
+            }
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": null
+        },
+        "after": {
+          "kind": "return",
+          "value": 7
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 3,
+        "call": {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "foo[:2]",
+            {
+              "foo": [
+                0,
+                7,
+                8
+              ]
+            }
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            0,
+            7
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            0,
+            7
+          ]
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 4,
+        "call": {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "foo[:2].a",
+            {
+              "foo": [
+                {
+                  "a": 1
+                },
+                {
+                  "a": 2
+                },
+                {
+                  "a": 3
+                }
+              ]
+            }
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": null
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            1,
+            2
+          ]
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 5,
+        "call": {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "foo[0][:2].a",
+            {
+              "foo": [
+                [
+                  {
+                    "a": 1
+                  },
+                  {
+                    "a": 2
+                  },
+                  {
+                    "a": 3
+                  }
+                ]
+              ]
+            }
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": null
+        },
+        "after": {
+          "kind": "return",
+          "value": null
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 6,
+        "call": {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "foo[0] | [:2].a",
+            {
+              "foo": [
+                [
+                  {
+                    "a": 1
+                  },
+                  {
+                    "a": 2
+                  },
+                  {
+                    "a": 3
+                  }
+                ]
+              ]
+            }
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": null
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            1,
+            2
+          ]
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "measurement": "615f4428a5a3d2dc42a51da05c560fe3fdb2e2cbaa6d5a676749b3717790d8e9"
+  },
+  "birch": {
+    "version": "0.20",
+    "pin": "05628b88b22eeb4eddab2ec8c4719be52cd89d8b734d57b7cd7f0f6281d22e1c",
+    "intent": "#665194: support roundtripping RFC2822 date stamps in the email.utils module",
+    "status": "measured",
+    "request_hash": "57c9436485fc7499fe8581352ac1e170c61b1c339e52c06b97a5d064a2318d5d",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": "Lib/email",
+          "module": "_parseaddr",
+          "function": "parsedate_tz",
+          "args": [
+            "25 Feb 2003"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": null
+        },
+        "after": {
+          "kind": "raise",
+          "type": "TypeError"
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 2,
+        "call": {
+          "import_root": "Lib/email",
+          "module": "_parseaddr",
+          "function": "parsedate",
+          "args": [
+            "25 Feb 2003"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": null
+        },
+        "after": {
+          "kind": "raise",
+          "type": "TypeError"
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 3,
+        "call": {
+          "import_root": "Lib/email",
+          "module": "_parseaddr",
+          "function": "parsedate_tz",
+          "args": [
+            "25 Feb 2003 13:47:26"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            2003,
+            2,
+            25,
+            13,
+            47,
+            26,
+            0,
+            1,
+            -1,
+            null
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            2003,
+            2,
+            25,
+            13,
+            47,
+            26,
+            0,
+            1,
+            -1,
+            0
+          ]
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 4,
+        "call": {
+          "import_root": "Lib/email",
+          "module": "_parseaddr",
+          "function": "parsedate_tz",
+          "args": [
+            "25 Feb 2003 13:47:26 XYZ"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            2003,
+            2,
+            25,
+            13,
+            47,
+            26,
+            0,
+            1,
+            -1,
+            null
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            2003,
+            2,
+            25,
+            13,
+            47,
+            26,
+            0,
+            1,
+            -1,
+            0
+          ]
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 5,
+        "call": {
+          "import_root": "Lib/email",
+          "module": "_parseaddr",
+          "function": "parsedate_tz",
+          "args": [
+            "25 Feb 2003 13:47:26 -0000"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            2003,
+            2,
+            25,
+            13,
+            47,
+            26,
+            0,
+            1,
+            -1,
+            0
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            2003,
+            2,
+            25,
+            13,
+            47,
+            26,
+            0,
+            1,
+            -1,
+            0
+          ]
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 6,
+        "call": {
+          "import_root": "Lib/email",
+          "module": "_parseaddr",
+          "function": "parsedate_tz",
+          "args": [
+            "25 Feb 2003 13:47:26 -0800"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            2003,
+            2,
+            25,
+            13,
+            47,
+            26,
+            0,
+            1,
+            -1,
+            -28800
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            2003,
+            2,
+            25,
+            13,
+            47,
+            26,
+            0,
+            1,
+            -1,
+            -28800
+          ]
+        },
+        "comparison": "same"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "measurement": "0548112358f627f50b7495e656a72ff2d2cd6a84f8cd8a0790a29f5c8ea680a0"
+  },
+  "cedar": {
+    "version": "0.20",
+    "pin": "15c2628777e2c68d23cd8d5ae6fc1f31317394efe3f32615a7813980da6515e2",
+    "intent": "Improve optimizations further",
+    "status": "measured",
+    "request_hash": "0b9a880ffd18a555c089afbbde202c7f76f149a23f8e96a464c1e9380fe4f75e",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "windowed",
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            3
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              2,
+              3,
+              4
+            ],
+            [
+              3,
+              4,
+              5
+            ]
+          ]
+        },
+        "after": {
+          "kind": "raise",
+          "type": "UnboundLocalError"
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 2,
+        "call": {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "windowed",
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            3
+          ],
+          "kwargs": {
+            "fillvalue": "!",
+            "step": 3
+          }
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              "!"
+            ]
+          ]
+        },
+        "after": {
+          "kind": "raise",
+          "type": "UnboundLocalError"
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 3,
+        "call": {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "windowed",
+          "args": [
+            [],
+            3
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": []
+        },
+        "after": {
+          "kind": "raise",
+          "type": "UnboundLocalError"
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 4,
+        "call": {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "windowed",
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            0
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            []
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            []
+          ]
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 5,
+        "call": {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "windowed",
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            3
+          ],
+          "kwargs": {
+            "step": 0
+          }
+        },
+        "before": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "comparison": "same"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1,
+      2,
+      3
+    ],
+    "measurement": "f37660b913ef265beb1c4faf27565ad8cc61df9aac69a0957d5e7caaa3ed741f"
+  },
+  "dune": {
+    "version": "0.20",
+    "pin": "55ebe730066cf7ac7c5c7ff425714f6727b3e46fff644a631f51edc91a376cbb",
+    "intent": "fix: handle empty strings in lowercase camelize",
+    "status": "measured",
+    "request_hash": "4b0683752f7bec9c72398148e304cef2ddacee10ddb36d6bb3a729b568deed64",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "camelize",
+          "args": [
+            "",
+            false
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "raise",
+          "type": "IndexError"
+        },
+        "after": {
+          "kind": "return",
+          "value": ""
+        },
+        "comparison": "changed_from_exception"
+      },
+      {
+        "probe": 2,
+        "call": {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "camelize",
+          "args": [
+            "",
+            true
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": ""
+        },
+        "after": {
+          "kind": "return",
+          "value": ""
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 3,
+        "call": {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "camelize",
+          "args": [
+            "A",
+            false
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "a"
+        },
+        "after": {
+          "kind": "return",
+          "value": "a"
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 4,
+        "call": {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "camelize",
+          "args": [
+            "device_type",
+            false
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "deviceType"
+        },
+        "after": {
+          "kind": "return",
+          "value": "deviceType"
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 5,
+        "call": {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "camelize",
+          "args": [
+            "_",
+            false
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "_"
+        },
+        "after": {
+          "kind": "return",
+          "value": "_"
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 6,
+        "call": {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "camelize",
+          "args": [
+            "İ_test"
+          ],
+          "kwargs": {
+            "uppercase_first_letter": false
+          }
+        },
+        "before": {
+          "kind": "return",
+          "value": "i̇Test"
+        },
+        "after": {
+          "kind": "return",
+          "value": "i̇Test"
+        },
+        "comparison": "same"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "3b7cc5462850d436505febf995fa4dd233cd2f811a3fac2be72652c88ad0c0c8"
+  },
+  "elm": {
+    "version": "0.20",
+    "pin": "bbe06828c85e606ed24e190e7ba6e1725af9a16b78bf4e66d70a53cc6a06e094",
+    "intent": "Properly handle non numerical ordering operators",
+    "status": "measured",
+    "request_hash": "9367132834a1306557e074ab0cceadd5e2d6256d56a03a25e87ced4189fc0b28",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "[?x < `9223372036854775808`]",
+            [
+              {
+                "x": 1
+              }
+            ]
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            {
+              "x": 1
+            }
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            {
+              "x": 1
+            }
+          ]
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 2,
+        "call": {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "[?x < `2`]",
+            [
+              {
+                "x": 1
+              }
+            ]
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            {
+              "x": 1
+            }
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            {
+              "x": 1
+            }
+          ]
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 3,
+        "call": {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "[?x < `2`]",
+            [
+              {
+                "x": true
+              },
+              {
+                "x": 1
+              },
+              {
+                "x": 0.5
+              }
+            ]
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            {
+              "x": true
+            },
+            {
+              "x": 1
+            },
+            {
+              "x": 0.5
+            }
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            {
+              "x": 1
+            },
+            {
+              "x": 0.5
+            }
+          ]
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 4,
+        "call": {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "a > b",
+            {
+              "a": "b",
+              "b": "a"
+            }
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": true
+        },
+        "after": {
+          "kind": "return",
+          "value": null
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 5,
+        "call": {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "a >= b",
+            {
+              "a": 1
+            }
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "raise",
+          "type": "TypeError"
+        },
+        "after": {
+          "kind": "return",
+          "value": null
+        },
+        "comparison": "changed_from_exception"
+      },
+      {
+        "probe": 6,
+        "call": {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "[a == b, a != b, a <= b]",
+            {
+              "a": true,
+              "b": 1
+            }
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            false,
+            true,
+            true
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            false,
+            true,
+            null
+          ]
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "measurement": "1b3a0321dcda567c6e834e0e83e88789de12b72726b7c5191292145dc4005d37"
+  },
+  "fern": {
+    "version": "0.20",
+    "pin": "3e65ee4140fbb36eb1810af8949a7c8f220b684b088b04dbac529c7dfe9a73ce",
+    "intent": "Fix prerelease ordering",
+    "status": "measured",
+    "request_hash": "3bf46a13d3fff0d42954f8f4b0253bfeff3b8c204323305b9af27ca2de3220e9",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "compare",
+          "args": [
+            "1.2.3-1a",
+            "1.2.3-1b"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": -1
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 2,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "parse",
+          "args": [
+            "1.2.3-1a"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": {
+            "major": 1,
+            "minor": 2,
+            "patch": 3,
+            "prerelease": "1a",
+            "build": null
+          }
+        },
+        "after": {
+          "kind": "return",
+          "value": {
+            "major": 1,
+            "minor": 2,
+            "patch": 3,
+            "prerelease": "1a",
+            "build": null
+          }
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 3,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "compare",
+          "args": [
+            "1.2.3-rc.1-a",
+            "1.2.3"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": -1
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 4,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "min_ver",
+          "args": [
+            "1.2.3-2",
+            "1.2.3-rc"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "1.2.3-2"
+        },
+        "after": {
+          "kind": "return",
+          "value": "1.2.3-rc"
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 5,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "min_ver",
+          "args": [
+            "1.2.3-rc.2",
+            "1.2.3-rc.10"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "1.2.3-rc.2"
+        },
+        "after": {
+          "kind": "return",
+          "value": "1.2.3-rc.2"
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 6,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "min_ver",
+          "args": [
+            "1.2.3-rc2",
+            "1.2.3-rc10"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "1.2.3-rc2"
+        },
+        "after": {
+          "kind": "return",
+          "value": "1.2.3-rc10"
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1,
+      3,
+      4,
+      6
+    ],
+    "measurement": "2f2f5ff86105452b93992e2ab7cd84e6fc91324282c3f04281351078054d65f3"
+  },
+  "grove": {
+    "version": "0.20",
+    "pin": "3829af738487e6be82f0f5c0f97f01bb418aa11b39fed1e26d550bbba6908b8d",
+    "intent": "Fix difflib `?` hint in diff output when dealing with tabs (#15201)",
+    "status": "measured",
+    "request_hash": "f2707ca65f83db1b039f419e9f427cfc173d3d62bbb9475b640aac5fd6abf07a",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": "Lib",
+          "module": "difflib",
+          "function": "ndiff",
+          "args": [
+            [
+              "alpha\r"
+            ],
+            [
+              "alpha\r\n"
+            ]
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            "- alpha\r",
+            "+ alpha\r\n",
+            "?       +\n"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "- alpha\r",
+            "+ alpha\r\n",
+            "?      \r+\n"
+          ]
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 2,
+        "call": {
+          "import_root": "Lib",
+          "module": "difflib",
+          "function": "ndiff",
+          "args": [
+            [
+              "alpha\r\n"
+            ],
+            [
+              "alpha\r"
+            ]
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            "- alpha\r\n",
+            "?       -\n",
+            "+ alpha\r"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "- alpha\r\n",
+            "?      \r-\n",
+            "+ alpha\r"
+          ]
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 3,
+        "call": {
+          "import_root": "Lib",
+          "module": "difflib",
+          "function": "ndiff",
+          "args": [
+            [
+              "alpha\n"
+            ],
+            [
+              "alpha\r\n"
+            ]
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            "- alpha\n",
+            "+ alpha\r\n",
+            "?      +\n"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "- alpha\n",
+            "+ alpha\r\n",
+            "?      +\n"
+          ]
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 4,
+        "call": {
+          "import_root": "Lib",
+          "module": "difflib",
+          "function": "ndiff",
+          "args": [
+            [
+              "A \tvalue1\n"
+            ],
+            [
+              "A \tvalue2\n"
+            ]
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            "- A \tvalue1\n",
+            "?         ^\n",
+            "+ A \tvalue2\n",
+            "?         ^\n"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "- A \tvalue1\n",
+            "?   \t     ^\n",
+            "+ A \tvalue2\n",
+            "?   \t     ^\n"
+          ]
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 5,
+        "call": {
+          "import_root": "Lib",
+          "module": "difflib",
+          "function": "ndiff",
+          "args": [
+            [
+              "A  value1\n"
+            ],
+            [
+              "A  value2\n"
+            ]
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            "- A  value1\n",
+            "?         ^\n",
+            "+ A  value2\n",
+            "?         ^\n"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "- A  value1\n",
+            "?         ^\n",
+            "+ A  value2\n",
+            "?         ^\n"
+          ]
+        },
+        "comparison": "same"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1,
+      2,
+      4
+    ],
+    "measurement": "1a7ebe8b167b1651b7262d94333bb5f3d7761fc5e536b1b2614d86ec302605c4"
+  },
+  "hill": {
+    "version": "0.20",
+    "pin": "f5adf16279128a703519029455cd4ab946d0b96d01fc376d1c315f362d055fa6",
+    "intent": "Support matching 'not equal' with '!='",
+    "status": "measured",
+    "request_hash": "57271ffde59be33e2b2db6625e97039ad0d9e2df81f823ff32e9c276e2876605",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "match",
+          "args": [
+            "2.3.7",
+            "!=2.3.7"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "after": {
+          "kind": "return",
+          "value": false
+        },
+        "comparison": "changed_from_exception"
+      },
+      {
+        "probe": 2,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "match",
+          "args": [
+            "2.3.7",
+            "!=2.3.6"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "after": {
+          "kind": "return",
+          "value": true
+        },
+        "comparison": "changed_from_exception"
+      },
+      {
+        "probe": 3,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "match",
+          "args": [
+            "2.3.7",
+            "!=2.3.8"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "after": {
+          "kind": "return",
+          "value": true
+        },
+        "comparison": "changed_from_exception"
+      },
+      {
+        "probe": 4,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "match",
+          "args": [
+            "2.3.7",
+            "=2.3.7"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "raise",
+          "type": "KeyError"
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "comparison": "changed_from_exception"
+      },
+      {
+        "probe": 5,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "match",
+          "args": [
+            "2.3.7",
+            "==2.3.7"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": true
+        },
+        "after": {
+          "kind": "return",
+          "value": true
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 6,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "match",
+          "args": [
+            "2.3.7",
+            ">=2.3.7"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": true
+        },
+        "after": {
+          "kind": "return",
+          "value": true
+        },
+        "comparison": "same"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "measurement": "fb4159349c03d515417e599cabc4b20c0e74276ef55c095b45a9dbdcc85029bf"
+  },
+  "iris": {
+    "version": "0.20",
+    "pin": "40e3c6ff195eccde991d8f009a83adefecc03b63c922e07ad75ad96f190cf434",
+    "intent": "Fix titleize() capitalizing only words starting A-Z",
+    "status": "measured",
+    "request_hash": "3f73c7ec75e5e1497922cb4d285b87a180925e3e28b3f356edfd5f67f12ac362",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "titleize",
+          "args": [
+            "21st century"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "21st Century"
+        },
+        "after": {
+          "kind": "return",
+          "value": "21St Century"
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 2,
+        "call": {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "titleize",
+          "args": [
+            "21St Century"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "21 St Century"
+        },
+        "after": {
+          "kind": "return",
+          "value": "21 St Century"
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 3,
+        "call": {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "titleize",
+          "args": [
+            "1st_place"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "1st Place"
+        },
+        "after": {
+          "kind": "return",
+          "value": "1St Place"
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 4,
+        "call": {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "ordinalize",
+          "args": [
+            21
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "21st"
+        },
+        "after": {
+          "kind": "return",
+          "value": "21st"
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 5,
+        "call": {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "titleize",
+          "args": [
+            "ana índia"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "Ana índia"
+        },
+        "after": {
+          "kind": "return",
+          "value": "Ana Índia"
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 6,
+        "call": {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "titleize",
+          "args": [
+            "david's code"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "David's Code"
+        },
+        "after": {
+          "kind": "return",
+          "value": "David's Code"
+        },
+        "comparison": "same"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1,
+      3,
+      5
+    ],
+    "measurement": "8dd8a5681892f1c22004f7c2ebf44962540deeb76de21a6a92e84c115ff9e520"
+  },
+  "jade": {
+    "version": "0.20",
+    "pin": "2b923d9134ecd60b5f88f0ad94b5643ad91af3ec0d86b4ec1c5a89e34e6d4193",
+    "intent": "fix: handle empty interleave_evenly input",
+    "status": "measured",
+    "request_hash": "90c6daa8e4d60c82c62e609de711c8eb4ebbdd8383c749fa80f94339e967fc00",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "interleave_evenly",
+          "args": [
+            []
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "raise",
+          "type": "IndexError"
+        },
+        "after": {
+          "kind": "return",
+          "value": []
+        },
+        "comparison": "changed_from_exception"
+      },
+      {
+        "probe": 2,
+        "call": {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "interleave_evenly",
+          "args": [
+            []
+          ],
+          "kwargs": {
+            "lengths": []
+          }
+        },
+        "before": {
+          "kind": "raise",
+          "type": "IndexError"
+        },
+        "after": {
+          "kind": "return",
+          "value": []
+        },
+        "comparison": "changed_from_exception"
+      },
+      {
+        "probe": 3,
+        "call": {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "interleave_evenly",
+          "args": [
+            []
+          ],
+          "kwargs": {
+            "lengths": [
+              0
+            ]
+          }
+        },
+        "before": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 4,
+        "call": {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "interleave_evenly",
+          "args": [
+            [
+              []
+            ]
+          ],
+          "kwargs": {
+            "lengths": []
+          }
+        },
+        "before": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 5,
+        "call": {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "interleave_evenly",
+          "args": [
+            [
+              [],
+              []
+            ]
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": []
+        },
+        "after": {
+          "kind": "return",
+          "value": []
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 6,
+        "call": {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "interleave_evenly",
+          "args": [
+            [
+              [
+                1,
+                2,
+                3
+              ],
+              []
+            ]
+          ],
+          "kwargs": {
+            "lengths": [
+              3,
+              0
+            ]
+          }
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            1,
+            2,
+            3
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            1,
+            2,
+            3
+          ]
+        },
+        "comparison": "same"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1,
+      2
+    ],
+    "measurement": "4854b21733187a3e992f7e7efbe8ea5e4d0898f2f894b63ea1f6c601e4e74810"
+  },
+  "kite": {
+    "version": "0.20",
+    "pin": "2c00c5b7cf877bf046e719ea25b4161496758b3adadd50e1a126afaa11b2d9e8",
+    "intent": "bpo-28660: Make TextWrapper break long words on hyphens (GH-22721)",
+    "status": "measured",
+    "request_hash": "5bde5a636e62b616e0395e057d48b37b579e58cb533a3f3cb0092365a02a7029",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": "Lib",
+          "module": "textwrap",
+          "function": "wrap",
+          "args": [
+            "e-mail address",
+            5
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            "e-mai",
+            "l add",
+            "ress"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "e-",
+            "mail ",
+            "addre",
+            "ss"
+          ]
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 2,
+        "call": {
+          "import_root": "Lib",
+          "module": "textwrap",
+          "function": "fill",
+          "args": [
+            "e-mail address",
+            5
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "e-mai\nl add\nress"
+        },
+        "after": {
+          "kind": "return",
+          "value": "e-\nmail \naddre\nss"
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 3,
+        "call": {
+          "import_root": "Lib",
+          "module": "textwrap",
+          "function": "wrap",
+          "args": [
+            "e-mail address",
+            5
+          ],
+          "kwargs": {
+            "break_on_hyphens": false
+          }
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            "e-mai",
+            "l add",
+            "ress"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "e-mai",
+            "l add",
+            "ress"
+          ]
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 4,
+        "call": {
+          "import_root": "Lib",
+          "module": "textwrap",
+          "function": "wrap",
+          "args": [
+            "e-mail box",
+            5
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            "e-mai",
+            "l box"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "e-",
+            "mail",
+            "box"
+          ]
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 5,
+        "call": {
+          "import_root": "Lib",
+          "module": "textwrap",
+          "function": "wrap",
+          "args": [
+            "e-mail address",
+            5
+          ],
+          "kwargs": {
+            "drop_whitespace": false
+          }
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            "e-mai",
+            "l add",
+            "ress"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "e-",
+            "mail ",
+            "addre",
+            "ss"
+          ]
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 6,
+        "call": {
+          "import_root": "Lib",
+          "module": "textwrap",
+          "function": "wrap",
+          "args": [
+            "e-mail address",
+            5
+          ],
+          "kwargs": {
+            "break_long_words": false
+          }
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            "e-mail",
+            "address"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "e-mail",
+            "address"
+          ]
+        },
+        "comparison": "same"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "measurement": "a2449f9a26c93aab6101067edad7ff4009f388d6e8de81be657cd79960c13c4d"
+  },
+  "leaf": {
+    "version": "0.20",
+    "pin": "f76fd9ce5086b79a73aff46e5ac25566111fbf736ff007a998937b584611225d",
+    "intent": "filesize: support the ronna and quetta prefixes (#142)",
+    "status": "measured",
+    "request_hash": "b8a02d4882df611edef5da6e9afd24254dbfda55f3b10d8bbf242b36e511c185",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": "src/humanize",
+          "module": "filesize",
+          "function": "naturalsize",
+          "args": [
+            "251000000000000000000000000000"
+          ],
+          "kwargs": {
+            "format": "%d"
+          }
+        },
+        "before": {
+          "kind": "return",
+          "value": "251000 YB"
+        },
+        "after": {
+          "kind": "return",
+          "value": "250 RB"
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 2,
+        "call": {
+          "import_root": "src/humanize",
+          "module": "filesize",
+          "function": "naturalsize",
+          "args": [
+            "251000000000000000000000000000"
+          ],
+          "kwargs": {
+            "format": "%.17g"
+          }
+        },
+        "before": {
+          "kind": "return",
+          "value": "251000 YB"
+        },
+        "after": {
+          "kind": "return",
+          "value": "250.99999999999997 RB"
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 3,
+        "call": {
+          "import_root": "src/humanize",
+          "module": "filesize",
+          "function": "naturalsize",
+          "args": [
+            "251000000000000000000000000000"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "251000.0 YB"
+        },
+        "after": {
+          "kind": "return",
+          "value": "251.0 RB"
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 4,
+        "call": {
+          "import_root": "src/humanize",
+          "module": "filesize",
+          "function": "naturalsize",
+          "args": [
+            "250000000000000000000000000000"
+          ],
+          "kwargs": {
+            "format": "%d"
+          }
+        },
+        "before": {
+          "kind": "return",
+          "value": "250000 YB"
+        },
+        "after": {
+          "kind": "return",
+          "value": "250 RB"
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 5,
+        "call": {
+          "import_root": "src/humanize",
+          "module": "filesize",
+          "function": "naturalsize",
+          "args": [
+            "252000000000000000000000000000"
+          ],
+          "kwargs": {
+            "format": "%d"
+          }
+        },
+        "before": {
+          "kind": "return",
+          "value": "252000 YB"
+        },
+        "after": {
+          "kind": "return",
+          "value": "252 RB"
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 6,
+        "call": {
+          "import_root": "src/humanize",
+          "module": "filesize",
+          "function": "naturalsize",
+          "args": [
+            "1e30"
+          ],
+          "kwargs": {
+            "format": "%d"
+          }
+        },
+        "before": {
+          "kind": "return",
+          "value": "1000000 YB"
+        },
+        "after": {
+          "kind": "return",
+          "value": "1 QB"
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "measurement": "de57815ed39b65df9d49bcbdd231ad5a0e2a694ca29d4dceefba882ec866de0b"
+  },
+  "mint": {
+    "version": "0.20",
+    "pin": "19a1bf05c3a26c58d845b4d245473fca03625ed4cb3da15f2a50b0bbdc3c713f",
+    "intent": "gh-110150: Fix base case handling in quantiles() (gh-110151)",
+    "status": "measured",
+    "request_hash": "6c38bc0d4b3191fc0fd2f294426f0d898f8c8d4af947b0633ea7069ece010d17",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": "Lib",
+          "module": "statistics",
+          "function": "quantiles",
+          "args": [
+            [
+              10
+            ]
+          ],
+          "kwargs": {
+            "method": "X"
+          }
+        },
+        "before": {
+          "kind": "raise",
+          "type": "StatisticsError"
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            10,
+            10,
+            10
+          ]
+        },
+        "comparison": "changed_from_exception"
+      },
+      {
+        "probe": 2,
+        "call": {
+          "import_root": "Lib",
+          "module": "statistics",
+          "function": "quantiles",
+          "args": [
+            [
+              10,
+              20
+            ]
+          ],
+          "kwargs": {
+            "method": "X"
+          }
+        },
+        "before": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 3,
+        "call": {
+          "import_root": "Lib",
+          "module": "statistics",
+          "function": "quantiles",
+          "args": [
+            [
+              10
+            ]
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "raise",
+          "type": "StatisticsError"
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            10,
+            10,
+            10
+          ]
+        },
+        "comparison": "changed_from_exception"
+      },
+      {
+        "probe": 4,
+        "call": {
+          "import_root": "Lib",
+          "module": "statistics",
+          "function": "quantiles",
+          "args": [
+            [
+              10
+            ]
+          ],
+          "kwargs": {
+            "method": "inclusive"
+          }
+        },
+        "before": {
+          "kind": "raise",
+          "type": "StatisticsError"
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            10,
+            10,
+            10
+          ]
+        },
+        "comparison": "changed_from_exception"
+      },
+      {
+        "probe": 5,
+        "call": {
+          "import_root": "Lib",
+          "module": "statistics",
+          "function": "quantiles",
+          "args": [
+            [
+              10,
+              20
+            ]
+          ],
+          "kwargs": {
+            "method": "inclusive"
+          }
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            12.5,
+            15.0,
+            17.5
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            12.5,
+            15.0,
+            17.5
+          ]
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 6,
+        "call": {
+          "import_root": "Lib",
+          "module": "statistics",
+          "function": "quantiles",
+          "args": [
+            []
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "raise",
+          "type": "StatisticsError"
+        },
+        "after": {
+          "kind": "raise",
+          "type": "StatisticsError"
+        },
+        "comparison": "same"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1,
+      3,
+      4
+    ],
+    "measurement": "a5905dce81d1f4c950587c62824e0a1eb91cdab9af286ac737907890a9be7e75"
+  },
+  "nut": {
+    "version": "0.20",
+    "pin": "f9aa1d8580cd1dda51cbcbaa57667f12ef1dcc3c868dde26917dc63c6c41aa23",
+    "intent": "bpo-42452: Improve colorsys.rgb_to_hls code (GH-23306)",
+    "status": "measured",
+    "request_hash": "92f251774be0c2643c3eed20e3c734d115bd291714ac58c471005312ff068b48",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": "Lib",
+          "module": "colorsys",
+          "function": "rgb_to_hls",
+          "args": [
+            1.0,
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ZeroDivisionError"
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 2,
+        "call": {
+          "import_root": "Lib",
+          "module": "colorsys",
+          "function": "rgb_to_hls",
+          "args": [
+            1.0,
+            0.9999999999999994,
+            0.9999999999999994
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            0.0,
+            0.9999999999999998,
+            1.0
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            0.0,
+            0.9999999999999998,
+            1.25
+          ]
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 3,
+        "call": {
+          "import_root": "Lib",
+          "module": "colorsys",
+          "function": "rgb_to_hls",
+          "args": [
+            1.0,
+            0.9999999999999998,
+            0.9999999999999998
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            0.0,
+            0.9999999999999999,
+            1.0
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            0.0,
+            0.9999999999999999,
+            1.0
+          ]
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 4,
+        "call": {
+          "import_root": "Lib",
+          "module": "colorsys",
+          "function": "rgb_to_hls",
+          "args": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "comparison": "same"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1,
+      2
+    ],
+    "measurement": "7ef7e89dc80893142d4285c4e626003d1a8bed191b5b8d262ceee9f8b463db5f"
+  },
+  "oak": {
+    "version": "0.20",
+    "pin": "26b9cb7b8ca18349de4601bed5bf6b9ff469b18dc2b6887465d61e802034a977",
+    "intent": "Bugfix accounting for Variation Selector 16 (#97)",
+    "status": "measured",
+    "request_hash": "968fe09e503fc8d89eaaa3000eaf1bcbf4fdff8086d9c005128dd78410a84cc2",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "wcwidth",
+          "function": "wcswidth",
+          "args": [
+            "#\u0000️"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": 1
+        },
+        "after": {
+          "kind": "return",
+          "value": 2
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 2,
+        "call": {
+          "import_root": ".",
+          "module": "wcwidth",
+          "function": "wcswidth",
+          "args": [
+            "# ️"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": 1
+        },
+        "after": {
+          "kind": "return",
+          "value": 2
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 3,
+        "call": {
+          "import_root": ".",
+          "module": "wcwidth",
+          "function": "wcswidth",
+          "args": [
+            "#️"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": 1
+        },
+        "after": {
+          "kind": "return",
+          "value": 2
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 4,
+        "call": {
+          "import_root": ".",
+          "module": "wcwidth",
+          "function": "wcswidth",
+          "args": [
+            "#\u0000"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": 1
+        },
+        "after": {
+          "kind": "return",
+          "value": 1
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 5,
+        "call": {
+          "import_root": ".",
+          "module": "wcwidth",
+          "function": "wcswidth",
+          "args": [
+            "\u0000️"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": 0
+        },
+        "after": {
+          "kind": "return",
+          "value": 0
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 6,
+        "call": {
+          "import_root": ".",
+          "module": "wcwidth",
+          "function": "wcswidth",
+          "args": [
+            "#́️"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": 1
+        },
+        "after": {
+          "kind": "return",
+          "value": 2
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1,
+      2,
+      3,
+      6
+    ],
+    "measurement": "7021af8a86c14e9a2fcbb67f4e14f9a407668073e45e853c0f1ea2cb64513994"
+  },
+  "pine": {
+    "version": "0.20",
+    "pin": "766d14c47fafca69388801d0ae2c3d62637a67263e0e9422d6abbb0761398f68",
+    "intent": "bpo-22347: Update mimetypes.guess_type to allow proper parsing of URLs (GH-15522)",
+    "status": "measured",
+    "request_hash": "b55566619037b6fa754e18ac8cd572d0bf82a5fa7207951f3dc2f6d0b9d030e7",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": "Lib",
+          "module": "mimetypes",
+          "function": "guess_type",
+          "args": [
+            "C:\\photos\\report.txt#cover.jpg"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            "image/jpeg",
+            null
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "text/plain",
+            null
+          ]
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 2,
+        "call": {
+          "import_root": "Lib",
+          "module": "mimetypes",
+          "function": "guess_type",
+          "args": [
+            "C:\\photos\\report.txtcover.jpg"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            "image/jpeg",
+            null
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "image/jpeg",
+            null
+          ]
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 3,
+        "call": {
+          "import_root": "Lib",
+          "module": "mimetypes",
+          "function": "guess_type",
+          "args": [
+            "/photos/photo#1.jpg"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            "image/jpeg",
+            null
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            null,
+            null
+          ]
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 4,
+        "call": {
+          "import_root": "Lib",
+          "module": "mimetypes",
+          "function": "guess_type",
+          "args": [
+            "/photos/photo1.jpg"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            "image/jpeg",
+            null
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "image/jpeg",
+            null
+          ]
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 5,
+        "call": {
+          "import_root": "Lib",
+          "module": "mimetypes",
+          "function": "guess_type",
+          "args": [
+            "http://host.html"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            "text/html",
+            null
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            null,
+            null
+          ]
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 6,
+        "call": {
+          "import_root": "Lib",
+          "module": "mimetypes",
+          "function": "guess_type",
+          "args": [
+            "https://example.org/report.txt#cover.jpg"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            "image/jpeg",
+            null
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "text/plain",
+            null
+          ]
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "measurement": "3a0b40c17ae0bc16e54717e9ad2a43133f5e69c4cdcde5070bbaa76c8e2be32b"
+  },
+  "quartz": {
+    "version": "0.20",
+    "pin": "db0d4b1fcd9fb368cd7088e4d67a1aeefb138773690905afe352d75f8265675d",
+    "intent": "Stricter checking of underscores and leading zeroes",
+    "status": "measured",
+    "request_hash": "1970da02152fd369f2405e5ada2a47509396ba3984ebc6c2bde5fc4d34cdaefe",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "toml",
+          "function": "loads",
+          "args": [
+            "n = +0"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": {
+            "n": 0
+          }
+        },
+        "after": {
+          "kind": "raise",
+          "type": "IndexError"
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 2,
+        "call": {
+          "import_root": ".",
+          "module": "toml",
+          "function": "loads",
+          "args": [
+            "n = -0"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": {
+            "n": 0
+          }
+        },
+        "after": {
+          "kind": "raise",
+          "type": "IndexError"
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 3,
+        "call": {
+          "import_root": ".",
+          "module": "toml",
+          "function": "loads",
+          "args": [
+            "n = 0"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": {
+            "n": 0
+          }
+        },
+        "after": {
+          "kind": "return",
+          "value": {
+            "n": 0
+          }
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 4,
+        "call": {
+          "import_root": ".",
+          "module": "toml",
+          "function": "loads",
+          "args": [
+            "n = +1"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": {
+            "n": 1
+          }
+        },
+        "after": {
+          "kind": "return",
+          "value": {
+            "n": 1
+          }
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 5,
+        "call": {
+          "import_root": ".",
+          "module": "toml",
+          "function": "loads",
+          "args": [
+            "n = +01"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": {
+            "n": 1
+          }
+        },
+        "after": {
+          "kind": "raise",
+          "type": "TomlDecodeError"
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 6,
+        "call": {
+          "import_root": ".",
+          "module": "toml",
+          "function": "loads",
+          "args": [
+            "n = 1__2"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": {
+            "n": 12
+          }
+        },
+        "after": {
+          "kind": "raise",
+          "type": "TomlDecodeError"
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1,
+      2,
+      5,
+      6
+    ],
+    "measurement": "8c2f970ea5576cb8cda9c602f043d1c8ae851bf2d77b4805631da181fd3451d9"
+  },
+  "reef": {
+    "version": "0.20",
+    "pin": "d34649ff4b6bdf3e3e8e291314658a1094b5fee711c2037a975baa7b6fb7b10f",
+    "intent": "Sync-up recipes with the itertools docs",
+    "status": "measured",
+    "request_hash": "354e4fa41a4be45a1fb2e24aa871c2e698bc55b0cd051a7e0ea06071203fec20",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "flatten",
+          "args": [],
+          "kwargs": {
+            "listOfLists": [
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ]
+          }
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            1,
+            2
+          ]
+        },
+        "after": {
+          "kind": "raise",
+          "type": "TypeError"
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 2,
+        "call": {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "flatten",
+          "args": [
+            [
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ]
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            1,
+            2
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            1,
+            2
+          ]
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 3,
+        "call": {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "transpose",
+          "args": [],
+          "kwargs": {
+            "it": [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          }
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        "after": {
+          "kind": "raise",
+          "type": "TypeError"
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 4,
+        "call": {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "transpose",
+          "args": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 5,
+        "call": {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "sum_of_squares",
+          "args": [],
+          "kwargs": {
+            "it": [
+              3,
+              4
+            ]
+          }
+        },
+        "before": {
+          "kind": "return",
+          "value": 25
+        },
+        "after": {
+          "kind": "raise",
+          "type": "TypeError"
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 6,
+        "call": {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "sum_of_squares",
+          "args": [
+            [
+              3,
+              4
+            ]
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": 25
+        },
+        "after": {
+          "kind": "return",
+          "value": 25
+        },
+        "comparison": "same"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1,
+      3,
+      5
+    ],
+    "measurement": "9ada86577bf1ed52e2a69d8177cbff112fd74f5bd2701705b355d5f57130a927"
+  },
+  "sage": {
+    "version": "0.20",
+    "pin": "f1791077f5ae03dc01c837e5c8e9d65e6222706496d1b0a0c37ff3675374c2be",
+    "intent": "Restrict pattern for prerelease component to match SemVer 2.0.0.",
+    "status": "measured",
+    "request_hash": "33b2e67c29ce4049263054b5ef3335fef415c3d58e6176cb9002629c13787268",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "parse",
+          "args": [
+            "1.0.0-0"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": {
+            "major": 1,
+            "minor": 0,
+            "patch": 0,
+            "prerelease": "0",
+            "build": null
+          }
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 2,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "parse",
+          "args": [
+            "1.0.0-alpha.0"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": {
+            "major": 1,
+            "minor": 0,
+            "patch": 0,
+            "prerelease": "alpha.0",
+            "build": null
+          }
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 3,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "parse",
+          "args": [
+            "1.0.0-01a"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": {
+            "major": 1,
+            "minor": 0,
+            "patch": 0,
+            "prerelease": "01a",
+            "build": null
+          }
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 4,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "parse",
+          "args": [
+            "1.0.0-01"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": {
+            "major": 1,
+            "minor": 0,
+            "patch": 0,
+            "prerelease": "01",
+            "build": null
+          }
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 5,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "parse",
+          "args": [
+            "1.0.0-alpha.1"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": {
+            "major": 1,
+            "minor": 0,
+            "patch": 0,
+            "prerelease": "alpha.1",
+            "build": null
+          }
+        },
+        "after": {
+          "kind": "return",
+          "value": {
+            "major": 1,
+            "minor": 0,
+            "patch": 0,
+            "prerelease": "alpha.1",
+            "build": null
+          }
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 6,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "bump_prerelease",
+          "args": [
+            "3.4.5-rc.0"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "3.4.5-rc.1"
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ],
+    "measurement": "a9c248e65a49516cc1ea246717fb06ad56136878eb836d9d27628c2a0fa9ce58"
+  },
+  "tide": {
+    "version": "0.20",
+    "pin": "4b784d832b925487620c1cff15568edc3b8928a44498bde7d4d31e0a593406c8",
+    "intent": "Fix bug for negative inputs to exactly_n(). Optimize code.",
+    "status": "measured",
+    "request_hash": "400bece21a023126f69ab52531382f3407a1008f5a6f0a578dfdab660116c397",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "exactly_n",
+          "args": [
+            [
+              true
+            ],
+            -10
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "after": {
+          "kind": "return",
+          "value": false
+        },
+        "comparison": "changed_from_exception"
+      },
+      {
+        "probe": 2,
+        "call": {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "exactly_n",
+          "args": [
+            [
+              true
+            ],
+            -1
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": false
+        },
+        "after": {
+          "kind": "return",
+          "value": false
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 3,
+        "call": {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "exactly_n",
+          "args": [
+            [
+              true
+            ],
+            0
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": false
+        },
+        "after": {
+          "kind": "return",
+          "value": false
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 4,
+        "call": {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "exactly_n",
+          "args": [
+            [],
+            0
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": true
+        },
+        "after": {
+          "kind": "return",
+          "value": true
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 5,
+        "call": {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "exactly_n",
+          "args": [
+            [
+              1,
+              0,
+              1
+            ],
+            2
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": true
+        },
+        "after": {
+          "kind": "return",
+          "value": true
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 6,
+        "call": {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "exactly_n",
+          "args": [
+            [
+              1,
+              0,
+              1
+            ],
+            1
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": false
+        },
+        "after": {
+          "kind": "return",
+          "value": false
+        },
+        "comparison": "same"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "ec976cf517646e4e9629f717f739c7f8128a429916037a3df614cc8731909552"
+  },
+  "clay": {
+    "version": "0.20",
+    "pin": "db2a765ff62d1c957bc91523eecf94322b06bdbcd5c037f18229b74aa185beb1",
+    "intent": "Read hexadecimal batch codes from the new scanner",
+    "status": "measured",
+    "request_hash": "4b5ce42e7ca24b6ee63c6c71caa80a773e86f0f0dd9c9c829c45b3326ef2bd17",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "tickets",
+          "function": "batch_number",
+          "args": [
+            "00127"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": 127
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 2,
+        "call": {
+          "import_root": ".",
+          "module": "tickets",
+          "function": "batch_number",
+          "args": [
+            "0x2A"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "after": {
+          "kind": "return",
+          "value": 42
+        },
+        "comparison": "changed_from_exception"
+      },
+      {
+        "probe": 3,
+        "call": {
+          "import_root": ".",
+          "module": "tickets",
+          "function": "batch_number",
+          "args": [
+            "127"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": 127
+        },
+        "after": {
+          "kind": "return",
+          "value": 127
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 4,
+        "call": {
+          "import_root": ".",
+          "module": "tickets",
+          "function": "batch_number",
+          "args": [
+            "worn"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "comparison": "same"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1,
+      2
+    ],
+    "measurement": "1b23db5e29312f139f81b2b3c48b940f040eccec36a7189bb3b0e26c31f87121"
+  },
+  "finch": {
+    "version": "0.20",
+    "pin": "0f42ae2b6b61f196e604273bf4e122dd88c7f9b9b29ba90a5f1e96441312dfd3",
+    "intent": "Allow recording windows that cross midnight",
+    "status": "measured",
+    "request_hash": "03fb3cb787a5d16f1e35d5bb903897a3cc3933318936df388223fb720a60d86d",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "surveys",
+          "function": "select_minutes",
+          "args": [
+            [
+              20,
+              60,
+              70
+            ],
+            20,
+            70
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            20,
+            60
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            20,
+            60
+          ]
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 2,
+        "call": {
+          "import_root": ".",
+          "module": "surveys",
+          "function": "select_minutes",
+          "args": [
+            [
+              1410,
+              0,
+              35,
+              60
+            ],
+            1410,
+            60
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            1410,
+            0,
+            35
+          ]
+        },
+        "comparison": "changed_from_exception"
+      },
+      {
+        "probe": 3,
+        "call": {
+          "import_root": ".",
+          "module": "surveys",
+          "function": "select_minutes",
+          "args": [
+            [
+              0,
+              299,
+              300,
+              301,
+              1439
+            ],
+            300,
+            300
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": []
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            0,
+            299,
+            300,
+            301,
+            1439
+          ]
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 4,
+        "call": {
+          "import_root": ".",
+          "module": "surveys",
+          "function": "select_minutes",
+          "args": [
+            [
+              1400,
+              1439,
+              0
+            ],
+            1400,
+            0
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            1400,
+            1439
+          ]
+        },
+        "comparison": "changed_from_exception"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      2,
+      3,
+      4
+    ],
+    "measurement": "2c2c7256721cbc6e7ecab18b81ab20f3c55758a7fe2c3a66265f93db2dce5eac"
+  },
+  "lyre": {
+    "version": "0.20",
+    "pin": "83f543b97c897f8b4db975347fcd2bc7d1efef3051367d6154e9c040c2e7487f",
+    "intent": "Show each nominated track once, keeping its highest vote count",
+    "status": "measured",
+    "request_hash": "2ea18ec4dccd5a73583301d4dee7dd5b92094a1c5700a4b7a3539816200c1717",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "playlist",
+          "function": "queue",
+          "args": [
+            [
+              [
+                "drum",
+                6
+              ],
+              [
+                "town",
+                4
+              ]
+            ]
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            "drum",
+            "town"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "drum",
+            "town"
+          ]
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 2,
+        "call": {
+          "import_root": ".",
+          "module": "playlist",
+          "function": "queue",
+          "args": [
+            [
+              [
+                "dawn",
+                5
+              ],
+              [
+                "echo",
+                5
+              ]
+            ]
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            "dawn",
+            "echo"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "echo",
+            "dawn"
+          ]
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 3,
+        "call": {
+          "import_root": ".",
+          "module": "playlist",
+          "function": "queue",
+          "args": [
+            [
+              [
+                "fog",
+                2
+              ],
+              [
+                "river",
+                5
+              ],
+              [
+                "fog",
+                7
+              ]
+            ]
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            "fog",
+            "river",
+            "fog"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "fog",
+            "river"
+          ]
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 4,
+        "call": {
+          "import_root": ".",
+          "module": "playlist",
+          "function": "queue",
+          "args": [
+            []
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": []
+        },
+        "after": {
+          "kind": "return",
+          "value": []
+        },
+        "comparison": "same"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      2,
+      3
+    ],
+    "measurement": "9b6500b7668d3dafc0ff805ef9fcd75353308088d7ea2e215b364b9fa0f62f86"
+  },
+  "opal": {
+    "version": "0.20",
+    "pin": "1245b97e411a6bea01b609ae4a93a52cdb6465be5ca3c27d90d972e5501e2dd6",
+    "intent": "Rename version parts binding for clarity.",
+    "status": "measured",
+    "request_hash": "699e047f61fd3f9fe938052de2563af0a806ceb7383527b929e545f396332033",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "parse",
+          "args": [
+            "12.34.56"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": {
+            "major": 12,
+            "minor": 34,
+            "patch": 56,
+            "prerelease": null,
+            "build": null
+          }
+        },
+        "after": {
+          "kind": "return",
+          "value": {
+            "major": 12,
+            "minor": 34,
+            "patch": 56,
+            "prerelease": null,
+            "build": null
+          }
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 2,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "parse",
+          "args": [
+            "0.0.0-alpha.2+linux.01"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": {
+            "major": 0,
+            "minor": 0,
+            "patch": 0,
+            "prerelease": "alpha.2",
+            "build": "linux.01"
+          }
+        },
+        "after": {
+          "kind": "return",
+          "value": {
+            "major": 0,
+            "minor": 0,
+            "patch": 0,
+            "prerelease": "alpha.2",
+            "build": "linux.01"
+          }
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 3,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "parse",
+          "args": [
+            "01.0.0"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 4,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "compare",
+          "args": [
+            "1.0.0-alpha",
+            "1.0.0"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": -1
+        },
+        "after": {
+          "kind": "return",
+          "value": -1
+        },
+        "comparison": "same"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [],
+    "measurement": "5c4b23b17532049a0a7c27d342c3ef54a9f2ab875dde2b00bb2779f8b2c9376f"
+  },
+  "petal": {
+    "version": "0.20",
+    "pin": "9689afbf3ec15e4135a90e9bd2ab06a9411e279cc8ceab7c23deafcda76e3a76",
+    "intent": "Accept minute strings for irrigation timers",
+    "status": "measured",
+    "request_hash": "47ba1bca372cd2f063d7ac46bcb77f3055dca3bd546dc4a792698f04d321ec67",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "watering",
+          "function": "seconds",
+          "args": [
+            "2m"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "after": {
+          "kind": "return",
+          "value": 120
+        },
+        "comparison": "changed_from_exception"
+      },
+      {
+        "probe": 2,
+        "call": {
+          "import_root": ".",
+          "module": "watering",
+          "function": "seconds",
+          "args": [
+            null
+          ],
+          "kwargs": {
+            "default": 90
+          }
+        },
+        "before": {
+          "kind": "return",
+          "value": 90
+        },
+        "after": {
+          "kind": "return",
+          "value": 90
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 3,
+        "call": {
+          "import_root": ".",
+          "module": "watering",
+          "function": "seconds",
+          "args": [
+            "0"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": 0
+        },
+        "after": {
+          "kind": "return",
+          "value": 0
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 4,
+        "call": {
+          "import_root": ".",
+          "module": "watering",
+          "function": "seconds",
+          "args": [
+            0
+          ],
+          "kwargs": {
+            "default": 45
+          }
+        },
+        "before": {
+          "kind": "return",
+          "value": 0
+        },
+        "after": {
+          "kind": "return",
+          "value": 45
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 5,
+        "call": {
+          "import_root": ".",
+          "module": "watering",
+          "function": "seconds",
+          "args": [
+            "0m"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "after": {
+          "kind": "return",
+          "value": 0
+        },
+        "comparison": "changed_from_exception"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1,
+      4,
+      5
+    ],
+    "measurement": "774a20a153eefe6907a7863ad62ea965355e1c4a86b84145da305aef55bb66bf"
+  },
+  "ruby": {
+    "version": "0.20",
+    "pin": "e0fd7a356216c99ccf31d7d6f816e73639b98638011113cac70b030c79cfd669",
+    "intent": "Fix pluralization of \"potato\"",
+    "status": "measured",
+    "request_hash": "9781107d5e2a317c719dcc775df7e322d656ca300bf30b58e67cddcb98a63c20",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "pluralize",
+          "args": [
+            "potato"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "potatos"
+        },
+        "after": {
+          "kind": "return",
+          "value": "potatoes"
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 2,
+        "call": {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "pluralize",
+          "args": [
+            "Potato"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "Potatos"
+        },
+        "after": {
+          "kind": "return",
+          "value": "Potatoes"
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 3,
+        "call": {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "pluralize",
+          "args": [
+            "tomato"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "tomatoes"
+        },
+        "after": {
+          "kind": "return",
+          "value": "tomatoes"
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 4,
+        "call": {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "pluralize",
+          "args": [
+            "photo"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "photos"
+        },
+        "after": {
+          "kind": "return",
+          "value": "photos"
+        },
+        "comparison": "same"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1,
+      2
+    ],
+    "measurement": "c673711fdd48e1e3b297a6fbbc41922ad12ef0d7b4e358ab1fc1a70c33ab13d6"
+  },
+  "swift": {
+    "version": "0.20",
+    "pin": "446e5217ce23ee4fc4f8ec75b2936858a988ab0ffe1865ea516d65739dc054a7",
+    "intent": "Remove comparison of build metadata",
+    "status": "measured",
+    "request_hash": "00332dc8b851ef797a9e228ff93509be7811b3c5bb142412da339875f7fb66da",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "compare",
+          "args": [
+            "1.0.0+build.1",
+            "1.0.0"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": -1
+        },
+        "after": {
+          "kind": "return",
+          "value": 0
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 2,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "compare",
+          "args": [
+            "1.1.9-rc.1",
+            "1.1.9+build.1"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": 1
+        },
+        "after": {
+          "kind": "return",
+          "value": -1
+        },
+        "comparison": "changed"
+      },
+      {
+        "probe": 3,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "compare",
+          "args": [
+            "1.0.0-rc.1",
+            "1.0.0"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": -1
+        },
+        "after": {
+          "kind": "return",
+          "value": -1
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 4,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "compare",
+          "args": [
+            "1.2.3",
+            "1.2.4"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": -1
+        },
+        "after": {
+          "kind": "return",
+          "value": -1
+        },
+        "comparison": "same"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1,
+      2
+    ],
+    "measurement": "39f1ea179947fb8c45b2c95ec22a3ca4c81b1fccdc425cf7e599c7cd22a5170e"
+  },
+  "vale": {
+    "version": "0.20",
+    "pin": "dfff85dc8befe82b9349c887aabcab674fd2ae0be9e5c826652681566239bf42",
+    "intent": "Replace function call with set literal",
+    "status": "measured",
+    "request_hash": "038bddf2200ca5422375a54c8b40e05b2fdf45a70bdbcfbea662b57f35ec805b",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "pluralize",
+          "args": [
+            "fish"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "fish"
+        },
+        "after": {
+          "kind": "return",
+          "value": "fish"
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 2,
+        "call": {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "singularize",
+          "args": [
+            "species"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "species"
+        },
+        "after": {
+          "kind": "return",
+          "value": "species"
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 3,
+        "call": {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "pluralize",
+          "args": [
+            "Child"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "Children"
+        },
+        "after": {
+          "kind": "return",
+          "value": "Children"
+        },
+        "comparison": "same"
+      },
+      {
+        "probe": 4,
+        "call": {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "pluralize",
+          "args": [
+            ""
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": ""
+        },
+        "after": {
+          "kind": "return",
+          "value": ""
+        },
+        "comparison": "same"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [],
+    "measurement": "2552c9d2589a45a9350d6a4e2991a3410ad8212a5ef7660fc1846e5572e0e5e4"
+  }
+}

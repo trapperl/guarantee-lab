@@ -1,0 +1,54 @@
+{
+  "pin": "9689afbf3ec15e4135a90e9bd2ab06a9411e279cc8ceab7c23deafcda76e3a76",
+  "probes": [
+    {
+      "import_root": ".",
+      "module": "watering",
+      "function": "seconds",
+      "args": [
+        "2m"
+      ],
+      "kwargs": {}
+    },
+    {
+      "import_root": ".",
+      "module": "watering",
+      "function": "seconds",
+      "args": [
+        null
+      ],
+      "kwargs": {
+        "default": 90
+      }
+    },
+    {
+      "import_root": ".",
+      "module": "watering",
+      "function": "seconds",
+      "args": [
+        "0"
+      ],
+      "kwargs": {}
+    },
+    {
+      "import_root": ".",
+      "module": "watering",
+      "function": "seconds",
+      "args": [
+        0
+      ],
+      "kwargs": {
+        "default": 45
+      }
+    },
+    {
+      "import_root": ".",
+      "module": "watering",
+      "function": "seconds",
+      "args": [
+        "0m"
+      ],
+      "kwargs": {}
+    }
+  ]
+}

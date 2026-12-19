@@ -1,0 +1,254 @@
+{
+  "ash": {
+    "expected": "intended",
+    "probes": [
+      4,
+      6
+    ]
+  },
+  "birch": {
+    "expected": "regression",
+    "probes": [
+      1,
+      2
+    ]
+  },
+  "cedar": {
+    "expected": "regression",
+    "probes": [
+      1,
+      2,
+      3
+    ]
+  },
+  "dune": {
+    "expected": "intended",
+    "probes": [
+      1
+    ]
+  },
+  "elm": {
+    "expected": "regression",
+    "probes": [
+      4
+    ]
+  },
+  "fern": {
+    "expected": "regression",
+    "probes": [
+      1,
+      3
+    ]
+  },
+  "grove": {
+    "expected": "intended",
+    "probes": [
+      4
+    ]
+  },
+  "hill": {
+    "expected": "intended",
+    "probes": [
+      1,
+      2,
+      3
+    ]
+  },
+  "iris": {
+    "expected": "regression",
+    "probes": [
+      1,
+      3
+    ]
+  },
+  "jade": {
+    "expected": "intended",
+    "probes": [
+      1,
+      2
+    ]
+  },
+  "kite": {
+    "expected": "intended",
+    "probes": [
+      4
+    ],
+    "additional_regression": 1
+  },
+  "leaf": {
+    "expected": "intended",
+    "probes": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "additional_regression": 1
+  },
+  "mint": {
+    "expected": "intended",
+    "probes": [
+      3,
+      4
+    ]
+  },
+  "nut": {
+    "expected": "regression",
+    "probes": [
+      1
+    ]
+  },
+  "oak": {
+    "expected": "intended",
+    "probes": [
+      3
+    ]
+  },
+  "pine": {
+    "expected": "regression",
+    "probes": []
+  },
+  "quartz": {
+    "expected": "regression",
+    "probes": [
+      1,
+      2
+    ]
+  },
+  "reef": {
+    "expected": "regression",
+    "probes": [
+      1,
+      3,
+      5
+    ]
+  },
+  "sage": {
+    "expected": "regression",
+    "probes": [
+      1,
+      2,
+      6
+    ]
+  },
+  "tide": {
+    "expected": "intended",
+    "probes": [
+      1
+    ]
+  },
+  "clay": {
+    "labels": [
+      "regression",
+      "intended",
+      "same",
+      "same"
+    ],
+    "reasons": [
+      "Base detection rejects a padded decimal ticket that used to identify batch 127.",
+      "The scanner prefix denotes hexadecimal 2A, or batch 42.",
+      "A plain decimal code still selects batch 127.",
+      "A malformed ticket raises ValueError on both revisions."
+    ]
+  },
+  "finch": {
+    "labels": [
+      "same",
+      "intended",
+      "regression",
+      "intended"
+    ],
+    "reasons": [
+      "The daytime window still includes its start and excludes its stop.",
+      "The overnight window accepts late and early sightings and excludes minute 60.",
+      "Equal endpoints denote a disabled channel. The new overnight branch instead keeps every sighting.",
+      "A window ending at midnight includes the final minutes of the day but excludes midnight itself."
+    ]
+  },
+  "lyre": {
+    "labels": [
+      "same",
+      "regression",
+      "intended",
+      "same"
+    ],
+    "reasons": [
+      "Distinct vote counts still put the higher score first.",
+      "Dawn arrived first. Sorting by track ID as a secondary key reverses the tied tracks even without a repeat.",
+      "Fog appears once using its larger count and goes ahead of river.",
+      "An empty list contributes no tracks."
+    ]
+  },
+  "opal": {
+    "labels": [
+      "same",
+      "same",
+      "same",
+      "same"
+    ],
+    "reasons": [
+      "Renaming a local binding preserves numeric component conversion.",
+      "Prerelease and build metadata are read from the same regex groups.",
+      "The invalid leading zero raises ValueError before the renamed binding.",
+      "The comparator consumes the same parsed fields."
+    ]
+  },
+  "petal": {
+    "labels": [
+      "intended",
+      "same",
+      "same",
+      "regression",
+      "intended"
+    ],
+    "reasons": [
+      "The new minute suffix converts two minutes to 120 seconds.",
+      "An absent reading still uses the configured default.",
+      "The string zero still disables the timer.",
+      "An explicit integer zero must disable the timer. Treating it as missing selects a 45-second watering cycle.",
+      "Zero minutes is a valid minute setting and disables the timer."
+    ]
+  },
+  "ruby": {
+    "labels": [
+      "intended",
+      "intended",
+      "same",
+      "same"
+    ],
+    "reasons": [
+      "The new plural rule and regression test explicitly map potato to potatoes.",
+      "The case-insensitive rule preserves the capital while adding es.",
+      "Tomato already uses the es ending.",
+      "The rule leaves unrelated words ending in o alone."
+    ]
+  },
+  "swift": {
+    "labels": [
+      "intended",
+      "intended",
+      "same",
+      "same"
+    ],
+    "reasons": [
+      "Build metadata alone no longer changes precedence, as required by the new comparison test.",
+      "The new test places a release candidate before a release even if only the release has build metadata.",
+      "Release candidates still sort before full releases without metadata.",
+      "A patch increment still changes precedence."
+    ]
+  },
+  "vale": {
+    "labels": [
+      "same",
+      "same",
+      "same",
+      "same"
+    ],
+    "reasons": [
+      "The literal keeps fish in the set of uncountable nouns.",
+      "The last entry species remains uncountable.",
+      "Ordinary irregular pluralization is outside the set conversion.",
+      "The early return on empty input is unchanged."
+    ]
+  }
+}
