@@ -127,6 +127,12 @@ def main():
     verdict = sub.add_parser("assess", help="Attach cited verdicts without executing project code")
     verdict.add_argument("measurement", type=Path)
     verdict.add_argument("response", type=Path)
+    find = sub.add_parser("contracts", help="Find evidence of requirements and dependencies")
+    find.add_argument("measurement", type=Path)
+    find.add_argument("--limit", type=int, default=12)
+    weigh = sub.add_parser("assess-contracts", help="Validate documentation, goal and compatibility decisions")
+    weigh.add_argument("measurement", type=Path)
+    weigh.add_argument("response", type=Path)
     uses = sub.add_parser("callers", help="Find definitions, tests and possible callers")
     uses.add_argument("function")
     uses.add_argument("--limit", type=int, default=20)
@@ -164,6 +170,18 @@ def main():
                                a.hypothesis, limit=a.limit)
         else:
             result = select_probes(review, read(a.proposal, limit=12 * 1024**2), a.ids)
+    elif a.action in ("contracts", "assess-contracts"):
+        if __package__:
+            from .contracts import assess_contracts
+            from .obligations import contracts
+        else:
+            from contracts import assess_contracts
+            from obligations import contracts
+        packet = read(a.measurement, limit=4 * 1024**2)
+        if a.action == "contracts":
+            result = contracts(review, packet, limit=a.limit)
+        else:
+            result = assess_contracts(review, packet, read(a.response, limit=4 * 1024**2))
     elif a.action in ("measure", "assess"):
         if __package__:
             from .effects import assess, measure
