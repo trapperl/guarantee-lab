@@ -1,0 +1,30 @@
+{
+  "river": {
+    "repo": "more-itertools/more-itertools",
+    "intent": "first_true: pred -> predicate",
+    "before": "d0c20f594667738b714a1f7786da82e0de70fbf5",
+    "after": "d63a26e56eac21ef874d243d2230123464539ed5",
+    "fix": "93c1cf8484f00a63f940be94b9e78c8347992a8b"
+  },
+  "cloud": {
+    "repo": "python-humanize/humanize",
+    "intent": "Update pre-commit (#226)",
+    "before": "fd230cf1c51ae28a2c74ac3c62be2183d26b4c6a",
+    "after": "fb61d5aae902e4526cd733a90d7a96ecded11b0e",
+    "fix": "2968d44280a68f775db73ddeb2f2fc6c05edac84"
+  },
+  "forest": {
+    "repo": "jmespath/jmespath.py",
+    "intent": "Fix filter projection parsing",
+    "before": "c75413eea0cd9b0a2f3530a095704b05d03f837b",
+    "after": "7d461164645b89a9fb434385da0831eda3aa2a92",
+    "fix": "79790279d7632eddffe09c90e9251a317ae9a00b"
+  },
+  "lake": {
+    "repo": "python-humanize/humanize",
+    "intent": "Show more than bytes for negative file sizes",
+    "before": "aaca29f35306c48c9965047ac5d39807a33652a7",
+    "after": "db9678288054dba85f5ce8959c20cc2436f7a1fa",
+    "fix": null
+  }
+}

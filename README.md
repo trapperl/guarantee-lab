@@ -1,4 +1,21 @@
-# Guarantee Lab v0.17
+# Guarantee Lab v0.18
+
+**Which inputs expose a promise that a code change breaks?** Guarantee Lab helps an investigator search two source trees, cite the evidence and run the same concrete examples on each revision.
+
+In [four historical Python reviews](v18/README.md), agents received the original change titles and source trees without hand-selected excerpts. They reproduced three compatibility problems and recognized an intentional change. Later corrections restored the earlier behavior for each reported problem. This small pilot establishes feasibility on selected changes.
+
+For one example, a query parser fixed dotted lookups while silently dropping a matching object from a wildcard query. A later repair kept the improvement and restored the missing match.
+
+[Investigate a change](v18/AGENT.md) · [Try the seat example](v18/README.md#try-the-seat-example) · [Review the evidence](v18/trial/plans.json)
+
+Replay the recorded results and run the v0.18 tests with Python 3.12.
+
+```sh
+python3 -B v18/replay.py
+python3 -B -m unittest discover -s v18 -v
+```
+
+## Agent comparison in v0.17
 
 **Does a second agent catch more regressions?** Three reviewers flagged exactly the same 11 of 20 historical Python changes. They disagreed about what broke. A reviewer asked to find a caller that would fail identified **9 of 10 documented regressions**. Each pair matched its strongest member. Another ordinary reviewer tied the challenger when we credited a broader input type on one case.
 

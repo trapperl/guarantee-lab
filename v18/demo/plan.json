@@ -1,0 +1,57 @@
+{
+  "pin": "79e79d8fb2a447898116d1be441252dc8197409e6a4381ff3fb106661b4b284d",
+  "assessment": "concern",
+  "claim": "An exact fit is now rejected even though the group fits. Both existing examples still work.",
+  "evidence": [
+    {
+      "side": "after",
+      "path": "seats.py",
+      "start": 1,
+      "end": 2
+    },
+    {
+      "side": "before",
+      "path": "rules.md",
+      "start": 1,
+      "end": 1
+    },
+    {
+      "side": "before",
+      "path": "test_seats.py",
+      "start": 3,
+      "end": 5
+    }
+  ],
+  "probes": [
+    {
+      "import_root": ".",
+      "module": "seats",
+      "function": "reserve",
+      "args": [
+        5,
+        5
+      ],
+      "kwargs": {}
+    },
+    {
+      "import_root": ".",
+      "module": "seats",
+      "function": "reserve",
+      "args": [
+        5,
+        3
+      ],
+      "kwargs": {}
+    },
+    {
+      "import_root": ".",
+      "module": "seats",
+      "function": "reserve",
+      "args": [
+        5,
+        7
+      ],
+      "kwargs": {}
+    }
+  ]
+}

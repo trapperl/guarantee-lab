@@ -57,6 +57,8 @@ def investigate(review, plan, *, trusted=False, fix=None):
                   assessment=plan["assessment"], claim=plan["claim"], releaseAuthorized=False)
     if not trusted:
         return dict(result, status="not_executed")
+    for t in roots.values():
+        require(t.pin == Tree(t.root).pin, "Source changed before execution")
     for i, probe in enumerate(plan["probes"], 1):
         values = {k: observe(t.root, probe) for k,t in roots.items()}
         state = classify(values["before"], values["after"])

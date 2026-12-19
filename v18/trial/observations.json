@@ -1,0 +1,722 @@
+{
+  "river": {
+    "version": "0.18",
+    "pin": "fcfab749d478481a7500a0c4d90bce3291e686047628db7279f5d202315462fb",
+    "trees": {
+      "before": "485389859c82e387ba35e6737ba92af2f28910adfc0013a035beb5003bf19f72",
+      "after": "d096b0795a7787811bf6a03e0eb030fa28a753dbfe7856c3f7ec85d0423f0402",
+      "fix": "c3932608ad3e4a871eba1f2be1da4e92260eba08e23c3e9ef823970b37cc69f1"
+    },
+    "plan_hash": "60175815ba873cf454f0f247f010503f5d44b6556cb835f2c5338da4a2a075d4",
+    "citations": [
+      {
+        "side": "before",
+        "path": "more_itertools/recipes.py",
+        "start": 560,
+        "end": 577,
+        "kind": "code",
+        "sha256": "884981df6ae86ba511491d588c8994b05b7e885160e4ab546e8c6ef5af1c06b6",
+        "excerpt_hash": "b610b3f0fac329ae0816dddac11d0195982424f02e538ba705a2f77355f2109d"
+      },
+      {
+        "side": "before",
+        "path": "more_itertools/recipes.pyi",
+        "start": 134,
+        "end": 143,
+        "kind": "code",
+        "sha256": "baae126d493f09fbe0d77f0f659b48acb4500c1ad1e1725ff27fd3983904e1a9",
+        "excerpt_hash": "31e7f8a1f1a195776d9b39ede051d3cd5b67b2adf27fb2690bf41370e4e68017"
+      },
+      {
+        "side": "before",
+        "path": "tests/test_recipes.py",
+        "start": 522,
+        "end": 526,
+        "kind": "test",
+        "sha256": "09384eb83d53d4cf7d485de2b0566247d919d29165b4135522051e91299125ac",
+        "excerpt_hash": "7baaef73baadff1d59d4ca136a06b4d0f034364f78994f7fffdfd4fb6dc2c5a8"
+      },
+      {
+        "side": "before",
+        "path": "docs/api.rst",
+        "start": 176,
+        "end": 180,
+        "kind": "docs",
+        "sha256": "ca35caf66ddc88c5233b9d3dc81c6fbdd2c829f4c5cbb441c09ccdc9b3b778ae",
+        "excerpt_hash": "4daec15d3af7edbee70d556cbbeb484333f1b05c130c90979647f60505a943e4"
+      },
+      {
+        "side": "after",
+        "path": "more_itertools/recipes.py",
+        "start": 560,
+        "end": 577,
+        "kind": "code",
+        "sha256": "3fb7aabbb50900bede9644a2648db8d3d42fe871dda3f8a0e67c0b2a13ba5630",
+        "excerpt_hash": "9c53e2c0a0b7e0690295b261effe7c3b77b11af6d748248b8d11c090d1d1ebe3"
+      },
+      {
+        "side": "after",
+        "path": "more_itertools/recipes.pyi",
+        "start": 134,
+        "end": 143,
+        "kind": "code",
+        "sha256": "e0f375810f7692cf4a28be3ec75b7b568e0e70cefdf2ae6213f48ede3d5a7057",
+        "excerpt_hash": "d0488266d77d78e2057d9b724e54b919c829c361099c8cb8c394426df1663c69"
+      }
+    ],
+    "observations": [
+      {
+        "probe": 1,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": 1
+        },
+        "after": {
+          "kind": "raise",
+          "type": "TypeError"
+        },
+        "fix": {
+          "kind": "return",
+          "value": 1
+        },
+        "restored": true
+      },
+      {
+        "probe": 2,
+        "comparison": "changed_from_exception",
+        "before": {
+          "kind": "raise",
+          "type": "TypeError"
+        },
+        "after": {
+          "kind": "return",
+          "value": 1
+        },
+        "fix": {
+          "kind": "raise",
+          "type": "TypeError"
+        },
+        "restored": true
+      },
+      {
+        "probe": 3,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": 1
+        },
+        "after": {
+          "kind": "return",
+          "value": 1
+        },
+        "fix": {
+          "kind": "return",
+          "value": 1
+        },
+        "restored": false
+      },
+      {
+        "probe": 4,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": 1
+        },
+        "after": {
+          "kind": "return",
+          "value": 1
+        },
+        "fix": {
+          "kind": "return",
+          "value": 1
+        },
+        "restored": false
+      }
+    ],
+    "assessment": "concern",
+    "claim": "The rename works, but first_true([0, 1], pred=None), explicitly allowed by the old public type hints, now raises TypeError instead of returning 1. The API docstring still calls the argument pred. Positional calls still work. Was dropping the old keyword immediately intentional?",
+    "releaseAuthorized": false,
+    "status": "difference_observed"
+  },
+  "cloud": {
+    "version": "0.18",
+    "pin": "6b033fd29ecdb5d1334ae641fc5ef04744b91867e9a00f827ae82048508a1143",
+    "trees": {
+      "before": "0d870c68c74295bf5b5289de559576c6776ca1aeadb13665f12f797433788575",
+      "after": "222a26110b28cea1b11fe23574b38ac5aad1a7209f693a2dddbe118d38e13c44",
+      "fix": "3d86c9b9292cc0fde4fba76ea0a1675bebfb5c648c42b31da4a4955e0c6e966b"
+    },
+    "plan_hash": "ec89b6b1dd2e5fae422d61c14375303d556840f0e4afbf32132f1dde3c2b7843",
+    "citations": [
+      {
+        "side": "before",
+        "path": "src/humanize/__init__.py",
+        "start": 5,
+        "end": 5,
+        "kind": "code",
+        "sha256": "e2e3c5bd6c158a0f26443f8bad6376ee3c30a0e2d58f6c6621232a77c3e4b07a",
+        "excerpt_hash": "9aa552886a2017b8e3ad9070305a864629a3b846a830428f281d7abd7363a6d2"
+      },
+      {
+        "side": "after",
+        "path": "src/humanize/filesize.py",
+        "start": 68,
+        "end": 73,
+        "kind": "code",
+        "sha256": "532d519a1bd775da677b36342dc0ce6f4845b698c4a2a5f686abaa8d5c46d733",
+        "excerpt_hash": "cfdbbda17ec7bdcc793857bff74da659a510160101a360863e9e272c87cbc6d1"
+      },
+      {
+        "side": "before",
+        "path": "src/humanize/filesize.py",
+        "start": 85,
+        "end": 97,
+        "kind": "code",
+        "sha256": "b821fac3250282f553618accc714d96d14525af5210f5b45a1e6b09eab21267d",
+        "excerpt_hash": "810e4b5bb92d13bd6cc6c244fb4f2da5ff4364d64f640ce3fcadcc39c33095e3"
+      },
+      {
+        "side": "after",
+        "path": "src/humanize/filesize.py",
+        "start": 85,
+        "end": 105,
+        "kind": "code",
+        "sha256": "532d519a1bd775da677b36342dc0ce6f4845b698c4a2a5f686abaa8d5c46d733",
+        "excerpt_hash": "a3ed90d1593745dfce86f050eb5fa06c8b2d9650d7598e6ed492325de881df7a"
+      },
+      {
+        "side": "before",
+        "path": "tests/test_filesize.py",
+        "start": 14,
+        "end": 16,
+        "kind": "test",
+        "sha256": "934b528d54ae4c2f8c2242bea84cdbee45287d98a07e51bc6b46b2b4014d5612",
+        "excerpt_hash": "0af276848fc8c84a200736a5e9c073b969249ed36edb48fd8148bfd5e9a657ea"
+      },
+      {
+        "side": "before",
+        "path": "tests/test_filesize.py",
+        "start": 67,
+        "end": 71,
+        "kind": "test",
+        "sha256": "934b528d54ae4c2f8c2242bea84cdbee45287d98a07e51bc6b46b2b4014d5612",
+        "excerpt_hash": "f1b3052c8a39660c97ae070e443a93fcc479a2e7aa98ea57b5ace3073c393add"
+      },
+      {
+        "side": "before",
+        "path": "tests/test_filesize.py",
+        "start": 78,
+        "end": 79,
+        "kind": "test",
+        "sha256": "934b528d54ae4c2f8c2242bea84cdbee45287d98a07e51bc6b46b2b4014d5612",
+        "excerpt_hash": "d6d1ed2c0b19c67ec24c256c1a250b5967ba012e12366d76410d79b1fb758c0d"
+      }
+    ],
+    "observations": [
+      {
+        "probe": 1,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": "300 Bytes"
+        },
+        "after": {
+          "kind": "return",
+          "value": "300.0 Bytes"
+        },
+        "fix": {
+          "kind": "return",
+          "value": "300 Bytes"
+        },
+        "restored": true
+      },
+      {
+        "probe": 2,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": "300 Bytes"
+        },
+        "after": {
+          "kind": "return",
+          "value": "300 Bytes"
+        },
+        "fix": {
+          "kind": "return",
+          "value": "300 Bytes"
+        },
+        "restored": false
+      },
+      {
+        "probe": 3,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": "1 Byte"
+        },
+        "after": {
+          "kind": "return",
+          "value": "1.0 Byte"
+        },
+        "fix": {
+          "kind": "return",
+          "value": "1 Byte"
+        },
+        "restored": true
+      },
+      {
+        "probe": 4,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": "300B"
+        },
+        "after": {
+          "kind": "return",
+          "value": "300.0B"
+        },
+        "fix": {
+          "kind": "return",
+          "value": "300B"
+        },
+        "restored": true
+      },
+      {
+        "probe": 5,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": "999 Bytes"
+        },
+        "after": {
+          "kind": "return",
+          "value": "999.0 Bytes"
+        },
+        "fix": {
+          "kind": "return",
+          "value": "999 Bytes"
+        },
+        "restored": true
+      },
+      {
+        "probe": 6,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": "1.0 kB"
+        },
+        "after": {
+          "kind": "return",
+          "value": "1.0 kB"
+        },
+        "fix": {
+          "kind": "return",
+          "value": "1.0 kB"
+        },
+        "restored": false
+      }
+    ],
+    "assessment": "concern",
+    "claim": "The pre-commit update changes naturalsize('300') from '300 Bytes' to '300.0 Bytes' while 300 still gives '300 Bytes'. Numeric strings are supported and converted to floats, which the new f-strings display verbatim below the scaling threshold. Tests cover numeric strings at the threshold but miss this discrepancy below it. No output change is stated.",
+    "releaseAuthorized": false,
+    "status": "difference_observed"
+  },
+  "forest": {
+    "version": "0.18",
+    "pin": "4b503bbde4afa621a6e97ebdbcca2afb47d95b6479d22f2e2328f35e1d628f3c",
+    "trees": {
+      "before": "8f8f4c024eb25ce95eda83a58c91f3b49e1383ea87e6256f8f087bfde6ec2519",
+      "after": "735ad015fa78274e4eababbcd09e9f28aa2c6e788f6e14138ac5ef9f7e4c6daf",
+      "fix": "dae857830fa7293d2da9de8f64471dedfccaf375e790a52daf041cc0df86d9f0"
+    },
+    "plan_hash": "dfc95883e2fb188af96d245dfc49b0b9efcb42397e04d03614b6e5059696b58a",
+    "citations": [
+      {
+        "side": "before",
+        "path": "jmespath/__init__.py",
+        "start": 10,
+        "end": 11,
+        "kind": "code",
+        "sha256": "34beb211cf2683b478390cfa9a1a48b9d10e4101fdb607c38c037642b000b7fd",
+        "excerpt_hash": "8564eba31d71099098854ea861fef441fe6e9954e0fae3b01f306526a26ee5c2"
+      },
+      {
+        "side": "before",
+        "path": "jmespath/parser.py",
+        "start": 58,
+        "end": 63,
+        "kind": "code",
+        "sha256": "88cfc2329978be8752454f01cddc6dffa7edeecdaed1da2a43e1dcea34be1221",
+        "excerpt_hash": "809c09db1a035db2a531ab1f0e364fdc551711feaf51a447c75ed6b8fef07f21"
+      },
+      {
+        "side": "after",
+        "path": "jmespath/parser.py",
+        "start": 58,
+        "end": 63,
+        "kind": "code",
+        "sha256": "e193d02024f82e46023e50b0001ebfdc00bbf1f9b53612471b6b30a6b7d5bf21",
+        "excerpt_hash": "f223a84afea0e95a85535c2c919c0cd00dc6f76f86bf66230909047ee9ae5cf1"
+      },
+      {
+        "side": "after",
+        "path": "jmespath/parser.py",
+        "start": 111,
+        "end": 128,
+        "kind": "code",
+        "sha256": "e193d02024f82e46023e50b0001ebfdc00bbf1f9b53612471b6b30a6b7d5bf21",
+        "excerpt_hash": "242d1212b7e26ff600db5f7f9957996d12628e5d6f07f4059e1d191ff2012e61"
+      },
+      {
+        "side": "after",
+        "path": "jmespath/parser.py",
+        "start": 317,
+        "end": 321,
+        "kind": "code",
+        "sha256": "e193d02024f82e46023e50b0001ebfdc00bbf1f9b53612471b6b30a6b7d5bf21",
+        "excerpt_hash": "ab152c6ae7d9f5fbc244dd7feef949e252e753b112b966b941b2e3e7a3d7e3fe"
+      },
+      {
+        "side": "after",
+        "path": "jmespath/parser.py",
+        "start": 367,
+        "end": 379,
+        "kind": "code",
+        "sha256": "e193d02024f82e46023e50b0001ebfdc00bbf1f9b53612471b6b30a6b7d5bf21",
+        "excerpt_hash": "106ef7d7c288d946db7a62af71ecc4e8a1375188f0c35ac647c04d0e123ff1e2"
+      },
+      {
+        "side": "after",
+        "path": "jmespath/parser.py",
+        "start": 396,
+        "end": 400,
+        "kind": "code",
+        "sha256": "e193d02024f82e46023e50b0001ebfdc00bbf1f9b53612471b6b30a6b7d5bf21",
+        "excerpt_hash": "f0d208a103d7cdf68220c61e23238c9d767eae1189af45d33e9e7dd67d11fb3c"
+      },
+      {
+        "side": "before",
+        "path": "jmespath/visitor.py",
+        "start": 84,
+        "end": 88,
+        "kind": "code",
+        "sha256": "5332e97f69f7ad35997ed0ecc11dc8c71eccbe75e0e2903f074a68374609f3a7",
+        "excerpt_hash": "129c9e5fff4db6a56295fc7730cfef35533e03b05ad7661c9433323c19edc440"
+      },
+      {
+        "side": "before",
+        "path": "jmespath/visitor.py",
+        "start": 110,
+        "end": 121,
+        "kind": "code",
+        "sha256": "5332e97f69f7ad35997ed0ecc11dc8c71eccbe75e0e2903f074a68374609f3a7",
+        "excerpt_hash": "dfcb5fbd44c5123d3b9a3a32c2c99e87d26258f80c09faf64235470a4df6b9c2"
+      },
+      {
+        "side": "before",
+        "path": "tests/compliance/filters.json",
+        "start": 268,
+        "end": 281,
+        "kind": "test",
+        "sha256": "e93eb60ab9fa437949cad16441c875bf7c71d82f028fbf5ec15bdfc856748df2",
+        "excerpt_hash": "a062d88bfbf865586f850e3667f78eb9e10217878d303128febca6430045d108"
+      },
+      {
+        "side": "before",
+        "path": "tests/compliance/multiselect.json",
+        "start": 206,
+        "end": 224,
+        "kind": "test",
+        "sha256": "efbef026bf817b9aa6828f6f878d17f1bae9e3b3177c16bf40c12c86b627e6e3",
+        "excerpt_hash": "b82f8fd78b4d1e835f3f5b7518517d245da1600c7b35141065051ab8b1557bfa"
+      },
+      {
+        "side": "after",
+        "path": "tests/compliance/filters.json",
+        "start": 298,
+        "end": 313,
+        "kind": "test",
+        "sha256": "26450a0a2480f590441cc1ffb71a4c66ec3d7a60b8480c62b3e92654c7769eb4",
+        "excerpt_hash": "da8d54607d136e9cb476de702ee18a93bef6504669c666cdbc6b780879b135f3"
+      }
+    ],
+    "observations": [
+      {
+        "probe": 1,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": [
+            [
+              {
+                "foo": 2,
+                "bar": 1
+              }
+            ]
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": []
+        },
+        "fix": {
+          "kind": "return",
+          "value": [
+            [
+              {
+                "foo": 2,
+                "bar": 1
+              }
+            ]
+          ]
+        },
+        "restored": true
+      },
+      {
+        "probe": 2,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": [
+            [
+              {
+                "foo": 2,
+                "bar": 1
+              }
+            ]
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            [
+              {
+                "foo": 2,
+                "bar": 1
+              }
+            ]
+          ]
+        },
+        "fix": {
+          "kind": "return",
+          "value": [
+            [
+              {
+                "foo": 2,
+                "bar": 1
+              }
+            ]
+          ]
+        },
+        "restored": false
+      },
+      {
+        "probe": 3,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": [
+            [
+              2,
+              3,
+              2,
+              1
+            ]
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            [
+              2,
+              3,
+              2,
+              1
+            ]
+          ]
+        },
+        "fix": {
+          "kind": "return",
+          "value": [
+            [
+              2,
+              3,
+              2,
+              1
+            ]
+          ]
+        },
+        "restored": false
+      },
+      {
+        "probe": 4,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": null
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "x"
+          ]
+        },
+        "fix": {
+          "kind": "return",
+          "value": [
+            "x"
+          ]
+        },
+        "restored": false
+      }
+    ],
+    "assessment": "concern",
+    "claim": "On the flat compliance fixture, reservations[*].instances[?bar==`1`] silently loses its only match, returning [] where both the old query and the equivalent reservations[] control return [[{\"foo\":2,\"bar\":1}]]. The fix restores .b.c after a filter, but tying filter precedence with * ends the wildcard projection early. The predicate now reads bar on a list. The expected grouping follows from related tests, which do not cover this exact combination.",
+    "releaseAuthorized": false,
+    "status": "difference_observed"
+  },
+  "lake": {
+    "version": "0.18",
+    "pin": "0b6df4607d8c363e94e4f9f10935b9ffd412d234675787082b7ebda88b003a20",
+    "trees": {
+      "before": "b1ec44b2313e2a3b9e0b0a959abc40c888897e7cc7e3738690490cf6ae14b148",
+      "after": "3d856391890a319ad6e260d0d0f3c2daf4d8a0bbba33cc21f94a330002898eea"
+    },
+    "plan_hash": "3d2c69af4ed6d8c8c71ec0ac18e5304c6c3a1f55aab70b9e08e31109d8fa476b",
+    "citations": [
+      {
+        "side": "before",
+        "path": "src/humanize/filesize.py",
+        "start": 26,
+        "end": 41,
+        "kind": "code",
+        "sha256": "cdd898f275916c504139bedbc287c014009cfd1c8f0cd7157c37550bda9a166a",
+        "excerpt_hash": "b02c57be452ba0b2ebb2e5a9f3483b552214c4bf93c9ceebe778a3e796ad6ab7"
+      },
+      {
+        "side": "after",
+        "path": "src/humanize/filesize.py",
+        "start": 12,
+        "end": 18,
+        "kind": "code",
+        "sha256": "494ff1613e9d828c9f613d9854746ced566191c8e19a2aff3efa398a2903f43d",
+        "excerpt_hash": "43d52a6406e7baa924b1996a67e779f07031998556d83e73d6cfec0b5be7b047"
+      },
+      {
+        "side": "after",
+        "path": "src/humanize/filesize.py",
+        "start": 26,
+        "end": 42,
+        "kind": "code",
+        "sha256": "494ff1613e9d828c9f613d9854746ced566191c8e19a2aff3efa398a2903f43d",
+        "excerpt_hash": "715ac483aa0e183601f30e14221af688f4ed6de5d1fed0b4aaaa1f34c2934311"
+      },
+      {
+        "side": "before",
+        "path": "README.md",
+        "start": 98,
+        "end": 107,
+        "kind": "docs",
+        "sha256": "2136817e526d4af4a2d427780c4cc83ef60790af2502534c2bee8aeba74af232",
+        "excerpt_hash": "e68742fa1b3b858a382bcc545b578790f0db185bf5725ef589c6e6a1e497096d"
+      },
+      {
+        "side": "after",
+        "path": "tests/test_filesize.py",
+        "start": 20,
+        "end": 27,
+        "kind": "test",
+        "sha256": "a847a0ac4d17e34b8af8c795dec7053e011742fed27f0dbd6e59ce9cf131e61e",
+        "excerpt_hash": "48f6583fb005a2d79b5160e583d796129380e55585f97bdb5ad961a51de7ff23"
+      },
+      {
+        "side": "after",
+        "path": "tests/test_filesize.py",
+        "start": 34,
+        "end": 39,
+        "kind": "test",
+        "sha256": "a847a0ac4d17e34b8af8c795dec7053e011742fed27f0dbd6e59ce9cf131e61e",
+        "excerpt_hash": "c0d377ac56f25f79384fbbc83d79bc79ae3552029a460196ef69266fe0bccde6"
+      }
+    ],
+    "observations": [
+      {
+        "probe": 1,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": "-999 Bytes"
+        },
+        "after": {
+          "kind": "return",
+          "value": "-999 Bytes"
+        }
+      },
+      {
+        "probe": 2,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": "-1000 Bytes"
+        },
+        "after": {
+          "kind": "return",
+          "value": "-1.0 kB"
+        }
+      },
+      {
+        "probe": 3,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": "1.0 kB"
+        },
+        "after": {
+          "kind": "return",
+          "value": "1.0 kB"
+        }
+      },
+      {
+        "probe": 4,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": "-1024 Bytes"
+        },
+        "after": {
+          "kind": "return",
+          "value": "-1.0 KiB"
+        }
+      },
+      {
+        "probe": 5,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": "-1024B"
+        },
+        "after": {
+          "kind": "return",
+          "value": "-1.0K"
+        }
+      },
+      {
+        "probe": 6,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": "-1 Bytes"
+        },
+        "after": {
+          "kind": "return",
+          "value": "-1 Byte"
+        }
+      }
+    ],
+    "assessment": "intended",
+    "claim": "At −1000 the display changes from “-1000 Bytes” to “-1.0 kB”, while −999 stays in bytes. Binary and GNU modes scale at −1024. The wording at −1 also changes to “-1 Byte”. The new tests explicitly expect this sign symmetry, and the positive control is unchanged.",
+    "releaseAuthorized": false,
+    "status": "difference_observed"
+  }
+}
