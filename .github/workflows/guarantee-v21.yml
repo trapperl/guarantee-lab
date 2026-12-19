@@ -1,0 +1,51 @@
+name: Guarantee Lab v0.21 tests and package
+on:
+  push:
+    branches: [feature/v0.21-test-discovery]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  verify:
+    if: github.repository == 'trapperl/guarantee-lab'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the exact public revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q .
+          git remote add origin https://github.com/trapperl/guarantee-lab.git
+          git fetch --no-tags --depth=1 origin "$GITHUB_SHA"
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+      - name: Run offline Python suites without third-party packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 --version
+          for suite in corpus native v03 v17 v18 v19 v20 v21; do
+            python3 -B -m unittest discover -s "$suite" -v
+          done
+          python3 -B v19/study.py
+          python3 -B v20/study.py
+          python3 -B v21/study.py
+      - name: Run JavaScript suites
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          node --test --test-concurrency=3 compare.test.js tests/*.test.js corpus/*.test.js historical/*.test.js v*/*.test.js v*/trial/*.test.js
+
+      - name: Install the library and exercise it from outside the repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          target="$RUNNER_TEMP/consumer"
+          python3 -m pip install --no-deps --target "$target" .
+          cd "$RUNNER_TEMP"
+          export PYTHONPATH="$target"
+          python3 -B "$GITHUB_WORKSPACE/v19/examples/consumer.py"
+          python3 -B "$GITHUB_WORKSPACE/v20/examples/consumer.py"
+          python3 -B "$GITHUB_WORKSPACE/v21/examples/consumer.py"
+          "$target/bin/guarantee-lab" --help

@@ -199,3 +199,24 @@ class DiscoveryTests(unittest.TestCase):
         packet = save("packet.json", cli("measure", request, "--trust-code"))
         follow = cli("challenge", packet, "--hypothesis", "No effect", "--limit", "1")
         self.assertEqual(follow["candidates"][0]["call"], call(5, 5))
+
+    def test_long_function_keeps_mutations_when_caller_lookup_is_unavailable(self):
+        review = self.review()
+        seed = dict(call(3), function="x" * 129)
+        options = suggest(review, dict(pin=review.pin, probes=[seed]))
+        self.assertEqual(options["candidates"][0]["call"]["args"], [0])
+
+    def test_cli_can_read_its_own_large_selected_request(self):
+        review = self.review()
+        seed = dict(pin=review.pin, probes=[call("🌿" * 8000, 5)])
+        proposal = suggest(review, seed)
+        path = self.base / "suggestions.json"
+        path.write_text(json.dumps(proposal))
+        command = [sys.executable, "-B", TOOLS / "investigate.py", *self.roots, "--intent", self.intent]
+        raw = subprocess.check_output([*command, "select", path, "1", "2", "3", "4", "5", "6"])
+        self.assertGreater(len(raw), 262144)
+        request = self.base / "request.json"
+        request.write_bytes(raw)
+        for action, expected in (("measure", "not_executed"), ("suggest", "proposed")):
+            data = json.loads(subprocess.check_output([*command, action, request]))
+            self.assertEqual(data["status"], expected)
