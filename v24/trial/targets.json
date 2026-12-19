@@ -1,0 +1,639 @@
+{
+  "ash": {
+    "target": {
+      "import_root": ".",
+      "module": "recipes",
+      "function": "ingredients",
+      "args": [
+        "harbor"
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "kiosk",
+      "function": "ingredient_index",
+      "args": [
+        "H"
+      ],
+      "kwargs": {}
+    },
+    "expected": "absorbed",
+    "why": "The harbor toppings trade places. Alphabetical sorting, counting and fruit membership ignore the permutation, and both other recipes are unchanged."
+  },
+  "clay": {
+    "target": {
+      "import_root": ".",
+      "module": "championship",
+      "function": "finish_points",
+      "args": [
+        4
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "standings",
+      "function": "team_score",
+      "args": [
+        "Pine",
+        [
+          "Elm",
+          "Pine",
+          "Oak",
+          "Pine"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "expected": "propagated",
+    "why": "Pine's second car finishes fourth. Its award rises from four to five, raising the team total from 12 to 13 without changing the number of scoring cars."
+  },
+  "elm": {
+    "target": {
+      "import_root": ".",
+      "module": "profiles",
+      "function": "channel_count",
+      "args": [
+        "spot",
+        "extended"
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "patch",
+      "function": "addresses",
+      "args": [
+        [
+          "S2",
+          "W1"
+        ],
+        "tour"
+      ],
+      "kwargs": {}
+    },
+    "expected": "propagated",
+    "why": "The touring spot now occupies 14 channels instead of 12, moving the next lamp from channel 13 to 15. Both widths fit one manual bank."
+  },
+  "ibis": {
+    "target": {
+      "import_root": ".",
+      "module": "locales",
+      "function": "language_tag",
+      "args": [
+        "en",
+        "au"
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "subtitles",
+      "function": "track_key",
+      "args": [
+        "harbor.en_au.vtt"
+      ],
+      "kwargs": {}
+    },
+    "expected": "absorbed",
+    "why": "The parsed tag changes from en-au to en-AU. Both subtitle indexes use the same lowercased key, so the region spelling cannot change either result."
+  },
+  "moss": {
+    "target": {
+      "import_root": ".",
+      "module": "gazetteer",
+      "function": "station_name",
+      "args": [
+        "MR"
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "signs",
+      "function": "departure_text",
+      "args": [
+        "N/out"
+      ],
+      "kwargs": {}
+    },
+    "expected": "propagated",
+    "why": "Outbound N terminates at stop 47, whose full name changes from MILL ROAD to Mill Road. Only the app preserves the new capitalization."
+  },
+  "onyx": {
+    "target": {
+      "import_root": ".",
+      "module": "credits",
+      "function": "cast_names",
+      "args": [
+        [
+          "Wes",
+          "Ari",
+          "Wes"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "catalogue",
+      "function": "cast_directory",
+      "args": [
+        [
+          {
+            "actor": "Wes",
+            "character": "Leo"
+          },
+          {
+            "actor": "Ari",
+            "character": "Kit"
+          },
+          {
+            "actor": "Wes",
+            "character": "Finn"
+          }
+        ]
+      ],
+      "kwargs": {}
+    },
+    "expected": "absorbed",
+    "why": "Both versions return the same distinct names. The index sorts them before either public caller uses them, so billing order cannot affect the directory or count."
+  },
+  "opal": {
+    "target": {
+      "import_root": ".",
+      "module": "depots",
+      "function": "sorting_bay",
+      "args": [
+        "NE2",
+        true
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "labels",
+      "function": "cage_label",
+      "args": [
+        {
+          "postcode": "ne2 3aa",
+          "pickup": "18:15"
+        }
+      ],
+      "kwargs": {}
+    },
+    "expected": "propagated",
+    "why": "The pickup falls on the late shift and the postcode selects NE2. The printed bay moves from Tyne-3 to Tyne-4 while the hub stays Tyne."
+  },
+  "orca": {
+    "target": {
+      "import_root": ".",
+      "module": "compass",
+      "function": "octant",
+      "args": [
+        45
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "logbook",
+      "function": "drift_arrow",
+      "args": [
+        "sandbar",
+        {
+          "knots": 8,
+          "from": 18
+        }
+      ],
+      "kwargs": {}
+    },
+    "expected": "propagated",
+    "why": "Sandbar adds nine half-degrees to the doubled reading. The tie moves from north to northeast, so the downwind arrow changes from S to SW."
+  },
+  "pike": {
+    "target": {
+      "import_root": ".",
+      "module": "wordlist",
+      "function": "tokens",
+      "args": [
+        "l’hiver"
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "cards",
+      "function": "word_count",
+      "args": [
+        {
+          "noun": "hiver",
+          "article": "elided"
+        },
+        "print"
+      ],
+      "kwargs": {}
+    },
+    "expected": "propagated",
+    "why": "The printed card inserts a curly apostrophe after the elided article. The tokenizer now counts the article and noun as one word instead of two."
+  },
+  "reed": {
+    "target": {
+      "import_root": ".",
+      "module": "rubric",
+      "function": "medal",
+      "args": [
+        24,
+        "junior"
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "ceremony",
+      "function": "ribbon_code",
+      "args": [
+        7,
+        [
+          7,
+          8,
+          8,
+          9,
+          9
+        ],
+        1
+      ],
+      "kwargs": {}
+    },
+    "expected": "propagated",
+    "why": "After trimming and one deduction, the junior score is 24. Silver becomes gold, changing the ribbon from AG to AU while both awards still qualify for certificates and gala invitations."
+  },
+  "slate": {
+    "target": {
+      "import_root": ".",
+      "module": "frameclock",
+      "function": "end_frame",
+      "args": [
+        1230,
+        25
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "cues",
+      "function": "subtitle_range",
+      "args": [
+        800,
+        430,
+        "broadcast"
+      ],
+      "kwargs": {}
+    },
+    "expected": "propagated",
+    "why": "At 25 fps the subtitle ends at frame position 30.75. The inclusive last frame moves from 29 to 30. Whole-second chapter boundaries remain aligned."
+  },
+  "wren": {
+    "target": {
+      "import_root": ".",
+      "module": "peaks",
+      "function": "peak_index",
+      "args": [
+        [
+          2,
+          5,
+          5,
+          1
+        ]
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "archive",
+      "function": "line_offset",
+      "args": [
+        {
+          "sweep": "return",
+          "totals": [
+            0,
+            1,
+            6,
+            11,
+            13
+          ]
+        },
+        1
+      ],
+      "kwargs": {}
+    },
+    "expected": "propagated",
+    "why": "Taking counter differences and reversing the return sweep puts the maximum at channels 1 and 2. The new marker selects channel 2, moving the offset from 0 to 1."
+  },
+  "alder": {
+    "target": {
+      "import_root": ".",
+      "module": "workorders",
+      "function": "dispatch_order",
+      "args": [
+        [
+          {
+            "number": "M31",
+            "room": 218,
+            "priority": 2
+          },
+          {
+            "number": "M32",
+            "room": 104,
+            "priority": 2
+          }
+        ]
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "duty",
+      "function": "issue_next",
+      "args": [
+        [
+          {
+            "number": "M31",
+            "room": 218,
+            "priority": 2
+          },
+          {
+            "number": "M32",
+            "room": 104,
+            "priority": 2
+          }
+        ],
+        "Sam"
+      ],
+      "kwargs": {}
+    },
+    "expected": "propagated",
+    "why": "Changing the first queued ticket changes the assignment."
+  },
+  "bay": {
+    "target": {
+      "import_root": ".",
+      "module": "signage",
+      "function": "room_label",
+      "args": [
+        7
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "directory",
+      "function": "directory_lines",
+      "args": [],
+      "kwargs": {}
+    },
+    "expected": "other",
+    "why": "The fixed directory uses only two-digit rooms. The changed one-digit input cannot be reached."
+  },
+  "frost": {
+    "target": {
+      "import_root": ".",
+      "module": "billing",
+      "function": "parse_acts",
+      "args": [
+        "The Terns | Harbour Trio | Lumen"
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "stages",
+      "function": "headliner",
+      "args": [
+        "courtyard"
+      ],
+      "kwargs": {}
+    },
+    "expected": "propagated",
+    "why": "The first listed act changes for the courtyard billing."
+  },
+  "kelp": {
+    "target": {
+      "import_root": ".",
+      "module": "staging",
+      "function": "load_sequence",
+      "args": [
+        [
+          {
+            "stop": 7,
+            "tag": "PX9"
+          },
+          {
+            "stop": 7,
+            "tag": "AX4"
+          },
+          {
+            "stop": 3,
+            "tag": "BY8"
+          }
+        ]
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "slips",
+      "function": "print_queue",
+      "args": [
+        "river"
+      ],
+      "kwargs": {}
+    },
+    "expected": "propagated",
+    "why": "The slip takes the first tag at each stop through a helper."
+  },
+  "aqua": {
+    "target": {
+      "import_root": ".",
+      "module": "rates",
+      "function": "local_fee",
+      "args": [
+        1200
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "checkout",
+      "function": "quote_postage",
+      "args": [
+        1200
+      ],
+      "kwargs": {}
+    },
+    "expected": "propagated",
+    "why": "The fee for a heavier parcel is above the minimum so the charge changes."
+  },
+  "denim": {
+    "target": {
+      "import_root": ".",
+      "module": "slugs",
+      "function": "slugify",
+      "args": [
+        "Cloud Sketch"
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "assets",
+      "function": "file_name",
+      "args": [
+        "Cloud Sketch"
+      ],
+      "kwargs": {}
+    },
+    "expected": "propagated",
+    "why": "A title without a suffix uses the slug and exposes its new separator."
+  },
+  "khaki": {
+    "target": {
+      "import_root": ".",
+      "module": "packing",
+      "function": "envelope_grams",
+      "args": [
+        "padded"
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "dispatch",
+      "function": "postage_cents",
+      "args": [
+        72
+      ],
+      "kwargs": {
+        "envelope": "padded"
+      }
+    },
+    "expected": "propagated",
+    "why": "The heavier envelope takes the letter over the 100 gram threshold."
+  },
+  "birch": {
+    "target": {
+      "import_root": "Lib/email",
+      "module": "_parseaddr",
+      "function": "parsedate_tz",
+      "args": [
+        "0"
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": "Lib/email",
+      "module": "_parseaddr",
+      "function": "parsedate",
+      "args": [
+        "0"
+      ],
+      "kwargs": {}
+    },
+    "expected": "propagated",
+    "why": "The wrapper calls parsedate_tz with the incomplete date and now raises."
+  },
+  "fern": {
+    "target": {
+      "import_root": ".",
+      "module": "semver",
+      "function": "compare",
+      "args": [
+        "1.9.1-1unms",
+        "1.9.1+1"
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "semver",
+      "function": "match",
+      "args": [
+        "1.9.1-1unms",
+        "<1.9.1+1"
+      ],
+      "kwargs": {}
+    },
+    "expected": "propagated",
+    "why": "The match function forwards both operands to compare, which now raises."
+  },
+  "ruby": {
+    "target": {
+      "import_root": ".",
+      "module": "inflection",
+      "function": "pluralize",
+      "args": [
+        "potato"
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "inflection",
+      "function": "tableize",
+      "args": [
+        "Potato"
+      ],
+      "kwargs": {}
+    },
+    "expected": "propagated",
+    "why": "Table names use the plural of the lowercased class name."
+  },
+  "sage": {
+    "target": {
+      "import_root": ".",
+      "module": "semver",
+      "function": "parse",
+      "args": [
+        "1.2.3-rc.0+build.0"
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "semver",
+      "function": "match",
+      "args": [
+        "1.2.3-rc.0+build.0",
+        "<1.2.3"
+      ],
+      "kwargs": {}
+    },
+    "expected": "propagated",
+    "why": "The comparison parses the zero prerelease and now fails."
+  },
+  "swift": {
+    "target": {
+      "import_root": ".",
+      "module": "semver",
+      "function": "compare",
+      "args": [
+        "1.3.7+build.2.b8f12d7",
+        "1.3.7+build.11.e0f985a"
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "semver",
+      "function": "match",
+      "args": [
+        "1.3.7+build.2.b8f12d7",
+        "==1.3.7+build.11.e0f985a"
+      ],
+      "kwargs": {}
+    },
+    "expected": "propagated",
+    "why": "Ignoring build identifiers turns an equality mismatch into a match."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "intent": "Resolve compass sector ties clockwise",
+  "target": [
+    "compass",
+    "octant",
+    [
+      45
+    ],
+    {}
+  ],
+  "entry": [
+    "logbook",
+    "drift_arrow",
+    [
+      "sandbar",
+      {
+        "knots": 8,
+        "from": 18
+      }
+    ],
+    {}
+  ],
+  "expected": "propagated",
+  "why": "Sandbar adds nine half-degrees to the doubled reading. The tie moves from north to northeast, so the downwind arrow changes from S to SW."
+}

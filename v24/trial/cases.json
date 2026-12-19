@@ -1,0 +1,237 @@
+{
+  "ash": {
+    "intent": "Align topping order with the prep counter layout",
+    "group": "fresh",
+    "version": "v24",
+    "origin": "ash",
+    "repo": null,
+    "before": null,
+    "after": null,
+    "pin": "b414c9be49015ebb1666ea3122e83c4801903e9e581131577be802a0780a5405"
+  },
+  "clay": {
+    "intent": "Rebalance the midfield points scale",
+    "group": "fresh",
+    "version": "v24",
+    "origin": "clay",
+    "repo": null,
+    "before": null,
+    "after": null,
+    "pin": "06c44c308d6e1c0d44c6897e460945290f829995bf7e270e7c00a961feea2edd"
+  },
+  "elm": {
+    "intent": "Update DMX footprints for the new fixture firmware",
+    "group": "fresh",
+    "version": "v24",
+    "origin": "elm",
+    "repo": null,
+    "before": null,
+    "after": null,
+    "pin": "41da4d2817cb1134b9454d1a4f90f260ae26291ea5f6b3e27c88883e19835f6f"
+  },
+  "ibis": {
+    "intent": "Capitalize region codes in language tags",
+    "group": "fresh",
+    "version": "v24",
+    "origin": "ibis",
+    "repo": null,
+    "before": null,
+    "after": null,
+    "pin": "2054c7ac1c8c3f250e29ca1946465e9d54b6928001d2cc4d162a729468032ac9"
+  },
+  "moss": {
+    "intent": "Normalize capitalization in the station directory",
+    "group": "fresh",
+    "version": "v24",
+    "origin": "moss",
+    "repo": null,
+    "before": null,
+    "after": null,
+    "pin": "a14cccf72017a035e073bec837179d573dabe287428935207730216e33c5fa5c"
+  },
+  "onyx": {
+    "intent": "Preserve first billing order in cast credits",
+    "group": "fresh",
+    "version": "v24",
+    "origin": "onyx",
+    "repo": null,
+    "before": null,
+    "after": null,
+    "pin": "15154cf9e28eb25b988dfaaff32a68d78b673ef310722096e750f4498e6c0064"
+  },
+  "opal": {
+    "intent": "Move evening sorting to the replacement bay",
+    "group": "fresh",
+    "version": "v24",
+    "origin": "opal",
+    "repo": null,
+    "before": null,
+    "after": null,
+    "pin": "f11056c4fc4b2272c5369d60c7aac7ff2ca7906561a2fad74c5967f2783f52a7"
+  },
+  "orca": {
+    "intent": "Resolve compass sector ties clockwise",
+    "group": "fresh",
+    "version": "v24",
+    "origin": "orca",
+    "repo": null,
+    "before": null,
+    "after": null,
+    "pin": "e276e2ccfd2d1d7804613bc49d49f393c488f516885c962c573774bc09c29dc1"
+  },
+  "pike": {
+    "intent": "Keep typographic contractions together in word lists",
+    "group": "fresh",
+    "version": "v24",
+    "origin": "pike",
+    "repo": null,
+    "before": null,
+    "after": null,
+    "pin": "e0166e89c9e1d142ebb67a94ebb9d5534bab400ad1158fb61b4f9bbdd51ee198"
+  },
+  "reed": {
+    "intent": "Apply the revised medal thresholds",
+    "group": "fresh",
+    "version": "v24",
+    "origin": "reed",
+    "repo": null,
+    "before": null,
+    "after": null,
+    "pin": "f32168ca2693a0843250b0e1582f85ed7681826ea9d935f8711b4b4285f86ff5"
+  },
+  "slate": {
+    "intent": "Include partially covered frames at the end of a clip",
+    "group": "fresh",
+    "version": "v24",
+    "origin": "slate",
+    "repo": null,
+    "before": null,
+    "after": null,
+    "pin": "502ec5dff23dcea01a730c90804f3400c070e34eb7390d8c54479b9263f34101"
+  },
+  "wren": {
+    "intent": "Center the peak marker on flat maxima",
+    "group": "fresh",
+    "version": "v24",
+    "origin": "wren",
+    "repo": null,
+    "before": null,
+    "after": null,
+    "pin": "afcfec154eed4161e85d88e5f9d96ea2f1d37b541ad7146f05242336c40d810f"
+  },
+  "alder": {
+    "group": "prior",
+    "origin": "alder",
+    "repo": null,
+    "intent": "Sort tied maintenance requests by ascending room number",
+    "before": null,
+    "after": null,
+    "pin": "d11afeeedc7a3902fc89cc338af90eb03cf232898d71da1c0e5534270181c62f",
+    "version": "v22"
+  },
+  "bay": {
+    "group": "prior",
+    "origin": "bay",
+    "repo": null,
+    "intent": "Add a leading zero to single-digit workshop room labels",
+    "before": null,
+    "after": null,
+    "pin": "939c7ad7ca65a1942a66d63e43436926469293450108aa1d51abdbb7a43d9e05",
+    "version": "v22"
+  },
+  "frost": {
+    "group": "prior",
+    "origin": "frost",
+    "repo": null,
+    "intent": "Return parsed festival acts in alphabetical order",
+    "before": null,
+    "after": null,
+    "pin": "8287479b437320f2d41898df5343226db135af58985d2028506b4f232a9f5da3",
+    "version": "v22"
+  },
+  "kelp": {
+    "group": "prior",
+    "origin": "kelp",
+    "repo": null,
+    "intent": "Sort crates by tag within each delivery stop",
+    "before": null,
+    "after": null,
+    "pin": "1bb1631cfef7c4f46e6c49bacb92d59721631d196244a22e5ad2a37a49ee6682",
+    "version": "v22"
+  },
+  "aqua": {
+    "group": "prior",
+    "origin": "aqua",
+    "intent": "Adjust the handling fee for local parcels",
+    "repo": null,
+    "before": null,
+    "after": null,
+    "pin": "fc3696514c7832afb93dddd4af8a80d21dee0e9eda065ee54b6c8005c53b150e",
+    "version": "v23"
+  },
+  "denim": {
+    "group": "prior",
+    "origin": "denim",
+    "intent": "Use hyphens between words in generated asset slugs",
+    "repo": null,
+    "before": null,
+    "after": null,
+    "pin": "809487c63763c98504df44513034a28176de88430fc8dad301fb085f5c6f0449",
+    "version": "v23"
+  },
+  "khaki": {
+    "group": "prior",
+    "origin": "khaki",
+    "intent": "Use the measured weight of the new padded envelopes",
+    "repo": null,
+    "before": null,
+    "after": null,
+    "pin": "e59d40e555ee4ce5295d893cb834bccde43b690b393933a6851911caf19e62cf",
+    "version": "v23"
+  },
+  "birch": {
+    "group": "upstream",
+    "origin": "birch",
+    "repo": "python/cpython",
+    "intent": "#665194: support roundtripping RFC2822 date stamps in the email.utils module",
+    "before": "3e44612726ff8be8b7b43aa9043441206a35a08f",
+    "after": "875048bd4c95ae90c3e541cad681b11436ce1f3f",
+    "pin": "05628b88b22eeb4eddab2ec8c4719be52cd89d8b734d57b7cd7f0f6281d22e1c"
+  },
+  "fern": {
+    "group": "upstream",
+    "origin": "fern",
+    "repo": "python-semver/python-semver",
+    "intent": "Fix prerelease ordering",
+    "before": "20f6b1645cb990cfd87c8217157db1ebafe9bb28",
+    "after": "c4dbbc3f9eed39bdbbf46c3a20d8ce808e7f7a09",
+    "pin": "3e65ee4140fbb36eb1810af8949a7c8f220b684b088b04dbac529c7dfe9a73ce"
+  },
+  "ruby": {
+    "group": "upstream",
+    "origin": "ruby",
+    "repo": "jpvanhal/inflection",
+    "intent": "Fix pluralization of \"potato\"",
+    "before": "619d29fa4c1b163441f7928fb5b06628f37fa9f1",
+    "after": "03b137cfab11b7c0fdd2ea2fa33584344812c2d8",
+    "pin": "e0fd7a356216c99ccf31d7d6f816e73639b98638011113cac70b030c79cfd669"
+  },
+  "sage": {
+    "group": "upstream",
+    "origin": "sage",
+    "repo": "python-semver/python-semver",
+    "intent": "Restrict pattern for prerelease component to match SemVer 2.0.0.",
+    "before": "5746d91dfb5c64d69b93d3c5c415a18e9e6df8a6",
+    "after": "69e9125cfe3dc1537163ffbd4fdfe9c09025b686",
+    "pin": "f1791077f5ae03dc01c837e5c8e9d65e6222706496d1b0a0c37ff3675374c2be"
+  },
+  "swift": {
+    "group": "upstream",
+    "origin": "swift",
+    "repo": "python-semver/python-semver",
+    "intent": "Remove comparison of build metadata",
+    "before": "e9809b914d3cd360ec605e06f2c6dd3a2f452d87",
+    "after": "0e168ed07a7e52a912fa592e358cb73ed29f3dd8",
+    "pin": "446e5217ce23ee4fc4f8ec75b2936858a988ab0ffe1865ea516d65739dc054a7"
+  }
+}

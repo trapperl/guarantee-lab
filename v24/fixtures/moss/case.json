@@ -1,0 +1,7 @@
+{
+  "intent": "Normalize capitalization in the station directory",
+  "target": ["gazetteer", "station_name", ["MR"], {}],
+  "entry": ["signs", "departure_text", ["N/out"], {}],
+  "expected": "propagated",
+  "why": "Outbound N terminates at stop 47, whose full name changes from MILL ROAD to Mill Road. Only the app preserves the new capitalization."
+}

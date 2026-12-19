@@ -1,0 +1,36 @@
+{
+  "intent": "Center the peak marker on flat maxima",
+  "target": [
+    "peaks",
+    "peak_index",
+    [
+      [
+        2,
+        5,
+        5,
+        1
+      ]
+    ],
+    {}
+  ],
+  "entry": [
+    "archive",
+    "line_offset",
+    [
+      {
+        "sweep": "return",
+        "totals": [
+          0,
+          1,
+          6,
+          11,
+          13
+        ]
+      },
+      1
+    ],
+    {}
+  ],
+  "expected": "propagated",
+  "why": "Taking counter differences and reversing the return sweep puts the maximum at channels 1 and 2. The new marker selects channel 2, moving the offset from 0 to 1."
+}

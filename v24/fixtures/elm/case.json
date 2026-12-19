@@ -1,0 +1,7 @@
+{
+  "intent": "Update DMX footprints for the new fixture firmware",
+  "target": ["profiles", "channel_count", ["spot", "extended"], {}],
+  "entry": ["patch", "addresses", [["S2", "W1"], "tour"], {}],
+  "expected": "propagated",
+  "why": "The touring spot now occupies 14 channels instead of 12, moving the next lamp from channel 13 to 15. Both widths fit one manual bank."
+}

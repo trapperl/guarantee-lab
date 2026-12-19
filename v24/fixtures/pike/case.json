@@ -1,0 +1,25 @@
+{
+  "intent": "Keep typographic contractions together in word lists",
+  "target": [
+    "wordlist",
+    "tokens",
+    [
+      "l’hiver"
+    ],
+    {}
+  ],
+  "entry": [
+    "cards",
+    "word_count",
+    [
+      {
+        "noun": "hiver",
+        "article": "elided"
+      },
+      "print"
+    ],
+    {}
+  ],
+  "expected": "propagated",
+  "why": "The printed card inserts a curly apostrophe after the elided article. The tokenizer now counts the article and noun as one word instead of two."
+}

@@ -1,0 +1,22 @@
+{
+  "intent": "Capitalize region codes in language tags",
+  "target": [
+    "locales",
+    "language_tag",
+    [
+      "en",
+      "au"
+    ],
+    {}
+  ],
+  "entry": [
+    "subtitles",
+    "track_key",
+    [
+      "harbor.en_au.vtt"
+    ],
+    {}
+  ],
+  "expected": "absorbed",
+  "why": "The parsed tag changes from en-au to en-AU. Both subtitle indexes use the same lowercased key, so the region spelling cannot change either result."
+}

@@ -1,0 +1,7 @@
+{
+  "intent": "Move evening sorting to the replacement bay",
+  "target": ["depots", "sorting_bay", ["NE2", true], {}],
+  "entry": ["labels", "cage_label", [{"postcode": "ne2 3aa", "pickup": "18:15"}], {}],
+  "expected": "propagated",
+  "why": "The pickup falls on the late shift and the postcode selects NE2. The printed bay moves from Tyne-3 to Tyne-4 while the hub stays Tyne."
+}

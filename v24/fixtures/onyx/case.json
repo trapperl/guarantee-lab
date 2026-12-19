@@ -1,0 +1,7 @@
+{
+  "intent": "Preserve first billing order in cast credits",
+  "target": ["credits", "cast_names", [["Wes", "Ari", "Wes"]], {}],
+  "entry": ["catalogue", "cast_directory", [[{"actor": "Wes", "character": "Leo"}, {"actor": "Ari", "character": "Kit"}, {"actor": "Wes", "character": "Finn"}]], {}],
+  "expected": "absorbed",
+  "why": "Both versions return the same distinct names. The index sorts them before either public caller uses them, so billing order cannot affect the directory or count."
+}

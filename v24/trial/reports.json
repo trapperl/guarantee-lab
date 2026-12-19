@@ -1,0 +1,2611 @@
+{
+  "ash": {
+    "version": "0.23",
+    "pin": "b414c9be49015ebb1666ea3122e83c4801903e9e581131577be802a0780a5405",
+    "measurement": "ed76511caa57722cb8c19dcbf32767ebbdaebbb68b4caf23c81c0994948632c9",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "recipes",
+      "function": "ingredients",
+      "args": [
+        "harbor"
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "b414c9be49015ebb1666ea3122e83c4801903e9e581131577be802a0780a5405",
+      "intent": "Align topping order with the prep counter layout",
+      "status": "measured",
+      "request_hash": "ad450551edfdee9dbf3441ab2ac1b75ed7b9c2501dfd37884ac166c6acad508d",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "kiosk",
+            "function": "ingredient_index",
+            "args": [
+              "H"
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": [
+              "lemon",
+              "rice",
+              "salmon"
+            ]
+          },
+          "after": {
+            "kind": "return",
+            "value": [
+              "lemon",
+              "rice",
+              "salmon"
+            ]
+          },
+          "comparison": "same"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [],
+      "measurement": "ed529310b2d86229dad816600917823af19853f1170e2f40100551e18ee09560"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_same",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "kiosk.py",
+              "function": "ingredient_index",
+              "line": 8
+            },
+            {
+              "path": "menu.py",
+              "function": "_contents",
+              "line": 6
+            },
+            {
+              "path": "recipes.py",
+              "function": "ingredients",
+              "line": 1
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "kiosk.py",
+              "function": "ingredient_index",
+              "line": 8
+            },
+            {
+              "path": "menu.py",
+              "function": "_contents",
+              "line": 6
+            },
+            {
+              "path": "recipes.py",
+              "function": "ingredients",
+              "line": 1
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "fa13fff7d8f1cc3d38906f0f0caaffb530ab5d543ccfd0d4f9fe5e62badfe266"
+  },
+  "clay": {
+    "version": "0.23",
+    "pin": "06c44c308d6e1c0d44c6897e460945290f829995bf7e270e7c00a961feea2edd",
+    "measurement": "2b77266223e50be08c2eed8fa4cec0a215749be491d85be35b08368c6b366e0b",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "championship",
+      "function": "finish_points",
+      "args": [
+        4
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "06c44c308d6e1c0d44c6897e460945290f829995bf7e270e7c00a961feea2edd",
+      "intent": "Rebalance the midfield points scale",
+      "status": "measured",
+      "request_hash": "16074e178f4b7f83ddf63f76265c5efde6b9e28102892de1fbdee7cfa6caadcb",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "standings",
+            "function": "team_score",
+            "args": [
+              "Pine",
+              [
+                "Elm",
+                "Pine",
+                "Oak",
+                "Pine"
+              ]
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": 12
+          },
+          "after": {
+            "kind": "return",
+            "value": 13
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "830e429f8c5ab8e2cb5f838c3401ab03ea88df05c4dd6f4872d275e91bfc69c1"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_changed",
+        "before": {
+          "status": "matched",
+          "hits": 2,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "standings.py",
+              "function": "team_score",
+              "line": 13
+            },
+            {
+              "path": "results.py",
+              "function": "_team_results",
+              "line": 8
+            },
+            {
+              "path": "championship.py",
+              "function": "finish_points",
+              "line": 1
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 2,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "standings.py",
+              "function": "team_score",
+              "line": 13
+            },
+            {
+              "path": "results.py",
+              "function": "_team_results",
+              "line": 8
+            },
+            {
+              "path": "championship.py",
+              "function": "finish_points",
+              "line": 1
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "761fd070772de4eb28ac64c20fd0a2b921d2baf0a661fa73f4928f9094919d80"
+  },
+  "elm": {
+    "version": "0.23",
+    "pin": "41da4d2817cb1134b9454d1a4f90f260ae26291ea5f6b3e27c88883e19835f6f",
+    "measurement": "e75b794447f84548dd823b5561e4a4a7c21532efec0f585ec3ece1a75f3dbd8a",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "profiles",
+      "function": "channel_count",
+      "args": [
+        "spot",
+        "extended"
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "41da4d2817cb1134b9454d1a4f90f260ae26291ea5f6b3e27c88883e19835f6f",
+      "intent": "Update DMX footprints for the new fixture firmware",
+      "status": "measured",
+      "request_hash": "20b0a0f7ec4962b2844fc40d8da5287fcbd5020454c39086434f7496f071ac39",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "patch",
+            "function": "addresses",
+            "args": [
+              [
+                "S2",
+                "W1"
+              ],
+              "tour"
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": [
+              1,
+              13
+            ]
+          },
+          "after": {
+            "kind": "return",
+            "value": [
+              1,
+              15
+            ]
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "a22e3e4a0c61bbebb36a79b035e619ca39f5c891ea41573ef5efb340d8362ca5"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_changed",
+        "before": {
+          "status": "matched",
+          "hits": 2,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "patch.py",
+              "function": "addresses",
+              "line": 10
+            },
+            {
+              "path": "console.py",
+              "function": "_widths",
+              "line": 9
+            },
+            {
+              "path": "profiles.py",
+              "function": "channel_count",
+              "line": 1
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 2,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "patch.py",
+              "function": "addresses",
+              "line": 10
+            },
+            {
+              "path": "console.py",
+              "function": "_widths",
+              "line": 9
+            },
+            {
+              "path": "profiles.py",
+              "function": "channel_count",
+              "line": 1
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "13f6b95d993f73b63b415a3182a6e71600ba7b17098127f654ea9e99496042a4"
+  },
+  "ibis": {
+    "version": "0.23",
+    "pin": "2054c7ac1c8c3f250e29ca1946465e9d54b6928001d2cc4d162a729468032ac9",
+    "measurement": "7f030aeb6a69d5def6f7bd030c16464104b21131107ec1b932ff9510ca5ef2d9",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "locales",
+      "function": "language_tag",
+      "args": [
+        "en",
+        "au"
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "2054c7ac1c8c3f250e29ca1946465e9d54b6928001d2cc4d162a729468032ac9",
+      "intent": "Capitalize region codes in language tags",
+      "status": "measured",
+      "request_hash": "2b65c15d3d40f7c5a984e892c88ea05d10f461bfa84d50a96265dbc6a5379493",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "subtitles",
+            "function": "track_key",
+            "args": [
+              "harbor.en_au.vtt"
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": "harbor/en-au"
+          },
+          "after": {
+            "kind": "return",
+            "value": "harbor/en-au"
+          },
+          "comparison": "same"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [],
+      "measurement": "226dd6315758ba4f61d10d7bec61de134966412f618ba145ba8a63115ba30bcf"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_same",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "subtitles.py",
+              "function": "track_key",
+              "line": 11
+            },
+            {
+              "path": "catalog.py",
+              "function": "_file_locale",
+              "line": 7
+            },
+            {
+              "path": "locales.py",
+              "function": "language_tag",
+              "line": 1
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "subtitles.py",
+              "function": "track_key",
+              "line": 11
+            },
+            {
+              "path": "catalog.py",
+              "function": "_file_locale",
+              "line": 7
+            },
+            {
+              "path": "locales.py",
+              "function": "language_tag",
+              "line": 1
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "d8ae2ac622b2873deda2674dc7a2948ff5cfa9a4924ff5a5f43508dd148ffd78"
+  },
+  "moss": {
+    "version": "0.23",
+    "pin": "a14cccf72017a035e073bec837179d573dabe287428935207730216e33c5fa5c",
+    "measurement": "6d5f5b50b3a124dcf2d89bba74dd1a089eed575b625c5288b17669f355981c0c",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "gazetteer",
+      "function": "station_name",
+      "args": [
+        "MR"
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "a14cccf72017a035e073bec837179d573dabe287428935207730216e33c5fa5c",
+      "intent": "Normalize capitalization in the station directory",
+      "status": "measured",
+      "request_hash": "ba490ca00436ffd366b2c6051635587900f52c370675b24b8c067c2f9e6acc25",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "signs",
+            "function": "departure_text",
+            "args": [
+              "N/out"
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": "N to MILL ROAD"
+          },
+          "after": {
+            "kind": "return",
+            "value": "N to Mill Road"
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "5be9223073a606e25f077b2d62ba11dd20beadb4a91e3b36489946f49b10e18c"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_changed",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "signs.py",
+              "function": "departure_text",
+              "line": 14
+            },
+            {
+              "path": "signs.py",
+              "function": "_heading",
+              "line": 8
+            },
+            {
+              "path": "routes.py",
+              "function": "_terminal",
+              "line": 14
+            },
+            {
+              "path": "routes.py",
+              "function": "_stop_name",
+              "line": 8
+            },
+            {
+              "path": "gazetteer.py",
+              "function": "station_name",
+              "line": 1
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "signs.py",
+              "function": "departure_text",
+              "line": 14
+            },
+            {
+              "path": "signs.py",
+              "function": "_heading",
+              "line": 8
+            },
+            {
+              "path": "routes.py",
+              "function": "_terminal",
+              "line": 14
+            },
+            {
+              "path": "routes.py",
+              "function": "_stop_name",
+              "line": 8
+            },
+            {
+              "path": "gazetteer.py",
+              "function": "station_name",
+              "line": 1
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "8888df7528bf454e70d2aee52379dd1324fb4b24b2440726da022d4e02962c8f"
+  },
+  "onyx": {
+    "version": "0.23",
+    "pin": "15154cf9e28eb25b988dfaaff32a68d78b673ef310722096e750f4498e6c0064",
+    "measurement": "1dc47cf973bf9c3895e0ecefc307db60ac65c255a5362e6da951c071ef6c9c1c",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "credits",
+      "function": "cast_names",
+      "args": [
+        [
+          "Wes",
+          "Ari",
+          "Wes"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "15154cf9e28eb25b988dfaaff32a68d78b673ef310722096e750f4498e6c0064",
+      "intent": "Preserve first billing order in cast credits",
+      "status": "measured",
+      "request_hash": "1d2fdd41e6a37ea51f273c5cb1d876c70eb3857e01eb0700b58756c44dab7250",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "catalogue",
+            "function": "cast_directory",
+            "args": [
+              [
+                {
+                  "actor": "Wes",
+                  "character": "Leo"
+                },
+                {
+                  "actor": "Ari",
+                  "character": "Kit"
+                },
+                {
+                  "actor": "Wes",
+                  "character": "Finn"
+                }
+              ]
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": [
+              "Ari",
+              "Wes"
+            ]
+          },
+          "after": {
+            "kind": "return",
+            "value": [
+              "Ari",
+              "Wes"
+            ]
+          },
+          "comparison": "same"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [],
+      "measurement": "0dff37cc7d164819e184774bb1f75e84f486c0de399315fe2ea89d7ae8c302f6"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_same",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "catalogue.py",
+              "function": "cast_directory",
+              "line": 8
+            },
+            {
+              "path": "indexing.py",
+              "function": "_cast_index",
+              "line": 6
+            },
+            {
+              "path": "credits.py",
+              "function": "cast_names",
+              "line": 1
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "catalogue.py",
+              "function": "cast_directory",
+              "line": 8
+            },
+            {
+              "path": "indexing.py",
+              "function": "_cast_index",
+              "line": 6
+            },
+            {
+              "path": "credits.py",
+              "function": "cast_names",
+              "line": 1
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "0a6b4b4e867a82dac067743203f1aebbfe16a080059f657bc861ebc3fc9aefde"
+  },
+  "opal": {
+    "version": "0.23",
+    "pin": "f11056c4fc4b2272c5369d60c7aac7ff2ca7906561a2fad74c5967f2783f52a7",
+    "measurement": "58576160fc639c36d30c28e1b458bba85c1ae047a966b7ee2fa412d848920511",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "depots",
+      "function": "sorting_bay",
+      "args": [
+        "NE2",
+        true
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "f11056c4fc4b2272c5369d60c7aac7ff2ca7906561a2fad74c5967f2783f52a7",
+      "intent": "Move evening sorting to the replacement bay",
+      "status": "measured",
+      "request_hash": "da8b446829895ebf66f49a5fe051557a139a16c3494d29fe104d85b34184b51d",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "labels",
+            "function": "cage_label",
+            "args": [
+              {
+                "postcode": "ne2 3aa",
+                "pickup": "18:15"
+              }
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": "Tyne-3 / NE2 3AA"
+          },
+          "after": {
+            "kind": "return",
+            "value": "Tyne-4 / NE2 3AA"
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "a82c4f34b6207850c96e0735e095db7c025da0cb773e9bfe5b5365fc804ea15c"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_changed",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "labels.py",
+              "function": "cage_label",
+              "line": 13
+            },
+            {
+              "path": "dispatch.py",
+              "function": "_collection",
+              "line": 12
+            },
+            {
+              "path": "dispatch.py",
+              "function": "_assign",
+              "line": 6
+            },
+            {
+              "path": "depots.py",
+              "function": "sorting_bay",
+              "line": 1
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "labels.py",
+              "function": "cage_label",
+              "line": 13
+            },
+            {
+              "path": "dispatch.py",
+              "function": "_collection",
+              "line": 12
+            },
+            {
+              "path": "dispatch.py",
+              "function": "_assign",
+              "line": 6
+            },
+            {
+              "path": "depots.py",
+              "function": "sorting_bay",
+              "line": 1
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "fff14c9539c2a08af9b3cc70c4553fa74f3d86826168a4c881bc869192cbbf5f"
+  },
+  "orca": {
+    "version": "0.23",
+    "pin": "e276e2ccfd2d1d7804613bc49d49f393c488f516885c962c573774bc09c29dc1",
+    "measurement": "67ed97cebcba0fb7dd2f823a3a2937fd7d35a1a8bc410c62084355c94ff97b8d",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "compass",
+      "function": "octant",
+      "args": [
+        45
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "e276e2ccfd2d1d7804613bc49d49f393c488f516885c962c573774bc09c29dc1",
+      "intent": "Resolve compass sector ties clockwise",
+      "status": "measured",
+      "request_hash": "97569a0a5621d8200c9429322cdca7280124b4061364d45a4b57ce99e71d0841",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "logbook",
+            "function": "drift_arrow",
+            "args": [
+              "sandbar",
+              {
+                "knots": 8,
+                "from": 18
+              }
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": "S"
+          },
+          "after": {
+            "kind": "return",
+            "value": "SW"
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "32efbfc4f7aac26d454ece573c1ec945f962abf6731ced0b3beae03c7a705ea4"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_changed",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "logbook.py",
+              "function": "drift_arrow",
+              "line": 23
+            },
+            {
+              "path": "bearings.py",
+              "function": "_station_sector",
+              "line": 13
+            },
+            {
+              "path": "bearings.py",
+              "function": "_sector",
+              "line": 9
+            },
+            {
+              "path": "compass.py",
+              "function": "octant",
+              "line": 1
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "logbook.py",
+              "function": "drift_arrow",
+              "line": 23
+            },
+            {
+              "path": "bearings.py",
+              "function": "_station_sector",
+              "line": 13
+            },
+            {
+              "path": "bearings.py",
+              "function": "_sector",
+              "line": 9
+            },
+            {
+              "path": "compass.py",
+              "function": "octant",
+              "line": 1
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "3243703c133d447c065edf32e91c6ec3d625a48a8328966760ccf1d5824e57dd"
+  },
+  "pike": {
+    "version": "0.23",
+    "pin": "e0166e89c9e1d142ebb67a94ebb9d5534bab400ad1158fb61b4f9bbdd51ee198",
+    "measurement": "de811c581eab2fc2b94fc86fdf0d4624b3b3a39d2b38f35f7d92cb9dedd78d2e",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "wordlist",
+      "function": "tokens",
+      "args": [
+        "l’hiver"
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "e0166e89c9e1d142ebb67a94ebb9d5534bab400ad1158fb61b4f9bbdd51ee198",
+      "intent": "Keep typographic contractions together in word lists",
+      "status": "measured",
+      "request_hash": "3b05186ea0c57b4914277293e8300d0020ecb1c93b9269a175070a3c89d2333d",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "cards",
+            "function": "word_count",
+            "args": [
+              {
+                "noun": "hiver",
+                "article": "elided"
+              },
+              "print"
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": 2
+          },
+          "after": {
+            "kind": "return",
+            "value": 1
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "06747900be3b570fccf7ce7e3b0d0dd0bb6b4b7fe4364b53ecb880b9aa38c207"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_changed",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "cards.py",
+              "function": "word_count",
+              "line": 21
+            },
+            {
+              "path": "phrases.py",
+              "function": "_card_words",
+              "line": 14
+            },
+            {
+              "path": "wordlist.py",
+              "function": "tokens",
+              "line": 4
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "cards.py",
+              "function": "word_count",
+              "line": 21
+            },
+            {
+              "path": "phrases.py",
+              "function": "_card_words",
+              "line": 14
+            },
+            {
+              "path": "wordlist.py",
+              "function": "tokens",
+              "line": 4
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "83589253584b7a6f3d6cc61501937c3a3f167e803bdd12ec4aa416009e7cbd3c"
+  },
+  "reed": {
+    "version": "0.23",
+    "pin": "f32168ca2693a0843250b0e1582f85ed7681826ea9d935f8711b4b4285f86ff5",
+    "measurement": "3dbd351d0d934edea755ff931fa4975582ed4bdf93b8b7cfeedc147795118bfa",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "rubric",
+      "function": "medal",
+      "args": [
+        24,
+        "junior"
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "f32168ca2693a0843250b0e1582f85ed7681826ea9d935f8711b4b4285f86ff5",
+      "intent": "Apply the revised medal thresholds",
+      "status": "measured",
+      "request_hash": "51e178686807f4958c0a964e5550fc0180bcfb52e701292456d23419bc9c8f6e",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "ceremony",
+            "function": "ribbon_code",
+            "args": [
+              7,
+              [
+                7,
+                8,
+                8,
+                9,
+                9
+              ],
+              1
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": "AG"
+          },
+          "after": {
+            "kind": "return",
+            "value": "AU"
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "82515d3cfb18c116c9b1eb71167ffa16cf4a2132bf9830145e758e4c63c87b8a"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_changed",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "ceremony.py",
+              "function": "ribbon_code",
+              "line": 9
+            },
+            {
+              "path": "scoring.py",
+              "function": "_award",
+              "line": 12
+            },
+            {
+              "path": "scoring.py",
+              "function": "_classify",
+              "line": 6
+            },
+            {
+              "path": "rubric.py",
+              "function": "medal",
+              "line": 1
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "ceremony.py",
+              "function": "ribbon_code",
+              "line": 9
+            },
+            {
+              "path": "scoring.py",
+              "function": "_award",
+              "line": 12
+            },
+            {
+              "path": "scoring.py",
+              "function": "_classify",
+              "line": 6
+            },
+            {
+              "path": "rubric.py",
+              "function": "medal",
+              "line": 1
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "8232bd5fba5fbb29c020fdd77c60ffff78dfc6d05d9ec98381e6595bec672fe0"
+  },
+  "slate": {
+    "version": "0.23",
+    "pin": "502ec5dff23dcea01a730c90804f3400c070e34eb7390d8c54479b9263f34101",
+    "measurement": "32fa0c5b27bab5334ff4e61239c762cd9aec238c48f4f2074040ceaece11e6fc",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "frameclock",
+      "function": "end_frame",
+      "args": [
+        1230,
+        25
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "502ec5dff23dcea01a730c90804f3400c070e34eb7390d8c54479b9263f34101",
+      "intent": "Include partially covered frames at the end of a clip",
+      "status": "measured",
+      "request_hash": "ca83f90a9075e1cde21b0e7de29ad0c13506da3e6760696fe0d67cf385630c34",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "cues",
+            "function": "subtitle_range",
+            "args": [
+              800,
+              430,
+              "broadcast"
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": [
+              20,
+              29
+            ]
+          },
+          "after": {
+            "kind": "return",
+            "value": [
+              20,
+              30
+            ]
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "ae8ffeb93747f2fcd55f7ee77df74380ee34bffb8be281aee043f9cec4de1e00"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_changed",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "cues.py",
+              "function": "subtitle_range",
+              "line": 13
+            },
+            {
+              "path": "timeline.py",
+              "function": "_frame_span",
+              "line": 7
+            },
+            {
+              "path": "frameclock.py",
+              "function": "end_frame",
+              "line": 1
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "cues.py",
+              "function": "subtitle_range",
+              "line": 13
+            },
+            {
+              "path": "timeline.py",
+              "function": "_frame_span",
+              "line": 7
+            },
+            {
+              "path": "frameclock.py",
+              "function": "end_frame",
+              "line": 1
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "3397441ac6f0f79df924333365d3f1b9c8cc4807679f968e5340237be59d619f"
+  },
+  "wren": {
+    "version": "0.23",
+    "pin": "afcfec154eed4161e85d88e5f9d96ea2f1d37b541ad7146f05242336c40d810f",
+    "measurement": "8af30ba5eff4fe4ff22abd50617e8f78f3d3ba065805c25196f0e0068e3c0016",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "peaks",
+      "function": "peak_index",
+      "args": [
+        [
+          2,
+          5,
+          5,
+          1
+        ]
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "afcfec154eed4161e85d88e5f9d96ea2f1d37b541ad7146f05242336c40d810f",
+      "intent": "Center the peak marker on flat maxima",
+      "status": "measured",
+      "request_hash": "4831e6477abcda2fd981ed39fcc3a1df5780da82be6bada0113d38bef30a7154",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "archive",
+            "function": "line_offset",
+            "args": [
+              {
+                "sweep": "return",
+                "totals": [
+                  0,
+                  1,
+                  6,
+                  11,
+                  13
+                ]
+              },
+              1
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": 0
+          },
+          "after": {
+            "kind": "return",
+            "value": 1
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "4511403ea5089601ff239a3cccc7f647984959215775f122c9a645c82aa55ae5"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_changed",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "archive.py",
+              "function": "line_offset",
+              "line": 24
+            },
+            {
+              "path": "sweeps.py",
+              "function": "_line",
+              "line": 18
+            },
+            {
+              "path": "sweeps.py",
+              "function": "_strongest",
+              "line": 10
+            },
+            {
+              "path": "peaks.py",
+              "function": "peak_index",
+              "line": 1
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "archive.py",
+              "function": "line_offset",
+              "line": 24
+            },
+            {
+              "path": "sweeps.py",
+              "function": "_line",
+              "line": 18
+            },
+            {
+              "path": "sweeps.py",
+              "function": "_strongest",
+              "line": 10
+            },
+            {
+              "path": "peaks.py",
+              "function": "peak_index",
+              "line": 1
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "228a670327378859396afe6f0dee3ef9cee97ae250f9776920dbe2653eb3f0ea"
+  },
+  "alder": {
+    "version": "0.23",
+    "pin": "d11afeeedc7a3902fc89cc338af90eb03cf232898d71da1c0e5534270181c62f",
+    "measurement": "94f7b7cbd512de4f4a3af28ff8cfa1de73facb80ff325fcd54f406a8301cc277",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "workorders",
+      "function": "dispatch_order",
+      "args": [
+        [
+          {
+            "number": "M31",
+            "room": 218,
+            "priority": 2
+          },
+          {
+            "number": "M32",
+            "room": 104,
+            "priority": 2
+          }
+        ]
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "d11afeeedc7a3902fc89cc338af90eb03cf232898d71da1c0e5534270181c62f",
+      "intent": "Sort tied maintenance requests by ascending room number",
+      "status": "measured",
+      "request_hash": "37c0c6c7f89f7c350e6948173bc28ec52dfb39bc3f662e9bf10ff09cc4a055a4",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "duty",
+            "function": "issue_next",
+            "args": [
+              [
+                {
+                  "number": "M31",
+                  "room": 218,
+                  "priority": 2
+                },
+                {
+                  "number": "M32",
+                  "room": 104,
+                  "priority": 2
+                }
+              ],
+              "Sam"
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": {
+              "assigned_to": "Sam",
+              "work_order": "M31"
+            }
+          },
+          "after": {
+            "kind": "return",
+            "value": {
+              "assigned_to": "Sam",
+              "work_order": "M32"
+            }
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "3a2cfa8bda67e7c5e83c2e79e339aa4fa758b958b630dc2911b8ccf97ecc3983"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_changed",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "duty.py",
+              "function": "issue_next",
+              "line": 5
+            },
+            {
+              "path": "workorders.py",
+              "function": "dispatch_order",
+              "line": 4
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "duty.py",
+              "function": "issue_next",
+              "line": 5
+            },
+            {
+              "path": "workorders.py",
+              "function": "dispatch_order",
+              "line": 4
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "7dadebeccd0b074948274b803733f4ceaaa16b105a630b584805a80277d661f9"
+  },
+  "bay": {
+    "version": "0.23",
+    "pin": "939c7ad7ca65a1942a66d63e43436926469293450108aa1d51abdbb7a43d9e05",
+    "measurement": "bcdbb84a76440731f2e2d585ac86ca9e661bc6a491fd4290d53d48523e1cb5d9",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "signage",
+      "function": "room_label",
+      "args": [
+        7
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "939c7ad7ca65a1942a66d63e43436926469293450108aa1d51abdbb7a43d9e05",
+      "intent": "Add a leading zero to single-digit workshop room labels",
+      "status": "measured",
+      "request_hash": "b2160e0f1477b6c53d5f00623f0509b3027737ac28ffef2bd18cdede9aa143a4",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "directory",
+            "function": "directory_lines",
+            "args": [],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": [
+              "Room 12 — Purchasing",
+              "Room 14 — Timesheets",
+              "Room 17 — Travel claims"
+            ]
+          },
+          "after": {
+            "kind": "return",
+            "value": [
+              "Room 12 — Purchasing",
+              "Room 14 — Timesheets",
+              "Room 17 — Travel claims"
+            ]
+          },
+          "comparison": "same"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [],
+      "measurement": "da508ebe3a1403174296f262e3f1abfe0e88bb6c8d682b8bd69b97059188f68a"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "other_input",
+        "before": {
+          "status": "other_input",
+          "hits": 3,
+          "matched": 0,
+          "frames": [
+            {
+              "path": "directory.py",
+              "function": "directory_lines",
+              "line": 7
+            },
+            {
+              "path": "signage.py",
+              "function": "room_label",
+              "line": 1
+            }
+          ]
+        },
+        "after": {
+          "status": "other_input",
+          "hits": 3,
+          "matched": 0,
+          "frames": [
+            {
+              "path": "directory.py",
+              "function": "directory_lines",
+              "line": 7
+            },
+            {
+              "path": "signage.py",
+              "function": "room_label",
+              "line": 1
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "c28344a4899fcb81289f65a4a31e1c62b50d91aed9c3ed2c05714e7c32032056"
+  },
+  "frost": {
+    "version": "0.23",
+    "pin": "8287479b437320f2d41898df5343226db135af58985d2028506b4f232a9f5da3",
+    "measurement": "d04fd15292bc166cb71d7be4ce75c3cd08349ca0827283c695f25da8a6e0678e",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "billing",
+      "function": "parse_acts",
+      "args": [
+        "The Terns | Harbour Trio | Lumen"
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "8287479b437320f2d41898df5343226db135af58985d2028506b4f232a9f5da3",
+      "intent": "Return parsed festival acts in alphabetical order",
+      "status": "measured",
+      "request_hash": "7982e6f654a9880fdbe60b5c6ca7d7e8fef664b3fb56f430179f61cc99f72875",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "stages",
+            "function": "headliner",
+            "args": [
+              "courtyard"
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": "The Terns"
+          },
+          "after": {
+            "kind": "return",
+            "value": "Harbour Trio"
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "72693dfc78073acadccb7f06aa716539ee5212582dcf3791efd05eae8d47e8bf"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_changed",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "stages.py",
+              "function": "headliner",
+              "line": 11
+            },
+            {
+              "path": "billing.py",
+              "function": "parse_acts",
+              "line": 4
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "stages.py",
+              "function": "headliner",
+              "line": 11
+            },
+            {
+              "path": "billing.py",
+              "function": "parse_acts",
+              "line": 4
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "be545032ccbda73151ae0ae1e9aef1a63022c6b0a2688d281c93aac85786fd13"
+  },
+  "kelp": {
+    "version": "0.23",
+    "pin": "1bb1631cfef7c4f46e6c49bacb92d59721631d196244a22e5ad2a37a49ee6682",
+    "measurement": "5402e28043fb06ce5ba92c08aa52b33620296e21240f4fe1f5d69b41aa71fa66",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "staging",
+      "function": "load_sequence",
+      "args": [
+        [
+          {
+            "stop": 7,
+            "tag": "PX9"
+          },
+          {
+            "stop": 7,
+            "tag": "AX4"
+          },
+          {
+            "stop": 3,
+            "tag": "BY8"
+          }
+        ]
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "1bb1631cfef7c4f46e6c49bacb92d59721631d196244a22e5ad2a37a49ee6682",
+      "intent": "Sort crates by tag within each delivery stop",
+      "status": "measured",
+      "request_hash": "579d199a74ab7a79be576d490501aabf716656bf8cd8935a62944b6d3e59d60c",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "slips",
+            "function": "print_queue",
+            "args": [
+              "river"
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": [
+              "south / stop 3 / papers in BY8",
+              "south / stop 7 / papers in PX9"
+            ]
+          },
+          "after": {
+            "kind": "return",
+            "value": [
+              "south / stop 3 / papers in BY8",
+              "south / stop 7 / papers in AX4"
+            ]
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "35655a5686f842951f5dadc6786a5028fa1f50e5d8654235555b98d2ff281c1b"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_changed",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "slips.py",
+              "function": "print_queue",
+              "line": 17
+            },
+            {
+              "path": "slips.py",
+              "function": "_paperwork_tags",
+              "line": 9
+            },
+            {
+              "path": "staging.py",
+              "function": "load_sequence",
+              "line": 4
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "slips.py",
+              "function": "print_queue",
+              "line": 17
+            },
+            {
+              "path": "slips.py",
+              "function": "_paperwork_tags",
+              "line": 9
+            },
+            {
+              "path": "staging.py",
+              "function": "load_sequence",
+              "line": 4
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "be91dd6cf1bb5b196869308b9869c9e26463acd6aebd27e89f0a529c7f9f4ba7"
+  },
+  "aqua": {
+    "version": "0.23",
+    "pin": "fc3696514c7832afb93dddd4af8a80d21dee0e9eda065ee54b6c8005c53b150e",
+    "measurement": "09815df9af230a45a941508c567d25bd47dfb34d8d0167b9a0e07faf3a624f4c",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "rates",
+      "function": "local_fee",
+      "args": [
+        1200
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "fc3696514c7832afb93dddd4af8a80d21dee0e9eda065ee54b6c8005c53b150e",
+      "intent": "Adjust the handling fee for local parcels",
+      "status": "measured",
+      "request_hash": "b524d9c3066f7ca92dd1f93ec26da6fadd10a6f5f4c6c75030ce2ad96013ae97",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "checkout",
+            "function": "quote_postage",
+            "args": [
+              1200
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": 54
+          },
+          "after": {
+            "kind": "return",
+            "value": 58
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "ec180cd2472f9429dc8d9e86d1e5180506c7457bd97c0e25083e5ae9b4fcbfa7"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_changed",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "checkout.py",
+              "function": "quote_postage",
+              "line": 10
+            },
+            {
+              "path": "checkout.py",
+              "function": "_billable_fee",
+              "line": 5
+            },
+            {
+              "path": "rates.py",
+              "function": "local_fee",
+              "line": 1
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "checkout.py",
+              "function": "quote_postage",
+              "line": 10
+            },
+            {
+              "path": "checkout.py",
+              "function": "_billable_fee",
+              "line": 5
+            },
+            {
+              "path": "rates.py",
+              "function": "local_fee",
+              "line": 1
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "d264c2264f8d51174d4f05c8e2df32c006a783be2990bf1f6a57d22be235de9f"
+  },
+  "denim": {
+    "version": "0.23",
+    "pin": "809487c63763c98504df44513034a28176de88430fc8dad301fb085f5c6f0449",
+    "measurement": "115e74abedfadc22f9db49dc24b0a8ade54cab7ae3477b24fa8f9a277b64b939",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "slugs",
+      "function": "slugify",
+      "args": [
+        "Cloud Sketch"
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "809487c63763c98504df44513034a28176de88430fc8dad301fb085f5c6f0449",
+      "intent": "Use hyphens between words in generated asset slugs",
+      "status": "measured",
+      "request_hash": "fd2e35a7746aa014b3c62bbae3e610827459c20c7163aebe60c830eabbfac039",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "assets",
+            "function": "file_name",
+            "args": [
+              "Cloud Sketch"
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": "cloud_sketch.png"
+          },
+          "after": {
+            "kind": "return",
+            "value": "cloud-sketch.png"
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "e5418859407fda2817f6f0878ad7e64e8b4f6d46709077ce5acc7c339b6e9d7c"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_changed",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "assets.py",
+              "function": "file_name",
+              "line": 12
+            },
+            {
+              "path": "assets.py",
+              "function": "_png_name",
+              "line": 7
+            },
+            {
+              "path": "slugs.py",
+              "function": "slugify",
+              "line": 1
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "assets.py",
+              "function": "file_name",
+              "line": 12
+            },
+            {
+              "path": "assets.py",
+              "function": "_png_name",
+              "line": 7
+            },
+            {
+              "path": "slugs.py",
+              "function": "slugify",
+              "line": 1
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "f29f6633b8dfe68d86a515f88a026c20f6d9348978134aef74837adcee7e98c6"
+  },
+  "khaki": {
+    "version": "0.23",
+    "pin": "e59d40e555ee4ce5295d893cb834bccde43b690b393933a6851911caf19e62cf",
+    "measurement": "e2aefb2ee4bf8856cdec29279ee5f37c73a0d0fd876ce362b36974a7fa515a14",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "packing",
+      "function": "envelope_grams",
+      "args": [
+        "padded"
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "e59d40e555ee4ce5295d893cb834bccde43b690b393933a6851911caf19e62cf",
+      "intent": "Use the measured weight of the new padded envelopes",
+      "status": "measured",
+      "request_hash": "7a04f6d6fbfd0e1a31b705cf269675f06a87918c51c20becb6f9d8bc5bc9640a",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "dispatch",
+            "function": "postage_cents",
+            "args": [
+              72
+            ],
+            "kwargs": {
+              "envelope": "padded"
+            }
+          },
+          "before": {
+            "kind": "return",
+            "value": 95
+          },
+          "after": {
+            "kind": "return",
+            "value": 130
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "76bfc4b08bec6ff88922d256234e3f8bea3f4079d77bc2d82bca31bea014da84"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_changed",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "dispatch.py",
+              "function": "postage_cents",
+              "line": 17
+            },
+            {
+              "path": "dispatch.py",
+              "function": "_packed_weight",
+              "line": 9
+            },
+            {
+              "path": "packing.py",
+              "function": "envelope_grams",
+              "line": 4
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "dispatch.py",
+              "function": "postage_cents",
+              "line": 17
+            },
+            {
+              "path": "dispatch.py",
+              "function": "_packed_weight",
+              "line": 9
+            },
+            {
+              "path": "packing.py",
+              "function": "envelope_grams",
+              "line": 4
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "887291edef0353593fe6b6deb48d9afdc7b9f814b08fa0f36f794ccbf66c9436"
+  },
+  "birch": {
+    "version": "0.23",
+    "pin": "05628b88b22eeb4eddab2ec8c4719be52cd89d8b734d57b7cd7f0f6281d22e1c",
+    "measurement": "47705eb9b3464b504e636c8f82b431b0176b26ce534610332020feda5d8c88f0",
+    "probe": 1,
+    "target": {
+      "import_root": "Lib/email",
+      "module": "_parseaddr",
+      "function": "parsedate_tz",
+      "args": [
+        "0"
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "05628b88b22eeb4eddab2ec8c4719be52cd89d8b734d57b7cd7f0f6281d22e1c",
+      "intent": "#665194: support roundtripping RFC2822 date stamps in the email.utils module",
+      "status": "measured",
+      "request_hash": "14608d3e3772fd559cc46a092120330d5f115a666f41204d234f76339b497317",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": "Lib/email",
+            "module": "_parseaddr",
+            "function": "parsedate",
+            "args": [
+              "0"
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": null
+          },
+          "after": {
+            "kind": "raise",
+            "type": "TypeError"
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "ce3ddb31d16840464824a4e25161947520315fb672edf8d2a31116af9ec5be1e"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_changed",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "Lib/email/_parseaddr.py",
+              "function": "parsedate",
+              "line": 155
+            },
+            {
+              "path": "Lib/email/_parseaddr.py",
+              "function": "parsedate_tz",
+              "line": 45
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "Lib/email/_parseaddr.py",
+              "function": "parsedate",
+              "line": 172
+            },
+            {
+              "path": "Lib/email/_parseaddr.py",
+              "function": "parsedate_tz",
+              "line": 45
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "8e7f1b9159d394ef582b961be47af70f2397e4d405c5ca9aa7eb69e78c1252f3"
+  },
+  "fern": {
+    "version": "0.23",
+    "pin": "3e65ee4140fbb36eb1810af8949a7c8f220b684b088b04dbac529c7dfe9a73ce",
+    "measurement": "34c2225e029c9fac181cd9e63dd198ed7af3651640c431c8f95e8199bd70b7f0",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "semver",
+      "function": "compare",
+      "args": [
+        "1.9.1-1unms",
+        "1.9.1+1"
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "3e65ee4140fbb36eb1810af8949a7c8f220b684b088b04dbac529c7dfe9a73ce",
+      "intent": "Fix prerelease ordering",
+      "status": "measured",
+      "request_hash": "06fa4428cd8f4211716be641488aa0672af4d012a88df14b9d1854d279ce945a",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "semver",
+            "function": "match",
+            "args": [
+              "1.9.1-1unms",
+              "<1.9.1+1"
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": true
+          },
+          "after": {
+            "kind": "raise",
+            "type": "ValueError"
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "48d63315ce75f0108617716e08e4e028a66eee8fe867f0287607ccd026c947d0"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_changed",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "semver.py",
+              "function": "match",
+              "line": 82
+            },
+            {
+              "path": "semver.py",
+              "function": "compare",
+              "line": 34
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "semver.py",
+              "function": "match",
+              "line": 82
+            },
+            {
+              "path": "semver.py",
+              "function": "compare",
+              "line": 34
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "ccda7b22e4a5f6daf9b6c2174f26c5cfd767492ec8c838f314f0a1a8e9c93843"
+  },
+  "ruby": {
+    "version": "0.23",
+    "pin": "e0fd7a356216c99ccf31d7d6f816e73639b98638011113cac70b030c79cfd669",
+    "measurement": "953b8d1146c35cd4da445c478b466ce90757849826ff59792bc9b62c7fe2b0c7",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "inflection",
+      "function": "pluralize",
+      "args": [
+        "potato"
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "e0fd7a356216c99ccf31d7d6f816e73639b98638011113cac70b030c79cfd669",
+      "intent": "Fix pluralization of \"potato\"",
+      "status": "measured",
+      "request_hash": "817f8654536d589832b56f75181300574a4b082b8265711c1feb346673847334",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "inflection",
+            "function": "tableize",
+            "args": [
+              "Potato"
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": "potatos"
+          },
+          "after": {
+            "kind": "return",
+            "value": "potatoes"
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "a5f6939e5ba417e3f3670c81c9219d3dcca4571c94807e7a89dbf61e17862a0d"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_changed",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "inflection.py",
+              "function": "tableize",
+              "line": 348
+            },
+            {
+              "path": "inflection.py",
+              "function": "pluralize",
+              "line": 281
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "inflection.py",
+              "function": "tableize",
+              "line": 348
+            },
+            {
+              "path": "inflection.py",
+              "function": "pluralize",
+              "line": 281
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "bca273fa71217a63f3828e8f6f698813e6f05eb302f37814a12ffce986c6d2bf"
+  },
+  "sage": {
+    "version": "0.23",
+    "pin": "f1791077f5ae03dc01c837e5c8e9d65e6222706496d1b0a0c37ff3675374c2be",
+    "measurement": "6be518b6e0c2cb2b0c498a1a1a55e37c6c0b95711b672b7930bf3df82a34b7dc",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "semver",
+      "function": "parse",
+      "args": [
+        "1.2.3-rc.0+build.0"
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "f1791077f5ae03dc01c837e5c8e9d65e6222706496d1b0a0c37ff3675374c2be",
+      "intent": "Restrict pattern for prerelease component to match SemVer 2.0.0.",
+      "status": "measured",
+      "request_hash": "68359f8768c3951a4c37bf8ff40ad2b51318a9fc9aa118c2b0c94e4eb64f3c04",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "semver",
+            "function": "match",
+            "args": [
+              "1.2.3-rc.0+build.0",
+              "<1.2.3"
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": true
+          },
+          "after": {
+            "kind": "raise",
+            "type": "ValueError"
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "d01d026d477cc58142f353ca382eb41d016f0c18638e3c1893c6a91c4a480f8f"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_changed",
+        "before": {
+          "status": "matched",
+          "hits": 2,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "semver.py",
+              "function": "match",
+              "line": 110
+            },
+            {
+              "path": "semver.py",
+              "function": "compare",
+              "line": 82
+            },
+            {
+              "path": "semver.py",
+              "function": "parse",
+              "line": 36
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "semver.py",
+              "function": "match",
+              "line": 110
+            },
+            {
+              "path": "semver.py",
+              "function": "compare",
+              "line": 82
+            },
+            {
+              "path": "semver.py",
+              "function": "parse",
+              "line": 36
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "5c8e603fb72be4aa9740de0fcdc487cad32f3e8a053cfa4f000a9ff606528e9c"
+  },
+  "swift": {
+    "version": "0.23",
+    "pin": "446e5217ce23ee4fc4f8ec75b2936858a988ab0ffe1865ea516d65739dc054a7",
+    "measurement": "767084fecb3a53aef4e121c1de5d0e8317ad1ca852b45ea0a4073216318d4c4d",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "semver",
+      "function": "compare",
+      "args": [
+        "1.3.7+build.2.b8f12d7",
+        "1.3.7+build.11.e0f985a"
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "446e5217ce23ee4fc4f8ec75b2936858a988ab0ffe1865ea516d65739dc054a7",
+      "intent": "Remove comparison of build metadata",
+      "status": "measured",
+      "request_hash": "0545bf789b24783fd1b69accf92e1f7657e32631583d868c8aaf6b4d0226719c",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "semver",
+            "function": "match",
+            "args": [
+              "1.3.7+build.2.b8f12d7",
+              "==1.3.7+build.11.e0f985a"
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": false
+          },
+          "after": {
+            "kind": "return",
+            "value": true
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "8be51bf5e11c869012e83a762f1f44f470471111133b65f80f1306b6257422a5"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_changed",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "semver.py",
+              "function": "match",
+              "line": 100
+            },
+            {
+              "path": "semver.py",
+              "function": "compare",
+              "line": 40
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "semver.py",
+              "function": "match",
+              "line": 97
+            },
+            {
+              "path": "semver.py",
+              "function": "compare",
+              "line": 40
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "9c9c79f43a48a46b4ee354d2aefeb6634e69ad9bd27e921fd9aeff3696651a3e"
+  }
+}

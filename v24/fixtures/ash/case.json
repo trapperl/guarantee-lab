@@ -1,0 +1,7 @@
+{
+  "intent": "Align topping order with the prep counter layout",
+  "target": ["recipes", "ingredients", ["harbor"], {}],
+  "entry": ["kiosk", "ingredient_index", ["H"], {}],
+  "expected": "absorbed",
+  "why": "The harbor toppings trade places. Alphabetical sorting, counting and fruit membership ignore the permutation, and both other recipes are unchanged."
+}

@@ -1,0 +1,7 @@
+{
+  "intent": "Include partially covered frames at the end of a clip",
+  "target": ["frameclock", "end_frame", [1230, 25], {}],
+  "entry": ["cues", "subtitle_range", [800, 430, "broadcast"], {}],
+  "expected": "propagated",
+  "why": "At 25 fps the subtitle ends at frame position 30.75. The inclusive last frame moves from 29 to 30. Whole-second chapter boundaries remain aligned."
+}

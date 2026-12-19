@@ -1,0 +1,7 @@
+{
+  "intent": "Rebalance the midfield points scale",
+  "target": ["championship", "finish_points", [4], {}],
+  "entry": ["standings", "team_score", ["Pine", ["Elm", "Pine", "Oak", "Pine"]], {}],
+  "expected": "propagated",
+  "why": "Pine's second car finishes fourth. Its award rises from four to five, raising the team total from 12 to 13 without changing the number of scoring cars."
+}

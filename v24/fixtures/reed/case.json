@@ -1,0 +1,7 @@
+{
+  "intent": "Apply the revised medal thresholds",
+  "target": ["rubric", "medal", [24, "junior"], {}],
+  "entry": ["ceremony", "ribbon_code", [7, [7, 8, 8, 9, 9], 1], {}],
+  "expected": "propagated",
+  "why": "After trimming and one deduction, the junior score is 24. Silver becomes gold, changing the ribbon from AG to AU while both awards still qualify for certificates and gala invitations."
+}
