@@ -1,4 +1,20 @@
-# Guarantee Lab v0.2
+# Guarantee Lab v0.3
+
+Turn short requirements into a decision table and a Rattle reference function. Check standalone Python, JavaScript, TypeScript and Rattle source. An AI agent can request a counterexample, fix the implementation and retry under the same spec ID.
+
+[Get started](v03/README.md) · [Connect an AI agent](v03/AGENT.md) · [Adversarial review](v03/trial/README.md) · [Real source results](v03/results.json)
+
+```sh
+node v03/cli.js spec v03/examples/indicator.txt
+node v03/cli.js check v03/examples/indicator.txt v03/examples/indicator.js
+node v03/cli.js check v03/examples/indicator.txt v03/examples/indicator.ts
+```
+
+The JavaScript example intentionally fails on 256 inputs. The TypeScript version matches on all 65,536. For a release, a separate host can compare two independently written specs, challenge them with examples and pin the reviewed result. An agent in the locked session cannot propose a replacement.
+
+On four public JavaScript and TypeScript regressions, the generated specs caught all four historical failures and accepted all four repairs. These checks ran actual upstream functions through bounded adapters. The [100-case benchmark](corpus/README.md) remains a separate study. Its reserved cases were left untouched.
+
+## Independent policy comparison in v0.2
 
 Check whether a small Rattle function **and its contract** agree with an independent policy. Guarantee Lab considers every pair of two unsigned bytes and every possible byte result. It runs offline with Node.js 20 or later and has no package dependencies.
 

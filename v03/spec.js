@@ -161,6 +161,6 @@ function generate(text) {
     referenceCheck:"match", nativeProof:"not-run"
   };
   return {meta,policy,rattle,indices:grid.indices,expected:grid.expected,
-    ruleLine:i => ast.rules[grid.owner[i]].line};
+    ruleLine:i => ast.rules[grid.owner[i]]?.line ?? null};
 }
 module.exports = {generate,digest};

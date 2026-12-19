@@ -129,7 +129,11 @@ function readJavaScript(source, name, params, language) {
     const yes = block(depth + 1);
     // Without an else, the next statement must handle every remaining path.
     const no = take('else') ? block(depth + 1) : statement(depth + 1);
-    return (a, b) => (test(a, b) ? yes : no)(a, b);
+    return (a, b, path) => {
+      const taken = test(a, b);
+      if (path) path.push({line, taken});
+      return (taken ? yes : no)(a, b, path);
+    };
   }
 
   take('export');
@@ -145,9 +149,9 @@ function readJavaScript(source, name, params, language) {
   annotation();
   const run = block(0);
   if (peek()) fail('unexpected code after the declaration');
-  return (a, b) => {
+  return (a, b, path) => {
     if (!isByte(a) || !isByte(b)) throw new Error('Expected two unsigned bytes');
-    return run(a, b);
+    return run(a, b, path);
   };
 }
 

@@ -48,7 +48,13 @@ function checkSource(spec,source,language) {
     const response = python("python_source.py",[name,...parameters],{source,indices:spec.indices});
     result = batch(spec,response);
   } else if (language === "js" || language === "ts") {
-    result = assess(spec,readJavaScript(source,name,parameters,language));
+    const run = readJavaScript(source,name,parameters,language);
+    result = assess(spec,(a,b) => run(a,b));
+    if (result.first) {
+      const path = [];
+      run(...result.first.args,path);
+      if (path.length) result.first.branches = path;
+    }
   } else if (language === "rt") {
     // Preserve v0.2 contract, domain and body findings, including review.
     const r = compare(spec.policy,source);

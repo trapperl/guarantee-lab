@@ -1,0 +1,49 @@
+{
+  "reviewId": "9f4be2df8d66fcc941e7aabf69e3332d463a499f01b46359b995ebc9ae84747d",
+  "specId": "4fea7de5bb43326683512e03eaa972e66ea98bbd9733430aeb3b2b0b54b8c250",
+  "format": "guarantee-lab-check/0.3",
+  "requirementsSha256": "2f905b7f8441cecffd5b795bef9e672709f0b26d783552ebf47549d8eb805e43",
+  "policySha256": "a2b4c82f9a9f31ef8d06935b630e4b53f6341f3badec335e7ff73589d4591c68",
+  "rattleSha256": "fadde56fdfec56cce2b3a3de4301adc7f9b77a0246ed1119e1fff40eff0fc7f7",
+  "inputs": 65536,
+  "excluded": 0,
+  "coverage": [
+    {
+      "line": 2,
+      "inputs": 32896
+    },
+    {
+      "line": 3,
+      "inputs": 32640
+    }
+  ],
+  "referenceCheck": "match",
+  "nativeProof": "not-run",
+  "function": "fulfill",
+  "parameters": [
+    "requested",
+    "stock"
+  ],
+  "sourceSha256": "0cfa2dc6f28411d836679f88e19041ae74132db1febbf9833192d64730df13f7",
+  "language": "ts",
+  "method": "static interpretation",
+  "verdict": "block",
+  "differences": 255,
+  "outOfRange": 0,
+  "first": {
+    "args": [
+      1,
+      1
+    ],
+    "expected": 1,
+    "actual": 0,
+    "requirementLine": 2,
+    "sourceLine": 5,
+    "branches": [
+      {
+        "line": 2,
+        "taken": false
+      }
+    ]
+  }
+}

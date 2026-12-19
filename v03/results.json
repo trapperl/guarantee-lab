@@ -1,0 +1,241 @@
+{
+  "format": "guarantee-lab-public-replay/0.3",
+  "node": "v24.24.0",
+  "nativeProof": "not-run",
+  "summary": {
+    "pairs": 4,
+    "reproduced": 4,
+    "inputsPerRevision": 132481,
+    "beforeDifferences": 43542,
+    "afterDifferences": 0,
+    "installed": 3,
+    "installedMatched": 3,
+    "installedInputs": 66300,
+    "unassessed": 0
+  },
+  "pairs": [
+    {
+      "id": "d3-bisect",
+      "policySha256": "6b7b6a4821531d1297ce24cdb468b25b428fada62c608ed1ba5de4eb139e3cdc",
+      "project": "d3/d3-array",
+      "before": {
+        "verdict": "block",
+        "inputs": 512,
+        "differences": 7,
+        "outOfRange": 0,
+        "first": {
+          "args": [
+            2,
+            0
+          ],
+          "expected": 0,
+          "actual": 2,
+          "requirementLine": 3,
+          "sourceLine": null
+        },
+        "revision": "14efbe0f0f39331df0578e3527e4a0f5d30cc50d",
+        "example": {
+          "args": [
+            3,
+            1
+          ],
+          "value": 3
+        }
+      },
+      "after": {
+        "verdict": "match",
+        "inputs": 512,
+        "differences": 0,
+        "outOfRange": 0,
+        "first": null,
+        "revision": "4e126a75c1c4fea42a047dc702fd973a7be661ef",
+        "example": {
+          "args": [
+            3,
+            1
+          ],
+          "value": 0
+        }
+      },
+      "reproduced": true,
+      "ok": true
+    },
+    {
+      "id": "date-overlap",
+      "policySha256": "2dec348780176293058a90233ce778ffc31080b3eb464a37534196a53be8d0bf",
+      "project": "date-fns/date-fns",
+      "before": {
+        "verdict": "block",
+        "inputs": 34048,
+        "differences": 10640,
+        "outOfRange": 0,
+        "first": {
+          "args": [
+            34,
+            35
+          ],
+          "expected": 1,
+          "actual": 0,
+          "requirementLine": 3,
+          "sourceLine": null
+        },
+        "revision": "a49902e17c89f84642c30e52bc8d67d56dbe6afe",
+        "example": {
+          "args": [
+            120,
+            150
+          ],
+          "value": 0
+        }
+      },
+      "after": {
+        "verdict": "match",
+        "inputs": 34048,
+        "differences": 0,
+        "outOfRange": 0,
+        "first": null,
+        "revision": "9ac551ce5c4f87b298c75cc961f50f9019b3f38b",
+        "example": {
+          "args": [
+            120,
+            150
+          ],
+          "value": 1
+        }
+      },
+      "reproduced": true,
+      "ok": true
+    },
+    {
+      "id": "ramda-swap",
+      "policySha256": "60070e3596ed3ecdea898b6a96c026b5653a0cd12efc08998fb569643af95251",
+      "project": "ramda/ramda",
+      "before": {
+        "verdict": "block",
+        "inputs": 65025,
+        "differences": 255,
+        "outOfRange": 0,
+        "first": {
+          "args": [
+            1,
+            1
+          ],
+          "expected": 0,
+          "actual": 1,
+          "requirementLine": 5,
+          "sourceLine": null
+        },
+        "revision": "5c8f6e6baab263685df807a94ce9ffbce9df1404",
+        "example": {
+          "args": [
+            1,
+            1
+          ],
+          "value": 1
+        }
+      },
+      "after": {
+        "verdict": "match",
+        "inputs": 65025,
+        "differences": 0,
+        "outOfRange": 0,
+        "first": null,
+        "revision": "f64d990d06110b1a33e37bc57ea475fd7a095977",
+        "example": {
+          "args": [
+            1,
+            1
+          ],
+          "value": 0
+        }
+      },
+      "reproduced": true,
+      "ok": true
+    },
+    {
+      "id": "underscore-index",
+      "policySha256": "b0346d92b8e032cd3adf6cd06c29b4ce70c7692cb58bd8416fa9799c9b8833f5",
+      "project": "jashkenas/underscore",
+      "before": {
+        "verdict": "block",
+        "inputs": 32896,
+        "differences": 32640,
+        "outOfRange": 0,
+        "first": {
+          "args": [
+            1,
+            0
+          ],
+          "expected": 1,
+          "actual": 0,
+          "requirementLine": 3,
+          "sourceLine": null
+        },
+        "revision": "869257551e235c487346d7076c691734e3a54e56",
+        "example": {
+          "args": [
+            2,
+            1
+          ],
+          "value": 1
+        }
+      },
+      "after": {
+        "verdict": "match",
+        "inputs": 32896,
+        "differences": 0,
+        "outOfRange": 0,
+        "first": null,
+        "revision": "eade422174c8eaf5f54af68f48bce701cf7674cc",
+        "example": {
+          "args": [
+            2,
+            1
+          ],
+          "value": 2
+        }
+      },
+      "reproduced": true,
+      "ok": true
+    }
+  ],
+  "installed": [
+    {
+      "id": "empty-prefix",
+      "policySha256": "b40fbd1d6b7f8f1860786e63d901405ce6650b1247dbe0ced5d5222da59ac72c",
+      "runtime": "CPython 3.12.16",
+      "library": "str.startswith",
+      "verdict": "match",
+      "inputs": 65536,
+      "differences": 0,
+      "outOfRange": 0,
+      "first": null,
+      "ok": true
+    },
+    {
+      "id": "utf8-signature",
+      "policySha256": "ccd170bc0a9d292de377d7806dc2c5515a47edcee20f91720ee5b6f00d6839d1",
+      "runtime": "CPython 3.12.16",
+      "library": "codecs.getincrementaldecoder('utf-8-sig')",
+      "verdict": "match",
+      "inputs": 506,
+      "differences": 0,
+      "outOfRange": 0,
+      "first": null,
+      "ok": true
+    },
+    {
+      "id": "png-transparency",
+      "policySha256": "9aa2c23c513d4fb1cffb924ef5084a177ae7d666d5ad5d08526541744a61519c",
+      "runtime": "CPython 3.12.16",
+      "library": "Pillow 13.0.0",
+      "verdict": "match",
+      "inputs": 258,
+      "differences": 0,
+      "outOfRange": 0,
+      "first": null,
+      "ok": true
+    }
+  ],
+  "ok": true
+}

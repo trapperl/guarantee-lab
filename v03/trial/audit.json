@@ -1,0 +1,23 @@
+{
+  "status": "ready-for-review",
+  "compared": 65536,
+  "expectedInputs": 65536,
+  "authorInputs": 65536,
+  "challengerInputs": 65536,
+  "disagreements": {
+    "scope": 0,
+    "returns": 0,
+    "first": null
+  },
+  "hostConflicts": [],
+  "challenge": {
+    "distinctProbes": 12,
+    "newProbes": 7,
+    "excludedTest": true,
+    "killed": 9,
+    "survivors": []
+  },
+  "authorId": "4fea7de5bb43326683512e03eaa972e66ea98bbd9733430aeb3b2b0b54b8c250",
+  "challengerId": "89188eba649ca9651153620579524b4c1a0aedd5ad36e8935348379a0bedcebe",
+  "reviewId": "9f4be2df8d66fcc941e7aabf69e3332d463a499f01b46359b995ebc9ae84747d"
+}

@@ -1,0 +1,191 @@
+{
+  "intent": "For the warehouse's fulfill function, requested and stock are unsigned byte counts, in that order. Ship the full quantity whenever enough units are in stock, including when the order takes the last unit. Do not ship partial orders. Return the number of units shipped.\n",
+  "expectedInputs": 65536,
+  "probes": [
+    {
+      "args": [
+        32,
+        32
+      ],
+      "expected": 32
+    },
+    {
+      "args": [
+        33,
+        32
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        31,
+        32
+      ],
+      "expected": 31
+    }
+  ],
+  "author": {
+    "intent": "For the warehouse's fulfill function, requested and stock are unsigned byte counts, in that order. Ship the full quantity whenever enough units are in stock, including when the order takes the last unit. Do not ship partial orders. Return the number of units shipped.\n",
+    "requirements": "Function fulfill(requested, stock).\nWhen requested is at most stock, return requested.\nOtherwise, return 0.",
+    "assumptions": [
+      "Both counts independently range from 0 through 255. All pairs are valid.",
+      "A declined order ships zero units."
+    ],
+    "examples": [
+      {
+        "args": [
+          0,
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          0,
+          1
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          1,
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          1,
+          1
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          7,
+          6
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          7,
+          8
+        ],
+        "expected": 7
+      },
+      {
+        "args": [
+          254,
+          255
+        ],
+        "expected": 254
+      },
+      {
+        "args": [
+          255,
+          254
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          255,
+          255
+        ],
+        "expected": 255
+      }
+    ]
+  },
+  "challenger": {
+    "intent": "For the warehouse's fulfill function, requested and stock are unsigned byte counts, in that order. Ship the full quantity whenever enough units are in stock, including when the order takes the last unit. Do not ship partial orders. Return the number of units shipped.\n",
+    "requirements": "Function fulfill(requested, stock).\nWhen stock is at least requested, return requested.\nOtherwise, return 0.",
+    "assumptions": [],
+    "examples": [
+      {
+        "args": [
+          0,
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          0,
+          255
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          255,
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          1,
+          1
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          1,
+          2
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          2,
+          1
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          127,
+          128
+        ],
+        "expected": 127
+      },
+      {
+        "args": [
+          128,
+          127
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          200,
+          237
+        ],
+        "expected": 200
+      },
+      {
+        "args": [
+          254,
+          255
+        ],
+        "expected": 254
+      },
+      {
+        "args": [
+          255,
+          254
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          255,
+          255
+        ],
+        "expected": 255
+      }
+    ]
+  }
+}
