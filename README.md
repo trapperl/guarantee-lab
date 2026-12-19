@@ -1,4 +1,21 @@
-# Guarantee Lab v0.14
+# Guarantee Lab v0.15
+
+**When a caller forwards a value, what does that prove about the value itself?** In [Rokio #13](https://github.com/KiwiPopLLC/rokio/pull/13), a receiver reports how many messages it missed. Two agents and an independent check now agree that forwarding the count leaves its value up to the callee. The docs and test support **97 skipped messages**. Changing the caller to return 98 blocks that answer.
+
+We also tried [Rattle #117](https://github.com/anthropics/rattle/pull/117), [Rokio #10](https://github.com/KiwiPopLLC/rokio/pull/10) and [Rokio #16](https://github.com/KiwiPopLLC/rokio/pull/16). Both reviewers independently caught all five contradictions introduced in copies of the evidence. A cancelled write showed why the distinction matters. Allowing a partial write and saying nothing about cancellation both prevent an exact byte-count guarantee, for different reasons.
+
+Replay the public experiment offline with Node 24.
+
+```sh
+node v15/trial/replay.js --summary
+node v15/trial/replay.js
+```
+
+The result is evidence for a specific question. The trial's source checks cover these examples and cannot establish general correctness or authorize release.
+
+[Agent workflow and MCP](v15/README.md) · [Results, limits and credits](v15/trial/README.md) · [Review records](v15/trial/reviews.json) · [Native comparison](https://github.com/trapperl/guarantee-lab/actions/runs/50464506818)
+
+## Requirement inference in v0.14
 
 **What should the software guarantee when its callers, docs and tests disagree?** Two agents infer requirements independently, one from the rules and one from the caller's perspective. Each cites the evidence behind its answers. A separate check can block a proposed requirement even if both agents agree.
 

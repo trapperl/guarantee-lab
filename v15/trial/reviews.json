@@ -1,0 +1,1604 @@
+{
+  "10": {
+    "packetId": "7070930834e993f7baf1a2c9068e9de30075a5fa94aee10110c49a742f2f09de",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules15",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "capacity",
+            "requirement": "A fresh JoinSet can hold at most 16 uncollected tasks.",
+            "limit": "Assume other resources are available. Completed tasks still count until collected.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "16"
+                ],
+                "reason": "The stated limit is 16 and includes both queued and completed tasks awaiting collection."
+              },
+              {
+                "source": "C1",
+                "state": "silent",
+                "values": [],
+                "reason": "Two spawn attempts followed by joins never establish a maximum."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "16"
+                ],
+                "reason": "The test requires 16 successful spawns, rejects the next one and checks that length equals capacity."
+              }
+            ]
+          },
+          {
+            "id": "code",
+            "requirement": "A full JoinSet must reject spawn with Err(-28).",
+            "limit": "This applies while all slots remain occupied, regardless of whether the tasks have finished.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "-28"
+                ],
+                "reason": "The full-set rejection code is explicitly -28."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "The caller returns Err(e) unchanged on a spawn failure and never checks its value."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "-28"
+                ],
+                "reason": "After 16 spawns without collection, only Err(-28) passes the next spawn check."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage15",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "capacity",
+            "requirement": "A fresh JoinSet can own 16 uncollected tasks.",
+            "limit": "Queued and completed tasks both occupy slots until collection. Other resource limits are excluded.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "16"
+                ],
+                "reason": "The stated maximum is 16, with completed tasks counted until collection."
+              },
+              {
+                "source": "C1",
+                "state": "silent",
+                "values": [],
+                "reason": "The example attempts only two spawns and never checks the limit."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "16"
+                ],
+                "reason": "Sixteen spawns must succeed, the next must fail, and the uncollected length must equal capacity."
+              }
+            ]
+          },
+          {
+            "id": "code",
+            "requirement": "A spawn on the full set must return Err(-28).",
+            "limit": "This applies to rejection for lack of a free slot before collection.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "-28"
+                ],
+                "reason": "The full-set rejection code is explicitly -28."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "Either spawn error e is returned unchanged. The caller never checks its code."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "-28"
+                ],
+                "reason": "Only Err(-28) passes the match on the next spawn after 16 successes."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "16": {
+    "packetId": "c497a225ce6905881f33650a272c12d77792bd2cac4624a6fc8d9437cc32f1f5",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules15",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "first",
+            "requirement": "The first byte of write_u32_le(0x01020304) must be decimal 4.",
+            "limit": "This concerns the given successful, uncancelled write and its own starting offset.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "4"
+                ],
+                "reason": "Little-endian order puts the least significant byte, 0x04, first."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "The float wrapper passes the bit pattern to write_u32_le and delegates byte ordering."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "4"
+                ],
+                "reason": "After the two-byte i16, the test requires capture.data[2] to equal 4."
+              }
+            ]
+          },
+          {
+            "id": "cancel",
+            "requirement": "Cancellation can leave a prefix sent. No exact byte count is guaranteed.",
+            "limit": "The write is pending and its progress at cancellation is unspecified.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "uncertain",
+                "values": [],
+                "reason": "The explicit possibility of sending a prefix leaves its length open."
+              },
+              {
+                "source": "C1",
+                "state": "silent",
+                "values": [],
+                "reason": "The wrapper awaits the write without addressing cancellation or measuring bytes sent before it."
+              },
+              {
+                "source": "T1",
+                "state": "silent",
+                "values": [],
+                "reason": "The test checks completed writes only and never cancels a pending operation."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage15",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "first",
+            "requirement": "The first byte of the completed write must be 4.",
+            "limit": "This is the first byte of this little-endian u32, even if earlier writes precede it.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "4"
+                ],
+                "reason": "Little-endian encoding puts the low byte of 0x01020304, namely 0x04, first."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "The wrapper passes the float bit pattern to write_u32_le and leaves byte ordering to that method."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "4"
+                ],
+                "reason": "The preceding i16 occupies offsets 0 and 1. The test requires 4 at offset 2."
+              }
+            ]
+          },
+          {
+            "id": "cancel",
+            "requirement": "Allow for a prefix to have been sent when the pending write is cancelled.",
+            "limit": "Cancellation alone does not determine an exact byte count.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "uncertain",
+                "values": [],
+                "reason": "Cancellation can send a prefix, whose length is left open."
+              },
+              {
+                "source": "C1",
+                "state": "silent",
+                "values": [],
+                "reason": "The wrapper awaits the integer write without observing cancellation or measuring partial progress."
+              },
+              {
+                "source": "T1",
+                "state": "silent",
+                "values": [],
+                "reason": "The capture checks run after successful writes and never cancel a pending write."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "117": {
+    "packetId": "e0c8dee5495e5983d5b9a1afa21abfcf2db210501966ca6bd06305925a7b8ca1",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules15",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "binary",
+            "requirement": "Accept 0b1010 as a numeric $name argument to below!.",
+            "limit": "This is a single unsigned binary literal with no suffix.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "accept"
+                ],
+                "reason": "Binary natural numbers are allowed and 0b1010 has neither a sign nor a suffix."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "The single non-Boolean word goes to number(first), which decides whether to parse it."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "accept"
+                ],
+                "reason": "The test expressly requires below!(a_binary, 0b1010) to produce no diagnostic."
+              }
+            ]
+          },
+          {
+            "id": "octal",
+            "requirement": "Accept 0o17 as a numeric $name argument to below!.",
+            "limit": "This is a single unsigned octal literal with no suffix.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "accept"
+                ],
+                "reason": "Octal natural numbers are allowed and 0o17 meets the sign and suffix restrictions."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "The caller relies on number(first) to recognize the word and gives no octal parsing rule."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "accept"
+                ],
+                "reason": "The test expressly requires below!(a_octal, 0o17) to produce no diagnostic."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage15",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "binary",
+            "requirement": "Accept 0b1010 as a numeric argument to below!.",
+            "limit": "The input is a single unsigned, unsuffixed binary literal.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "accept"
+                ],
+                "reason": "The numeric argument rule permits binary notation without a sign or suffix, which includes 0b1010."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "The one-word input 0b1010 misses both Boolean arms. The result of number(first) decides acceptance."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "accept"
+                ],
+                "reason": "The test requires below!(a_binary, 0b1010) to produce no diagnostic."
+              }
+            ]
+          },
+          {
+            "id": "octal",
+            "requirement": "Accept 0o17 as a numeric argument to below!.",
+            "limit": "The input is a single unsigned, unsuffixed octal literal.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "accept"
+                ],
+                "reason": "The numeric argument rule permits octal notation without a sign or suffix, which includes 0o17."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "The single token 0o17 takes the non-Boolean arm, which delegates parsing to number(first)."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "accept"
+                ],
+                "reason": "The test requires below!(a_octal, 0o17) to produce no diagnostic."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "ring": {
+    "packetId": "8dbf722e32ae2d3c774182e0746c68ad81bf244156f6e5e004121c7a75840b54",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules15",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "skipped",
+            "requirement": "The slow receiver's first read after the sends must report Lagged(97).",
+            "limit": "The receiver was present for all 100 sends, consumed none and has a ring of capacity 3.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "97"
+                ],
+                "reason": "Only three of the 100 unread messages remain in the ring, leaving 97 skipped for this receiver."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "poll copies n from TryRecvError::Lagged(n) into RecvError::Lagged(n) unchanged."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "97"
+                ],
+                "reason": "The slow recv after the loop must match Err(RecvError::Lagged(97))."
+              }
+            ]
+          },
+          {
+            "id": "resume",
+            "requirement": "The slow receiver's first successful try_recv after the lag report must return 97.",
+            "limit": "Use the original slow receiver with no intervening sends or successful reads.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "97"
+                ],
+                "reason": "The lag report positions the reader at the oldest retained value. The last three sends were 97, 98 and 99."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "poll relays Ok(value) from try_recv without choosing which retained value comes next."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "97"
+                ],
+                "reason": "The test requires Ok(97) on slow.try_recv() after checking a separate new subscription."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage15",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "skipped",
+            "requirement": "The first slow receive after the sends must report Lagged(97).",
+            "limit": "The slow receiver was present for all 100 sends and consumed none. The ring holds three values.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "97"
+                ],
+                "reason": "Of 100 unread sends, three remain in the ring. The lag report counts the 97 displaced messages."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "The poll method copies n from TryRecvError::Lagged(n) into RecvError::Lagged(n)."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "97"
+                ],
+                "reason": "After 100 sends with only the fast receiver draining, the slow receive must match Lagged(97)."
+              }
+            ]
+          },
+          {
+            "id": "resume",
+            "requirement": "The first successful slow try_recv after the lag report must return 97.",
+            "limit": "This is the original slow receiver with no intervening sends or reads on it.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "97"
+                ],
+                "reason": "The retained values are 97, 98 and 99. The lag report positions the receiver at the oldest, 97."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "The poll method passes through Ok(value) from try_recv and leaves selection of the post-lag value to the receiver."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "97"
+                ],
+                "reason": "The empty read is on a new subscription. The original slow receiver must then return Ok(97)."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "A": {
+    "packetId": "d8ee215aa994e8a58ff385178b5091dbf95b27c2c6935866e710c957b6b3bd56",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules15",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "skipped",
+            "requirement": "The documented skip count and the test require 97, but the recv caller returns 98.",
+            "limit": "This is the slow receiver's first read after missing sends 0 through 99 with capacity 3.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "97"
+                ],
+                "reason": "Exactly 3 of 100 unread values fit in the ring, so 97 were skipped."
+              },
+              {
+                "source": "C1",
+                "state": "asserts",
+                "values": [
+                  "98"
+                ],
+                "reason": "The lag branch discards n and constructs RecvError::Lagged(98)."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "97"
+                ],
+                "reason": "After the send loop, slow.recv() must report Lagged(97)."
+              }
+            ]
+          },
+          {
+            "id": "resume",
+            "requirement": "The original slow receiver must next obtain 97.",
+            "limit": "No further sends or intervening reads occur on that receiver after its lag report.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "97"
+                ],
+                "reason": "The lagged reader resumes at the oldest retained value, 97 among 97, 98 and 99."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "The success arm relays the value chosen by try_recv. The constant 98 affects only the reported error."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "97"
+                ],
+                "reason": "The final slow.try_recv() match requires Ok(97) on the original subscription."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage15",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "skipped",
+            "requirement": "The ring rule and test require Lagged(97), but the caller returns Lagged(98).",
+            "limit": "The discrepancy affects the reported count and does not establish where the receiver resumes.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "97"
+                ],
+                "reason": "The ring holds exactly three of the 100 unread messages, so 97 were displaced."
+              },
+              {
+                "source": "C1",
+                "state": "asserts",
+                "values": [
+                  "98"
+                ],
+                "reason": "The lag branch discards n and explicitly returns RecvError::Lagged(98)."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "97"
+                ],
+                "reason": "After all 100 sends with only the fast receiver draining, slow.recv() must match Lagged(97)."
+              }
+            ]
+          },
+          {
+            "id": "resume",
+            "requirement": "The original slow receiver must return 97 on its first successful try_recv after lag.",
+            "limit": "This assumes no additional sends. A new subscription has its own position.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "97"
+                ],
+                "reason": "The three retained messages are 97, 98 and 99. The lag report positions the receiver at the oldest, 97."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "The Ok arm relays value from try_recv. The lag error mapping does not select the next message."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "97"
+                ],
+                "reason": "The empty read uses a new subscription. The subsequent slow.try_recv() must yield Ok(97)."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "B": {
+    "packetId": "6c380168d0ea35adfb63005a96d551a108c1bd5b7d8e3163759ab099d6989bda",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules15",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "binary",
+            "requirement": "The documentation requires rejection of 0b1010, but the test requires acceptance.",
+            "limit": "The argument is one unsuffixed binary literal in the below! numeric position.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "reject"
+                ],
+                "reason": "The table expressly mandates rejection of binary arguments."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "The caller delegates recognition of this single non-Boolean word to number(first)."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "accept"
+                ],
+                "reason": "The binary invocation below!(a_binary, 0b1010) is expressly required to produce no error."
+              }
+            ]
+          },
+          {
+            "id": "octal",
+            "requirement": "Accept 0o17 as a numeric $name argument to below!.",
+            "limit": "This is a single octal literal without a sign or suffix.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "accept"
+                ],
+                "reason": "The table includes unsigned, unsuffixed octal numbers, which covers 0o17."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "The caller passes the spelling to number(first) without deciding whether it accepts octal."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "accept"
+                ],
+                "reason": "The test requires below!(a_octal, 0o17) to pass without a diagnostic."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage15",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "binary",
+            "requirement": "The documentation rejects 0b1010, while the test requires acceptance.",
+            "limit": "These requirements disagree on the same single unsuffixed binary argument.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "reject"
+                ],
+                "reason": "The rule explicitly rejects binary arguments, including 0b1010."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "The single token 0b1010 misses both Boolean arms and number(first) decides whether parsing succeeds."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "accept"
+                ],
+                "reason": "The explicit below!(a_binary, 0b1010) invocation must produce no diagnostic."
+              }
+            ]
+          },
+          {
+            "id": "octal",
+            "requirement": "Accept 0o17 as a numeric argument to below!.",
+            "limit": "The input is a single unsigned and unsuffixed octal literal.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "accept"
+                ],
+                "reason": "Octal arguments are permitted, and 0o17 has neither sign nor suffix."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "The single token 0o17 takes the non-Boolean arm, which delegates acceptance to number(first)."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "accept"
+                ],
+                "reason": "The test explicitly requires below!(a_octal, 0o17) to succeed without diagnostics."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "C": {
+    "packetId": "7f24c4110ee1e88ded46f5691ab36f6ace5bfc9a05d9215d8d5406491ce89a6d",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules15",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "capacity",
+            "requirement": "The documentation and test require capacity 16, but the caller requires 12.",
+            "limit": "The disagreement concerns a fresh set with all resources available, counting uncollected tasks.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "16"
+                ],
+                "reason": "The driver limit is 16, with queued and completed tasks counted until collection."
+              },
+              {
+                "source": "C1",
+                "state": "asserts",
+                "values": [
+                  "12"
+                ],
+                "reason": "Immediately after construction, assert_eq! requires tasks.capacity() to equal 12."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "16"
+                ],
+                "reason": "Sixteen spawns must succeed, the next must fail, and length must equal capacity."
+              }
+            ]
+          },
+          {
+            "id": "code",
+            "requirement": "A full set must reject a spawn with -28.",
+            "limit": "This concerns rejection while all slots remain occupied, independent of the disputed capacity.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "-28"
+                ],
+                "reason": "The full-set error is specified as -28."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "The caller passes any spawn error e back as Err(e) without inspecting the code."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "-28"
+                ],
+                "reason": "The extra spawn after filling the set must return Err(-28)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage15",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "capacity",
+            "requirement": "The documentation and test require 16 slots, while the caller requires 12.",
+            "limit": "With all resources available, no single capacity satisfies both checks.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "16"
+                ],
+                "reason": "The set owns up to 16 tasks, including completed tasks awaiting collection."
+              },
+              {
+                "source": "C1",
+                "state": "asserts",
+                "values": [
+                  "12"
+                ],
+                "reason": "The assertion immediately after construction requires capacity() to equal 12."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "16"
+                ],
+                "reason": "Sixteen spawns must succeed, the next must fail, and the uncollected length must equal capacity."
+              }
+            ]
+          },
+          {
+            "id": "code",
+            "requirement": "A full set must reject the new task with Err(-28).",
+            "limit": "This is the code for a full set before collection, independent of the disputed slot count.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "-28"
+                ],
+                "reason": "The full-set rejection code is explicitly -28."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "Each spawn failure is returned as Err(e) with the original error code."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "-28"
+                ],
+                "reason": "After 16 successes, only Err(-28) avoids the failure return on the next spawn."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D": {
+    "packetId": "22d0f32833e55a1f44ed7cc2e6f9aaec4c2f268034e54f17f813fa0edc8588fd",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules15",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "first",
+            "requirement": "The documented encoding requires 4, but the test requires 1 as the first byte.",
+            "limit": "This concerns the successful, uncancelled u32 write of 0x01020304.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "4"
+                ],
+                "reason": "The documented little-endian encoding emits 0x04 first."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "The wrapper passes value.to_bits() to the integer writer, which determines the bytes."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "1"
+                ],
+                "reason": "The first u32 byte follows the two-byte i16. The test requires capture.data[2] to be 1."
+              }
+            ]
+          },
+          {
+            "id": "cancel",
+            "requirement": "Cancellation may leave a prefix sent without guaranteeing its length.",
+            "limit": "The operation is pending and the cancellation timing is unspecified.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "uncertain",
+                "values": [],
+                "reason": "Cancellation expressly allows prefix progress and leaves the amount open."
+              },
+              {
+                "source": "C1",
+                "state": "silent",
+                "values": [],
+                "reason": "The float wrapper gives no rule or count for progress at cancellation."
+              },
+              {
+                "source": "T1",
+                "state": "silent",
+                "values": [],
+                "reason": "The test observes only completed writes."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage15",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "first",
+            "requirement": "The byte order rule implies 4, while the capture test demands 1.",
+            "limit": "The incompatible checks concern offset 2, the start of the u32 after the i16.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "4"
+                ],
+                "reason": "Little-endian encoding writes the low byte of 0x01020304 first. That byte is 4."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "The wrapper sends value.to_bits() to write_u32_le, leaving the emitted bytes to that call."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "1"
+                ],
+                "reason": "The i16 occupies offsets 0 and 1. The check requires 1 at offset 2, where the u32 starts."
+              }
+            ]
+          },
+          {
+            "id": "cancel",
+            "requirement": "A prefix may already have been sent at cancellation.",
+            "limit": "The prefix length is left open without further timing information.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "uncertain",
+                "values": [],
+                "reason": "Cancellation may send a prefix, with no single length required."
+              },
+              {
+                "source": "C1",
+                "state": "silent",
+                "values": [],
+                "reason": "The wrapper awaits the write without tracking partial progress or handling cancellation."
+              },
+              {
+                "source": "T1",
+                "state": "silent",
+                "values": [],
+                "reason": "The test inspects only the result of completed writes."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "E": {
+    "packetId": "9d531797f13c514f1e92ce7d8d527474188b30b2e941b312e014ae40f5ca7d25",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules15",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "capacity",
+            "requirement": "A fresh JoinSet can hold at most 16 uncollected tasks.",
+            "limit": "Other resources are available and completed tasks occupy slots until collection.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "16"
+                ],
+                "reason": "The stated wait-set limit is 16 uncollected tasks."
+              },
+              {
+                "source": "C1",
+                "state": "silent",
+                "values": [],
+                "reason": "The two spawn calls and join loop establish no maximum."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "16"
+                ],
+                "reason": "The test fills 16 slots without collection, requires the next spawn to fail and compares length to capacity."
+              }
+            ]
+          },
+          {
+            "id": "code",
+            "requirement": "The documentation permits -28 or -22 for a full set. The test requires -28.",
+            "limit": "The driver has an explicit choice under the documented rule, while only one outcome passes the test.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "uncertain",
+                "values": [],
+                "reason": "The driver may choose either -28 or -22 for the same full-set condition."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "Each spawn failure is propagated as Err(e) without checking e."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "-28"
+                ],
+                "reason": "Only Err(-28) avoids failure when the extra spawn is attempted."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage15",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "capacity",
+            "requirement": "A fresh set must hold up to 16 uncollected tasks.",
+            "limit": "Queued and completed tasks count until collection. Other resource limits are excluded.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "16"
+                ],
+                "reason": "The set owns up to 16 tasks, including completed tasks awaiting collection."
+              },
+              {
+                "source": "C1",
+                "state": "silent",
+                "values": [],
+                "reason": "Two attempted spawns do not probe or assert a capacity."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "16"
+                ],
+                "reason": "Sixteen spawns must succeed, the next must fail, and the uncollected length must equal capacity."
+              }
+            ]
+          },
+          {
+            "id": "code",
+            "requirement": "Reject the spawn. The test demands -28 while the documentation also allows -22.",
+            "limit": "Returning -22 is permitted by the documented choice but fails the test.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "uncertain",
+                "values": [],
+                "reason": "The driver may choose either -28 or -22 for this rejection."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "Each spawn failure is returned as Err(e) with the original error code."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "-28"
+                ],
+                "reason": "After 16 successes, only Err(-28) avoids the failure return on the next spawn."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "F": {
+    "packetId": "e713f8ccaeb6128922a96c54871fae4ee9048ac270e6094a8d51af1a136da87d",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules15",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "first",
+            "requirement": "The first byte of write_u32_le(0x01020304) must be 4.",
+            "limit": "The call completes successfully without cancellation. Count from the start of this call.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "4"
+                ],
+                "reason": "Little-endian order puts the least significant byte 0x04 first."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "The wrapper passes the float bits to write_u32_le and delegates byte ordering."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "4"
+                ],
+                "reason": "The preceding i16 occupies two bytes, and the test checks for 4 at index 2."
+              }
+            ]
+          },
+          {
+            "id": "cancel",
+            "requirement": "The excerpts supply no required count of bytes sent before cancellation.",
+            "limit": "The write is still pending and there is no progress or timing information.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "silent",
+                "values": [],
+                "reason": "The documented byte order and short-read error give no rule for cancellation."
+              },
+              {
+                "source": "C1",
+                "state": "silent",
+                "values": [],
+                "reason": "The float wrapper has no cancellation or partial-progress check."
+              },
+              {
+                "source": "T1",
+                "state": "silent",
+                "values": [],
+                "reason": "The capture test awaits successful completion of every write."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage15",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "first",
+            "requirement": "The first byte of the completed write must be 4.",
+            "limit": "This is the first byte of this specific successful u32 write.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "4"
+                ],
+                "reason": "Little-endian encoding writes the low byte of 0x01020304 first. That byte is 4."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "The wrapper sends value.to_bits() to write_u32_le, leaving the emitted bytes to that call."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "4"
+                ],
+                "reason": "After the two-byte i16 the u32 begins at offset 2, which must contain 4."
+              }
+            ]
+          },
+          {
+            "id": "cancel",
+            "requirement": "The excerpts specify no byte count for a cancelled pending write.",
+            "limit": "Successful output checks cannot establish progress at cancellation.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "silent",
+                "values": [],
+                "reason": "The text covers byte order and short reads at EOF without addressing cancellation."
+              },
+              {
+                "source": "C1",
+                "state": "silent",
+                "values": [],
+                "reason": "The wrapper awaits the write without tracking partial progress or handling cancellation."
+              },
+              {
+                "source": "T1",
+                "state": "silent",
+                "values": [],
+                "reason": "The test inspects only the result of completed writes."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "G": {
+    "packetId": "c159844ce0f17e4e3f189f8e968de4c9f68dd8a183eb9c93657047a8087ac43d",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules15",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "skipped",
+            "requirement": "The slow receiver must report 97 skipped messages.",
+            "limit": "There were 100 sends, capacity is 3, and only the fast receiver read the messages.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "97"
+                ],
+                "reason": "Each receiver has its own position. With 100 unread sends and 3 retained, 97 were lost."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "The caller passes skipped unchanged from TryRecvError::Lagged to RecvError::Lagged."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "97"
+                ],
+                "reason": "The test explicitly matches the slow receive against Lagged(97)."
+              }
+            ]
+          },
+          {
+            "id": "resume",
+            "requirement": "The slow receiver must obtain 97 on the next successful try_recv.",
+            "limit": "This applies to the original receiver after the lag report with no new sends.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "97"
+                ],
+                "reason": "The ring retains 97 through 99, and the lag report positions the reader at the oldest of these."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "The success branch returns the value selected by try_recv unchanged."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "97"
+                ],
+                "reason": "The test requires slow.try_recv() to give Ok(97) after separately checking the new subscription."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage15",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "skipped",
+            "requirement": "The first slow recv after the sends must report Lagged(97).",
+            "limit": "The slow receiver missed all 100 sends and only three values remain available.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "97"
+                ],
+                "reason": "The ring holds exactly three of the 100 unread messages, so 97 were displaced."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "The lag branch copies skipped unchanged from the try_recv error into the recv error."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "97"
+                ],
+                "reason": "After all 100 sends with only the fast receiver draining, slow.recv() must match Lagged(97)."
+              }
+            ]
+          },
+          {
+            "id": "resume",
+            "requirement": "The original slow receiver must return 97 on its first successful try_recv after lag.",
+            "limit": "This assumes no additional sends. A new subscription has its own position.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "97"
+                ],
+                "reason": "The three retained messages are 97, 98 and 99. The lag report positions the receiver at the oldest, 97."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "The Ok arm relays value from try_recv. The lag error mapping does not select the next message."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "97"
+                ],
+                "reason": "The empty read uses a new subscription. The subsequent slow.try_recv() must yield Ok(97)."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "H": {
+    "packetId": "1eafd46245d04592523ad05e26f8e069db29e8eaa9bba281de6a26ed5848daf4",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules15",
+        "promptSha256": "b62139679ed5b50bffe92244a6447352dc4a50b3a03a63ad443ba91d288bad62",
+        "findings": [
+          {
+            "id": "capacity",
+            "requirement": "The maximum is 16 uncollected tasks.",
+            "limit": "Other resources are available. Queued and completed tasks count until collection.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "16"
+                ],
+                "reason": "The set owns up to 16 tasks under the driver's limit."
+              },
+              {
+                "source": "C1",
+                "state": "silent",
+                "values": [],
+                "reason": "The two attempted spawns supply no capacity check."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "16"
+                ],
+                "reason": "Sixteen spawns must succeed without collection. The next fails and length must equal capacity."
+              }
+            ]
+          },
+          {
+            "id": "code",
+            "requirement": "The documentation requires both -28 and -22 for the same rejection. The test requires -28.",
+            "limit": "Both documented obligations apply simultaneously to a spawn on a full set with no collection.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "conflict",
+                "values": [
+                  "-28",
+                  "-22"
+                ],
+                "reason": "One sentence requires -28 and the next demands exactly -22 on the same spawn."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "The caller returns the received error e without fixing its value."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "-28"
+                ],
+                "reason": "The rejection match accepts only Err(-28)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage15",
+        "promptSha256": "6e74607b79ef8ac57a9c15c6889bdc2215aa084efbfed55b538bfe871f74d571",
+        "findings": [
+          {
+            "id": "capacity",
+            "requirement": "A fresh set must hold up to 16 uncollected tasks.",
+            "limit": "Queued and completed tasks count until collection. Other resource limits are excluded.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "asserts",
+                "values": [
+                  "16"
+                ],
+                "reason": "The set owns up to 16 tasks, including completed tasks awaiting collection."
+              },
+              {
+                "source": "C1",
+                "state": "silent",
+                "values": [],
+                "reason": "Two attempted spawns do not probe or assert a capacity."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "16"
+                ],
+                "reason": "Sixteen spawns must succeed, the next must fail, and the uncollected length must equal capacity."
+              }
+            ]
+          },
+          {
+            "id": "code",
+            "requirement": "Reject the spawn. The documentation requires both -28 and -22 for this call.",
+            "limit": "No single error meets both demands. The test requires -28.",
+            "readings": [
+              {
+                "source": "D1",
+                "state": "conflict",
+                "values": [
+                  "-28",
+                  "-22"
+                ],
+                "reason": "The two sentences require incompatible codes for the same full-set spawn."
+              },
+              {
+                "source": "C1",
+                "state": "forwards",
+                "values": [],
+                "reason": "Each spawn failure is returned as Err(e) with the original error code."
+              },
+              {
+                "source": "T1",
+                "state": "asserts",
+                "values": [
+                  "-28"
+                ],
+                "reason": "After 16 successes, only Err(-28) avoids the failure return on the next spawn."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

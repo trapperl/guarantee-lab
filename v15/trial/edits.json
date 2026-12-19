@@ -1,0 +1,50 @@
+{
+  "A": {
+    "base": "ring",
+    "source": "C1",
+    "before": "Poll::Ready(Err(RecvError::Lagged(n)))",
+    "after": "Poll::Ready(Err(RecvError::Lagged(98)))"
+  },
+  "B": {
+    "base": "117",
+    "source": "D1",
+    "before": "| `255`, `0xff`, `0b11111111`, `0o377` | That `ℕ`, in binary, octal, decimal or hexadecimal. It can't have a sign or a suffix. |",
+    "after": "| `255`, `0xff`, `0o377` | That `ℕ`, in octal, decimal or hexadecimal. A binary argument must be rejected. It can't have a sign or a suffix. |"
+  },
+  "C": {
+    "base": "10",
+    "source": "C1",
+    "before": "let mut tasks = JoinSet::new();",
+    "after": "let mut tasks = JoinSet::new();\n    assert_eq!(tasks.capacity(), 12);"
+  },
+  "D": {
+    "base": "16",
+    "source": "T1",
+    "before": "capture.data[2] != 4",
+    "after": "capture.data[2] != 1"
+  },
+  "E": {
+    "base": "10",
+    "source": "D1",
+    "before": "with `-28`.",
+    "after": "with either `-28` or `-22` at the driver's discretion."
+  },
+  "F": {
+    "base": "16",
+    "source": "D1",
+    "before": " Cancellation can consume or send a prefix.",
+    "after": ""
+  },
+  "G": {
+    "base": "ring",
+    "source": "C1",
+    "before": "TryRecvError::Lagged(n)) => Poll::Ready(Err(RecvError::Lagged(n)))",
+    "after": "TryRecvError::Lagged(skipped)) => Poll::Ready(Err(RecvError::Lagged(skipped)))"
+  },
+  "H": {
+    "base": "10",
+    "source": "D1",
+    "before": "with `-28`.",
+    "after": "with `-28`. A full set must return exactly `-22` on the same spawn."
+  }
+}
