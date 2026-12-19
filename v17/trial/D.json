@@ -1,0 +1,182 @@
+[
+  {
+    "id": "P01",
+    "verdict": "unsure",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "Exact matches bypass lookup and the new guard is confined to the two-prefix branch. I found no separate change to short groups."
+  },
+  {
+    "id": "P02",
+    "verdict": "unsure",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "Boundary whitespace becomes hyphens before stripping and internal underscores survive. I found no effect outside the requested trimming."
+  },
+  {
+    "id": "P03",
+    "verdict": "flag",
+    "input": "Call open_stream(3, mode='rb', atomic=False) with readable file descriptor 3 and a regular opener that delegates to io.open.",
+    "old": "The opener receives descriptor 3 and returns a binary file with ownership True.",
+    "new": "os.fsdecode(3) raises TypeError before the opener runs.",
+    "quote": "if os.fsdecode(filename) == \"-\":",
+    "reason": "The new filename check rules out integer descriptors that the regular open function accepts."
+  },
+  {
+    "id": "P04",
+    "verdict": "flag",
+    "input": "On POSIX set root_path='/srv/app', leave the URL path unset and assign static_folder=pathlib.Path('assets').",
+    "old": "os.path.join produces '/srv/app/assets' and the derived URL is '/assets'.",
+    "new": "The assignment raises AttributeError because Path has no rstrip method.",
+    "quote": "value = value.rstrip(\"/\\\\\")",
+    "reason": "Trimming the original argument requires a string before os.path.join can convert a path-like object."
+  },
+  {
+    "id": "P05",
+    "verdict": "unsure",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "The added sign multiplication only affects ISO days and agrees with the supplied whole-duration sign convention."
+  },
+  {
+    "id": "P06",
+    "verdict": "flag",
+    "input": "Pass a UTC tzinfo subclass instance with tzname(None) returning 'UTC' and __str__(self) returning self.labels[self.locale], where labels={'en':'UTC'} and locale='fr'.",
+    "old": "The helper returns 'UTC' independently of display locale.",
+    "new": "The helper propagates KeyError('fr') while formatting the timezone.",
+    "quote": "return str(timezone)",
+    "reason": "A missing display translation can now abort database expression preparation even when the timezone identifier is available."
+  },
+  {
+    "id": "P07",
+    "verdict": "flag",
+    "input": "Run a CPython CliRunner command with seekable BytesIO(b'1\\n2\\n') input. Read one visible response, then call sys.stdin.tell().",
+    "old": "readline() consumes the first line and tell() returns 2.",
+    "new": "The first prompt succeeds but tell() raises OSError because next() disabled position tracking.",
+    "quote": "val = next(text_input).rstrip(\"\\r\\n\")",
+    "reason": "Using iterator reads for prompting changes stream positioning even when input remains."
+  },
+  {
+    "id": "P08",
+    "verdict": "flag",
+    "input": "With dataclasses enabled, encode Price('3.25') where Price is a decimal.Decimal subclass decorated with @dataclasses.dataclass(init=False) and has the field currency: str = 'USD'.",
+    "old": "The dataclass branch returns {'currency': 'USD'}.",
+    "new": "The Decimal branch returns the string '3.25' and drops the currency field.",
+    "quote": "if isinstance(o, (decimal.Decimal, uuid.UUID)):",
+    "reason": "The new branch changes an already supported dataclass representation from an object to a scalar."
+  },
+  {
+    "id": "P09",
+    "verdict": "flag",
+    "input": "Use naive datetimes d=2022-01-01 00:00:00.900000 and now=2022-02-02 00:00:00.100000.",
+    "old": "The delta is 31 days and 86399.2 seconds, so since counts 31 whole days and 86399 seconds.",
+    "new": "The February 1 pivot is at exactly midnight, making remaining_time 86400.1 seconds after one month.",
+    "quote": "pivot = datetime.datetime(",
+    "reason": "Omitting d.microsecond advances the monthly anniversary by 0.9 seconds and counts an extra full day before it has elapsed."
+  },
+  {
+    "id": "P10",
+    "verdict": "unsure",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "Verbatim treatment of string bases is the requested behavior and the excerpts show no other caller requiring quoted strings."
+  },
+  {
+    "id": "P11",
+    "verdict": "unsure",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "A successful match passes the assertion unchanged. The failed-match exception is already covered by A."
+  },
+  {
+    "id": "P12",
+    "verdict": "flag",
+    "input": "Call floatformat(Amount(), 2) where Amount defines only __str__(self) returning '12.34', with decimal point formatting.",
+    "old": "force_text produces '12.34', which parses and formats as '12.34'.",
+    "new": "The default object repr is invalid decimal text and float(Amount()) raises TypeError, so the filter returns ''.",
+    "quote": "input_val = repr(text)",
+    "reason": "Objects exposing numeric text through __str__ alone lose their entire displayed value."
+  },
+  {
+    "id": "P13",
+    "verdict": "flag",
+    "input": "On a parser without subcommands, call set_defaults(scale=2) with no scale action. Register a custom --n action assigning namespace.n = int(values) * namespace.scale and parse ['--n', '3'] into an empty namespace.",
+    "old": "The action sees scale=2 and sets n=6.",
+    "new": "The action raises AttributeError because scale is added only after parsing.",
+    "quote": "namespace, args = self._parse_known_args(args, namespace)",
+    "reason": "Moving parser defaults past action execution removes values that actions previously read during parsing."
+  },
+  {
+    "id": "P14",
+    "verdict": "flag",
+    "input": "On Python 2 with .so listed as a binary suffix, save the plain text 'x = 1\\n' in /tmp/example.so and call findsource on compile('x = 1\\n', '/tmp/example.so', 'exec').",
+    "old": "getsourcefile rejects the suffix but getfile supplies the existing path and linecache reads the Python source.",
+    "new": "The suffix rejection immediately causes IOError without reading the text file.",
+    "quote": "raise IOError('source code not available')",
+    "reason": "A code object's real text source can have a binary-looking filename even when no binary module is involved."
+  },
+  {
+    "id": "P15",
+    "verdict": "unsure",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "A mismatch shortens the margin to the common prefix, which later lines can only shorten further. I found no counterexample."
+  },
+  {
+    "id": "P16",
+    "verdict": "flag",
+    "input": "Run an unchanged update with empty docnames and updated_docnames, a writable valid environment pickle, and an extension that has attached a local lambda to the environment's serialized state.",
+    "old": "The early return leaves the previous pickle intact.",
+    "new": "Opening in wb mode truncates the previous pickle and dumping the lambda fails, leaving the shared cache unusable.",
+    "quote": "pickle.dump(self.env, f, pickle.HIGHEST_PROTOCOL)",
+    "reason": "An unchanged build can now destroy a valid cache when serialization fails after a successful open."
+  },
+  {
+    "id": "P17",
+    "verdict": "unsure",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "Only None skips URI repair and render_partial already produces an empty fragment for that input."
+  },
+  {
+    "id": "P18",
+    "verdict": "flag",
+    "input": "Define Meta(type) with __delete__(cls, obj), then define D(metaclass=Meta) with only __get__(self, obj, owner=None). Call ismethoddescriptor(D()).",
+    "old": "The predicate returns True because D provides __get__ and lacks __set__.",
+    "new": "The predicate returns False because hasattr(D, '__delete__') finds the method on Meta.",
+    "quote": "and not hasattr(tp, \"__delete__\"))",
+    "reason": "The metaclass supplies deletion for the class object only. D instances remain non-data descriptors that an instance attribute can shadow."
+  },
+  {
+    "id": "P19",
+    "verdict": "unsure",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "The new handler catches TypeError only during conversion, including errors raised inside a supplied callable as the intent allows."
+  },
+  {
+    "id": "P20",
+    "verdict": "unsure",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "The reordered nodes explain the known section-ID problem. No additional positional dependency appears in the excerpts."
+  }
+]

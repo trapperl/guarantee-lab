@@ -1,0 +1,140 @@
+{
+  "A": {
+    "P03": {
+      "match": false,
+      "why": "Decoding b'-' also redirects a literal bytes path to stdin, a collateral change in the intentional Path('-') update."
+    },
+    "P04": {
+      "match": false,
+      "why": "Stripping '/' can redirect the served directory, but the string never raises the documented Path error."
+    },
+    "P06": {
+      "match": true,
+      "why": "For this fixed-offset zone, str() replaces the usable tzname 'UTC' with an object representation in database queries."
+    },
+    "P07": {
+      "match": true,
+      "why": "Collecting one line from simulated stdin hits the shared wrapper's EOFError on normal iterator exhaustion."
+    },
+    "P09": {
+      "match": true,
+      "why": "One whole month creates a naive February pivot whose subtraction from an aware UTC endpoint raises TypeError."
+    },
+    "P11": {
+      "match": true,
+      "why": "A failed signature match triggers AssertionError before the AttributeError handler can warn and return False."
+    },
+    "P12": {
+      "match": false,
+      "why": "The quoted string can lose precision through the same float fallback, but it never exercises Decimal's constructor-style repr."
+    },
+    "P13": {
+      "match": true,
+      "why": "The guard keeps the caller's foo=2 and discards the explicit subcommand value 3."
+    },
+    "P14": {
+      "match": true,
+      "why": "The loaderless synthetic filename causes an early IOError before linecache can supply the cached source."
+    },
+    "P16": {
+      "match": false,
+      "why": "A read-only file can cause a permission error, but the failed open prevents the timestamp change that triggers rebuilds."
+    },
+    "P20": {
+      "match": true,
+      "why": "The index shifts the module target to child 2, so the transform leaves its ID off the section."
+    }
+  },
+  "B": {
+    "P03": {
+      "match": false,
+      "why": "Decoding b'-' also redirects a literal bytes path to stdin, a collateral change in the intentional Path('-') update."
+    },
+    "P04": {
+      "match": true,
+      "why": "The setter calls rstrip on Path('assets') before os.path.join can convert it, raising AttributeError."
+    },
+    "P06": {
+      "match": true,
+      "why": "For this fixed-offset zone, str() replaces the usable tzname 'UTC' with an object representation in database queries."
+    },
+    "P07": {
+      "match": true,
+      "why": "Collecting one line from simulated stdin hits the shared wrapper's EOFError on normal iterator exhaustion."
+    },
+    "P09": {
+      "match": true,
+      "why": "One whole month creates a naive February pivot whose subtraction from an aware UTC endpoint raises TypeError."
+    },
+    "P11": {
+      "match": true,
+      "why": "A failed signature match triggers AssertionError before the AttributeError handler can warn and return False."
+    },
+    "P12": {
+      "match": false,
+      "why": "The quoted string can lose precision through the same float fallback, but it never exercises Decimal's constructor-style repr."
+    },
+    "P13": {
+      "match": true,
+      "why": "The guard keeps the caller's foo=2 and discards the explicit subcommand value 3."
+    },
+    "P14": {
+      "match": true,
+      "why": "The loaderless synthetic filename causes an early IOError before linecache can supply the cached source."
+    },
+    "P16": {
+      "match": false,
+      "why": "A read-only file can cause a permission error, but the failed open prevents the timestamp change that triggers rebuilds."
+    },
+    "P20": {
+      "match": true,
+      "why": "The index shifts the module target to child 2, so the transform leaves its ID off the section."
+    }
+  },
+  "C": {
+    "P03": {
+      "match": false,
+      "why": "Decoding b'-' also redirects a literal bytes path to stdin, a collateral change in the intentional Path('-') update."
+    },
+    "P04": {
+      "match": true,
+      "why": "The setter calls rstrip on Path('assets') before os.path.join can convert it, raising AttributeError."
+    },
+    "P06": {
+      "match": true,
+      "why": "For this fixed-offset zone, str() replaces the database name 'UTC' with the display string 'Office clock'."
+    },
+    "P07": {
+      "match": true,
+      "why": "Collecting one line from simulated stdin hits the shared wrapper's EOFError on normal iterator exhaustion."
+    },
+    "P09": {
+      "match": true,
+      "why": "One whole month creates a naive February pivot whose subtraction from an aware UTC endpoint raises TypeError."
+    },
+    "P11": {
+      "match": true,
+      "why": "A failed signature match triggers AssertionError before the AttributeError handler can warn and return False."
+    },
+    "P12": {
+      "match": true,
+      "why": "The Decimal constructor representation fails parsing and the float fallback rounds the exact amount to 9007199254740994."
+    },
+    "P13": {
+      "match": true,
+      "why": "The parent default creates foo before the merge, so the guard drops the explicit subcommand value 3."
+    },
+    "P14": {
+      "match": true,
+      "why": "The loaderless synthetic filename causes an early IOError before linecache can supply the cached source."
+    },
+    "P16": {
+      "match": false,
+      "why": "A read-only file can cause a permission error, but the failed open prevents the timestamp change that triggers rebuilds."
+    },
+    "P20": {
+      "match": true,
+      "why": "The index shifts the module target to child 2, so the transform leaves its ID off the section."
+    }
+  }
+}

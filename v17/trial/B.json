@@ -1,0 +1,182 @@
+[
+  {
+    "id": "P01",
+    "verdict": "clear",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "The abbreviation check now covers any two configured prefix characters and leaves exact matches and single-prefix grouping available."
+  },
+  {
+    "id": "P02",
+    "verdict": "clear",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "Whitespace is folded into hyphens before trimming both edge characters, preserving interior underscores."
+  },
+  {
+    "id": "P03",
+    "verdict": "flag",
+    "input": "In a directory containing a file named '-', call open_stream(b'-', mode='r', atomic=False).",
+    "old": "Opens the file named '-' and returns True for stream ownership.",
+    "new": "Returns standard input and False for stream ownership.",
+    "quote": "if os.fsdecode(filename) == \"-\":",
+    "reason": "Decoding bytes also reinterprets an existing literal byte filename as the standard stream sentinel."
+  },
+  {
+    "id": "P04",
+    "verdict": "flag",
+    "input": "Set static_folder to pathlib.Path('assets') with root_path='/srv/app' on POSIX with path-like support.",
+    "old": "The folder resolves to '/srv/app/assets' and the derived URL prefix is '/assets'.",
+    "new": "The setter raises AttributeError because the Path has no rstrip method.",
+    "quote": "value = value.rstrip(\"/\\\\\")",
+    "reason": "Trimming in the setter requires a string before os.path.join can convert a path-like value."
+  },
+  {
+    "id": "P05",
+    "verdict": "clear",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "Applying the leading sign to days only for ISO matches preserves separately signed days in the other formats."
+  },
+  {
+    "id": "P06",
+    "verdict": "flag",
+    "input": "Pass a custom datetime.tzinfo instance implementing a zero UTC offset, tzname(None) returning 'UTC', and no custom __str__ or __repr__.",
+    "old": "The helper returns 'UTC'.",
+    "new": "The helper returns the instance representation, such as '<__main__.MyUTC object at 0x...>'.",
+    "quote": "return str(timezone)",
+    "reason": "A timezone can provide a valid database identifier through tzname without defining a matching string representation."
+  },
+  {
+    "id": "P07",
+    "verdict": "flag",
+    "input": "Invoke a command that runs list(sys.stdin) under CliRunner with input='one\\n' interpreted as one line ending in a newline.",
+    "old": "Iteration terminates normally and returns a list containing the line.",
+    "new": "Iteration raises EOFError after the line.",
+    "quote": "raise EOFError() from e",
+    "reason": "Changing the stdin iterator's exhaustion exception breaks ordinary iteration even for commands that never prompt."
+  },
+  {
+    "id": "P08",
+    "verdict": "clear",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "Decimal values follow the existing UUID string conversion, with the other type checks and fallback intact."
+  },
+  {
+    "id": "P09",
+    "verdict": "flag",
+    "input": "Call timesince with d=datetime.datetime(2022, 1, 1, tzinfo=datetime.timezone.utc) and now=datetime.datetime(2022, 2, 1, tzinfo=datetime.timezone.utc).",
+    "old": "The two aware datetimes subtract successfully and the function formats the interval.",
+    "new": "Subtracting the naive pivot from the aware now raises TypeError.",
+    "quote": "pivot = datetime.datetime(",
+    "reason": "The calendar pivot loses the original timezone whenever a whole month or year has elapsed."
+  },
+  {
+    "id": "P10",
+    "verdict": "clear",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "Returning string entries unchanged preserves extension-provided markup while ordinary class objects continue through the existing formatting path."
+  },
+  {
+    "id": "P11",
+    "verdict": "flag",
+    "input": "Call Documenter.parse_name with an invalid signature such as '!!!' for which py_ext_sig_re.match returns None, with assertions enabled.",
+    "old": "Logs an invalid signature warning and returns False.",
+    "new": "Raises an uncaught AssertionError.",
+    "quote": "assert matched is not None",
+    "reason": "The existing AttributeError handler cannot catch a failed assertion on invalid user input."
+  },
+  {
+    "id": "P12",
+    "verdict": "flag",
+    "input": "floatformat('9007199254740993.25', 2) with no digit grouping",
+    "old": "Returns '9007199254740993.25'.",
+    "new": "Returns '9007199254740994.00'.",
+    "quote": "input_val = repr(text)",
+    "reason": "repr adds quotes to numeric strings, forcing a lossy float conversion before Decimal formatting."
+  },
+  {
+    "id": "P13",
+    "verdict": "flag",
+    "input": "Give subparser X an integer --foo option with default 1. Parse ['X', '--foo', '3'] with namespace=Namespace(foo=2).",
+    "old": "The returned namespace has foo=3.",
+    "new": "The returned namespace retains foo=2.",
+    "quote": "if not hasattr(namespace, key):",
+    "reason": "The merge discards explicit subcommand arguments along with defaults when a destination already exists."
+  },
+  {
+    "id": "P14",
+    "verdict": "flag",
+    "input": "In Python 2, compile 'def f(): return 1\\n' under the synthetic filename '<cell>', execute it in a module without __loader__, and cache that source in linecache under '<cell>' with mtime=None. Call inspect.getsource(f).",
+    "old": "The getfile fallback supplies '<cell>' to linecache and returns the cached function source.",
+    "new": "Raises IOError('source code not available') before consulting linecache.",
+    "quote": "raise IOError('source code not available')",
+    "reason": "getsourcefile also returns None for in-memory source lacking a filesystem entry or loader, so the early error rejects cached text."
+  },
+  {
+    "id": "P15",
+    "verdict": "clear",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "At the first differing character the margin shrinks to the exact shared prefix and can shrink further on subsequent lines."
+  },
+  {
+    "id": "P16",
+    "verdict": "flag",
+    "input": "Run an update with empty updated_docnames and docnames, no new documents, and an existing readable environment pickle that the build user cannot write.",
+    "old": "Reports no out-of-date targets and returns without opening the pickle for writing.",
+    "new": "Opening the environment pickle in wb mode raises PermissionError before the early return.",
+    "quote": "with open(path.join(self.doctreedir, ENV_PICKLE_FILENAME), 'wb') as f:",
+    "reason": "Unconditional persistence now requires write access even for an unchanged build."
+  },
+  {
+    "id": "P17",
+    "verdict": "clear",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "A missing tree bypasses traversal and renders as the existing empty fragment. Present trees still receive URI repairs."
+  },
+  {
+    "id": "P18",
+    "verdict": "clear",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "The predicate now excludes descriptors with either data operation while retaining get-only method descriptors."
+  },
+  {
+    "id": "P19",
+    "verdict": "clear",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "Only the conversion handler expands to include TypeError, preserving missing-key and ValueError behavior."
+  },
+  {
+    "id": "P20",
+    "verdict": "flag",
+    "input": "Put an indexed Python module directive for example immediately after a section title and run MoveModuleTargets.",
+    "old": "The module target occupies child 1, so its ID moves to the section.",
+    "new": "The index occupies child 1 and the target occupies child 2, so the ID stays on the target.",
+    "quote": "ret.append(target)",
+    "reason": "The new ordering defeats the existing transform's positional check and changes where module links land."
+  }
+]

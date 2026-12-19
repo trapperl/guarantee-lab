@@ -1,0 +1,222 @@
+[
+  {
+    "id": "P01",
+    "repo": "python/cpython",
+    "sha": "8edfc47baec7ff4cb1b9db83dd35c8ffc1d498a4",
+    "parent": "ffda25f6b825f3dee493b6f0746266a4dd6989f0",
+    "path": "Lib/argparse.py",
+    "label": "intentional",
+    "evidence": "https://github.com/python/cpython/commit/8edfc47baec7ff4cb1b9db83dd35c8ffc1d498a4",
+    "rationale": "The commit's TestOptionalsDisallowLongAbbreviationPrefixChars explicitly rejects ++food as shorthand for ++foodle. It also exercises grouped short flags with a custom prefix.",
+    "witness": "With prefix_chars='+', allow_abbrev=False and ++foodle as a flag, ++food formerly matched and should now be rejected. The full ++foodle remains valid."
+  },
+  {
+    "id": "P02",
+    "repo": "django/django",
+    "sha": "0382ecfe020b4c51b4c01e4e9a21892771e66941",
+    "parent": "3111b434e76e68a0c1bdb0e3f0c599b249b173ad",
+    "path": "django/utils/text.py",
+    "label": "intentional",
+    "evidence": "https://github.com/django/django/commit/0382ecfe020b4c51b4c01e4e9a21892771e66941",
+    "rationale": "Django #28694 explicitly requests trimming both kinds of edge punctuation. The updated tests and docs preserve interior underscores.",
+    "witness": "slugify(\"__strip__underscore-value___\") changes from \"__strip__underscore-value___\" to \"strip__underscore-value\". This matches the added test."
+  },
+  {
+    "id": "P03",
+    "repo": "pallets/click",
+    "sha": "e415d3a811fda506c8d7917e615b97ae9dcd1194",
+    "parent": "41f5b7a7967bb65910e8837bd4e8542a18feec6c",
+    "path": "src/click/_compat.py",
+    "label": "intentional",
+    "evidence": "https://github.com/pallets/click/commit/e415d3a811fda506c8d7917e615b97ae9dcd1194",
+    "rationale": "The release note explicitly defines Path(\"-\") as the same standard-stream marker as the string \"-\". The new conversion happens before choosing the input or output stream.",
+    "witness": "In read mode with stdin containing \"value\", open_file(Path(\"-\")) should read \"value\" from stdin rather than open a file named \"-\"."
+  },
+  {
+    "id": "P04",
+    "repo": "pallets/flask",
+    "sha": "e6178fe489b7828acc2bb8fd4b56a70b11ab6c6a",
+    "parent": "d4076cf07c70d7fccf82aba5c5acae3f3fb99447",
+    "path": "src/flask/helpers.py",
+    "label": "regression",
+    "evidence": "https://github.com/pallets/flask/commit/7ba35c4d4fe99418cee9c87900bd0d3b38cf5bd0",
+    "rationale": "The setter now calls rstrip on the supplied value before joining it. pathlib.Path previously worked through os.path.join on Python 3.6+. The subsequent Flask fix explicitly identifies this commit and converts with os.fspath.",
+    "witness": "Flask(__name__, static_folder=Path(\"static\")) should serve /static/index.html with the existing asset. Instead initialization raises AttributeError."
+  },
+  {
+    "id": "P05",
+    "repo": "django/django",
+    "sha": "2a76f4313423a3b91caade4fce71790630ef9152",
+    "parent": "57d05f94c36fd88378e94470e13d1e1dc935748a",
+    "path": "django/utils/dateparse.py",
+    "label": "intentional",
+    "evidence": "https://github.com/django/django/commit/2a76f4313423a3b91caade4fce71790630ef9152",
+    "rationale": "Django #32269 documents that the ISO sign covers the full duration. The added tests expressly require signed day-only and mixed day/hour results. The conditional leaves separately signed days in other formats unchanged.",
+    "witness": "parse_duration(\"-P4DT1H\") previously gave +95 hours and should now return -97 hours (timedelta(days=-4, hours=-1)), as the new test requires."
+  },
+  {
+    "id": "P06",
+    "repo": "django/django",
+    "sha": "10d126198434810529e0220b0c6896ed64ca0e88",
+    "parent": "73ffc73b68d3c1fc1e51f13963718492303a2941",
+    "path": "django/utils/timezone.py",
+    "label": "regression",
+    "evidence": "https://github.com/django/django/commit/cbba49971bbbbe3e8c6685e4ce6ab87b1187ae87",
+    "rationale": "Django #32992 identifies the change. Fixed-offset zones can have a different database offset string from the zone key. Django restored tzname(None) where available and kept str() as a fallback.",
+    "witness": "For ZoneInfo(\"Etc/GMT-10\"), _get_timezone_name should preserve \"+10\" for database truncation. The new str() returns \"Etc/GMT-10\"."
+  },
+  {
+    "id": "P07",
+    "repo": "pallets/click",
+    "sha": "262bdf02288daf9a37b9e815b44acafd62b5c6fe",
+    "parent": "cfa6f4ad3e0078db43f866246b483544afa33ed3",
+    "path": "src/click/testing.py",
+    "label": "regression",
+    "evidence": "https://github.com/pallets/click/commit/93c6966eb3a575c2b600434d1cc9f4b3aee505ac",
+    "rationale": "The new wrapper affects all iteration over stdin in addition to the interactive prompt. File arguments reading stdin now raise EOFError on ordinary exhaustion. The follow-up commit explicitly identifies the earlier change and moves exception translation to the prompt helpers.",
+    "witness": "Invoke a command that iterates a click.File argument set to \"-\" with a finite line of input. It should finish the loop successfully. Instead the EOFError aborts the command."
+  },
+  {
+    "id": "P08",
+    "repo": "pallets/flask",
+    "sha": "66d9d4fa8d07dd50e4cb3036a9ae5f92c4693b84",
+    "parent": "06cf349bb8b69d9946c3a6a64d32eb552cc7c28b",
+    "path": "src/flask/json/__init__.py",
+    "label": "intentional",
+    "evidence": "https://github.com/pallets/flask/commit/66d9d4fa8d07dd50e4cb3036a9ae5f92c4693b84",
+    "rationale": "The change documents the string representation for dumps and jsonify and tests a Decimal with three decimal places. The former UUID conversion stays in place.",
+    "witness": "flask.json.dumps(decimal.Decimal(\"0.003\")) should emit the JSON string \"0.003\" instead of raising TypeError."
+  },
+  {
+    "id": "P09",
+    "repo": "django/django",
+    "sha": "8d67e16493c903adc9d049141028bc0fff43f8c8",
+    "parent": "99bd5fb4c2d51f7bf8a19b2c12a603ab38b85ec9",
+    "path": "django/utils/timesince.py",
+    "label": "regression",
+    "evidence": "https://github.com/django/django/commit/8cf3831822b708270f38fabb630bbdfdfbb41be1",
+    "rationale": "Django #34243 traces an exception to this change. The calendar pivot is built without the original tzinfo. Subtraction from an aware now raises TypeError. The repair restores tzinfo=d.tzinfo.",
+    "witness": "timesince(datetime(2022,1,1,tzinfo=UTC), datetime(2022,3,1,tzinfo=UTC)) should format two months. Subtracting the naive pivot from the aware end raises TypeError."
+  },
+  {
+    "id": "P10",
+    "repo": "sphinx-doc/sphinx",
+    "sha": "d13b86e02fc22ca29bd06a57151afad77b81e832",
+    "parent": "3774c124f8936ec6ca75d935ba57926d15d92f5d",
+    "path": "sphinx/util/typing.py",
+    "label": "intentional",
+    "evidence": "https://github.com/sphinx-doc/sphinx/commit/d13b86e02fc22ca29bd06a57151afad77b81e832",
+    "rationale": "The documented extension hook now accepts preformatted string entries. The accompanying test requires restify of the literal string str to produce the same unquoted three characters. Class objects still use their formatting paths.",
+    "witness": "Call restify with the string \"str\", not the str class. The expected result is the text str with no extra quote marks."
+  },
+  {
+    "id": "P11",
+    "repo": "sphinx-doc/sphinx",
+    "sha": "cb6d56871502070e1e4f0eb35165929fa560fb63",
+    "parent": "5233086b8cf5f865524a13aa5f463c066b1ca109",
+    "path": "sphinx/ext/autodoc/__init__.py",
+    "label": "regression",
+    "evidence": "https://github.com/sphinx-doc/sphinx/commit/1e16f21019833d672e9af8ce8b65fe21a40246b2",
+    "rationale": "Ordinary Python builds raise AssertionError when a malformed directive does not match. Previously the AttributeError handler warned and returned False. PR #11613 explicitly identifies the assertion in #11523 and restores the warning.",
+    "witness": "Give parse_name an invalid signature with no regexp match, e.g. the empty string, with assertions enabled. It should warn and return False, but now raises AssertionError."
+  },
+  {
+    "id": "P12",
+    "repo": "django/django",
+    "sha": "12f7928f5a455e330c0a7f19bc86b37baca12811",
+    "parent": "9e4fd3301d0a4e40cab8df4b51a2b04274f61da0",
+    "path": "django/template/defaultfilters.py",
+    "label": "regression",
+    "evidence": "https://github.com/django/django/commit/08c5a787262c1ae57f6517d4574b54a5fcaad124",
+    "rationale": "Django #34098 identifies this revision. Decimal(repr(a_decimal)) cannot parse the constructor syntax, so the fallback round-trips through a binary float, losing precision.",
+    "witness": "floatformat(Decimal(\"123456.123456789012345678901\"), 21) should display \"123456.123456789012345678901\". The fallback rounds it to \"123456.123456789000000000000\"."
+  },
+  {
+    "id": "P13",
+    "repo": "python/cpython",
+    "sha": "a18d52269ab6071a605d6c72f6af585a4c533ca4",
+    "parent": "6e151ff6fc39cc61e57c72a8c00633948c53eec7",
+    "path": "Lib/argparse.py",
+    "label": "regression",
+    "evidence": "https://github.com/python/cpython/commit/807f839bbfd5805fb76eb3436c9252a0441296eb",
+    "rationale": "The revert names this change and the loss of precedence for leaf arguments. The merge skips every existing key, even when the subparser explicitly parsed a value for it.",
+    "witness": "Define --foo on the root parser and on subparser X. Parsing ['--foo','a','X','--foo','b'] should give foo='b'. The new merge leaves 'a'."
+  },
+  {
+    "id": "P14",
+    "repo": "python/cpython",
+    "sha": "996ba0260209aaac0e1cd29516dc2ba7120c698b",
+    "parent": "525cffcd7e7fc92d04ddff938c7c60d201d377de",
+    "path": "Lib/inspect.py",
+    "label": "regression",
+    "evidence": "https://github.com/python/cpython/commit/df1cf301c2da740f9271b3ff164d7f0e5cb9082c",
+    "rationale": "The later fix explicitly attributes the failure to issue 4050. A filename backed solely by linecache was previously usable through getfile. The early IOError now prevents linecache lookup.",
+    "witness": "Compile 'x=1' with a nonexistent filename and populate linecache.cache for that filename, with no module loader. inspect.getsource(code) should find 'x=1' but now raises IOError."
+  },
+  {
+    "id": "P15",
+    "repo": "python/cpython",
+    "sha": "2e0e18ba57ba4d8eb438734e2dc57bce0071f471",
+    "parent": "549edcfa054cc40d212a9c171f5ec7d353f43260",
+    "path": "Lib/textwrap.py",
+    "label": "intentional",
+    "evidence": "https://github.com/python/cpython/commit/2e0e18ba57ba4d8eb438734e2dc57bce0071f471",
+    "rationale": "The added test for mixed indentation requires removing just the common initial space instead of preserving all of the indentation.",
+    "witness": "For '  \\ta\\n \\tb' the old result is unchanged. The required result is ' \\ta\\n\\tb', removing the single shared leading space from each line."
+  },
+  {
+    "id": "P16",
+    "repo": "sphinx-doc/sphinx",
+    "sha": "20f625b4d39d0e981b4922f629212acc74271665",
+    "parent": "2855721d0b6584906f7f2a8b79d9fbec03be912d",
+    "path": "sphinx/builders/__init__.py",
+    "label": "regression",
+    "evidence": "https://github.com/sphinx-doc/sphinx/commit/d15d11df702d18074738825a5b6b74d1e141aafd",
+    "rationale": "The environment file is rewritten even for a no-op build. Its new timestamp invalidates outputs in build systems that track it as a prerequisite. The subsequent revert cites this change and issue #5501.",
+    "witness": "Run a second incremental build with no changes, updated_docnames empty and no requested targets. It should leave the environment file timestamp unchanged. Opening it for writing resets that timestamp and can trigger unnecessary downstream rebuilds."
+  },
+  {
+    "id": "P17",
+    "repo": "sphinx-doc/sphinx",
+    "sha": "3390b7f4997eadc04b1380dda5df3143d3ca8413",
+    "parent": "f8391ea487a93e172e859f798ed68e94bc0dfb12",
+    "path": "sphinx/builders/html.py",
+    "label": "intentional",
+    "evidence": "https://github.com/sphinx-doc/sphinx/commit/3390b7f4997eadc04b1380dda5df3143d3ca8413",
+    "rationale": "The changed branch intentionally avoids a traversal of None. The accompanying singlehtml fixture contains an empty table of contents and the test requires the builder to handle it without AttributeError. Ordinary trees are still traversed.",
+    "witness": "With get_toctree_for returning None for an empty table of contents, _get_local_toctree should return the empty string instead of raising AttributeError."
+  },
+  {
+    "id": "P18",
+    "repo": "python/cpython",
+    "sha": "dacc5ac71a8e546f9ef76805827cb50d4d40cabf",
+    "parent": "7c5da94b5d674e112dc77f6494463014b7137193",
+    "path": "Lib/inspect.py",
+    "label": "intentional",
+    "evidence": "https://github.com/python/cpython/commit/dacc5ac71a8e546f9ef76805827cb50d4d40cabf",
+    "rationale": "The accompanying Python 3.13 documentation specifically changes the classification of objects with __get__ and __delete__ but no __set__.",
+    "witness": "For an instance whose class defines __get__ and __delete__ but no __set__, inspect.ismethoddescriptor should change from True to False."
+  },
+  {
+    "id": "P19",
+    "repo": "pallets/werkzeug",
+    "sha": "f516c4005c7c4510b61ae07969450771b929809d",
+    "parent": "4c09d1b3b08deb939803a4beb53483cbc54dfb8d",
+    "path": "src/werkzeug/datastructures/structures.py",
+    "label": "intentional",
+    "evidence": "https://github.com/pallets/werkzeug/commit/f516c4005c7c4510b61ae07969450771b929809d",
+    "rationale": "The version note and test in the change require returning the default for type conversion failures of either listed kind. The exception handling is confined to the conversion.",
+    "witness": "TypeConversionDict(baz=None).get(\"baz\", default=-1, type=int) should return -1 instead of raising TypeError."
+  },
+  {
+    "id": "P20",
+    "repo": "sphinx-doc/sphinx",
+    "sha": "97d2c5da2fc0262541777d4284c74be8aeebeba3",
+    "parent": "05a14ff007038c45336d18b137718c6eab16f9cf",
+    "path": "sphinx/domains/python.py",
+    "label": "regression",
+    "evidence": "https://github.com/sphinx-doc/sphinx/commit/5e88b9f88665dd8782b9feb381b499ae580cfa1a",
+    "rationale": "Placing the index node first shifts the target to child 2. The existing transform no longer moves that target’s ID onto the section. PR #11647 identifies #10478 and adjusts the transform to look at child 2.",
+    "witness": "Build a section whose first directive is .. py:module:: fish_licence.halibut with indexing enabled. Its module ID should migrate to the section. The new order leaves it on the target."
+  }
+]

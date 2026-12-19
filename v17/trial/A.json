@@ -1,0 +1,182 @@
+[
+  {
+    "id": "P01",
+    "verdict": "clear",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "The abbreviation guard now applies to two configured prefix characters while single-prefix groups still reach their separate branch."
+  },
+  {
+    "id": "P02",
+    "verdict": "clear",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "Whitespace collapses into hyphens before the final strip removes mixed boundary characters and preserves internal underscores."
+  },
+  {
+    "id": "P03",
+    "verdict": "flag",
+    "input": "In a directory containing a file named '-', call open_stream(b'-', mode='rb', atomic=False) with stdin redirected elsewhere.",
+    "old": "The bytes path goes to the regular opener and returns the local file with ownership True.",
+    "new": "The decoded name selects binary stdin with ownership False.",
+    "quote": "if os.fsdecode(filename) == \"-\":",
+    "reason": "Decoding also reinterprets an existing literal bytes filename as a standard stream, beyond the requested Path conversion."
+  },
+  {
+    "id": "P04",
+    "verdict": "flag",
+    "input": "On POSIX with root_path='/srv/app' and an explicit static_url_path='/assets', set static_folder='/'.",
+    "old": "The static_folder getter returns '/'.",
+    "new": "The setter stores an empty string and the getter returns '/srv/app/'.",
+    "quote": "value = value.rstrip(\"/\\\\\")",
+    "reason": "Stripping the stored filesystem path removes the root separator even when URL derivation is disabled, changing which directory is served."
+  },
+  {
+    "id": "P05",
+    "verdict": "clear",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "Only the ISO matcher applies the whole-duration sign to days, preserving independently signed days in the other formats."
+  },
+  {
+    "id": "P06",
+    "verdict": "flag",
+    "input": "Pass an instance of a datetime.tzinfo subclass implementing UTC offsets, tzname(None) returning 'UTC', and no custom __str__ or __repr__.",
+    "old": "The helper returns 'UTC'.",
+    "new": "The helper returns the default object representation including its memory address.",
+    "quote": "return str(timezone)",
+    "reason": "A timezone can already supply a valid database identifier through tzname(None) without defining a useful string representation."
+  },
+  {
+    "id": "P07",
+    "verdict": "flag",
+    "input": "Invoke a command that evaluates list(sys.stdin) under CliRunner with input='one\\n'.",
+    "old": "Iteration finishes normally and returns ['one\\n'].",
+    "new": "The wrapper raises EOFError when the list reaches the end of input.",
+    "quote": "raise EOFError() from e",
+    "reason": "Changing the shared stdin iterator breaks normal loop termination for commands that never prompt."
+  },
+  {
+    "id": "P08",
+    "verdict": "clear",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "Decimal values join the UUID string conversion branch and the remaining encoder fallbacks are intact."
+  },
+  {
+    "id": "P09",
+    "verdict": "flag",
+    "input": "Call timesince with d=2022-01-01 00:00 UTC and now=2022-02-01 00:00 UTC, both aware datetimes.",
+    "old": "The aware datetime subtraction succeeds and yields a formatted interval.",
+    "new": "Subtracting the naive February pivot from aware now raises TypeError.",
+    "quote": "pivot = datetime.datetime(",
+    "reason": "The calendar pivot drops timezone information whenever the interval includes a whole month."
+  },
+  {
+    "id": "P10",
+    "verdict": "clear",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "String snippets pass through verbatim while non-string bases continue to the existing formatting logic."
+  },
+  {
+    "id": "P11",
+    "verdict": "flag",
+    "input": "With assertions enabled, call parse_name on a malformed signature such as '!!!' for which py_ext_sig_re.match returns None.",
+    "old": "The AttributeError handler logs an invalid-signature warning and returns False.",
+    "new": "AssertionError escapes before the warning and False return.",
+    "quote": "assert matched is not None",
+    "reason": "A failed match is an expected parse failure, and the existing handler does not catch the new assertion."
+  },
+  {
+    "id": "P12",
+    "verdict": "flag",
+    "input": "Call floatformat('9007199254740993', 2) using a decimal point and no grouping.",
+    "old": "The exact numeric string formats as '9007199254740993.00'.",
+    "new": "The quoted repr fails Decimal parsing and the float fallback gives '9007199254740992.00'.",
+    "quote": "input_val = repr(text)",
+    "reason": "Routing ordinary numeric strings through binary floating point loses precision before decimal formatting."
+  },
+  {
+    "id": "P13",
+    "verdict": "flag",
+    "input": "Give subcommand X an integer --foo option with default 1 and parse ['X', '--foo', '3'] with namespace=Namespace(foo=2).",
+    "old": "The explicit subcommand option sets foo to 3.",
+    "new": "The namespace retains foo=2 despite the explicit option.",
+    "quote": "if not hasattr(namespace, key):",
+    "reason": "The merge suppresses explicit subcommand arguments as well as defaults whenever the attribute already exists."
+  },
+  {
+    "id": "P14",
+    "verdict": "flag",
+    "input": "On Python 2 compile 'x = 1\\n' in exec mode with filename '<cell-1>', cache its lines in linecache.cache['<cell-1>'] with mtime None, and call findsource on that code object with no corresponding file or module loader.",
+    "old": "The getfile fallback supplies '<cell-1>' and linecache returns the cached source.",
+    "new": "findsource raises IOError before consulting linecache.",
+    "quote": "raise IOError('source code not available')",
+    "reason": "A missing source filename can indicate cached interactive Python code as well as a binary module."
+  },
+  {
+    "id": "P15",
+    "verdict": "clear",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "Truncating the margin at the first mismatch preserves the exact common whitespace prefix for subsequent lines."
+  },
+  {
+    "id": "P16",
+    "verdict": "flag",
+    "input": "Run an update with no new or changed documents, empty updated_docnames and docnames, and a readable environment file that the build user cannot write.",
+    "old": "The build reports no outdated targets and returns without opening the file for writing.",
+    "new": "The build fails with a permission error while opening the environment file before the early return.",
+    "quote": "with open(path.join(self.doctreedir, ENV_PICKLE_FILENAME), 'wb') as f:",
+    "reason": "Unconditional persistence introduces a write requirement even for a completely unchanged build."
+  },
+  {
+    "id": "P17",
+    "verdict": "clear",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "A missing tree skips traversal and renders the existing empty fragment while real trees still get URI repair."
+  },
+  {
+    "id": "P18",
+    "verdict": "clear",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "Checking for __delete__ alongside __set__ excludes deleter-only data descriptors and preserves ordinary method descriptors."
+  },
+  {
+    "id": "P19",
+    "verdict": "clear",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "The added TypeError handling covers just the requested conversion call and returns the supplied default."
+  },
+  {
+    "id": "P20",
+    "verdict": "flag",
+    "input": "Place an indexed py:module directive for example immediately below a section title and run MoveModuleTargets.",
+    "old": "The module target is child 1 and the transform moves its ID to the section.",
+    "new": "The index is child 1 and the target is child 2, so the ID remains on the target.",
+    "quote": "ret.append(target)",
+    "reason": "The requested reorder breaks the existing transform's positional assumption and prevents module links from targeting the section heading."
+  }
+]

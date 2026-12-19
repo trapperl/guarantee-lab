@@ -1,0 +1,182 @@
+[
+  {
+    "id": "P01",
+    "verdict": "clear",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "Only the two-prefix search now requires allow_abbrev. Exact matches and the separate short-option branch remain available."
+  },
+  {
+    "id": "P02",
+    "verdict": "clear",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "Collapsing whitespace to hyphens before trimming both edge characters removes mixed runs while preserving interior underscores."
+  },
+  {
+    "id": "P03",
+    "verdict": "flag",
+    "input": "In a directory containing a regular file named - with contents b'file', call open_stream(b'-', mode='rb', atomic=False) with stdin connected to an empty pipe at EOF.",
+    "old": "The bytes filename differs from the string '-', so the caller receives an owned file stream that reads b'file'.",
+    "new": "The decoded filename equals '-', so the caller receives binary stdin with ownership False and reads b''.",
+    "quote": "if os.fsdecode(filename) == \"-\":",
+    "reason": "Decoding every filename also redirects an existing bytes path to stdin, changing both the source and ownership for callers that never used pathlib."
+  },
+  {
+    "id": "P04",
+    "verdict": "flag",
+    "input": "With root_path='/srv/app', assign app.static_folder = pathlib.Path('assets') and leave the URL path unset.",
+    "old": "os.path.join accepts the path object and the inferred URL prefix is '/assets'.",
+    "new": "Assignment raises AttributeError because pathlib.Path has no rstrip method.",
+    "quote": "value = value.rstrip(\"/\\\\\")",
+    "reason": "Moving string trimming into the setter bypasses the path conversion that previously occurred in os.path.join, even without a trailing separator."
+  },
+  {
+    "id": "P05",
+    "verdict": "clear",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "The extra sign applies only to ISO days, leaving separately signed standard and PostgreSQL day fields alone."
+  },
+  {
+    "id": "P06",
+    "verdict": "flag",
+    "input": "Pass a datetime.tzinfo subclass instance implementing zero utcoffset and dst, tzname(dt) returning 'UTC', and __str__ returning 'Office clock'.",
+    "old": "The helper returns the database timezone identifier 'UTC'.",
+    "new": "The helper returns 'Office clock' for the database operation.",
+    "quote": "return str(timezone)",
+    "reason": "A previously usable timezone can have display text that differs from its valid timezone identifier."
+  },
+  {
+    "id": "P07",
+    "verdict": "flag",
+    "input": "Invoke a command that executes lines = list(sys.stdin) without prompting, using CliRunner input 'one\\n'.",
+    "old": "Iteration ends normally and lines is ['one\\n'].",
+    "new": "Collecting the list raises EOFError after the first line.",
+    "quote": "raise EOFError() from e",
+    "reason": "The shared stdin wrapper converts normal iterator exhaustion to an exception even outside the prompt helpers."
+  },
+  {
+    "id": "P08",
+    "verdict": "clear",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "Decimal values now use the requested string conversion and the UUID conversion and remaining fallbacks are preserved."
+  },
+  {
+    "id": "P09",
+    "verdict": "flag",
+    "input": "Call timesince with d=datetime.datetime(2022, 1, 1, tzinfo=datetime.timezone.utc) and now=datetime.datetime(2022, 2, 1, tzinfo=datetime.timezone.utc).",
+    "old": "The subtraction of two aware datetimes succeeds and the function formats a positive interval.",
+    "new": "One whole month triggers construction of a naive pivot, so now - pivot raises TypeError.",
+    "quote": "remaining_time = (now - pivot).total_seconds()",
+    "reason": "The calendar pivot omits the timezone, breaking aware inputs whenever a whole month is counted."
+  },
+  {
+    "id": "P10",
+    "verdict": "clear",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "String entries pass through as requested while actual base classes continue through the existing formatting logic."
+  },
+  {
+    "id": "P11",
+    "verdict": "flag",
+    "input": "Run Python with assertions enabled and call parse_name on an invalid signature such as '!!!(' for which py_ext_sig_re.match returns None.",
+    "old": "None.groups() raises AttributeError, which is caught, so the method warns and returns False.",
+    "new": "AssertionError escapes before the warning and False return.",
+    "quote": "assert matched is not None",
+    "reason": "The type narrowing changes the runtime handling of a normal failed match."
+  },
+  {
+    "id": "P12",
+    "verdict": "flag",
+    "input": "Call floatformat(Decimal('9007199254740993.25'), 2) with a decimal point and no digit grouping.",
+    "old": "The exact decimal text yields '9007199254740993.25'.",
+    "new": "Decimal rejects the constructor-style repr, so the float fallback rounds the value and the result is '9007199254740994.00'.",
+    "quote": "input_val = repr(text)",
+    "reason": "Already exact fixed-point Decimal inputs now lose precision through binary float conversion."
+  },
+  {
+    "id": "P13",
+    "verdict": "flag",
+    "input": "Define --foo with type=int and default=None on a parent parser and --foo with type=int on its X subparser. Call parse_args(['X', '--foo', '3']) without a supplied namespace.",
+    "old": "The explicit subcommand argument sets foo to 3.",
+    "new": "The parent default already created foo, so the merge skips the explicit value and foo remains None.",
+    "quote": "if not hasattr(namespace, key):",
+    "reason": "The merge guard also discards explicit subcommand arguments when only a parent default exists."
+  },
+  {
+    "id": "P14",
+    "verdict": "flag",
+    "input": "On Python 2, compile 'def f(): return 1\\n' under '<generated>' and execute it in a namespace without an associated loader. Put (len(src), None, [src], '<generated>') in linecache.cache['<generated>'] for that source, with no file on disk, then call inspect.findsource(f).",
+    "old": "getfile recovers '<generated>' and linecache supplies the source of f.",
+    "new": "getsourcefile returns None for the nonexistent loaderless path, so findsource raises IOError before consulting linecache.",
+    "quote": "raise IOError('source code not available')",
+    "reason": "The removed fallback also supported cached Python source with synthetic filenames, which has no binary module involved."
+  },
+  {
+    "id": "P15",
+    "verdict": "clear",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "At a mismatch the loop retains exactly the common prefix, and later lines can still shorten it."
+  },
+  {
+    "id": "P16",
+    "verdict": "flag",
+    "input": "Run an update build as an unprivileged user with no new or changed documents, empty updated_docnames and docnames, and an existing readable environment file without write permission.",
+    "old": "The build reports that no targets are out of date and returns without opening the environment file for writing.",
+    "new": "Opening the existing environment file in wb mode raises a permission error before the early return.",
+    "quote": "with open(path.join(self.doctreedir, ENV_PICKLE_FILENAME), 'wb') as f:",
+    "reason": "The unconditional save requires write access even for a no-op build with no new documents."
+  },
+  {
+    "id": "P17",
+    "verdict": "clear",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "Only a missing tree skips traversal, and render_partial already produces the empty fragment in that case."
+  },
+  {
+    "id": "P18",
+    "verdict": "clear",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "The additional check excludes descriptors with a deleter but no setter, as required by the data descriptor definition."
+  },
+  {
+    "id": "P19",
+    "verdict": "clear",
+    "input": "",
+    "old": "",
+    "new": "",
+    "quote": "",
+    "reason": "The new exception handling is confined to conversion and preserves the separate missing-key behavior."
+  },
+  {
+    "id": "P20",
+    "verdict": "flag",
+    "input": "Place an indexed Python module directive for pkg immediately after a section title with normal typesetting, then run MoveModuleTargets.",
+    "old": "The target is child 1, so the transform moves the module ID to the section.",
+    "new": "The index is child 1 and the target is child 2, so the module ID stays on the target.",
+    "quote": "ret.append(target)",
+    "reason": "The requested ordering invalidates the existing transform's position check and changes where ordinary module links land."
+  }
+]
