@@ -54,11 +54,14 @@ def check_entry(meta, entry, review=None, *, trusted=False):
         require(history and history[0]["tool"] == "brief" and "digest" in history[0], "Missing initial brief")
     context = review or SimpleNamespace(**job(meta))
     runs, remaining = [], BUDGET
+    allowed = {"brief", "files", "definitions", "grep", "show", "callers", "paths", "suggest",
+               "plan", "challenge", "contracts", "status", "result", "probe", "impact", "tools"}
     for event in history:
         tool = event["tool"]
         if "rejected" in event:
             require(event.keys() == {"tool", "rejected"}, "Unexpected rejected event")
             continue
+        require(tool in allowed, "Unavailable study tool")
         execute = tool in ("probe", "impact")
         keys = {"tool", "arguments", "digest", "trusted"}
         require(event.keys() == (keys | {"result"} if execute else keys) and
@@ -168,6 +171,10 @@ def summarize(result):
         budgets=Counter(r["direct"] + r["downstream"] for r in slots.values()),
         totals={k:sum(r[k] for r in slots.values())
                 for k in ("direct", "downstream", "unknown", "unknown_traces", "citations")})
+    summary["same_calls"] = sum(
+        "caller" in v["a"] and "caller" in v["b"] and
+        all(dump(v["a"][k]) == dump(v["b"][k]) for k in ("target", "caller"))
+        for v in result.values())
     for key in ("tools", "rejected"):
         summary[key] = sum((r[key] for r in slots.values()), Counter())
     summary["users"] = Counter(t for r in slots.values() for t in r["tools"])

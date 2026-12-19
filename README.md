@@ -1,4 +1,24 @@
-# Guarantee Lab v0.23
+# Guarantee Lab v0.24
+
+**Can an agent find the downstream effect of a code change on its own?** Guarantee Lab gives a reviewer tools to inspect two Python revisions, choose inputs, run approved checks and trace a changed result into a public caller.
+
+[Use the library and CLI](v24/LIBRARY.md) · [Read the 48-review study](v24/README.md) · [Run the example](v24/examples/consumer.py)
+
+A padded envelope gets heavier. Both reviewers found a price increase. A separate check found that a letter which used to weigh exactly 500 g now exceeds the service limit. These are different consequences of the same change.
+
+Both reviewers found a reproducible effect in all 20 positive cases and handled four controls correctly. Together they tested 31 of 57 candidate callers. A follow-up found 13 more callers with changed results. The new `coverage` tool lists untested callers and the outcomes of previous attempts. It was added after the study.
+
+Inspect the saved evidence with Python 3.12 or later. These commands do not execute reviewed code.
+
+```sh
+python3 -B v24/study.py --case khaki
+python3 -B v24/study.py
+python3 -B v24/reach.py
+```
+
+Install the checkout with `python3 -m pip install .` in a development environment. Import `AgentSession` and `Review` from `guarantee_lab` or run `guarantee-lab-tools` for a JSON lines interface. Sessions start read-only. The host controls execution, input approval and budget. Running reviewed code requires trust and gives it host access. No result authorizes a release.
+
+## Downstream impact in v0.23
 
 **Which callers actually feel a change?** Guarantee Lab is a Python library and CLI that helps an agent or developer find possible callers, run approved inputs on two revisions and check whether they reached the changed function with the arguments under review.
 

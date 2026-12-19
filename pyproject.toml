@@ -11,9 +11,10 @@ dependencies = []
 
 [project.scripts]
 guarantee-lab = "guarantee_lab.investigate:cli"
+guarantee-lab-tools = "guarantee_lab.tool_cli:cli"
 
 [tool.setuptools]
 # Ship the investigation engine alone. Study records and tests stay in Git.
 packages = []
 package-dir = {guarantee_lab = "v18"}
-py-modules = ["guarantee_lab.__init__", "guarantee_lab.discover", "guarantee_lab.runner", "guarantee_lab.investigate", "guarantee_lab.effects", "guarantee_lab.callers", "guarantee_lab.discovery", "guarantee_lab.obligations", "guarantee_lab.contracts", "guarantee_lab.callgraph", "guarantee_lab.impact", "guarantee_lab.navigation", "guarantee_lab.verification", "guarantee_lab.session"]
+py-modules = ["guarantee_lab.__init__", "guarantee_lab.discover", "guarantee_lab.runner", "guarantee_lab.investigate", "guarantee_lab.effects", "guarantee_lab.callers", "guarantee_lab.discovery", "guarantee_lab.obligations", "guarantee_lab.contracts", "guarantee_lab.callgraph", "guarantee_lab.impact", "guarantee_lab.navigation", "guarantee_lab.verification", "guarantee_lab.session", "guarantee_lab.tool_cli"]

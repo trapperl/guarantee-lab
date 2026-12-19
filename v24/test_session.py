@@ -176,6 +176,22 @@ class SessionTests(unittest.TestCase):
                 self.assertTrue(followup["candidates"])
             self.assertEqual(session.invoke("status")["remaining"], 0)
 
+    def test_coverage_is_per_target_and_retains_absorbed_attempts(self):
+        with patch("subprocess.run", side_effect=AssertionError("unexpected worker")):
+            host = AgentSession(self.review, records=self.history[:1])
+            initial = host.invoke("coverage", dict(run=1, probe=2))
+            self.assertEqual({r["function"] for r in initial["untried"]}, {"scoring_cars", "team_score"})
+            self.assertTrue(all(r["sides"] == ["before", "after"] for r in initial["rows"]))
+            restored = AgentSession(self.review, records=self.history)
+            final = restored.invoke("coverage", dict(run=1, probe=2))
+            self.assertEqual(final["untried"], [])
+            relations = {r["entry"]["function"]:r["attempts"][0]["relation"] for r in final["rows"]}
+            self.assertEqual(relations, {"team_score":"matched_changed", "scoring_cars":"matched_same"})
+            self.assertTrue(restored.invoke("coverage", dict(run=1, probe=2, limit=1))["truncated"])
+            for run, probe in ((1, 1), (2, 1), (1, True)):
+                with self.assertRaises(ValueError):
+                    restored.invoke("coverage", dict(run=run, probe=probe))
+
     def test_resume_validates_history_and_never_resets_the_budget(self):
         packet, report = self.history
         with patch("subprocess.run", side_effect=AssertionError("unexpected worker")):
@@ -196,6 +212,15 @@ class SessionTests(unittest.TestCase):
         self.assertEqual((extra["run"], extra["remaining"]), (3, 0))
         extra["result"]["rows"].clear()
         self.assertEqual(session.invoke("result", dict(run=3))["rows"][0]["call"], TARGET)
+
+    def test_failed_host_operation_has_no_record_or_charge(self):
+        host = AgentSession(self.review, trusted=True, budget=1)
+        with patch("session.measure", side_effect=OSError("unavailable")):
+            with self.assertRaises(OSError):
+                host.invoke("probe", dict(probes=[TARGET]))
+        self.assertEqual(host.records(), [])
+        restored = AgentSession(self.review, budget=1, records=host.records())
+        self.assertEqual(host.tools()["remaining"], restored.tools()["remaining"])
 
     def test_mutable_outputs_cannot_change_host_state(self):
         history = deepcopy(self.history)

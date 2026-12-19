@@ -93,6 +93,32 @@ class AgentSession:
     def _plan(self, run, probe=1, depth=5, limit=20):
         return plan_impact(self._review, self._direct(run), probe, depth=depth, limit=limit)
 
+    def _coverage(self, run, probe=1, depth=5, limit=50):
+        """Join candidate entry points with attempts for this measured input only."""
+        plan = self._plan(run, probe, depth, limit)
+        entries = {}
+
+        def entry(call):
+            address = {k:call[k] for k in ("import_root", "module", "function")}
+            return entries.setdefault(dump(address), dict(entry=address, sides=[], attempts=[]))
+
+        for path in plan["paths"]:
+            entry(path["entry"])["sides"].append(path["side"])
+        for number, report in enumerate(self._runs, 1):
+            if ("downstream" not in report or report["measurement"] != plan["measurement"]
+                    or report["probe"] != probe):
+                continue
+            for row, trace in zip(report["downstream"]["rows"], report["rows"]):
+                entry(row["call"])["attempts"].append(dict(
+                    run=number, row=row["probe"], relation=trace["relation"]))
+        rows = list(entries.values())
+        untried = [row["entry"] for row in rows if not row["attempts"]]
+        return dict(pin=plan["pin"], measurement=plan["measurement"], probe=probe,
+                    depth=depth, limit=limit, truncated=plan["truncated"],
+                    unparsed_count=plan["unparsed_count"], rows=rows, untried=untried,
+                    remaining=self._remaining, releaseAuthorized=False,
+                    limits="Static candidates can be missing or spurious. An attempt covers only its input.")
+
     def _contracts(self, run, limit=12):
         return contracts(self._review, _packet(self._run(run)), limit=limit)
 
@@ -114,11 +140,12 @@ class AgentSession:
         tool = "probe" if packet is None else "impact"
         if self._approve is not None:
             require(self._approve(tool, deepcopy(request)) is True, "Request declined by host")
-        self._remaining -= cost
         if packet is None:
             result = measure(self._review, request, trusted=True)
         else:
             result = impact(self._review, packet, request, trusted=True)
+        # Charge recorded measurements, including unknowns, consistently on resume.
+        self._remaining -= cost
         self._runs.append(result)
         return dict(run=len(self._runs), remaining=self._remaining, result=result)
 
@@ -137,6 +164,7 @@ class AgentSession:
             "paths": (bound(_paths), "Find possible public callers up to five hops away"),
             "suggest": (bound(_suggest), "Propose inputs from source or supplied probes"),
             "plan": (self._plan, "Find caller paths and examples for a changed direct probe"),
+            "coverage": (self._coverage, "See attempted and untried callers for a changed direct probe"),
             "challenge": (self._challenge, "Suggest follow-ups for a provisional hypothesis"),
             "contracts": (self._contracts, "Find documentation, tests and obligations for changes"),
             "status": (self._status, "Remaining call budget and run numbers"),

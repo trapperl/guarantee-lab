@@ -7,9 +7,18 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "v18"))
 from discover import Review, digest, dump, require
 from investigate import read, unique, validate_evidence
-from session import AgentSession
+from session import AgentSession as LibrarySession
 
 BUDGET = 8
+
+
+class AgentSession(LibrarySession):
+    """Preserve the original panel. Coverage was added after this experiment."""
+
+    def _catalog(self):
+        tools = super()._catalog()
+        del tools["coverage"]
+        return tools
 
 
 def validate(answer, runs, review=None):
