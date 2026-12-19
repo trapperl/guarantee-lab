@@ -1,0 +1,2228 @@
+{
+  "aqua": {
+    "version": "0.23",
+    "pin": "fc3696514c7832afb93dddd4af8a80d21dee0e9eda065ee54b6c8005c53b150e",
+    "measurement": "c874529a6f1bfa5a0c3fb95f78a0510b2253b4d88bec1d8d9732f10577353dad",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "rates",
+      "function": "local_fee",
+      "args": [
+        480
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "fc3696514c7832afb93dddd4af8a80d21dee0e9eda065ee54b6c8005c53b150e",
+      "intent": "Adjust the handling fee for local parcels",
+      "status": "measured",
+      "request_hash": "aa98008c63a903dbe3d35dee90092cd272f0ea4326042adcd1dd6c1e501d1b75",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "checkout",
+            "function": "quote_postage",
+            "args": [
+              480
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": 50
+          },
+          "after": {
+            "kind": "return",
+            "value": 50
+          },
+          "comparison": "same"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [],
+      "measurement": "15a13afa246659a3fdc498f34aec2cd37ad9fa76b863f97e046c02a28da4e91f"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_same",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "checkout.py",
+              "function": "quote_postage",
+              "line": 10
+            },
+            {
+              "path": "checkout.py",
+              "function": "_billable_fee",
+              "line": 5
+            },
+            {
+              "path": "rates.py",
+              "function": "local_fee",
+              "line": 1
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "checkout.py",
+              "function": "quote_postage",
+              "line": 10
+            },
+            {
+              "path": "checkout.py",
+              "function": "_billable_fee",
+              "line": 5
+            },
+            {
+              "path": "rates.py",
+              "function": "local_fee",
+              "line": 1
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "00c5307753530e434d1f6e54a85bfad7d405c923f9bf96fe65198d2d52200e0d"
+  },
+  "bronze": {
+    "version": "0.23",
+    "pin": "973b2eebfe202fec3c5531138763b473f6fa3ae4741d0bd106f90e7e9dc7eefe",
+    "measurement": "0878458f21df0b53c079dd265885cdbaf0ec4784cb09d976a738b99926e5f497",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "labels",
+      "function": "bag_tag",
+      "args": [
+        "oats"
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "973b2eebfe202fec3c5531138763b473f6fa3ae4741d0bd106f90e7e9dc7eefe",
+      "intent": "Update bin tag conventions for bagged and loose goods",
+      "status": "measured",
+      "request_hash": "317f1ba3c5763d0d8699a043f44588be6843038619ffd12dd5354ec5050eab7c",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "shelf",
+            "function": "bin_card",
+            "args": [
+              "oats"
+            ],
+            "kwargs": {
+              "bagged": false
+            }
+          },
+          "before": {
+            "kind": "return",
+            "value": "loose-oats"
+          },
+          "after": {
+            "kind": "return",
+            "value": "BULK/OATS"
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "22aa0205196bc843fa374d5747a5e46b89fd2156691a554d58e81daa76dabbff"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "not_reached",
+        "before": {
+          "status": "not_reached",
+          "hits": 0,
+          "matched": 0,
+          "frames": []
+        },
+        "after": {
+          "status": "not_reached",
+          "hits": 0,
+          "matched": 0,
+          "frames": []
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "0d39625e436520eb4736986c9dc04d3bbc5b40aa7f2af35bd430946d9b394937"
+  },
+  "coral": {
+    "version": "0.23",
+    "pin": "c74862b372eacbf4ff15935ceff609d6ce194d6534b9e9e01877492d042b5b78",
+    "measurement": "bafec604fcab37633d4e7d3f13bd5c078e82b7a9a30a0c8a76110270fbceede2",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "blocks",
+      "function": "session_count",
+      "args": [
+        47
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "c74862b372eacbf4ff15935ceff609d6ce194d6534b9e9e01877492d042b5b78",
+      "intent": "Bill partial rehearsal blocks as full blocks",
+      "status": "measured",
+      "request_hash": "c0b23a4ff328fb0abfcccc729ca44264a3a9fb0187699edd46251c8983a7d303",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "schedule",
+            "function": "studio_cost",
+            "args": [
+              47,
+              8
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": 16
+          },
+          "after": {
+            "kind": "return",
+            "value": 24
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "621e925bf2b1bec11d46add0afb17ac3a9df5d4144c7e5ad902b01f9d6b096b6"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_changed",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "schedule.py",
+              "function": "studio_cost",
+              "line": 10
+            },
+            {
+              "path": "schedule.py",
+              "function": "_room_charge",
+              "line": 5
+            },
+            {
+              "path": "blocks.py",
+              "function": "session_count",
+              "line": 1
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "schedule.py",
+              "function": "studio_cost",
+              "line": 10
+            },
+            {
+              "path": "schedule.py",
+              "function": "_room_charge",
+              "line": 5
+            },
+            {
+              "path": "blocks.py",
+              "function": "session_count",
+              "line": 1
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "92c7fd192335e674a1ad6e423ecad75a1bc60536535bb8b98c25fffdd7c5688d"
+  },
+  "denim": {
+    "version": "0.23",
+    "pin": "809487c63763c98504df44513034a28176de88430fc8dad301fb085f5c6f0449",
+    "measurement": "7f0013c2bed42fd49540557e83f285536ed71e5f5573262008d7d22a137c20c8",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "slugs",
+      "function": "slugify",
+      "args": [
+        "Cloud Sketch.png"
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "809487c63763c98504df44513034a28176de88430fc8dad301fb085f5c6f0449",
+      "intent": "Use hyphens between words in generated asset slugs",
+      "status": "measured",
+      "request_hash": "e6c335bdb7e15192ba42b8a2a974ace1a227d2636c3658ad2c450152503c326b",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "assets",
+            "function": "file_name",
+            "args": [
+              "Cloud Sketch.png"
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": "Cloud Sketch.png"
+          },
+          "after": {
+            "kind": "return",
+            "value": "Cloud Sketch.png"
+          },
+          "comparison": "same"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [],
+      "measurement": "39b43eb6ec398cacf25ea9d4776952b844505a42a8f480944c1163d884eaefc7"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "not_reached",
+        "before": {
+          "status": "not_reached",
+          "hits": 0,
+          "matched": 0,
+          "frames": []
+        },
+        "after": {
+          "status": "not_reached",
+          "hits": 0,
+          "matched": 0,
+          "frames": []
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "3196b89ec07f68eaa82e294af737d036d61170b172ad040f069015614831e8f1"
+  },
+  "ecru": {
+    "version": "0.23",
+    "pin": "c778060ac1b67f59958af04cc058dae32d7c2047664549915de89737b6539640",
+    "measurement": "28094e88d2dc6caa6cb562fb6d833c029da851da4c9b5f82ea311cd432d86252",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "van",
+      "function": "route_fee",
+      "args": [
+        3
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "c778060ac1b67f59958af04cc058dae32d7c2047664549915de89737b6539640",
+      "intent": "Revise the co-op's collection fee and van surcharge for additional crates",
+      "status": "measured",
+      "request_hash": "49b49dade857f03ae65c656eaf599af66898e61f95f3510ef73b42b0c9960548",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "checkout",
+            "function": "order_summary",
+            "args": [
+              3,
+              "collect"
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": {
+              "produce": 5400,
+              "handling": 125,
+              "total": 5525
+            }
+          },
+          "after": {
+            "kind": "return",
+            "value": {
+              "produce": 5400,
+              "handling": 100,
+              "total": 5500
+            }
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "3edfcc0a44bcf93479d75230634b88face229891736102df84e28a211de06f1a"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "not_reached",
+        "before": {
+          "status": "not_reached",
+          "hits": 0,
+          "matched": 0,
+          "frames": []
+        },
+        "after": {
+          "status": "not_reached",
+          "hits": 0,
+          "matched": 0,
+          "frames": []
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "5d7987de2fa58d7281917cd8cf7cee29f24f9b687594489d2910ca36b6758de3"
+  },
+  "flax": {
+    "version": "0.23",
+    "pin": "caf3ddad3ff96ecf31ceee62adae3b351431c85d30d799e271f1c3d2d5e5e8a9",
+    "measurement": "8860d17ad57542a3afffa9079ea4f9ade825bc1cc7b58c58bb734f6877568117",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "credits",
+      "function": "short_credit",
+      "args": [
+        "Eva-Lou",
+        "West"
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "caf3ddad3ff96ecf31ceee62adae3b351431c85d30d799e271f1c3d2d5e5e8a9",
+      "intent": "Include both initials for hyphenated first names in festival credits",
+      "status": "measured",
+      "request_hash": "0bce4ed57b7f88bd9f4e7cd5372565f168b97f9e93483be37c550368efedd127",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "programme",
+            "function": "playbill",
+            "args": [
+              "Tides",
+              "Eva-Lou",
+              "West"
+            ],
+            "kwargs": {
+              "billing": "ELW"
+            }
+          },
+          "before": {
+            "kind": "return",
+            "value": "Tides / ELW"
+          },
+          "after": {
+            "kind": "return",
+            "value": "Tides / ELW"
+          },
+          "comparison": "same"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [],
+      "measurement": "90b2bd25099443f970104e72c1ab070048ddb54ef639bde5a7fab751959785c4"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "not_reached",
+        "before": {
+          "status": "not_reached",
+          "hits": 0,
+          "matched": 0,
+          "frames": []
+        },
+        "after": {
+          "status": "not_reached",
+          "hits": 0,
+          "matched": 0,
+          "frames": []
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "35b67d270c33fa7cc0290545dd49b72af72544d12cb909f6de1d1377db4b499a"
+  },
+  "gold": {
+    "version": "0.23",
+    "pin": "b7093643802e4112b8ceabe074c36a14d4121f17b94eeef111a246d0ee36cfc1",
+    "measurement": "75fab2d5f4065545d41a61eb0fe606e12eecbcea32396a7189dd7958bac30ebb",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "accession",
+      "function": "shelf_mark",
+      "args": [
+        "bx/37"
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "b7093643802e4112b8ceabe074c36a14d4121f17b94eeef111a246d0ee36cfc1",
+      "intent": "Pad museum shelf marks to five digits for the expanded collection",
+      "status": "measured",
+      "request_hash": "96ce327d2f3a070383b86b27c80b94c37c7a4077714e27ff49d67e7257113831",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "exports",
+            "function": "image_pair",
+            "args": [
+              "bx/37",
+              "Front"
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": {
+              "master": "BX-0037_front.tif",
+              "preview": "BX-0037_front.jpg"
+            }
+          },
+          "after": {
+            "kind": "return",
+            "value": {
+              "master": "BX-00037_front.tif",
+              "preview": "BX-00037_front.jpg"
+            }
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "b3dc5d0eeba34138d910538d74140c65950623b832daef9ab9a16ea4b270a71b"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_changed",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "exports.py",
+              "function": "image_pair",
+              "line": 12
+            },
+            {
+              "path": "exports.py",
+              "function": "_image_stem",
+              "line": 7
+            },
+            {
+              "path": "accession.py",
+              "function": "shelf_mark",
+              "line": 4
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "exports.py",
+              "function": "image_pair",
+              "line": 12
+            },
+            {
+              "path": "exports.py",
+              "function": "_image_stem",
+              "line": 7
+            },
+            {
+              "path": "accession.py",
+              "function": "shelf_mark",
+              "line": 4
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "23b65b3d3b21261a4a03aab28a1877315d33177ea155ecf2d230ff15d1879bbf"
+  },
+  "hazel": {
+    "version": "0.23",
+    "pin": "5261bc58340596fba41d08a175f0735dbf46a395c7c5385884d95b062804d555",
+    "measurement": "e7201e839be9a632c9bcd1cf9534d44ca4373091b2db27bf68c05a1e2fa91ec0",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "cutting",
+      "function": "panel_length",
+      "args": [
+        90
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "5261bc58340596fba41d08a175f0735dbf46a395c7c5385884d95b062804d555",
+      "intent": "Allow ten centimetres for curtain hems",
+      "status": "measured",
+      "request_hash": "a27f3b43c8e0b4316636ea057023e40f8ba1946915fba7dc6fafc19afa914f8b",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "fabric",
+            "function": "order_size",
+            "args": [
+              90,
+              2
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": {
+              "units": 9,
+              "centimetres": 225
+            }
+          },
+          "after": {
+            "kind": "return",
+            "value": {
+              "units": 9,
+              "centimetres": 225
+            }
+          },
+          "comparison": "same"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [],
+      "measurement": "295175f3f9215ae3bc134d203b5d5161017a5c1ee6535d5d02e8494b13d157fc"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_same",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "fabric.py",
+              "function": "order_size",
+              "line": 14
+            },
+            {
+              "path": "fabric.py",
+              "function": "_roll_usage",
+              "line": 9
+            },
+            {
+              "path": "cutting.py",
+              "function": "panel_length",
+              "line": 4
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "fabric.py",
+              "function": "order_size",
+              "line": 14
+            },
+            {
+              "path": "fabric.py",
+              "function": "_roll_usage",
+              "line": 9
+            },
+            {
+              "path": "cutting.py",
+              "function": "panel_length",
+              "line": 4
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "8cd2441622b0ecce6353f2801d1a53fd6b6b08540c096f46211d090fbe528439"
+  },
+  "ivory": {
+    "version": "0.23",
+    "pin": "45269a08952fd853af3d35aab604df976e4e4ccf5e72143b6e352918d8870d72",
+    "measurement": "a2f022c317eb2e993f2c35a7ed1bd5ecc425e16c4a2345922f0005365e0e90e2",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "pier_fees",
+      "function": "cycle_supplement",
+      "args": [
+        "tandem"
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "45269a08952fd853af3d35aab604df976e4e4ccf5e72143b6e352918d8870d72",
+      "intent": "Update summer ferry prices for tandems and day tickets",
+      "status": "measured",
+      "request_hash": "f7c852f2f26b1822f5df3f634ba7eebbfbaef363aad9504b718c5919721991ce",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "ticket_desk",
+            "function": "quote",
+            "args": [
+              "day",
+              "tandem"
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": 14
+          },
+          "after": {
+            "kind": "return",
+            "value": 16
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "684b7549dbca3b9075d9f9eda48d179d2871835399a1067b1c93df97d4c6791a"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "not_reached",
+        "before": {
+          "status": "not_reached",
+          "hits": 0,
+          "matched": 0,
+          "frames": []
+        },
+        "after": {
+          "status": "not_reached",
+          "hits": 0,
+          "matched": 0,
+          "frames": []
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "d5038b149df9ae3ffb28edfa8a570ba2440de105d561e316aafa5568d12e66e1"
+  },
+  "jade": {
+    "version": "0.23",
+    "pin": "905d92bf23a1f9a602a92bca5bf0ba1bf1c03e81bcb37766956cb3d645bcdaa1",
+    "measurement": "da38dd789f1c3dda3e6258e27b61ffee622a3faa5d73bd8a3410aa84fe32c76d",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "glazes",
+      "function": "hold_minutes",
+      "args": [
+        "celadon"
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "905d92bf23a1f9a602a92bca5bf0ba1bf1c03e81bcb37766956cb3d645bcdaa1",
+      "intent": "Extend the stoneware celadon hold by ten minutes",
+      "status": "measured",
+      "request_hash": "3a2f077db28b620f7437332f6ea3259074dce3e65c13860e82b8457ed33983a7",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "studio",
+            "function": "unload_at",
+            "args": [
+              "08:30",
+              "celadon"
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": "22:45"
+          },
+          "after": {
+            "kind": "return",
+            "value": "22:55"
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "01eb508092f30c011e55b1dc087dd07d63a5a7d6a92a59ee6f70dd3c994bf63f"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_changed",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "studio.py",
+              "function": "unload_at",
+              "line": 16
+            },
+            {
+              "path": "studio.py",
+              "function": "_opening_time",
+              "line": 8
+            },
+            {
+              "path": "kiln.py",
+              "function": "cycle_minutes",
+              "line": 11
+            },
+            {
+              "path": "glazes.py",
+              "function": "hold_minutes",
+              "line": 4
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "studio.py",
+              "function": "unload_at",
+              "line": 16
+            },
+            {
+              "path": "studio.py",
+              "function": "_opening_time",
+              "line": 8
+            },
+            {
+              "path": "kiln.py",
+              "function": "cycle_minutes",
+              "line": 11
+            },
+            {
+              "path": "glazes.py",
+              "function": "hold_minutes",
+              "line": 4
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "fbc63bc3059087ec24a493cc4f51022fa74fa2e13ffb9ee01060750dfe0b253c"
+  },
+  "khaki": {
+    "version": "0.23",
+    "pin": "e59d40e555ee4ce5295d893cb834bccde43b690b393933a6851911caf19e62cf",
+    "measurement": "e2aefb2ee4bf8856cdec29279ee5f37c73a0d0fd876ce362b36974a7fa515a14",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "packing",
+      "function": "envelope_grams",
+      "args": [
+        "padded"
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "e59d40e555ee4ce5295d893cb834bccde43b690b393933a6851911caf19e62cf",
+      "intent": "Use the measured weight of the new padded envelopes",
+      "status": "measured",
+      "request_hash": "8040d3337036ffbe6e5029141952360be2f8eb842f12f5a41e8f1fc36cf72b7e",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "dispatch",
+            "function": "postage_cents",
+            "args": [
+              187
+            ],
+            "kwargs": {
+              "envelope": "padded"
+            }
+          },
+          "before": {
+            "kind": "return",
+            "value": 165
+          },
+          "after": {
+            "kind": "return",
+            "value": 165
+          },
+          "comparison": "same"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [],
+      "measurement": "20c89a5e86c96323c4417aabd94479256199fa3874dd7b375173fe75f42e6b4b"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_same",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "dispatch.py",
+              "function": "postage_cents",
+              "line": 17
+            },
+            {
+              "path": "dispatch.py",
+              "function": "_packed_weight",
+              "line": 9
+            },
+            {
+              "path": "packing.py",
+              "function": "envelope_grams",
+              "line": 4
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "dispatch.py",
+              "function": "postage_cents",
+              "line": 17
+            },
+            {
+              "path": "dispatch.py",
+              "function": "_packed_weight",
+              "line": 9
+            },
+            {
+              "path": "packing.py",
+              "function": "envelope_grams",
+              "line": 4
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "cfc284e8521015e8470558f194a5c7aa7b8cb5579dc1422ffa77da4840197aa0"
+  },
+  "lilac": {
+    "version": "0.23",
+    "pin": "994c5324b908de97c6de576c13762fc13be74b98d47adeaa721e29f4c5f2bf75",
+    "measurement": "c714ab1f58c7acc72d3d56496fb384d0adcabf35065f85185580ac2700a0715e",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "lettering",
+      "function": "film_title",
+      "args": [
+        "river-road"
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "994c5324b908de97c6de576c13762fc13be74b98d47adeaa721e29f4c5f2bf75",
+      "intent": "Capitalise both halves of hyphenated film titles",
+      "status": "measured",
+      "request_hash": "a4d3dd6a46e575d26ab676d90b90f3e9a44cd0ef2ea5f3fc8aa6ec970ca5aa37",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "programme",
+            "function": "card_title",
+            "args": [
+              "river-road"
+            ],
+            "kwargs": {
+              "artwork": "RIVER | ROAD"
+            }
+          },
+          "before": {
+            "kind": "return",
+            "value": "RIVER | ROAD"
+          },
+          "after": {
+            "kind": "return",
+            "value": "RIVER | ROAD"
+          },
+          "comparison": "same"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [],
+      "measurement": "26a5c0865b4fa4d4ea72601114be6f84d6be3cf71d7ee6251c47b80cbb6a65e8"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "not_reached",
+        "before": {
+          "status": "not_reached",
+          "hits": 0,
+          "matched": 0,
+          "frames": []
+        },
+        "after": {
+          "status": "not_reached",
+          "hits": 0,
+          "matched": 0,
+          "frames": []
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "7d9a9f8a3c73c6e7aa9dfb3c8605be0daa0ca2f9b6795d2584f1aaebc92ec0b7"
+  },
+  "alder": {
+    "version": "0.23",
+    "pin": "d11afeeedc7a3902fc89cc338af90eb03cf232898d71da1c0e5534270181c62f",
+    "measurement": "94f7b7cbd512de4f4a3af28ff8cfa1de73facb80ff325fcd54f406a8301cc277",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "workorders",
+      "function": "dispatch_order",
+      "args": [
+        [
+          {
+            "number": "M31",
+            "room": 218,
+            "priority": 2
+          },
+          {
+            "number": "M32",
+            "room": 104,
+            "priority": 2
+          }
+        ]
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "d11afeeedc7a3902fc89cc338af90eb03cf232898d71da1c0e5534270181c62f",
+      "intent": "Sort tied maintenance requests by ascending room number",
+      "status": "measured",
+      "request_hash": "37c0c6c7f89f7c350e6948173bc28ec52dfb39bc3f662e9bf10ff09cc4a055a4",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "duty",
+            "function": "issue_next",
+            "args": [
+              [
+                {
+                  "number": "M31",
+                  "room": 218,
+                  "priority": 2
+                },
+                {
+                  "number": "M32",
+                  "room": 104,
+                  "priority": 2
+                }
+              ],
+              "Sam"
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": {
+              "assigned_to": "Sam",
+              "work_order": "M31"
+            }
+          },
+          "after": {
+            "kind": "return",
+            "value": {
+              "assigned_to": "Sam",
+              "work_order": "M32"
+            }
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "3a2cfa8bda67e7c5e83c2e79e339aa4fa758b958b630dc2911b8ccf97ecc3983"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_changed",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "duty.py",
+              "function": "issue_next",
+              "line": 5
+            },
+            {
+              "path": "workorders.py",
+              "function": "dispatch_order",
+              "line": 4
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "duty.py",
+              "function": "issue_next",
+              "line": 5
+            },
+            {
+              "path": "workorders.py",
+              "function": "dispatch_order",
+              "line": 4
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "7dadebeccd0b074948274b803733f4ceaaa16b105a630b584805a80277d661f9"
+  },
+  "bay": {
+    "version": "0.23",
+    "pin": "939c7ad7ca65a1942a66d63e43436926469293450108aa1d51abdbb7a43d9e05",
+    "measurement": "bcdbb84a76440731f2e2d585ac86ca9e661bc6a491fd4290d53d48523e1cb5d9",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "signage",
+      "function": "room_label",
+      "args": [
+        7
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "939c7ad7ca65a1942a66d63e43436926469293450108aa1d51abdbb7a43d9e05",
+      "intent": "Add a leading zero to single-digit workshop room labels",
+      "status": "measured",
+      "request_hash": "b2160e0f1477b6c53d5f00623f0509b3027737ac28ffef2bd18cdede9aa143a4",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "directory",
+            "function": "directory_lines",
+            "args": [],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": [
+              "Room 12 — Purchasing",
+              "Room 14 — Timesheets",
+              "Room 17 — Travel claims"
+            ]
+          },
+          "after": {
+            "kind": "return",
+            "value": [
+              "Room 12 — Purchasing",
+              "Room 14 — Timesheets",
+              "Room 17 — Travel claims"
+            ]
+          },
+          "comparison": "same"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [],
+      "measurement": "da508ebe3a1403174296f262e3f1abfe0e88bb6c8d682b8bd69b97059188f68a"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "other_input",
+        "before": {
+          "status": "other_input",
+          "hits": 3,
+          "matched": 0,
+          "frames": [
+            {
+              "path": "directory.py",
+              "function": "directory_lines",
+              "line": 7
+            },
+            {
+              "path": "signage.py",
+              "function": "room_label",
+              "line": 1
+            }
+          ]
+        },
+        "after": {
+          "status": "other_input",
+          "hits": 3,
+          "matched": 0,
+          "frames": [
+            {
+              "path": "directory.py",
+              "function": "directory_lines",
+              "line": 7
+            },
+            {
+              "path": "signage.py",
+              "function": "room_label",
+              "line": 1
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "c28344a4899fcb81289f65a4a31e1c62b50d91aed9c3ed2c05714e7c32032056"
+  },
+  "clay": {
+    "version": "0.23",
+    "pin": "b5860feb14bf8c1726e4537c2a1f8b06a475318196ae108f843de47be75307cd",
+    "measurement": "debb328dfba4063920cf5fe0a86a71e1b7fe7534a8d65b44cae55a0656acd4a9",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "periods",
+      "function": "period_start",
+      "args": [
+        "2025-3"
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "b5860feb14bf8c1726e4537c2a1f8b06a475318196ae108f843de47be75307cd",
+      "intent": "Reject payroll period keys with a single-digit month",
+      "status": "measured",
+      "request_hash": "99b17f3f634bd60c2ec70f9bd2defd3a7f793198c1a8d234a870c83b23da3fb5",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "filing",
+            "function": "filing_folder",
+            "args": [
+              {
+                "period": "2025-3"
+              }
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": null
+          },
+          "after": {
+            "kind": "return",
+            "value": null
+          },
+          "comparison": "same"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [],
+      "measurement": "f226740755267d862d51f9c84c68163aacb2987b4b170095263357964a69eedb"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "not_reached",
+        "before": {
+          "status": "not_reached",
+          "hits": 0,
+          "matched": 0,
+          "frames": []
+        },
+        "after": {
+          "status": "not_reached",
+          "hits": 0,
+          "matched": 0,
+          "frames": []
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "4a25195c8b98fb2fa64e2c91316b1831d53d15e000b8aeac722791d703886f75"
+  },
+  "frost": {
+    "version": "0.23",
+    "pin": "8287479b437320f2d41898df5343226db135af58985d2028506b4f232a9f5da3",
+    "measurement": "d04fd15292bc166cb71d7be4ce75c3cd08349ca0827283c695f25da8a6e0678e",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "billing",
+      "function": "parse_acts",
+      "args": [
+        "The Terns | Harbour Trio | Lumen"
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "8287479b437320f2d41898df5343226db135af58985d2028506b4f232a9f5da3",
+      "intent": "Return parsed festival acts in alphabetical order",
+      "status": "measured",
+      "request_hash": "7982e6f654a9880fdbe60b5c6ca7d7e8fef664b3fb56f430179f61cc99f72875",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "stages",
+            "function": "headliner",
+            "args": [
+              "courtyard"
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": "The Terns"
+          },
+          "after": {
+            "kind": "return",
+            "value": "Harbour Trio"
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "72693dfc78073acadccb7f06aa716539ee5212582dcf3791efd05eae8d47e8bf"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_changed",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "stages.py",
+              "function": "headliner",
+              "line": 11
+            },
+            {
+              "path": "billing.py",
+              "function": "parse_acts",
+              "line": 4
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "stages.py",
+              "function": "headliner",
+              "line": 11
+            },
+            {
+              "path": "billing.py",
+              "function": "parse_acts",
+              "line": 4
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "be545032ccbda73151ae0ae1e9aef1a63022c6b0a2688d281c93aac85786fd13"
+  },
+  "indigo": {
+    "version": "0.23",
+    "pin": "e0ee6e8c8c74723529600988c0d749f0dc8ff757d1886a4d7813e1ccbcb2a887",
+    "measurement": "f967db0d0791271e5bd58a9bca18d72a26546e5e3797d5433d40e64aeed87ac4",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "pressure",
+      "function": "parse_sample",
+      "args": [
+        "０９８４"
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "e0ee6e8c8c74723529600988c0d749f0dc8ff757d1886a4d7813e1ccbcb2a887",
+      "intent": "Reject non-ASCII digits in P3 pressure samples",
+      "status": "measured",
+      "request_hash": "da6e3d47d5845fb0c8c49e7f07782c4a4228b65bc6e3a1cb88e4fa48e347998c",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "display",
+            "function": "panel_rows",
+            "args": [
+              [
+                "bar,０９８４"
+              ]
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": []
+          },
+          "after": {
+            "kind": "return",
+            "value": []
+          },
+          "comparison": "same"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [],
+      "measurement": "1ac0c1f033d528c9362ee87e8be303af1e707dfb472988cd867fdcbde9718921"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "not_reached",
+        "before": {
+          "status": "not_reached",
+          "hits": 0,
+          "matched": 0,
+          "frames": []
+        },
+        "after": {
+          "status": "not_reached",
+          "hits": 0,
+          "matched": 0,
+          "frames": []
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "1ffaa3647375bbebe202bdd9d8f64c1dd633ea5e2c73664227529da9c1595c5c"
+  },
+  "kelp": {
+    "version": "0.23",
+    "pin": "1bb1631cfef7c4f46e6c49bacb92d59721631d196244a22e5ad2a37a49ee6682",
+    "measurement": "5402e28043fb06ce5ba92c08aa52b33620296e21240f4fe1f5d69b41aa71fa66",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "staging",
+      "function": "load_sequence",
+      "args": [
+        [
+          {
+            "stop": 7,
+            "tag": "PX9"
+          },
+          {
+            "stop": 7,
+            "tag": "AX4"
+          },
+          {
+            "stop": 3,
+            "tag": "BY8"
+          }
+        ]
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "1bb1631cfef7c4f46e6c49bacb92d59721631d196244a22e5ad2a37a49ee6682",
+      "intent": "Sort crates by tag within each delivery stop",
+      "status": "measured",
+      "request_hash": "579d199a74ab7a79be576d490501aabf716656bf8cd8935a62944b6d3e59d60c",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "slips",
+            "function": "print_queue",
+            "args": [
+              "river"
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": [
+              "south / stop 3 / papers in BY8",
+              "south / stop 7 / papers in PX9"
+            ]
+          },
+          "after": {
+            "kind": "return",
+            "value": [
+              "south / stop 3 / papers in BY8",
+              "south / stop 7 / papers in AX4"
+            ]
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "35655a5686f842951f5dadc6786a5028fa1f50e5d8654235555b98d2ff281c1b"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_changed",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "slips.py",
+              "function": "print_queue",
+              "line": 17
+            },
+            {
+              "path": "slips.py",
+              "function": "_paperwork_tags",
+              "line": 9
+            },
+            {
+              "path": "staging.py",
+              "function": "load_sequence",
+              "line": 4
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "slips.py",
+              "function": "print_queue",
+              "line": 17
+            },
+            {
+              "path": "slips.py",
+              "function": "_paperwork_tags",
+              "line": 9
+            },
+            {
+              "path": "staging.py",
+              "function": "load_sequence",
+              "line": 4
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "be91dd6cf1bb5b196869308b9869c9e26463acd6aebd27e89f0a529c7f9f4ba7"
+  },
+  "birch": {
+    "version": "0.23",
+    "pin": "05628b88b22eeb4eddab2ec8c4719be52cd89d8b734d57b7cd7f0f6281d22e1c",
+    "measurement": "47705eb9b3464b504e636c8f82b431b0176b26ce534610332020feda5d8c88f0",
+    "probe": 1,
+    "target": {
+      "import_root": "Lib/email",
+      "module": "_parseaddr",
+      "function": "parsedate_tz",
+      "args": [
+        "0"
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "05628b88b22eeb4eddab2ec8c4719be52cd89d8b734d57b7cd7f0f6281d22e1c",
+      "intent": "#665194: support roundtripping RFC2822 date stamps in the email.utils module",
+      "status": "measured",
+      "request_hash": "14608d3e3772fd559cc46a092120330d5f115a666f41204d234f76339b497317",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": "Lib/email",
+            "module": "_parseaddr",
+            "function": "parsedate",
+            "args": [
+              "0"
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": null
+          },
+          "after": {
+            "kind": "raise",
+            "type": "TypeError"
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "ce3ddb31d16840464824a4e25161947520315fb672edf8d2a31116af9ec5be1e"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_changed",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "Lib/email/_parseaddr.py",
+              "function": "parsedate",
+              "line": 155
+            },
+            {
+              "path": "Lib/email/_parseaddr.py",
+              "function": "parsedate_tz",
+              "line": 45
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "Lib/email/_parseaddr.py",
+              "function": "parsedate",
+              "line": 172
+            },
+            {
+              "path": "Lib/email/_parseaddr.py",
+              "function": "parsedate_tz",
+              "line": 45
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "8e7f1b9159d394ef582b961be47af70f2397e4d405c5ca9aa7eb69e78c1252f3"
+  },
+  "fern": {
+    "version": "0.23",
+    "pin": "3e65ee4140fbb36eb1810af8949a7c8f220b684b088b04dbac529c7dfe9a73ce",
+    "measurement": "34c2225e029c9fac181cd9e63dd198ed7af3651640c431c8f95e8199bd70b7f0",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "semver",
+      "function": "compare",
+      "args": [
+        "1.9.1-1unms",
+        "1.9.1+1"
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "3e65ee4140fbb36eb1810af8949a7c8f220b684b088b04dbac529c7dfe9a73ce",
+      "intent": "Fix prerelease ordering",
+      "status": "measured",
+      "request_hash": "06fa4428cd8f4211716be641488aa0672af4d012a88df14b9d1854d279ce945a",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "semver",
+            "function": "match",
+            "args": [
+              "1.9.1-1unms",
+              "<1.9.1+1"
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": true
+          },
+          "after": {
+            "kind": "raise",
+            "type": "ValueError"
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "48d63315ce75f0108617716e08e4e028a66eee8fe867f0287607ccd026c947d0"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_changed",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "semver.py",
+              "function": "match",
+              "line": 82
+            },
+            {
+              "path": "semver.py",
+              "function": "compare",
+              "line": 34
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "semver.py",
+              "function": "match",
+              "line": 82
+            },
+            {
+              "path": "semver.py",
+              "function": "compare",
+              "line": 34
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "ccda7b22e4a5f6daf9b6c2174f26c5cfd767492ec8c838f314f0a1a8e9c93843"
+  },
+  "sage": {
+    "version": "0.23",
+    "pin": "f1791077f5ae03dc01c837e5c8e9d65e6222706496d1b0a0c37ff3675374c2be",
+    "measurement": "6be518b6e0c2cb2b0c498a1a1a55e37c6c0b95711b672b7930bf3df82a34b7dc",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "semver",
+      "function": "parse",
+      "args": [
+        "1.2.3-rc.0+build.0"
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "f1791077f5ae03dc01c837e5c8e9d65e6222706496d1b0a0c37ff3675374c2be",
+      "intent": "Restrict pattern for prerelease component to match SemVer 2.0.0.",
+      "status": "measured",
+      "request_hash": "68359f8768c3951a4c37bf8ff40ad2b51318a9fc9aa118c2b0c94e4eb64f3c04",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "semver",
+            "function": "match",
+            "args": [
+              "1.2.3-rc.0+build.0",
+              "<1.2.3"
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": true
+          },
+          "after": {
+            "kind": "raise",
+            "type": "ValueError"
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "d01d026d477cc58142f353ca382eb41d016f0c18638e3c1893c6a91c4a480f8f"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_changed",
+        "before": {
+          "status": "matched",
+          "hits": 2,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "semver.py",
+              "function": "match",
+              "line": 110
+            },
+            {
+              "path": "semver.py",
+              "function": "compare",
+              "line": 82
+            },
+            {
+              "path": "semver.py",
+              "function": "parse",
+              "line": 36
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "semver.py",
+              "function": "match",
+              "line": 110
+            },
+            {
+              "path": "semver.py",
+              "function": "compare",
+              "line": 82
+            },
+            {
+              "path": "semver.py",
+              "function": "parse",
+              "line": 36
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "5c8e603fb72be4aa9740de0fcdc487cad32f3e8a053cfa4f000a9ff606528e9c"
+  },
+  "ruby": {
+    "version": "0.23",
+    "pin": "e0fd7a356216c99ccf31d7d6f816e73639b98638011113cac70b030c79cfd669",
+    "measurement": "953b8d1146c35cd4da445c478b466ce90757849826ff59792bc9b62c7fe2b0c7",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "inflection",
+      "function": "pluralize",
+      "args": [
+        "potato"
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "e0fd7a356216c99ccf31d7d6f816e73639b98638011113cac70b030c79cfd669",
+      "intent": "Fix pluralization of \"potato\"",
+      "status": "measured",
+      "request_hash": "817f8654536d589832b56f75181300574a4b082b8265711c1feb346673847334",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "inflection",
+            "function": "tableize",
+            "args": [
+              "Potato"
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": "potatos"
+          },
+          "after": {
+            "kind": "return",
+            "value": "potatoes"
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "a5f6939e5ba417e3f3670c81c9219d3dcca4571c94807e7a89dbf61e17862a0d"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_changed",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "inflection.py",
+              "function": "tableize",
+              "line": 348
+            },
+            {
+              "path": "inflection.py",
+              "function": "pluralize",
+              "line": 281
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "inflection.py",
+              "function": "tableize",
+              "line": 348
+            },
+            {
+              "path": "inflection.py",
+              "function": "pluralize",
+              "line": 281
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "bca273fa71217a63f3828e8f6f698813e6f05eb302f37814a12ffce986c6d2bf"
+  },
+  "russet": {
+    "version": "0.23",
+    "pin": "e0fd7a356216c99ccf31d7d6f816e73639b98638011113cac70b030c79cfd669",
+    "measurement": "953b8d1146c35cd4da445c478b466ce90757849826ff59792bc9b62c7fe2b0c7",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "inflection",
+      "function": "pluralize",
+      "args": [
+        "potato"
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "e0fd7a356216c99ccf31d7d6f816e73639b98638011113cac70b030c79cfd669",
+      "intent": "Fix pluralization of \"potato\"",
+      "status": "measured",
+      "request_hash": "8470b8e73a26beb9120fb7a80ca1c9dfa703dbecc6ec8b515928731a48c77911",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "inflection",
+            "function": "tableize",
+            "args": [
+              "SweetPotato"
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": "sweet_potatos"
+          },
+          "after": {
+            "kind": "return",
+            "value": "sweet_potatoes"
+          },
+          "comparison": "changed"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [
+        1
+      ],
+      "measurement": "f632d69fba70ec380e3b752512e8ec03c6ee2fcb2be3459ca5376cab268afc03"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "other_input",
+        "before": {
+          "status": "other_input",
+          "hits": 1,
+          "matched": 0,
+          "frames": [
+            {
+              "path": "inflection.py",
+              "function": "tableize",
+              "line": 348
+            },
+            {
+              "path": "inflection.py",
+              "function": "pluralize",
+              "line": 281
+            }
+          ]
+        },
+        "after": {
+          "status": "other_input",
+          "hits": 1,
+          "matched": 0,
+          "frames": [
+            {
+              "path": "inflection.py",
+              "function": "tableize",
+              "line": 348
+            },
+            {
+              "path": "inflection.py",
+              "function": "pluralize",
+              "line": 281
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "db9cd53dd2058f2fd14c10522d589ed6cd36fb2841e1809556514550815e8f2c"
+  },
+  "swift": {
+    "version": "0.23",
+    "pin": "446e5217ce23ee4fc4f8ec75b2936858a988ab0ffe1865ea516d65739dc054a7",
+    "measurement": "767084fecb3a53aef4e121c1de5d0e8317ad1ca852b45ea0a4073216318d4c4d",
+    "probe": 1,
+    "target": {
+      "import_root": ".",
+      "module": "semver",
+      "function": "compare",
+      "args": [
+        "1.3.7+build.2.b8f12d7",
+        "1.3.7+build.11.e0f985a"
+      ],
+      "kwargs": {}
+    },
+    "status": "measured",
+    "downstream": {
+      "version": "0.20",
+      "pin": "446e5217ce23ee4fc4f8ec75b2936858a988ab0ffe1865ea516d65739dc054a7",
+      "intent": "Remove comparison of build metadata",
+      "status": "measured",
+      "request_hash": "f3613cd6bc8a9d5ff21367c4d25537e0667ef6991690df53910385d153cec0f9",
+      "rows": [
+        {
+          "probe": 1,
+          "call": {
+            "import_root": ".",
+            "module": "semver",
+            "function": "match",
+            "args": [
+              "1.3.7+build.2.b8f12d7",
+              "<=1.3.7+build.11.e0f985a"
+            ],
+            "kwargs": {}
+          },
+          "before": {
+            "kind": "return",
+            "value": true
+          },
+          "after": {
+            "kind": "return",
+            "value": true
+          },
+          "comparison": "same"
+        }
+      ],
+      "releaseAuthorized": false,
+      "required": [],
+      "measurement": "6e3ec694fd73c60b4feb3e8548696ca4a1d85f3751dfffeef5388598023bc128"
+    },
+    "rows": [
+      {
+        "probe": 1,
+        "relation": "matched_same",
+        "before": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "semver.py",
+              "function": "match",
+              "line": 100
+            },
+            {
+              "path": "semver.py",
+              "function": "compare",
+              "line": 40
+            }
+          ]
+        },
+        "after": {
+          "status": "matched",
+          "hits": 1,
+          "matched": 1,
+          "frames": [
+            {
+              "path": "semver.py",
+              "function": "match",
+              "line": 97
+            },
+            {
+              "path": "semver.py",
+              "function": "compare",
+              "line": 40
+            }
+          ]
+        }
+      }
+    ],
+    "releaseAuthorized": false,
+    "fingerprint": "a52c1f8889fe42c6b3fd2bdd09baadc335fe8e5a4167ee7fe5b8a670d8fbfb36"
+  }
+}

@@ -3,6 +3,7 @@
 Each call imports and executes project code. Process isolation, a temporary
 working directory and size limits do not provide a sandbox.
 """
+import ast
 from collections.abc import Iterator
 from functools import lru_cache
 import importlib
@@ -118,6 +119,55 @@ def _unknown_trace():
     return dict(status="unknown", hits=0, matched=0, frames=[])
 
 
+def _check_declaration(source, module, name, func):
+    """Reject replacements or changed defaults before using runtime arguments.
+
+    Follow only explicit re-exports. Reading syntax avoids importing the target
+    a second time or guessing when Python builds an API dynamically.
+    """
+    for _ in range(16):
+        if _module_error(source, module):
+            break
+        base = source.joinpath(*module.split("."))
+        package = base / "__init__.py"
+        path = package if package.is_file() else base.with_suffix(".py")
+        if path.stat().st_size > 1024**2:
+            break
+        nodes = ast.parse(path.read_bytes()).body
+        definitions = [n for n in nodes if isinstance(n, ast.FunctionDef) and n.name == name]
+        exports = [(n, item) for n in nodes if isinstance(n, ast.ImportFrom)
+                   for item in n.names if (item.asname or item.name) == name]
+        if len(definitions) + len(exports) != 1:
+            break
+        if exports:
+            node, item = exports[0]
+            parts = module.split(".") if path == package else module.split(".")[:-1]
+            if node.level > len(parts):
+                break
+            prefix = parts[:len(parts)+1-node.level] if node.level else []
+            module = ".".join(prefix + ([node.module] if node.module else []))
+            name = item.name
+            if not module or not all(map(_name, module.split("."))):
+                break
+            continue
+        definition = definitions[0]
+        code = func.__code__
+        if (definition.decorator_list or Path(code.co_filename).resolve() != path.resolve()
+                or code.co_firstlineno != definition.lineno or code.co_name != name
+                or func.__globals__ is not vars(sys.modules[module])):
+            break
+        args = definition.args
+        defaults = [ast.literal_eval(x) for x in args.defaults]
+        kwdefaults = {a.arg:ast.literal_eval(x) for a,x in zip(args.kwonlyargs, args.kw_defaults)
+                      if x is not None}
+        declared = _normalize([defaults, kwdefaults])
+        actual = _normalize([list(func.__defaults__ or ()), func.__kwdefaults__ or {}])
+        if _encode(declared, sort_keys=True) == _encode(actual, sort_keys=True):
+            return
+        break
+    raise Invalid("Unverifiable target declaration")
+
+
 class _Trace:
     """Watch Python function entries during one call, including iterator consumption."""
 
@@ -147,6 +197,7 @@ class _Trace:
                 or hasattr(func, "__signature__") or hasattr(func, "__wrapped__")):
             # In particular, distinct closures can share a wrapper's code object.
             raise Invalid("Unverifiable target")
+        _check_declaration(self.source, self.target["module"], self.target["function"], func)
         signature = inspect.signature(func, follow_wrapped=False)
         bound = signature.bind(*self.target["args"], **self.target["kwargs"])
         bound.apply_defaults()
@@ -252,6 +303,7 @@ class _Trace:
             if callback != self._entry:
                 self.failed = True
             if self.func is not None:
+                _check_declaration(self.source, self.target["module"], self.target["function"], self.func)
                 module = sys.modules[self.target["module"]]
                 if (vars(module).get(self.target["function"]) is not self.func
                         or self.func.__code__ is not self.code):

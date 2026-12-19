@@ -123,6 +123,16 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(stopped["trace"]["status"], "unknown")
         self.assertEqual(stopped["observation"], dict(kind="return", value=1))
 
+    def test_replaced_function_or_defaults_never_match(self):
+        for edit in ("lib.leaf = replacement", "lib.leaf.__defaults__ = (7,)",
+                     "lib.leaf.__code__ = replacement.__code__"):
+            with self.subTest(edit=edit):
+                result = self.run_source(
+                    "import lib\ndef replacement(x=1): return 7\n" + edit +
+                    "\ndef run(): return lib.leaf()\n", call("lib", "leaf"))
+                self.assertEqual(result["observation"], dict(kind="return", value=7))
+                self.assertEqual(result["trace"]["status"], "unknown")
+
     def test_bounded_trace_and_worker(self):
         deep = self.run_source("from lib import leaf\ndef nested(n):\n"
                                "    return nested(n-1) if n else leaf()\n"

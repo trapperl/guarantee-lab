@@ -1,0 +1,915 @@
+{
+  "aqua": {
+    "version": "0.20",
+    "pin": "fc3696514c7832afb93dddd4af8a80d21dee0e9eda065ee54b6c8005c53b150e",
+    "intent": "Adjust the handling fee for local parcels",
+    "status": "measured",
+    "request_hash": "6ae5facee2054391827bb2cae7898207554b0fe0f811631c09f59b9955d40c57",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "rates",
+          "function": "local_fee",
+          "args": [
+            480
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": 38
+        },
+        "after": {
+          "kind": "return",
+          "value": 42
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "c874529a6f1bfa5a0c3fb95f78a0510b2253b4d88bec1d8d9732f10577353dad"
+  },
+  "bronze": {
+    "version": "0.20",
+    "pin": "973b2eebfe202fec3c5531138763b473f6fa3ae4741d0bd106f90e7e9dc7eefe",
+    "intent": "Update bin tag conventions for bagged and loose goods",
+    "status": "measured",
+    "request_hash": "ec7207e0c8cf45ef950c25d9a55e9a0774231db95bcf733855ff1340922e3335",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "labels",
+          "function": "bag_tag",
+          "args": [
+            "oats"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "bag-oats"
+        },
+        "after": {
+          "kind": "return",
+          "value": "BAG/OATS"
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "0878458f21df0b53c079dd265885cdbaf0ec4784cb09d976a738b99926e5f497"
+  },
+  "coral": {
+    "version": "0.20",
+    "pin": "c74862b372eacbf4ff15935ceff609d6ce194d6534b9e9e01877492d042b5b78",
+    "intent": "Bill partial rehearsal blocks as full blocks",
+    "status": "measured",
+    "request_hash": "980f3ffff8ad448fd4ce97e94bce137acc57c36a3009ba13653e5e273eb6b461",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "blocks",
+          "function": "session_count",
+          "args": [
+            47
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": 2
+        },
+        "after": {
+          "kind": "return",
+          "value": 3
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "bafec604fcab37633d4e7d3f13bd5c078e82b7a9a30a0c8a76110270fbceede2"
+  },
+  "denim": {
+    "version": "0.20",
+    "pin": "809487c63763c98504df44513034a28176de88430fc8dad301fb085f5c6f0449",
+    "intent": "Use hyphens between words in generated asset slugs",
+    "status": "measured",
+    "request_hash": "8e50a7d66be2dad81fe1a462627512a50f29d9682ee9277cdc0d7d6db2186101",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "slugs",
+          "function": "slugify",
+          "args": [
+            "Cloud Sketch.png"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "cloud_sketch.png"
+        },
+        "after": {
+          "kind": "return",
+          "value": "cloud-sketch.png"
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "7f0013c2bed42fd49540557e83f285536ed71e5f5573262008d7d22a137c20c8"
+  },
+  "ecru": {
+    "version": "0.20",
+    "pin": "c778060ac1b67f59958af04cc058dae32d7c2047664549915de89737b6539640",
+    "intent": "Revise the co-op's collection fee and van surcharge for additional crates",
+    "status": "measured",
+    "request_hash": "a20117699407903ab1f474e498666366fdeb3e4359daadeffb8764d5dbc704be",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "van",
+          "function": "route_fee",
+          "args": [
+            3
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": 585
+        },
+        "after": {
+          "kind": "return",
+          "value": 615
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "28094e88d2dc6caa6cb562fb6d833c029da851da4c9b5f82ea311cd432d86252"
+  },
+  "flax": {
+    "version": "0.20",
+    "pin": "caf3ddad3ff96ecf31ceee62adae3b351431c85d30d799e271f1c3d2d5e5e8a9",
+    "intent": "Include both initials for hyphenated first names in festival credits",
+    "status": "measured",
+    "request_hash": "953a2003927e2419f9e05eef9dfdae12992dd2de2dfae87d6a46f1466d54c2f0",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "credits",
+          "function": "short_credit",
+          "args": [
+            "Eva-Lou",
+            "West"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "E. West"
+        },
+        "after": {
+          "kind": "return",
+          "value": "E. L. West"
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "8860d17ad57542a3afffa9079ea4f9ade825bc1cc7b58c58bb734f6877568117"
+  },
+  "gold": {
+    "version": "0.20",
+    "pin": "b7093643802e4112b8ceabe074c36a14d4121f17b94eeef111a246d0ee36cfc1",
+    "intent": "Pad museum shelf marks to five digits for the expanded collection",
+    "status": "measured",
+    "request_hash": "69233997276ebe276ac82b2e5132a1448225cbcfbfb6dddfca9bcb33428ae307",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "accession",
+          "function": "shelf_mark",
+          "args": [
+            "bx/37"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "BX-0037"
+        },
+        "after": {
+          "kind": "return",
+          "value": "BX-00037"
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "75fab2d5f4065545d41a61eb0fe606e12eecbcea32396a7189dd7958bac30ebb"
+  },
+  "hazel": {
+    "version": "0.20",
+    "pin": "5261bc58340596fba41d08a175f0735dbf46a395c7c5385884d95b062804d555",
+    "intent": "Allow ten centimetres for curtain hems",
+    "status": "measured",
+    "request_hash": "31e7fee65e79c47b5db36fec4ca1eb89fac31ba652276c2019d0b1897cca9c81",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "cutting",
+          "function": "panel_length",
+          "args": [
+            90
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": 104
+        },
+        "after": {
+          "kind": "return",
+          "value": 106
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "e7201e839be9a632c9bcd1cf9534d44ca4373091b2db27bf68c05a1e2fa91ec0"
+  },
+  "ivory": {
+    "version": "0.20",
+    "pin": "45269a08952fd853af3d35aab604df976e4e4ccf5e72143b6e352918d8870d72",
+    "intent": "Update summer ferry prices for tandems and day tickets",
+    "status": "measured",
+    "request_hash": "ef5da274c09c2eb317f2e1d1c1766b58b7c959be627a20964caeac26ad4a52f5",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "pier_fees",
+          "function": "cycle_supplement",
+          "args": [
+            "tandem"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": 4
+        },
+        "after": {
+          "kind": "return",
+          "value": 6
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "a2f022c317eb2e993f2c35a7ed1bd5ecc425e16c4a2345922f0005365e0e90e2"
+  },
+  "jade": {
+    "version": "0.20",
+    "pin": "905d92bf23a1f9a602a92bca5bf0ba1bf1c03e81bcb37766956cb3d645bcdaa1",
+    "intent": "Extend the stoneware celadon hold by ten minutes",
+    "status": "measured",
+    "request_hash": "0cdfe0e7826095385583df58ea2e924a94af5dc5618bb584e950ab00547457f1",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "glazes",
+          "function": "hold_minutes",
+          "args": [
+            "celadon"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": 15
+        },
+        "after": {
+          "kind": "return",
+          "value": 25
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "da38dd789f1c3dda3e6258e27b61ffee622a3faa5d73bd8a3410aa84fe32c76d"
+  },
+  "khaki": {
+    "version": "0.20",
+    "pin": "e59d40e555ee4ce5295d893cb834bccde43b690b393933a6851911caf19e62cf",
+    "intent": "Use the measured weight of the new padded envelopes",
+    "status": "measured",
+    "request_hash": "9f3e768a7b170b08e49c41dc5162b12dc23ab8b67a78ea297e9f4d9d04a83cfc",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "packing",
+          "function": "envelope_grams",
+          "args": [
+            "padded"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": 24
+        },
+        "after": {
+          "kind": "return",
+          "value": 31
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "e2aefb2ee4bf8856cdec29279ee5f37c73a0d0fd876ce362b36974a7fa515a14"
+  },
+  "lilac": {
+    "version": "0.20",
+    "pin": "994c5324b908de97c6de576c13762fc13be74b98d47adeaa721e29f4c5f2bf75",
+    "intent": "Capitalise both halves of hyphenated film titles",
+    "status": "measured",
+    "request_hash": "813bb1bf1276089de5bd6ce00988104560a1fa2b0a6e83a1a6063a908905390d",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "lettering",
+          "function": "film_title",
+          "args": [
+            "river-road"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "River-road"
+        },
+        "after": {
+          "kind": "return",
+          "value": "River-Road"
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "c714ab1f58c7acc72d3d56496fb384d0adcabf35065f85185580ac2700a0715e"
+  },
+  "alder": {
+    "version": "0.20",
+    "pin": "d11afeeedc7a3902fc89cc338af90eb03cf232898d71da1c0e5534270181c62f",
+    "intent": "Sort tied maintenance requests by ascending room number",
+    "status": "measured",
+    "request_hash": "e73f5fd79aaf96163cd39714341692c12dc66655711f2116de38959ce3117bff",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "workorders",
+          "function": "dispatch_order",
+          "args": [
+            [
+              {
+                "number": "M31",
+                "room": 218,
+                "priority": 2
+              },
+              {
+                "number": "M32",
+                "room": 104,
+                "priority": 2
+              }
+            ]
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            "M31",
+            "M32"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "M32",
+            "M31"
+          ]
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "94f7b7cbd512de4f4a3af28ff8cfa1de73facb80ff325fcd54f406a8301cc277"
+  },
+  "bay": {
+    "version": "0.20",
+    "pin": "939c7ad7ca65a1942a66d63e43436926469293450108aa1d51abdbb7a43d9e05",
+    "intent": "Add a leading zero to single-digit workshop room labels",
+    "status": "measured",
+    "request_hash": "8747739bd11e1ee50ab94d9a78bb4c9e874f6c290cb9ed0e6800d13c529022ca",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "signage",
+          "function": "room_label",
+          "args": [
+            7
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "Room 7"
+        },
+        "after": {
+          "kind": "return",
+          "value": "Room 07"
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "bcdbb84a76440731f2e2d585ac86ca9e661bc6a491fd4290d53d48523e1cb5d9"
+  },
+  "clay": {
+    "version": "0.20",
+    "pin": "b5860feb14bf8c1726e4537c2a1f8b06a475318196ae108f843de47be75307cd",
+    "intent": "Reject payroll period keys with a single-digit month",
+    "status": "measured",
+    "request_hash": "079d4e1a6f65bf6b6f7556ae64c43e18e61591e0603e6fdb7bc4f79bbd885138",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "periods",
+          "function": "period_start",
+          "args": [
+            "2025-3"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "2025-03-01"
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "debb328dfba4063920cf5fe0a86a71e1b7fe7534a8d65b44cae55a0656acd4a9"
+  },
+  "frost": {
+    "version": "0.20",
+    "pin": "8287479b437320f2d41898df5343226db135af58985d2028506b4f232a9f5da3",
+    "intent": "Return parsed festival acts in alphabetical order",
+    "status": "measured",
+    "request_hash": "882b58bc2ac5e10776a9b9a84706955a88ef9377d42140760db566532f0c732e",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "billing",
+          "function": "parse_acts",
+          "args": [
+            "The Terns | Harbour Trio | Lumen"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            "The Terns",
+            "Harbour Trio",
+            "Lumen"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "Harbour Trio",
+            "Lumen",
+            "The Terns"
+          ]
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "d04fd15292bc166cb71d7be4ce75c3cd08349ca0827283c695f25da8a6e0678e"
+  },
+  "indigo": {
+    "version": "0.20",
+    "pin": "e0ee6e8c8c74723529600988c0d749f0dc8ff757d1886a4d7813e1ccbcb2a887",
+    "intent": "Reject non-ASCII digits in P3 pressure samples",
+    "status": "measured",
+    "request_hash": "de084ffebf6b92f19e1a47da9399ab02522b46c9db715def311bdf7437a47e52",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "pressure",
+          "function": "parse_sample",
+          "args": [
+            "０９８４"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": 984
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "f967db0d0791271e5bd58a9bca18d72a26546e5e3797d5433d40e64aeed87ac4"
+  },
+  "kelp": {
+    "version": "0.20",
+    "pin": "1bb1631cfef7c4f46e6c49bacb92d59721631d196244a22e5ad2a37a49ee6682",
+    "intent": "Sort crates by tag within each delivery stop",
+    "status": "measured",
+    "request_hash": "5202c5186c320ad36665374b45791c4d2bce0f2538678f79dfcefcb26c5360bd",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "staging",
+          "function": "load_sequence",
+          "args": [
+            [
+              {
+                "stop": 7,
+                "tag": "PX9"
+              },
+              {
+                "stop": 7,
+                "tag": "AX4"
+              },
+              {
+                "stop": 3,
+                "tag": "BY8"
+              }
+            ]
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            {
+              "stop": 3,
+              "tag": "BY8"
+            },
+            {
+              "stop": 7,
+              "tag": "PX9"
+            },
+            {
+              "stop": 7,
+              "tag": "AX4"
+            }
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            {
+              "stop": 3,
+              "tag": "BY8"
+            },
+            {
+              "stop": 7,
+              "tag": "AX4"
+            },
+            {
+              "stop": 7,
+              "tag": "PX9"
+            }
+          ]
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "5402e28043fb06ce5ba92c08aa52b33620296e21240f4fe1f5d69b41aa71fa66"
+  },
+  "birch": {
+    "version": "0.20",
+    "pin": "05628b88b22eeb4eddab2ec8c4719be52cd89d8b734d57b7cd7f0f6281d22e1c",
+    "intent": "#665194: support roundtripping RFC2822 date stamps in the email.utils module",
+    "status": "measured",
+    "request_hash": "32c4b6675855d6bd0ac17b3ea49c93611b831a6ad05ef7269403abf1d762771b",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": "Lib/email",
+          "module": "_parseaddr",
+          "function": "parsedate_tz",
+          "args": [
+            "0"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": null
+        },
+        "after": {
+          "kind": "raise",
+          "type": "TypeError"
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "47705eb9b3464b504e636c8f82b431b0176b26ce534610332020feda5d8c88f0"
+  },
+  "fern": {
+    "version": "0.20",
+    "pin": "3e65ee4140fbb36eb1810af8949a7c8f220b684b088b04dbac529c7dfe9a73ce",
+    "intent": "Fix prerelease ordering",
+    "status": "measured",
+    "request_hash": "541fcd867fc91a389aa54c07ffd95a7d32c15d74e702c58522a4cab4e6a37b43",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "compare",
+          "args": [
+            "1.9.1-1unms",
+            "1.9.1+1"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": -1
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "34c2225e029c9fac181cd9e63dd198ed7af3651640c431c8f95e8199bd70b7f0"
+  },
+  "sage": {
+    "version": "0.20",
+    "pin": "f1791077f5ae03dc01c837e5c8e9d65e6222706496d1b0a0c37ff3675374c2be",
+    "intent": "Restrict pattern for prerelease component to match SemVer 2.0.0.",
+    "status": "measured",
+    "request_hash": "7ce5f25b39724a62fc9b55b1638b566511b0bd4e5ff380cc18e3dbf245d77a73",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "parse",
+          "args": [
+            "1.2.3-rc.0+build.0"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": {
+            "major": 1,
+            "minor": 2,
+            "patch": 3,
+            "prerelease": "rc.0",
+            "build": "build.0"
+          }
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "6be518b6e0c2cb2b0c498a1a1a55e37c6c0b95711b672b7930bf3df82a34b7dc"
+  },
+  "ruby": {
+    "version": "0.20",
+    "pin": "e0fd7a356216c99ccf31d7d6f816e73639b98638011113cac70b030c79cfd669",
+    "intent": "Fix pluralization of \"potato\"",
+    "status": "measured",
+    "request_hash": "6ab82f80d7b3594f5da1f3be92d86b1878a2cc6df4d41449ced92830f8268777",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "pluralize",
+          "args": [
+            "potato"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "potatos"
+        },
+        "after": {
+          "kind": "return",
+          "value": "potatoes"
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "953b8d1146c35cd4da445c478b466ce90757849826ff59792bc9b62c7fe2b0c7"
+  },
+  "russet": {
+    "version": "0.20",
+    "pin": "e0fd7a356216c99ccf31d7d6f816e73639b98638011113cac70b030c79cfd669",
+    "intent": "Fix pluralization of \"potato\"",
+    "status": "measured",
+    "request_hash": "6ab82f80d7b3594f5da1f3be92d86b1878a2cc6df4d41449ced92830f8268777",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "pluralize",
+          "args": [
+            "potato"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "potatos"
+        },
+        "after": {
+          "kind": "return",
+          "value": "potatoes"
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "953b8d1146c35cd4da445c478b466ce90757849826ff59792bc9b62c7fe2b0c7"
+  },
+  "swift": {
+    "version": "0.20",
+    "pin": "446e5217ce23ee4fc4f8ec75b2936858a988ab0ffe1865ea516d65739dc054a7",
+    "intent": "Remove comparison of build metadata",
+    "status": "measured",
+    "request_hash": "8a95772600d6fbdec59f37839d6bf38870d51b81a815efb9240325f793c2dfdd",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "compare",
+          "args": [
+            "1.3.7+build.2.b8f12d7",
+            "1.3.7+build.11.e0f985a"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": -1
+        },
+        "after": {
+          "kind": "return",
+          "value": 0
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "767084fecb3a53aef4e121c1de5d0e8317ad1ca852b45ea0a4073216318d4c4d"
+  }
+}

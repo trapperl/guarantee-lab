@@ -1,0 +1,218 @@
+{
+  "aqua": {
+    "group": "fresh",
+    "origin": "aqua",
+    "intent": "Adjust the handling fee for local parcels",
+    "repo": null,
+    "before": null,
+    "after": null,
+    "pin": "fc3696514c7832afb93dddd4af8a80d21dee0e9eda065ee54b6c8005c53b150e"
+  },
+  "bronze": {
+    "group": "fresh",
+    "origin": "bronze",
+    "intent": "Update bin tag conventions for bagged and loose goods",
+    "repo": null,
+    "before": null,
+    "after": null,
+    "pin": "973b2eebfe202fec3c5531138763b473f6fa3ae4741d0bd106f90e7e9dc7eefe"
+  },
+  "coral": {
+    "group": "fresh",
+    "origin": "coral",
+    "intent": "Bill partial rehearsal blocks as full blocks",
+    "repo": null,
+    "before": null,
+    "after": null,
+    "pin": "c74862b372eacbf4ff15935ceff609d6ce194d6534b9e9e01877492d042b5b78"
+  },
+  "denim": {
+    "group": "fresh",
+    "origin": "denim",
+    "intent": "Use hyphens between words in generated asset slugs",
+    "repo": null,
+    "before": null,
+    "after": null,
+    "pin": "809487c63763c98504df44513034a28176de88430fc8dad301fb085f5c6f0449"
+  },
+  "ecru": {
+    "group": "fresh",
+    "origin": "ecru",
+    "intent": "Revise the co-op's collection fee and van surcharge for additional crates",
+    "repo": null,
+    "before": null,
+    "after": null,
+    "pin": "c778060ac1b67f59958af04cc058dae32d7c2047664549915de89737b6539640"
+  },
+  "flax": {
+    "group": "fresh",
+    "origin": "flax",
+    "intent": "Include both initials for hyphenated first names in festival credits",
+    "repo": null,
+    "before": null,
+    "after": null,
+    "pin": "caf3ddad3ff96ecf31ceee62adae3b351431c85d30d799e271f1c3d2d5e5e8a9"
+  },
+  "gold": {
+    "group": "fresh",
+    "origin": "gold",
+    "intent": "Pad museum shelf marks to five digits for the expanded collection",
+    "repo": null,
+    "before": null,
+    "after": null,
+    "pin": "b7093643802e4112b8ceabe074c36a14d4121f17b94eeef111a246d0ee36cfc1"
+  },
+  "hazel": {
+    "group": "fresh",
+    "origin": "hazel",
+    "intent": "Allow ten centimetres for curtain hems",
+    "repo": null,
+    "before": null,
+    "after": null,
+    "pin": "5261bc58340596fba41d08a175f0735dbf46a395c7c5385884d95b062804d555"
+  },
+  "ivory": {
+    "group": "fresh",
+    "origin": "ivory",
+    "intent": "Update summer ferry prices for tandems and day tickets",
+    "repo": null,
+    "before": null,
+    "after": null,
+    "pin": "45269a08952fd853af3d35aab604df976e4e4ccf5e72143b6e352918d8870d72"
+  },
+  "jade": {
+    "group": "fresh",
+    "origin": "jade",
+    "intent": "Extend the stoneware celadon hold by ten minutes",
+    "repo": null,
+    "before": null,
+    "after": null,
+    "pin": "905d92bf23a1f9a602a92bca5bf0ba1bf1c03e81bcb37766956cb3d645bcdaa1"
+  },
+  "khaki": {
+    "group": "fresh",
+    "origin": "khaki",
+    "intent": "Use the measured weight of the new padded envelopes",
+    "repo": null,
+    "before": null,
+    "after": null,
+    "pin": "e59d40e555ee4ce5295d893cb834bccde43b690b393933a6851911caf19e62cf"
+  },
+  "lilac": {
+    "group": "fresh",
+    "origin": "lilac",
+    "intent": "Capitalise both halves of hyphenated film titles",
+    "repo": null,
+    "before": null,
+    "after": null,
+    "pin": "994c5324b908de97c6de576c13762fc13be74b98d47adeaa721e29f4c5f2bf75"
+  },
+  "alder": {
+    "group": "prior",
+    "origin": "alder",
+    "repo": null,
+    "intent": "Sort tied maintenance requests by ascending room number",
+    "before": null,
+    "after": null,
+    "pin": "d11afeeedc7a3902fc89cc338af90eb03cf232898d71da1c0e5534270181c62f"
+  },
+  "bay": {
+    "group": "prior",
+    "origin": "bay",
+    "repo": null,
+    "intent": "Add a leading zero to single-digit workshop room labels",
+    "before": null,
+    "after": null,
+    "pin": "939c7ad7ca65a1942a66d63e43436926469293450108aa1d51abdbb7a43d9e05"
+  },
+  "clay": {
+    "group": "prior",
+    "origin": "clay",
+    "repo": null,
+    "intent": "Reject payroll period keys with a single-digit month",
+    "before": null,
+    "after": null,
+    "pin": "b5860feb14bf8c1726e4537c2a1f8b06a475318196ae108f843de47be75307cd"
+  },
+  "frost": {
+    "group": "prior",
+    "origin": "frost",
+    "repo": null,
+    "intent": "Return parsed festival acts in alphabetical order",
+    "before": null,
+    "after": null,
+    "pin": "8287479b437320f2d41898df5343226db135af58985d2028506b4f232a9f5da3"
+  },
+  "indigo": {
+    "group": "prior",
+    "origin": "indigo",
+    "repo": null,
+    "intent": "Reject non-ASCII digits in P3 pressure samples",
+    "before": null,
+    "after": null,
+    "pin": "e0ee6e8c8c74723529600988c0d749f0dc8ff757d1886a4d7813e1ccbcb2a887"
+  },
+  "kelp": {
+    "group": "prior",
+    "origin": "kelp",
+    "repo": null,
+    "intent": "Sort crates by tag within each delivery stop",
+    "before": null,
+    "after": null,
+    "pin": "1bb1631cfef7c4f46e6c49bacb92d59721631d196244a22e5ad2a37a49ee6682"
+  },
+  "birch": {
+    "group": "upstream",
+    "origin": "birch",
+    "repo": "python/cpython",
+    "intent": "#665194: support roundtripping RFC2822 date stamps in the email.utils module",
+    "before": "3e44612726ff8be8b7b43aa9043441206a35a08f",
+    "after": "875048bd4c95ae90c3e541cad681b11436ce1f3f",
+    "pin": "05628b88b22eeb4eddab2ec8c4719be52cd89d8b734d57b7cd7f0f6281d22e1c"
+  },
+  "fern": {
+    "group": "upstream",
+    "origin": "fern",
+    "repo": "python-semver/python-semver",
+    "intent": "Fix prerelease ordering",
+    "before": "20f6b1645cb990cfd87c8217157db1ebafe9bb28",
+    "after": "c4dbbc3f9eed39bdbbf46c3a20d8ce808e7f7a09",
+    "pin": "3e65ee4140fbb36eb1810af8949a7c8f220b684b088b04dbac529c7dfe9a73ce"
+  },
+  "sage": {
+    "group": "upstream",
+    "origin": "sage",
+    "repo": "python-semver/python-semver",
+    "intent": "Restrict pattern for prerelease component to match SemVer 2.0.0.",
+    "before": "5746d91dfb5c64d69b93d3c5c415a18e9e6df8a6",
+    "after": "69e9125cfe3dc1537163ffbd4fdfe9c09025b686",
+    "pin": "f1791077f5ae03dc01c837e5c8e9d65e6222706496d1b0a0c37ff3675374c2be"
+  },
+  "ruby": {
+    "group": "upstream",
+    "origin": "ruby",
+    "repo": "jpvanhal/inflection",
+    "intent": "Fix pluralization of \"potato\"",
+    "before": "619d29fa4c1b163441f7928fb5b06628f37fa9f1",
+    "after": "03b137cfab11b7c0fdd2ea2fa33584344812c2d8",
+    "pin": "e0fd7a356216c99ccf31d7d6f816e73639b98638011113cac70b030c79cfd669"
+  },
+  "russet": {
+    "group": "upstream",
+    "origin": "ruby",
+    "repo": "jpvanhal/inflection",
+    "intent": "Fix pluralization of \"potato\"",
+    "before": "619d29fa4c1b163441f7928fb5b06628f37fa9f1",
+    "after": "03b137cfab11b7c0fdd2ea2fa33584344812c2d8",
+    "pin": "e0fd7a356216c99ccf31d7d6f816e73639b98638011113cac70b030c79cfd669"
+  },
+  "swift": {
+    "group": "upstream",
+    "origin": "swift",
+    "repo": "python-semver/python-semver",
+    "intent": "Remove comparison of build metadata",
+    "before": "e9809b914d3cd360ec605e06f2c6dd3a2f452d87",
+    "after": "0e168ed07a7e52a912fa592e358cb73ed29f3dd8",
+    "pin": "446e5217ce23ee4fc4f8ec75b2936858a988ab0ffe1865ea516d65739dc054a7"
+  }
+}

@@ -92,7 +92,10 @@ def _relation(comparison, old, new):
     a, b = old["status"], new["status"]
     if comparison == "unknown" or "unknown" in (a, b):
         return "unknown"
-    if a != b:
+    def route(trace):
+        return [(f["path"], f["function"]) for f in trace["frames"]]
+
+    if a != b or route(old) != route(new):
         return "route_changed"
     if a == "matched":
         return "matched_same" if comparison == "same" else "matched_changed"

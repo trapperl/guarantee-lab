@@ -1,0 +1,590 @@
+{
+  "aqua": {
+    "target": {
+      "import_root": ".",
+      "module": "rates",
+      "function": "local_fee",
+      "args": [
+        480
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "checkout",
+      "function": "quote_postage",
+      "args": [
+        480
+      ],
+      "kwargs": {}
+    },
+    "expected": "absorbed",
+    "why": "The fee rises from 38 to 42 cents for 480 g. Both amounts fall below the 50-cent minimum."
+  },
+  "bronze": {
+    "target": {
+      "import_root": ".",
+      "module": "labels",
+      "function": "bag_tag",
+      "args": [
+        "oats"
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "shelf",
+      "function": "bin_card",
+      "args": [
+        "oats"
+      ],
+      "kwargs": {
+        "bagged": false
+      }
+    },
+    "expected": "independent",
+    "why": "The bag tag changes from bag-oats to BAG/OATS. The loose-goods branch separately changes loose-oats to BULK/OATS without calling bag_tag."
+  },
+  "coral": {
+    "target": {
+      "import_root": ".",
+      "module": "blocks",
+      "function": "session_count",
+      "args": [
+        47
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "schedule",
+      "function": "studio_cost",
+      "args": [
+        47,
+        8
+      ],
+      "kwargs": {}
+    },
+    "expected": "propagated",
+    "why": "A 47-minute rehearsal uses three billable blocks instead of two. At 8 credits each, the studio charge rises from 16 to 24."
+  },
+  "denim": {
+    "target": {
+      "import_root": ".",
+      "module": "slugs",
+      "function": "slugify",
+      "args": [
+        "Cloud Sketch.png"
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "assets",
+      "function": "file_name",
+      "args": [
+        "Cloud Sketch.png"
+      ],
+      "kwargs": {}
+    },
+    "expected": "bypassed",
+    "why": "The slug changes from cloud_sketch.png to cloud-sketch.png. The entry preserves the existing PNG filename and skips slug generation."
+  },
+  "ecru": {
+    "target": {
+      "import_root": ".",
+      "module": "van",
+      "function": "route_fee",
+      "args": [
+        3
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "checkout",
+      "function": "order_summary",
+      "args": [
+        3,
+        "collect"
+      ],
+      "kwargs": {}
+    },
+    "expected": "independent",
+    "why": "Collection uses a flat fee that falls from 125 to 100 cents. The van surcharge only applies to doorstep orders."
+  },
+  "flax": {
+    "target": {
+      "import_root": ".",
+      "module": "credits",
+      "function": "short_credit",
+      "args": [
+        "Eva-Lou",
+        "West"
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "programme",
+      "function": "playbill",
+      "args": [
+        "Tides",
+        "Eva-Lou",
+        "West"
+      ],
+      "kwargs": {
+        "billing": "ELW"
+      }
+    },
+    "expected": "bypassed",
+    "why": "The artist supplied ELW as the billing. The label is returned before the default credit formatter runs."
+  },
+  "gold": {
+    "target": {
+      "import_root": ".",
+      "module": "accession",
+      "function": "shelf_mark",
+      "args": [
+        "bx/37"
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "exports",
+      "function": "image_pair",
+      "args": [
+        "bx/37",
+        "Front"
+      ],
+      "kwargs": {}
+    },
+    "expected": "propagated",
+    "why": "Both filenames use the shelf mark in their common stem. BX-0037 becomes BX-00037."
+  },
+  "hazel": {
+    "target": {
+      "import_root": ".",
+      "module": "cutting",
+      "function": "panel_length",
+      "args": [
+        90
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "fabric",
+      "function": "order_size",
+      "args": [
+        90,
+        2
+      ],
+      "kwargs": {}
+    },
+    "expected": "absorbed",
+    "why": "The cut length increases from 104 to 106 cm per panel. Both 208 and 212 cm round up to nine 25 cm units."
+  },
+  "ivory": {
+    "target": {
+      "import_root": ".",
+      "module": "pier_fees",
+      "function": "cycle_supplement",
+      "args": [
+        "tandem"
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "ticket_desk",
+      "function": "quote",
+      "args": [
+        "day",
+        "tandem"
+      ],
+      "kwargs": {}
+    },
+    "expected": "independent",
+    "why": "The day fare rises from 14 to 16 pounds in _fare. Only single tickets consult the tandem supplement, which rises from 4 to 6 pounds."
+  },
+  "jade": {
+    "target": {
+      "import_root": ".",
+      "module": "glazes",
+      "function": "hold_minutes",
+      "args": [
+        "celadon"
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "studio",
+      "function": "unload_at",
+      "args": [
+        "08:30",
+        "celadon"
+      ],
+      "kwargs": {}
+    },
+    "expected": "propagated",
+    "why": "The 08:30 load uses the celadon hold in cycle_minutes. Increasing it from 15 to 25 minutes moves unloading from 22:45 to 22:55."
+  },
+  "khaki": {
+    "target": {
+      "import_root": ".",
+      "module": "packing",
+      "function": "envelope_grams",
+      "args": [
+        "padded"
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "dispatch",
+      "function": "postage_cents",
+      "args": [
+        187
+      ],
+      "kwargs": {
+        "envelope": "padded"
+      }
+    },
+    "expected": "absorbed",
+    "why": "The envelope weight increases from 24 to 31 grams. Both 211 and 218 grams bill as three 100-gram blocks at 165 cents."
+  },
+  "lilac": {
+    "target": {
+      "import_root": ".",
+      "module": "lettering",
+      "function": "film_title",
+      "args": [
+        "river-road"
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "programme",
+      "function": "card_title",
+      "args": [
+        "river-road"
+      ],
+      "kwargs": {
+        "artwork": "RIVER | ROAD"
+      }
+    },
+    "expected": "bypassed",
+    "why": "The feed title would change from River-road to River-Road. The distributor supplied RIVER | ROAD, so _heading returns that lettering directly in both versions."
+  },
+  "alder": {
+    "target": {
+      "import_root": ".",
+      "module": "workorders",
+      "function": "dispatch_order",
+      "args": [
+        [
+          {
+            "number": "M31",
+            "room": 218,
+            "priority": 2
+          },
+          {
+            "number": "M32",
+            "room": 104,
+            "priority": 2
+          }
+        ]
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "duty",
+      "function": "issue_next",
+      "args": [
+        [
+          {
+            "number": "M31",
+            "room": 218,
+            "priority": 2
+          },
+          {
+            "number": "M32",
+            "room": 104,
+            "priority": 2
+          }
+        ],
+        "Sam"
+      ],
+      "kwargs": {}
+    },
+    "expected": "propagated",
+    "why": "Changing the first queued ticket changes the assignment."
+  },
+  "bay": {
+    "target": {
+      "import_root": ".",
+      "module": "signage",
+      "function": "room_label",
+      "args": [
+        7
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "directory",
+      "function": "directory_lines",
+      "args": [],
+      "kwargs": {}
+    },
+    "expected": "other",
+    "why": "Only rooms 12, 14 and 17 are listed. Room 7 is absent."
+  },
+  "clay": {
+    "target": {
+      "import_root": ".",
+      "module": "periods",
+      "function": "period_start",
+      "args": [
+        "2025-3"
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "filing",
+      "function": "filing_folder",
+      "args": [
+        {
+          "period": "2025-3"
+        }
+      ],
+      "kwargs": {}
+    },
+    "expected": "bypassed",
+    "why": "The filing guard rejects a single-digit month before the parser runs."
+  },
+  "frost": {
+    "target": {
+      "import_root": ".",
+      "module": "billing",
+      "function": "parse_acts",
+      "args": [
+        "The Terns | Harbour Trio | Lumen"
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "stages",
+      "function": "headliner",
+      "args": [
+        "courtyard"
+      ],
+      "kwargs": {}
+    },
+    "expected": "propagated",
+    "why": "The first listed act changes for the courtyard billing."
+  },
+  "indigo": {
+    "target": {
+      "import_root": ".",
+      "module": "pressure",
+      "function": "parse_sample",
+      "args": [
+        "０９８４"
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "display",
+      "function": "panel_rows",
+      "args": [
+        [
+          "bar,０９８４"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "expected": "bypassed",
+    "why": "The display rejects non-ASCII lines upstream of the parser."
+  },
+  "kelp": {
+    "target": {
+      "import_root": ".",
+      "module": "staging",
+      "function": "load_sequence",
+      "args": [
+        [
+          {
+            "stop": 7,
+            "tag": "PX9"
+          },
+          {
+            "stop": 7,
+            "tag": "AX4"
+          },
+          {
+            "stop": 3,
+            "tag": "BY8"
+          }
+        ]
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "slips",
+      "function": "print_queue",
+      "args": [
+        "river"
+      ],
+      "kwargs": {}
+    },
+    "expected": "propagated",
+    "why": "The slip takes the first tag at each stop through a helper."
+  },
+  "birch": {
+    "target": {
+      "import_root": "Lib/email",
+      "module": "_parseaddr",
+      "function": "parsedate_tz",
+      "args": [
+        "0"
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": "Lib/email",
+      "module": "_parseaddr",
+      "function": "parsedate",
+      "args": [
+        "0"
+      ],
+      "kwargs": {}
+    },
+    "expected": "propagated",
+    "why": "The wrapper calls parsedate_tz with the incomplete date and now raises."
+  },
+  "fern": {
+    "target": {
+      "import_root": ".",
+      "module": "semver",
+      "function": "compare",
+      "args": [
+        "1.9.1-1unms",
+        "1.9.1+1"
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "semver",
+      "function": "match",
+      "args": [
+        "1.9.1-1unms",
+        "<1.9.1+1"
+      ],
+      "kwargs": {}
+    },
+    "expected": "propagated",
+    "why": "The match function forwards both operands to compare, which now raises."
+  },
+  "sage": {
+    "target": {
+      "import_root": ".",
+      "module": "semver",
+      "function": "parse",
+      "args": [
+        "1.2.3-rc.0+build.0"
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "semver",
+      "function": "match",
+      "args": [
+        "1.2.3-rc.0+build.0",
+        "<1.2.3"
+      ],
+      "kwargs": {}
+    },
+    "expected": "propagated",
+    "why": "The comparison parses the zero prerelease and now fails."
+  },
+  "ruby": {
+    "target": {
+      "import_root": ".",
+      "module": "inflection",
+      "function": "pluralize",
+      "args": [
+        "potato"
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "inflection",
+      "function": "tableize",
+      "args": [
+        "Potato"
+      ],
+      "kwargs": {}
+    },
+    "expected": "propagated",
+    "why": "Table names use the plural of the lowercased class name."
+  },
+  "russet": {
+    "target": {
+      "import_root": ".",
+      "module": "inflection",
+      "function": "pluralize",
+      "args": [
+        "potato"
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "inflection",
+      "function": "tableize",
+      "args": [
+        "SweetPotato"
+      ],
+      "kwargs": {}
+    },
+    "expected": "other",
+    "why": "The table name changes via sweet_potato, not the standalone input potato."
+  },
+  "swift": {
+    "target": {
+      "import_root": ".",
+      "module": "semver",
+      "function": "compare",
+      "args": [
+        "1.3.7+build.2.b8f12d7",
+        "1.3.7+build.11.e0f985a"
+      ],
+      "kwargs": {}
+    },
+    "entry": {
+      "import_root": ".",
+      "module": "semver",
+      "function": "match",
+      "args": [
+        "1.3.7+build.2.b8f12d7",
+        "<=1.3.7+build.11.e0f985a"
+      ],
+      "kwargs": {}
+    },
+    "expected": "absorbed",
+    "why": "A change from less-than to equal preserves the result of a less-than-or-equal check."
+  }
+}
