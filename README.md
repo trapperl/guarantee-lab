@@ -1,4 +1,23 @@
-# Guarantee Lab v0.19
+# Guarantee Lab v0.20
+
+**Which parts of a code change work as intended, and which break a promise to callers?** Guarantee Lab gives a human or an agent tools to inspect two Python source trees, run the same calls on both and explain each difference with citations.
+
+[Use the Python library](v20/LIBRARY.md) · [Read the paired study](v20/README.md) · [Inspect the timer example](v20/examples/consumer.py)
+
+A timer update accepts `"2m"` as 120 seconds. It also mistakes an integer zero for a missing setting and starts a 45-second watering cycle. A reviewer can record the intended improvement and flag the regression separately.
+
+Try the recorded review offline with Python 3.12. This reads saved observations without executing the reviewed projects.
+
+```sh
+python3 -B v20/study.py --case petal
+python3 -B v20/study.py
+```
+
+Across 56 reviews of 28 changes, both formats caught the same eight of ten historical regressions. Individual verdicts recorded the intended effect in ten of ten historical controls, up from four with one overall verdict. Both formats raised the same six control alerts. The gain was in what the report captured.
+
+Install the checkout with `python3 -m pip install .` in a development environment. Import `Review`, `measure` and `assess` from `guarantee_lab`. The host chooses the reviewer and approves execution. No report authorizes a release.
+
+## Reliability study in v0.19
 
 **Give a code reviewer a way to test a claim.** Guarantee Lab searches two Python source trees, pins evidence to exact lines and runs the same input on both revisions. The host supplies a human or an agent. Execution is opt-in.
 
