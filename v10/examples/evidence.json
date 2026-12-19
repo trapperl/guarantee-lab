@@ -1,0 +1,26 @@
+{
+  "reviewId": "0659e4db905efe1b7dcb7a0f5ac5c96a003d36d0bb8866bbff03ace61d6e3684",
+  "observations": [
+    {
+      "probe": "choose(255,0)",
+      "base": "255",
+      "head": "0",
+      "required": null,
+      "source": "Illustrative paired call. Policy unavailable."
+    },
+    {
+      "probe": "choose(10,20)",
+      "base": "10",
+      "head": "20",
+      "required": "10",
+      "source": "Illustrative paired call and standing policy for this input only."
+    },
+    {
+      "probe": "choose(1,1)",
+      "base": "1",
+      "head": "1",
+      "required": null,
+      "source": "Illustrative tie control."
+    }
+  ]
+}

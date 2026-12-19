@@ -49,6 +49,19 @@ node v10/review.js /snapshots/base /snapshots/head --pair /host/record.json --js
 5. Give the replay agent `pair.queue`. Preserve both predictions, run both input sets and new controls under a trusted harness and record the actual outputs on the pinned revisions. Conflicting observations require investigation. The replay agent also tests agreement. Claims of unchanged behavior require explicit coverage.
 6. Compare changed observations against an existing, independently pinned requirement. If clear, an implementation agent can propose a focused test and a code or contract patch, then start a new review. If absent, preserve both alternatives and the exact distinguishing input. Request only the missing policy decision. An owner declining to decide leaves the question open.
 
+## Turn observations into tasks
+
+After the host runs the probes, supply the [observations](examples/evidence.json) and an independently protected pin. The example uses synthetic evidence and an illustrative policy for just one input.
+
+```sh
+node v10/plan.js v10/examples/base v10/examples/head v10/examples/pair.json \
+  v10/examples/evidence.json 7f69cc3f9ec3eaf28e8c51fbd70d1d827a0885b913e78c3e6da83348131e20f2
+```
+
+This produces four separate tasks. Resolve the intended result at (255, 0), propose a repair and regression test at (10, 20), collect the missing control at (0, 255) and retain the tie control. If both agents predict an outcome that disagrees with observation, both discrepancies survive. A successful command means the plan was produced.
+
+The pin is SHA-256 of the UTF-8 bytes of `JSON.stringify` on the parsed evidence object with its original key order. Never obtain the expected pin from a candidate or a reviewing agent. Protect the source of the observations, policy, record and pin independently. Use the exact same probe and outcome strings in the review and evidence. Each row has one evidence source and must have an explicit `required` value from a separate authority or `null` when unspecified. Ambiguous, duplicated or unrequested observations are rejected. The planner compares strings and cannot establish equivalence of free-form descriptions or the authenticity of the source.
+
 The host must supply the agents. The CLI and MCP server make no model calls, cannot merge, and do not perform the native build. Only the separate public trial workflows execute Rattle. For the existing narrow G1 release protocol see [the standard](../v05/STANDARD.md) and [checker protections](../v05/GUARD.md). This advisory review does not replace them.
 
 Run the local tests with `node --test v10/*.test.js v10/trial/*.test.js`. See [the four public reviews](trial/README.md) for the actual prompts, predictions, controls and evidence limits.
