@@ -1,0 +1,1308 @@
+{
+  "ash": {
+    "version": "0.20",
+    "pin": "750e035bed273f076df4124b36ae0645a420902f97523b41a6445958d1395d63",
+    "intent": "Implement JEP-10, slice projections",
+    "status": "measured",
+    "request_hash": "e06d3f11c6c12baa8d804be16a41495fa49682133a2e3d5b756ecf44a3f40ebf",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "foo[:2].a",
+            {
+              "foo": [
+                {
+                  "a": 1
+                },
+                {
+                  "a": 2
+                },
+                {
+                  "a": 3
+                }
+              ]
+            }
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": null
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            1,
+            2
+          ]
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "5b2efe72ab57ab110f3d2eed73efcf20a91506600c9d12655fe06c641db5509c"
+  },
+  "birch": {
+    "version": "0.20",
+    "pin": "05628b88b22eeb4eddab2ec8c4719be52cd89d8b734d57b7cd7f0f6281d22e1c",
+    "intent": "#665194: support roundtripping RFC2822 date stamps in the email.utils module",
+    "status": "measured",
+    "request_hash": "32c4b6675855d6bd0ac17b3ea49c93611b831a6ad05ef7269403abf1d762771b",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": "Lib/email",
+          "module": "_parseaddr",
+          "function": "parsedate_tz",
+          "args": [
+            "0"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": null
+        },
+        "after": {
+          "kind": "raise",
+          "type": "TypeError"
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "47705eb9b3464b504e636c8f82b431b0176b26ce534610332020feda5d8c88f0"
+  },
+  "cedar": {
+    "version": "0.20",
+    "pin": "15c2628777e2c68d23cd8d5ae6fc1f31317394efe3f32615a7813980da6515e2",
+    "intent": "Improve optimizations further",
+    "status": "measured",
+    "request_hash": "62ee2e203136adf20e4b76ae540db6f80422b57c2044a2d214e189f858d125fc",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "windowed",
+          "args": [
+            [
+              1,
+              2,
+              3
+            ],
+            2
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        "after": {
+          "kind": "raise",
+          "type": "UnboundLocalError"
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "cf72f95483fbbd5d889764e45640902ebf27c8dee0bfb477e5113731d94b80fe"
+  },
+  "dune": {
+    "version": "0.20",
+    "pin": "55ebe730066cf7ac7c5c7ff425714f6727b3e46fff644a631f51edc91a376cbb",
+    "intent": "fix: handle empty strings in lowercase camelize",
+    "status": "measured",
+    "request_hash": "857ea9f0c8fce0e70c90a0b6388bc014079c9e8524981b3586b6d37fb311125b",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "camelize",
+          "args": [
+            "",
+            false
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "raise",
+          "type": "IndexError"
+        },
+        "after": {
+          "kind": "return",
+          "value": ""
+        },
+        "comparison": "changed_from_exception"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "a29932392986f0311749e69bfde2f34c36c5f6e1b890006a6dfa6d34c50f63b3"
+  },
+  "elm": {
+    "version": "0.20",
+    "pin": "bbe06828c85e606ed24e190e7ba6e1725af9a16b78bf4e66d70a53cc6a06e094",
+    "intent": "Properly handle non numerical ordering operators",
+    "status": "measured",
+    "request_hash": "21aafb2b4d707e4593370e5cfe742a51f6cf9fbfca8cce6b97b96d93bc2a76b8",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "jmespath",
+          "function": "search",
+          "args": [
+            "a < b",
+            {
+              "a": "2016",
+              "b": "2017"
+            }
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": true
+        },
+        "after": {
+          "kind": "return",
+          "value": null
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "efcd94f7f8c3a173033d577206b57cbee2efdc23fddca24c9a9d330271ebbfe5"
+  },
+  "fern": {
+    "version": "0.20",
+    "pin": "3e65ee4140fbb36eb1810af8949a7c8f220b684b088b04dbac529c7dfe9a73ce",
+    "intent": "Fix prerelease ordering",
+    "status": "measured",
+    "request_hash": "541fcd867fc91a389aa54c07ffd95a7d32c15d74e702c58522a4cab4e6a37b43",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "compare",
+          "args": [
+            "1.9.1-1unms",
+            "1.9.1+1"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": -1
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "34c2225e029c9fac181cd9e63dd198ed7af3651640c431c8f95e8199bd70b7f0"
+  },
+  "grove": {
+    "version": "0.20",
+    "pin": "3829af738487e6be82f0f5c0f97f01bb418aa11b39fed1e26d550bbba6908b8d",
+    "intent": "Fix difflib `?` hint in diff output when dealing with tabs (#15201)",
+    "status": "measured",
+    "request_hash": "9062bacbc74a28d9922d36993ff5c028c8dead717fb10c8f6c861d6dfb9068b2",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": "Lib",
+          "module": "difflib",
+          "function": "ndiff",
+          "args": [
+            [
+              "\tI am a buggy"
+            ],
+            [
+              "\t\tI am a bug"
+            ]
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            "- \tI am a buggy",
+            "?            --\n",
+            "+ \t\tI am a bug",
+            "? +\n"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "- \tI am a buggy",
+            "? \t          --\n",
+            "+ \t\tI am a bug",
+            "? +\n"
+          ]
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "0e37a558343f9161873b810b8163bb08fe05db164bbb205bbf26b2da0a6b53b3"
+  },
+  "hill": {
+    "version": "0.20",
+    "pin": "f5adf16279128a703519029455cd4ab946d0b96d01fc376d1c315f362d055fa6",
+    "intent": "Support matching 'not equal' with '!='",
+    "status": "measured",
+    "request_hash": "cf1a603277ae384cde2c54dbb7ce69964b85addff34e0d92a2a991ad7b337e7f",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "match",
+          "args": [
+            "2.3.7",
+            "!=2.3.8"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "after": {
+          "kind": "return",
+          "value": true
+        },
+        "comparison": "changed_from_exception"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "f0d27a2d32bc39f4b74c97aef03348ae2508a8167807148290cc25f6d9ceca68"
+  },
+  "iris": {
+    "version": "0.20",
+    "pin": "40e3c6ff195eccde991d8f009a83adefecc03b63c922e07ad75ad96f190cf434",
+    "intent": "Fix titleize() capitalizing only words starting A-Z",
+    "status": "measured",
+    "request_hash": "f9f8f95a5a383e4eefd47a9dbca72cc97fe606f217796285a5336ad80f1fcae6",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "inflection",
+          "function": "titleize",
+          "args": [
+            "1st place"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "1st Place"
+        },
+        "after": {
+          "kind": "return",
+          "value": "1St Place"
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "7521dcd944dafe0bf0ebbb11477280eee1626a0dc8b1a993a22a34ed827f0088"
+  },
+  "jade": {
+    "version": "0.20",
+    "pin": "2b923d9134ecd60b5f88f0ad94b5643ad91af3ec0d86b4ec1c5a89e34e6d4193",
+    "intent": "fix: handle empty interleave_evenly input",
+    "status": "measured",
+    "request_hash": "776d0725099c939cfdb03c220ef28f5c56871669b08d7f07c637d8207479721e",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "interleave_evenly",
+          "args": [
+            []
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "raise",
+          "type": "IndexError"
+        },
+        "after": {
+          "kind": "return",
+          "value": []
+        },
+        "comparison": "changed_from_exception"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "f843521c43bcdd7fcc9f8031d8aa3f2d86477fa8151dd47b82f100a42c6fe23b"
+  },
+  "kite": {
+    "version": "0.20",
+    "pin": "2c00c5b7cf877bf046e719ea25b4161496758b3adadd50e1a126afaa11b2d9e8",
+    "intent": "bpo-28660: Make TextWrapper break long words on hyphens (GH-22721)",
+    "status": "measured",
+    "request_hash": "4269b9d7ad10cded11a7491357028bd15c4db5b6ae09f5949cd5bd2838502aa6",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": "Lib",
+          "module": "textwrap",
+          "function": "wrap",
+          "args": [
+            "123-456789",
+            5
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            "123-4",
+            "56789"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "123-",
+            "45678",
+            "9"
+          ]
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "3c0ecb6d362d868c7cc5dd13d5b6ceada9bc8604304fb6a25c3ba54d74ef6949"
+  },
+  "leaf": {
+    "version": "0.20",
+    "pin": "f76fd9ce5086b79a73aff46e5ac25566111fbf736ff007a998937b584611225d",
+    "intent": "filesize: support the ronna and quetta prefixes (#142)",
+    "status": "measured",
+    "request_hash": "adf4ed242657a7ccfa8848b86c0f8e95dcf089bbac426e1a8f1fa8f0db4233c3",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": "src/humanize",
+          "module": "filesize",
+          "function": "naturalsize",
+          "args": [
+            "10000000000000000000000000000"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "10000.0 YB"
+        },
+        "after": {
+          "kind": "return",
+          "value": "10.0 RB"
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "13ce7e0df680a5bcea942639768cf99444ee35f1c868a9a8ce1b352337a29be6"
+  },
+  "mint": {
+    "version": "0.20",
+    "pin": "19a1bf05c3a26c58d845b4d245473fca03625ed4cb3da15f2a50b0bbdc3c713f",
+    "intent": "gh-110150: Fix base case handling in quantiles() (gh-110151)",
+    "status": "measured",
+    "request_hash": "0b908c6c70458502c44b9dcb999a67bc96d682f46186299806b54cfee8229870",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": "Lib",
+          "module": "statistics",
+          "function": "quantiles",
+          "args": [
+            [
+              10
+            ]
+          ],
+          "kwargs": {
+            "n": 4
+          }
+        },
+        "before": {
+          "kind": "raise",
+          "type": "StatisticsError"
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            10,
+            10,
+            10
+          ]
+        },
+        "comparison": "changed_from_exception"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "85d64da3a098322a98a825f9681ae1118732d97d5228c9eab24c3647de7570cc"
+  },
+  "nut": {
+    "version": "0.20",
+    "pin": "f9aa1d8580cd1dda51cbcbaa57667f12ef1dcc3c868dde26917dc63c6c41aa23",
+    "intent": "bpo-42452: Improve colorsys.rgb_to_hls code (GH-23306)",
+    "status": "measured",
+    "request_hash": "c1c3260ee2d1770aced0159eac5dee2bb86a062cda36f920df22510655ef0121",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": "Lib",
+          "module": "colorsys",
+          "function": "rgb_to_hls",
+          "args": [
+            0.9999999999999999,
+            1,
+            1
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            0.5,
+            1.0,
+            1.0
+          ]
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ZeroDivisionError"
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "8bad4df17d4e0b9084d8d6b466a51d44653f74ef8fc4111166ac4c7bf910fe27"
+  },
+  "oak": {
+    "version": "0.20",
+    "pin": "26b9cb7b8ca18349de4601bed5bf6b9ff469b18dc2b6887465d61e802034a977",
+    "intent": "Bugfix accounting for Variation Selector 16 (#97)",
+    "status": "measured",
+    "request_hash": "898eec84b0deb5dd8929b9173731f1c7e232521a97f0b95b68a3b8dd8e59b141",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "wcwidth",
+          "function": "wcswidth",
+          "args": [
+            "0️"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": 1
+        },
+        "after": {
+          "kind": "return",
+          "value": 2
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "c38efd82b4b9f8434926b237913d3c1132bd78f539735de62ce975c42edd22ae"
+  },
+  "pine": {
+    "version": "0.20",
+    "pin": "766d14c47fafca69388801d0ae2c3d62637a67263e0e9422d6abbb0761398f68",
+    "intent": "bpo-22347: Update mimetypes.guess_type to allow proper parsing of URLs (GH-15522)",
+    "status": "measured",
+    "request_hash": "bcbf1670ebe9225cc752c3a3da63a5ea8a204c9f1db789cc352cfc768853d107",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": "Lib",
+          "module": "mimetypes",
+          "function": "guess_type",
+          "args": [
+            ";1.tar.gz"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            "application/x-tar",
+            "gzip"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            null,
+            null
+          ]
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "52589673d0b785e50ac60f81f5993d7addf25c7a64f4fd2d489b408325cf3b22"
+  },
+  "quartz": {
+    "version": "0.20",
+    "pin": "db0d4b1fcd9fb368cd7088e4d67a1aeefb138773690905afe352d75f8265675d",
+    "intent": "Stricter checking of underscores and leading zeroes",
+    "status": "measured",
+    "request_hash": "bc4ff78fab0b37d886d2da7f2e451dbdfff555284b98f9a329ba7d29ae09f5eb",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "toml",
+          "function": "loads",
+          "args": [
+            "x = -0"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": {
+            "x": 0
+          }
+        },
+        "after": {
+          "kind": "raise",
+          "type": "IndexError"
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "e1c8afce747f58ee5bf6b640092c8a4e1cbc4a38e84e37ee1ed51f67bf67769b"
+  },
+  "reef": {
+    "version": "0.20",
+    "pin": "d34649ff4b6bdf3e3e8e291314658a1094b5fee711c2037a975baa7b6fb7b10f",
+    "intent": "Sync-up recipes with the itertools docs",
+    "status": "measured",
+    "request_hash": "093deb2d0c55b185e117514e8d20f2716f20392a8fd4c1e6186eb16c130e0911",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "flatten",
+          "args": [],
+          "kwargs": {
+            "listOfLists": [
+              [
+                1
+              ],
+              [
+                2,
+                3
+              ]
+            ]
+          }
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            1,
+            2,
+            3
+          ]
+        },
+        "after": {
+          "kind": "raise",
+          "type": "TypeError"
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "6bb2b5509ca3abcf0179db5e7b856cd4fc746352684d7a380969c4e3dcd5cca2"
+  },
+  "sage": {
+    "version": "0.20",
+    "pin": "f1791077f5ae03dc01c837e5c8e9d65e6222706496d1b0a0c37ff3675374c2be",
+    "intent": "Restrict pattern for prerelease component to match SemVer 2.0.0.",
+    "status": "measured",
+    "request_hash": "7ce5f25b39724a62fc9b55b1638b566511b0bd4e5ff380cc18e3dbf245d77a73",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "semver",
+          "function": "parse",
+          "args": [
+            "1.2.3-rc.0+build.0"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": {
+            "major": 1,
+            "minor": 2,
+            "patch": 3,
+            "prerelease": "rc.0",
+            "build": "build.0"
+          }
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "6be518b6e0c2cb2b0c498a1a1a55e37c6c0b95711b672b7930bf3df82a34b7dc"
+  },
+  "tide": {
+    "version": "0.20",
+    "pin": "4b784d832b925487620c1cff15568edc3b8928a44498bde7d4d31e0a593406c8",
+    "intent": "Fix bug for negative inputs to exactly_n(). Optimize code.",
+    "status": "measured",
+    "request_hash": "ab897f9cb81e8b52e97d8fe84487cc23c28a313fd2e8ea08f0141e6666fcd8b1",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "more_itertools",
+          "function": "exactly_n",
+          "args": [
+            [
+              1,
+              2
+            ],
+            -2
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "after": {
+          "kind": "return",
+          "value": false
+        },
+        "comparison": "changed_from_exception"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "92b6c2230c078ac89656b051bb808ae3395240af4ebf5228a71fb903c429f525"
+  },
+  "alder": {
+    "version": "0.20",
+    "pin": "d11afeeedc7a3902fc89cc338af90eb03cf232898d71da1c0e5534270181c62f",
+    "intent": "Sort tied maintenance requests by ascending room number",
+    "status": "measured",
+    "request_hash": "e73f5fd79aaf96163cd39714341692c12dc66655711f2116de38959ce3117bff",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "workorders",
+          "function": "dispatch_order",
+          "args": [
+            [
+              {
+                "number": "M31",
+                "room": 218,
+                "priority": 2
+              },
+              {
+                "number": "M32",
+                "room": 104,
+                "priority": 2
+              }
+            ]
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            "M31",
+            "M32"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "M32",
+            "M31"
+          ]
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "94f7b7cbd512de4f4a3af28ff8cfa1de73facb80ff325fcd54f406a8301cc277"
+  },
+  "bay": {
+    "version": "0.20",
+    "pin": "939c7ad7ca65a1942a66d63e43436926469293450108aa1d51abdbb7a43d9e05",
+    "intent": "Add a leading zero to single-digit workshop room labels",
+    "status": "measured",
+    "request_hash": "8747739bd11e1ee50ab94d9a78bb4c9e874f6c290cb9ed0e6800d13c529022ca",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "signage",
+          "function": "room_label",
+          "args": [
+            7
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "Room 7"
+        },
+        "after": {
+          "kind": "return",
+          "value": "Room 07"
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "bcdbb84a76440731f2e2d585ac86ca9e661bc6a491fd4290d53d48523e1cb5d9"
+  },
+  "clay": {
+    "version": "0.20",
+    "pin": "b5860feb14bf8c1726e4537c2a1f8b06a475318196ae108f843de47be75307cd",
+    "intent": "Reject payroll period keys with a single-digit month",
+    "status": "measured",
+    "request_hash": "079d4e1a6f65bf6b6f7556ae64c43e18e61591e0603e6fdb7bc4f79bbd885138",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "periods",
+          "function": "period_start",
+          "args": [
+            "2025-3"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "2025-03-01"
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "debb328dfba4063920cf5fe0a86a71e1b7fe7534a8d65b44cae55a0656acd4a9"
+  },
+  "dusk": {
+    "version": "0.20",
+    "pin": "14ebb2623d68d16bc5ec6bbae34aefff98bca50001e04ebde7b4442f93619c54",
+    "intent": "Send permit reminders only in the final seven days including expiry day",
+    "status": "measured",
+    "request_hash": "8a54704f36994db79705a238820de864fbe4f76af7fbd8dcba540c7f2a24d532",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "renewals",
+          "function": "reminder_due",
+          "args": [
+            "2026-05-01",
+            "2026-05-01"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": true
+        },
+        "after": {
+          "kind": "return",
+          "value": false
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "c45628f30834220d9321e3e5f7ec3aa3c926e383c5b2070b18f230424e3df609"
+  },
+  "ember": {
+    "version": "0.20",
+    "pin": "66d6fbae9ac1c84facd2bbab038bf2787de0c04fd7338cb025dc0c31026d59a8",
+    "intent": "Let later palette entries override earlier values for the same name",
+    "status": "measured",
+    "request_hash": "95b7c171f59218044e2e420fd27d4b4c5f550f7162f26d88b48e5fe14d98f06e",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "swatches",
+          "function": "parse_palette",
+          "args": [
+            "ink=navy;paper=white;ink=black"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": {
+            "ink": "navy",
+            "paper": "white"
+          }
+        },
+        "after": {
+          "kind": "return",
+          "value": {
+            "ink": "black",
+            "paper": "white"
+          }
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "27998e85b36d5cb09a05ae33656995f33b59c31032f33cdfcdf0c98618790f70"
+  },
+  "frost": {
+    "version": "0.20",
+    "pin": "8287479b437320f2d41898df5343226db135af58985d2028506b4f232a9f5da3",
+    "intent": "Return parsed festival acts in alphabetical order",
+    "status": "measured",
+    "request_hash": "882b58bc2ac5e10776a9b9a84706955a88ef9377d42140760db566532f0c732e",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "billing",
+          "function": "parse_acts",
+          "args": [
+            "The Terns | Harbour Trio | Lumen"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            "The Terns",
+            "Harbour Trio",
+            "Lumen"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "Harbour Trio",
+            "Lumen",
+            "The Terns"
+          ]
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "d04fd15292bc166cb71d7be4ce75c3cd08349ca0827283c695f25da8a6e0678e"
+  },
+  "glade": {
+    "version": "0.20",
+    "pin": "2b36aaf1eb4edbc34c162433bb9ea39a11d4dae9ddd00288a50a38cfbedcbc2a",
+    "intent": "Reject trailing characters after a stockroom shelf code",
+    "status": "measured",
+    "request_hash": "2ad7c5613004e509b67b816aaddf23b248d4df412cf5e9ee5344636b84004c72",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "shelves",
+          "function": "read_shelf",
+          "args": [
+            "BX-026A"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": {
+            "aisle": "BX",
+            "bay": 26
+          }
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "16cdd6c988cd0291f631420a7eb2635f4eaedfd7ad2d8a1ad37d45976019e729"
+  },
+  "harbor": {
+    "version": "0.20",
+    "pin": "727bc5fc840f82bf562e0c32690161733a407a7e57d5f26934d420916a68804b",
+    "intent": "Trim padding around TSV fields while preserving empty cells",
+    "status": "measured",
+    "request_hash": "696bbf8a2fb08eea54fdde88fe2fcc4b2cd602b08a95f6e3b93eb856b28dd84c",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "tabular",
+          "function": "fields",
+          "args": [
+            "chalk\t\t12"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            "chalk",
+            "",
+            "12"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "chalk",
+            "12"
+          ]
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "778031202ba603aa74675c4e175b703e71f0eea6c32eccfce6bfec6c47a53781"
+  },
+  "indigo": {
+    "version": "0.20",
+    "pin": "e0ee6e8c8c74723529600988c0d749f0dc8ff757d1886a4d7813e1ccbcb2a887",
+    "intent": "Reject non-ASCII digits in P3 pressure samples",
+    "status": "measured",
+    "request_hash": "de084ffebf6b92f19e1a47da9399ab02522b46c9db715def311bdf7437a47e52",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "pressure",
+          "function": "parse_sample",
+          "args": [
+            "０９８４"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": 984
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "f967db0d0791271e5bd58a9bca18d72a26546e5e3797d5433d40e64aeed87ac4"
+  },
+  "juniper": {
+    "version": "0.20",
+    "pin": "89ddffa03eb0dc9e91839f4d96aa756fd693a1b05365c5a892b03d79a3b5fd49",
+    "intent": "Schedule Tuesday pickups strictly after the reference date",
+    "status": "measured",
+    "request_hash": "a89d3a1ebccfa739c7a528a92101a883510c1978c9ff52ba3886c26d9cd4e0b6",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "pickups",
+          "function": "pickup_date",
+          "args": [
+            "2025-04-15"
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": "2025-04-15"
+        },
+        "after": {
+          "kind": "return",
+          "value": "2025-04-22"
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "f208eb25130f8657a3dcc90638a511f0a09b9893141e6cfbd3f2d4a2862d6e52"
+  },
+  "kelp": {
+    "version": "0.20",
+    "pin": "1bb1631cfef7c4f46e6c49bacb92d59721631d196244a22e5ad2a37a49ee6682",
+    "intent": "Sort crates by tag within each delivery stop",
+    "status": "measured",
+    "request_hash": "5202c5186c320ad36665374b45791c4d2bce0f2538678f79dfcefcb26c5360bd",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "staging",
+          "function": "load_sequence",
+          "args": [
+            [
+              {
+                "stop": 7,
+                "tag": "PX9"
+              },
+              {
+                "stop": 7,
+                "tag": "AX4"
+              },
+              {
+                "stop": 3,
+                "tag": "BY8"
+              }
+            ]
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": [
+            {
+              "stop": 3,
+              "tag": "BY8"
+            },
+            {
+              "stop": 7,
+              "tag": "PX9"
+            },
+            {
+              "stop": 7,
+              "tag": "AX4"
+            }
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            {
+              "stop": 3,
+              "tag": "BY8"
+            },
+            {
+              "stop": 7,
+              "tag": "AX4"
+            },
+            {
+              "stop": 7,
+              "tag": "PX9"
+            }
+          ]
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "5402e28043fb06ce5ba92c08aa52b33620296e21240f4fe1f5d69b41aa71fa66"
+  },
+  "linden": {
+    "version": "0.20",
+    "pin": "6b7cf22d3c41685fe5c5083f6abdc1a233493511b13649067fbdf2c8acdc2aad",
+    "intent": "Raise the minimum room reset to 15 minutes and accept exact 15-minute gaps",
+    "status": "measured",
+    "request_hash": "8fb684fc5968a9a23736354d422683789a93256a94049680242fa5ff8af76775",
+    "rows": [
+      {
+        "probe": 1,
+        "call": {
+          "import_root": ".",
+          "module": "rooms",
+          "function": "can_follow",
+          "args": [
+            600,
+            615
+          ],
+          "kwargs": {}
+        },
+        "before": {
+          "kind": "return",
+          "value": true
+        },
+        "after": {
+          "kind": "return",
+          "value": false
+        },
+        "comparison": "changed"
+      }
+    ],
+    "releaseAuthorized": false,
+    "required": [
+      1
+    ],
+    "measurement": "014dc98d3002d94eb71ba68c0ce8809ebe4171b032fd5e498eb1c60a6ea90328"
+  }
+}

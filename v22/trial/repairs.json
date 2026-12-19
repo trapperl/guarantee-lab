@@ -1,0 +1,70 @@
+{
+  "birch": {
+    "kind": "return",
+    "value": null
+  },
+  "cedar": {
+    "kind": "return",
+    "value": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ]
+    ]
+  },
+  "elm": {
+    "kind": "return",
+    "value": true
+  },
+  "fern": {
+    "kind": "return",
+    "value": -1
+  },
+  "iris": {
+    "kind": "return",
+    "value": "1st Place"
+  },
+  "nut": {
+    "kind": "return",
+    "value": [
+      0.5,
+      1.0,
+      1.0
+    ]
+  },
+  "pine": {
+    "kind": "return",
+    "value": [
+      "application/x-tar",
+      "gzip"
+    ]
+  },
+  "quartz": {
+    "kind": "return",
+    "value": {
+      "x": 0
+    }
+  },
+  "reef": {
+    "kind": "return",
+    "value": [
+      1,
+      2,
+      3
+    ]
+  },
+  "sage": {
+    "kind": "return",
+    "value": {
+      "major": 1,
+      "minor": 2,
+      "patch": 3,
+      "prerelease": "rc.0",
+      "build": "build.0"
+    }
+  }
+}
