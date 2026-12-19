@@ -1,0 +1,10 @@
+{
+  "repo": "anthropics/rattle",
+  "number": 108,
+  "head": "679e8d94b6f693d2bf95bf0aa2a269dcab24c34a",
+  "base": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "author": "shutu-hub",
+  "path": "rattle/compiler/cli/src/render.rt",
+  "git": "64e0b087ffba6f471bc4338c60d418d40cc99d55",
+  "sha256": "049b712c10f0b62c3e344e65ce1749a8f3120dc0d5a1937677412b7fa0df59d9"
+}

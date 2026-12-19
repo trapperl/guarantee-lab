@@ -1,0 +1,44 @@
+name: Rattle stronger diagnostics
+on:
+  push:
+    branches: [feature/v0.13-spec-challenges]
+    paths:
+      - .github/workflows/rattle-strengthen-json.yml
+      - v08/bootstrap.sh
+      - v08/upstream.json
+      - v09/items.js
+      - v12/generate.js
+      - v12/trial/inputs.js
+      - v12/trial/projects.json
+      - v13/clauses.js
+      - v13/trial/files.js
+      - v13/trial/render.json
+      - v13/trial/json-input.js
+      - v13/trial/json-run.js
+permissions: {}
+jobs:
+  native:
+    if: github.repository == 'trapperl/guarantee-lab' && github.ref == 'refs/heads/feature/v0.13-spec-challenges'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check selected files and pinned sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q .
+          git remote add origin https://github.com/trapperl/guarantee-lab.git
+          git fetch --depth=1 --filter=blob:none --no-tags origin "$GITHUB_SHA"
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git checkout FETCH_HEAD -- v08/bootstrap.sh v08/upstream.json v09/items.js v12/generate.js v12/trial/inputs.js v12/trial/projects.json v13/clauses.js v13/trial/files.js v13/trial/render.json v13/trial/json-input.js v13/trial/json-run.js
+          node v13/trial/files.js "$RUNNER_TEMP/packets" json
+      - name: Verify the pinned community compiler
+        shell: bash
+        run: bash v08/bootstrap.sh --community "$RUNNER_TEMP/gl"
+      - name: Compare original and alternative implementations
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/gl"
+          mkdir "$root/home"
+          env -i RUSTC="$(rustup which rustc)" HOME="$root/home" LANG=C.UTF-8 PATH="$root/bin:$PATH" node v13/trial/json-run.js "$RUNNER_TEMP/packets/render.rt" "$root/upstream/rattle"
