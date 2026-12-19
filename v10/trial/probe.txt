@@ -1,0 +1,30 @@
+PROBE 3237c1496bb7566637d2bacf51c67d8c984d4e56
+==================== Test output for //compiler/syntax/expand:agent_probes:
+ok      expansion::rs_text::check_comments
+ok      expansion::splice::eager::check_joining
+2 passed, 0 failed
+================================================================================
+INFO: Build completed successfully, 66 total actions
+//compiler/syntax/expand:agent_probes                                    PASSED in 0.0s
+Executed 1 out of 1 test: 1 test passes.
+MATCH 3237c1496bb7566637d2bacf51c67d8c984d4e56
+PROBE e1228fad8c3689700d1053976915e9854cc70b55
+==================== Test output for //compiler/syntax/expand:agent_probes:
+ok      expansion::rs_text::check_comments
+ok      expansion::splice::eager::check_joining
+2 passed, 0 failed
+================================================================================
+//compiler/syntax/expand:agent_probes                                    PASSED in 0.0s
+INFO: Build completed successfully, 10 total actions
+Executed 1 out of 1 test: 1 test passes.
+MATCH e1228fad8c3689700d1053976915e9854cc70b55
+PROBE 28d630d37168ee4c0d138de995e2e62544b3719d
+==================== Test output for //compiler/syntax/expand:agent_probes:
+ok      expansion::rs_text::check_comments
+ok      expansion::splice::eager::check_joining
+2 passed, 0 failed
+================================================================================
+//compiler/syntax/expand:agent_probes                                    PASSED in 0.0s
+INFO: Build completed successfully, 10 total actions
+Executed 1 out of 1 test: 1 test passes.
+MATCH 28d630d37168ee4c0d138de995e2e62544b3719d

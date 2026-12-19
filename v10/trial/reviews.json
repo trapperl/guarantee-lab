@@ -1,0 +1,328 @@
+{
+  "base": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "repository": "anthropics/rattle",
+  "author": "vincentkoc",
+  "releaseAuthorized": false,
+  "records": [
+    {
+      "id": "A",
+      "number": 22,
+      "head": "28d630d37168ee4c0d138de995e2e62544b3719d",
+      "headSnapshot": "5bf11b79d70501278b466c0b77bfd2ae1404f118ffbed5e17cec1d122bc89451",
+      "files": [
+        {
+          "file": "rattle/compiler/syntax/expand/src/rs_text.rt",
+          "base": "6d02b963e8759d0dcb311e4877b8fceabca25bc72fc99c408d66dcaa6c148d2f",
+          "head": "795b90bd143c806c1ecc99d48c2d1590489fa638811033de6d56fbdd8f78c166",
+          "changedItems": 2,
+          "contextChanged": true
+        },
+        {
+          "file": "rattle/third_party/rust/compiler/syntax/expand/src/docs.rt",
+          "base": "79be1c10f9d31c35c2a6237bf910cd951e44dc8ca38c0b0d5cf53c7c467e01da",
+          "head": "8014a63b0023ec9af7b2058bb448bfffc847a402ce290eb91269ee4cfda0044b",
+          "changedItems": 2,
+          "contextChanged": true
+        }
+      ],
+      "record": {
+        "baseSnapshot": "60b3773dc77fe46f7bde78e19c5035eea71d577d7334491461e2c6ef37828a02",
+        "reviewId": "118a932d7d8290c8a125b3b8bd08ad2c0bdaf0e17d319996344971bbc3123c07",
+        "reviewers": [
+          {
+            "role": "contract",
+            "agent": "contract_reader",
+            "promptDigests": {
+              "draft": "89f7e3ba3d926af5c235bbc851ce35c30d8c662eec9f3366b87214d5f02028a0",
+              "predict": "c2126d54585a347e714171d4a6b83a507ed596a67c3bdf15510baa854e4af477",
+              "challenge": "deebf75697bac9d4a59bbde1754a9eb16c847dac965c79d4f9e97e390fd97049"
+            },
+            "draft": {
+              "probe": "Compare // x\\ry\\n and /// x\\ry\\n",
+              "base": "Plain allows CR, doc reports byte 5",
+              "limitation": "Depends on syntax::find_forbidden and unit_len."
+            },
+            "predict": {
+              "probe": "//// x\\ry\\n vs /// x\\ry\\n",
+              "base": "Some(6) vs Some(5)",
+              "head": "None vs Some(5)",
+              "category": "output",
+              "limitation": "Assumes CR detection and doc helper wiring.",
+              "priorProbeChanged": false
+            },
+            "challenge": {
+              "probe": "//*x\\ry\\n",
+              "challenge": "Predicted CR at 4 becomes allowed."
+            }
+          },
+          {
+            "role": "usage",
+            "agent": "usage_reader",
+            "promptDigests": {
+              "draft": "45061041e1367248f518a181ce1ad7ed2c7965cde5f76281083adb35addc7a7f",
+              "predict": "ae2d6bc1c7356bf4e8c728518f2b9396078cda82a8f91e75c12bb341a87bc9a5",
+              "challenge": "7e13b4b8579f3aa0dd244eedf26be190d5823a73cadb946bad0d3aa5a0a938eb"
+            },
+            "draft": {
+              "probe": "/*!a\"#b\\r\\nc*/ x as macro arguments",
+              "base": "Attribute with one LF, two delimiter hashes and comment origin",
+              "limitation": "Tokenizer and downstream matching unknown."
+            },
+            "predict": {
+              "probe": "////x\\ry vs ///x\\ry",
+              "base": "Some(5) vs Some(4)",
+              "head": "None vs Some(4)",
+              "category": "output",
+              "limitation": "Depends on bare CR detection in line comments.",
+              "priorProbeChanged": false
+            },
+            "challenge": {
+              "probe": "/*/x\\ry*/",
+              "challenge": "Predicted CR at 4 becomes allowed."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "B",
+      "number": 61,
+      "head": "dc961908eb4423253910fe6047c07e5bda7c3254",
+      "headSnapshot": "8c344d96965999b38af09f33033c5f16e19c8043d5365b2e27d1687cac11b660",
+      "files": [
+        {
+          "file": "rattle/compiler/cli/rattle/src/build/round.rt",
+          "base": "eb0ff5f155925e79f5a79855f4abfb84c54049ff5efe3913c8328b9e2daf5730",
+          "head": "7472026f5bdcd39597de5e2c2021702242ea9fe200630a92134b2cab36c71f73",
+          "changedItems": 3,
+          "contextChanged": true
+        },
+        {
+          "file": "rattle/compiler/cli/rattle/src/build/specialized.rt",
+          "base": "c64a3b7c624acd86d8ff7e2a6ce5735b88ec8de54915206be005c6de0794c185",
+          "head": "05c557f3a5c49233299edfd2fc7d677cc0d62edfe834a0f6ddca03d6a81a14fb",
+          "changedItems": 2,
+          "contextChanged": true
+        }
+      ],
+      "record": {
+        "baseSnapshot": "acd6deeea9d7e4dbbe09976134c99216012b28ef02152b7a11c5de4507c8c536",
+        "reviewId": "a1a089009884933cbcbfcd55178b72330d80e3f2d40e88e15f9020dea476b1db",
+        "reviewers": [
+          {
+            "role": "contract",
+            "agent": "contract_reader",
+            "promptDigests": {
+              "draft": "89f7e3ba3d926af5c235bbc851ce35c30d8c662eec9f3366b87214d5f02028a0",
+              "predict": "c2126d54585a347e714171d4a6b83a507ed596a67c3bdf15510baa854e4af477",
+              "challenge": "deebf75697bac9d4a59bbde1754a9eb16c847dac965c79d4f9e97e390fd97049"
+            },
+            "draft": {
+              "probe": "Edit reached leaf generic 1 to 2 under app → mid → leaf",
+              "base": "Transitive export check should re-specialize",
+              "limitation": "Actual executable, loading, update and patching unknown."
+            },
+            "predict": {
+              "probe": "Initial specialization with own=None then unchanged exports",
+              "base": "1 then 0 exports_below calls",
+              "head": "0 then 0",
+              "category": "work",
+              "limitation": "Needs position-aligned exports.",
+              "priorProbeChanged": false
+            },
+            "challenge": {
+              "probe": "Source object dropped with unchanged exports",
+              "challenge": "Both clone three refs here. Restrict count to exports_below and changed exports."
+            }
+          },
+          {
+            "role": "usage",
+            "agent": "usage_reader",
+            "promptDigests": {
+              "draft": "45061041e1367248f518a181ce1ad7ed2c7965cde5f76281083adb35addc7a7f",
+              "predict": "ae2d6bc1c7356bf4e8c728518f2b9396078cda82a8f91e75c12bb341a87bc9a5",
+              "challenge": "7e13b4b8579f3aa0dd244eedf26be190d5823a73cadb946bad0d3aa5a0a938eb"
+            },
+            "draft": {
+              "probe": "Edit a private function without changing exports",
+              "base": "Edited crate scheduled if patch clears object, specialized dependents skip",
+              "limitation": "External MIR and object operations determine success."
+            },
+            "predict": {
+              "probe": "Three prebuilt dependencies, one source, first specialization then repeat",
+              "base": "4 calls, 12 cloned refs, then 0",
+              "head": "1 call, 3 cloned refs, then 0",
+              "category": "work",
+              "limitation": "Assumes empty offered list, no own MIR in dependencies.",
+              "priorProbeChanged": false
+            },
+            "challenge": {
+              "probe": "Reload a byte-identical prebuilt dependency",
+              "challenge": "No savings when export pointers stay unchanged."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "C",
+      "number": 21,
+      "head": "e1228fad8c3689700d1053976915e9854cc70b55",
+      "headSnapshot": "c366886f2a34f34b4b0084b8310e7c29164207144ecaa4fc680cf10ef9a98ba1",
+      "files": [
+        {
+          "file": "rattle/compiler/syntax/expand/src/splice/eager.rt",
+          "base": "56f9f5260a77c9c8f5c7e0ad6a8bedffed8b48b21f4f4c4814271b38202ad3f9",
+          "head": "8aa2fe8471533f421a84ff4ef6319e839b5fe5f9a8f7b1fcf7bfd9f62dc97a09",
+          "changedItems": 4,
+          "contextChanged": true
+        }
+      ],
+      "record": {
+        "baseSnapshot": "aa5a56fb83e3030d769fe49fd754ef19ae1783ba20c5cc61ee3ca6f303e58614",
+        "reviewId": "49fd890f9ed883d6f3a1c7413e9ad4b99f0bae97d72fe56d4862f7d1ca151983",
+        "reviewers": [
+          {
+            "role": "contract",
+            "agent": "contract_reader",
+            "promptDigests": {
+              "draft": "89f7e3ba3d926af5c235bbc851ce35c30d8c662eec9f3366b87214d5f02028a0",
+              "predict": "c2126d54585a347e714171d4a6b83a507ed596a67c3bdf15510baa854e4af477",
+              "challenge": "deebf75697bac9d4a59bbde1754a9eb16c847dac965c79d4f9e97e390fd97049"
+            },
+            "draft": {
+              "probe": "include_str!(\"a\",) vs include_str!(\"a\",\"b\")",
+              "base": "Text(\"a\") vs NotIncluded",
+              "limitation": "Scope controls lookup and contents."
+            },
+            "predict": {
+              "probe": "concat!(007f32) vs concat!(007u32)",
+              "base": "CannotConcatenate vs 7",
+              "head": "007 vs 7",
+              "category": "output",
+              "limitation": "Parser must classify as integer.",
+              "priorProbeChanged": false
+            },
+            "challenge": {
+              "probe": "0b10f32",
+              "challenge": "Unknown whether parser admits this spelling as an integer with suffix."
+            }
+          },
+          {
+            "role": "usage",
+            "agent": "usage_reader",
+            "promptDigests": {
+              "draft": "45061041e1367248f518a181ce1ad7ed2c7965cde5f76281083adb35addc7a7f",
+              "predict": "ae2d6bc1c7356bf4e8c728518f2b9396078cda82a8f91e75c12bb341a87bc9a5",
+              "challenge": "7e13b4b8579f3aa0dd244eedf26be190d5823a73cadb946bad0d3aa5a0a938eb"
+            },
+            "draft": {
+              "probe": "include_str!(\"a.txt\",) vs include_str!(concat!(\"a\",\".txt\"))",
+              "base": "Text(\"a.txt\") vs NotIncluded before expansion",
+              "limitation": "Depends on trace, scope and diagnostics outside packet."
+            },
+            "predict": {
+              "probe": "concat!(-007f32,\"/\",0_08f64) vs concat!(007u32)",
+              "base": "CannotConcatenate vs 7",
+              "head": "-007/008 vs 7",
+              "category": "output",
+              "limitation": "Assumes suffixes parsed as integer tokens.",
+              "priorProbeChanged": false
+            },
+            "challenge": {
+              "probe": "0x00f32",
+              "challenge": "If lexed as hex, expect 3890 on both sides."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "D",
+      "number": 52,
+      "head": "6632db3a9a010a154e7950a38aabbdb872479f1c",
+      "headSnapshot": "b039dd3930b6b2bd145f87ec71254213e0775ff260c9605cb829258bdbd385ca",
+      "files": [
+        {
+          "file": "rattle/compiler/cli/rattle/src/build/incremental.rt",
+          "base": "a876a8cfad94fd9c1b983799303739a98c88947f7b8c8d24ee29aa6ce213aafe",
+          "head": "3d1f936297149e6b2bd327c8a90924f50eb37f72063e5c494e23dddc02477881",
+          "changedItems": 1,
+          "contextChanged": false
+        },
+        {
+          "file": "rattle/compiler/cli/rattle/src/build/kept.rt",
+          "base": "df38d62079ab198d04c465eac206997de56f85f7e2e8e9794025cccdb8e82a7f",
+          "head": "78806082b81ce551a4b8d4ddacdb3d0ea06e75ade4779c24d2239434348a7fa1",
+          "changedItems": 1,
+          "contextChanged": true
+        },
+        {
+          "file": "rattle/compiler/cli/rattle/src/build/round.rt",
+          "base": "eb0ff5f155925e79f5a79855f4abfb84c54049ff5efe3913c8328b9e2daf5730",
+          "head": "ce1bbb5debe4a9834108b2359ffb7d0749af13f639df25fd33ed5dd8471d1589",
+          "changedItems": 2,
+          "contextChanged": true
+        }
+      ],
+      "record": {
+        "baseSnapshot": "e6a8bc4ed49ea171ed21b05a46e4bfb0f4788c82d3f2bc957dee23500866bab7",
+        "reviewId": "a80d2c82d1083fae44b6c7a5c709630e09909123b7b46062f049a8f7cadf1ab3",
+        "reviewers": [
+          {
+            "role": "contract",
+            "agent": "contract_reader",
+            "promptDigests": {
+              "draft": "89f7e3ba3d926af5c235bbc851ce35c30d8c662eec9f3366b87214d5f02028a0",
+              "predict": "c2126d54585a347e714171d4a6b83a507ed596a67c3bdf15510baa854e4af477",
+              "challenge": "deebf75697bac9d4a59bbde1754a9eb16c847dac965c79d4f9e97e390fd97049"
+            },
+            "draft": {
+              "probe": "Delete built .rto, rebuild twice, restore",
+              "base": "Both attempts should fail then recover",
+              "limitation": "Depends on detection, stamps and disk reader."
+            },
+            "predict": {
+              "probe": "BuiltFiles::stamp per stable built dependency, idle poll vs round::run look",
+              "base": "10 vs 5",
+              "head": "5 vs 5",
+              "category": "work",
+              "limitation": "Transient changes and empty source scans unresolved.",
+              "priorProbeChanged": false
+            },
+            "challenge": {
+              "probe": "Change then restore built stamp between scans",
+              "challenge": "Base might retain is_unread. Stable counts cannot settle concurrent writes."
+            }
+          },
+          {
+            "role": "usage",
+            "agent": "usage_reader",
+            "promptDigests": {
+              "draft": "45061041e1367248f518a181ce1ad7ed2c7965cde5f76281083adb35addc7a7f",
+              "predict": "ae2d6bc1c7356bf4e8c728518f2b9396078cda82a8f91e75c12bb341a87bc9a5",
+              "challenge": "7e13b4b8579f3aa0dd244eedf26be190d5823a73cadb946bad0d3aa5a0a938eb"
+            },
+            "draft": {
+              "probe": "Touch only the prebuilt .rtg in watch mode with baseline generator",
+              "base": "Rebuild after stamp change despite unused bodies",
+              "limitation": "Assumes Seen::at distinguishes timestamps."
+            },
+            "predict": {
+              "probe": "Seen::at per prebuilt crate in idle watch vs direct build look",
+              "base": "10 vs 5",
+              "head": "5 vs 5",
+              "category": "work",
+              "limitation": "Stable files. Earlier timestamp edit still detected, fewer checks.",
+              "priorProbeChanged": true
+            },
+            "challenge": {
+              "probe": "Glance detects edit during pause",
+              "challenge": "Second take_changes adds five to both counts. Source detection unresolved."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

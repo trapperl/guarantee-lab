@@ -1,4 +1,21 @@
-# Guarantee Lab v0.9
+# Guarantee Lab v0.10
+
+**Can two AI agents catch a behavior change when tests and proofs pass?** Both spotted the same two intentional fixes in real Rattle PRs. They missed the changes with their original examples and found them after reading the edits. That makes a second round of questions worth keeping.
+
+In [#21](https://github.com/anthropics/rattle/pull/21), the literal joiner started returning `"007"` for `007f32` where it previously failed. In [#22](https://github.com/anthropics/rattle/pull/22), the Rust reader began accepting a bare carriage return in four-slash comments. On the original revision and both PR heads, [all 31 expansion tests and both theorem targets passed](https://github.com/trapperl/guarantee-lab/actions/runs/50447064243). [Separate native probes](https://github.com/trapperl/guarantee-lab/actions/runs/50448175854) confirmed the changed behavior at the helper level.
+
+Start with two Rattle directories. The example exits 1 to signal a change. Both versions meet the written promise at the call that distinguishes them.
+
+```sh
+node v10/review.js v10/examples/base v10/examples/head --json
+node v10/trial/replay.js
+```
+
+Give two independent agents different prompts. Freeze their predictions and have each challenge the other. A trusted host can supply actual observations to turn the remaining questions into repair, regression test or policy tasks. No vote authorizes a release.
+
+[Agent workflow and MCP setup](v10/README.md) · [Four PR reviews and credits](v10/trial/README.md) · [Prompts](v10/trial/prompts.json) · [Review records](v10/trial/reviews.json)
+
+## Specification audit in v0.9
 
 **Find a call where a Rattle contract permits two different answers.** Give an AI agent a local project directory. It can scan the public functions, inspect a promise and test competing outputs without building or executing the project.
 

@@ -1,0 +1,75 @@
+{
+  "A": {
+    "reviewId": "118a932d7d8290c8a125b3b8bd08ad2c0bdaf0e17d319996344971bbc3123c07",
+    "observations": [
+      {
+        "probe": "Compare // x\\ry\\n and /// x\\ry\\n",
+        "base": "Plain allows CR, doc reports byte 5",
+        "head": "Plain allows CR, doc reports byte 5",
+        "required": null,
+        "source": "probe.sh check_comments"
+      },
+      {
+        "probe": "//// x\\ry\\n vs /// x\\ry\\n",
+        "base": "Some(6) vs Some(5)",
+        "head": "None vs Some(5)",
+        "required": null,
+        "source": "probe.sh check_comments"
+      },
+      {
+        "probe": "////x\\ry vs ///x\\ry",
+        "base": "Some(5) vs Some(4)",
+        "head": "None vs Some(4)",
+        "required": null,
+        "source": "probe.sh check_comments"
+      },
+      {
+        "probe": "//*x\\ry\\n",
+        "base": "Some(4)",
+        "head": "None",
+        "required": null,
+        "source": "probe.sh check_comments"
+      },
+      {
+        "probe": "/*/x\\ry*/",
+        "base": "Some(4)",
+        "head": "None",
+        "required": null,
+        "source": "probe.sh check_comments"
+      }
+    ]
+  },
+  "C": {
+    "reviewId": "49fd890f9ed883d6f3a1c7413e9ad4b99f0bae97d72fe56d4862f7d1ca151983",
+    "observations": [
+      {
+        "probe": "concat!(007f32) vs concat!(007u32)",
+        "base": "CannotConcatenate vs 7",
+        "head": "007 vs 7",
+        "required": null,
+        "source": "probe.sh check_joining at Joining::add_literal"
+      },
+      {
+        "probe": "concat!(-007f32,\"/\",0_08f64) vs concat!(007u32)",
+        "base": "CannotConcatenate vs 7",
+        "head": "-007/008 vs 7",
+        "required": null,
+        "source": "probe.sh check_joining at Joining::add_literal"
+      },
+      {
+        "probe": "0b10f32",
+        "base": "CannotConcatenate",
+        "head": "CannotConcatenate",
+        "required": null,
+        "source": "probe.sh check_joining at Joining::add_literal"
+      },
+      {
+        "probe": "0x00f32",
+        "base": "3890",
+        "head": "3890",
+        "required": null,
+        "source": "probe.sh check_joining at Joining::add_literal"
+      }
+    ]
+  }
+}
