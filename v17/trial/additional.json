@@ -1,0 +1,8 @@
+{
+  "trial/followup-assessments.json": "5e6ff01b5443d50e878ca9fdc9c7fae1ad82f91b45e021877724d11fe2e9174f",
+  "trial/sources.json": "1a835579ef37154311513341b5fc7f42c79f828c224751957f3c80453901fbe6",
+  "probes/django_cases.py": "beaa21bb9c2820c74e4d6fc80c713d267b42240f683253a63ec4959af4c29964",
+  "probes/pallets_cases.py": "df6505fd5885c9b711e7c5b9203e5b690e6c4a53706e830fec123312909a9601",
+  "probes/python_cases.py": "4d48da29220aa5bd26e77e002c223cddbd49a3224844b1668ff2ef7dd3e71a67",
+  "probes/sphinx_cases.py": "5c62ce96739edb8c4d9b100273bd44294042a997736ddc67f5e731b34bed158c"
+}

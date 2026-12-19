@@ -1,0 +1,157 @@
+{
+  "reductions": {
+    "P01": {
+      "input": "++food with ++foodle defined, prefix_chars='+', allow_abbrev=False",
+      "before": "True",
+      "after": "False",
+      "scope": "Long-option candidate match after exact lookup fails."
+    },
+    "P02": {
+      "input": "__strip__underscore-value___",
+      "before": "__strip__underscore-value___",
+      "after": "strip__underscore-value",
+      "scope": "Final trimming on already normalized ASCII."
+    },
+    "P03": {
+      "input": "Path('-') in read mode",
+      "before": "('file', True)",
+      "after": "('stdin', False)",
+      "scope": "Stream selection and ownership, with a file called - assumed."
+    },
+    "P04": {
+      "input": "Path('static') on POSIX",
+      "before": "/srv/app/static",
+      "after": "AttributeError",
+      "scope": "Folder setter and path join, before routing."
+    },
+    "P05": {
+      "input": "-P4DT1H",
+      "before": "+95 hours",
+      "after": "-97 hours",
+      "scope": "Sign handling after the ISO components have been parsed."
+    },
+    "P06": {
+      "input": "Etc/GMT-10",
+      "before": "+10",
+      "after": "Etc/GMT-10",
+      "scope": "Name extraction on a synthetic fixed-offset ZoneInfo. No SQL."
+    },
+    "P07": {
+      "input": "list(stdin) with one line",
+      "before": "['one\\n']",
+      "after": "EOFError",
+      "scope": "Ordinary iteration on an in-memory text stream using the changed exception rule."
+    },
+    "P08": {
+      "input": "Decimal('0.003')",
+      "before": "TypeError",
+      "after": "\"0.003\"",
+      "scope": "Standard JSON fallback compared with the new decimal-to-string dispatch."
+    },
+    "P09": {
+      "input": "2022-01-01 to 2022-03-01 UTC",
+      "before": "59 days, 0:00:00",
+      "after": "TypeError",
+      "scope": "Interval arithmetic for a two-month span, before localized formatting."
+    },
+    "P10": {
+      "input": "restify(\"str\")",
+      "before": "'str'",
+      "after": "str",
+      "scope": "Models string dispatch and assumes the documented repr fallback."
+    },
+    "P11": {
+      "input": "Invalid signature with no regex match",
+      "before": "warn and return False",
+      "after": "AssertionError",
+      "scope": "Exercises the exception path with assertions enabled. Assumes a failed match."
+    },
+    "P12": {
+      "input": "Decimal('123456.123456789012345678901')",
+      "before": "123456.123456789012345678901",
+      "after": "123456.123456789000000000000",
+      "scope": "Decimal conversion with str for force_text and Python formatting at 21 places."
+    },
+    "P13": {
+      "input": "--foo a X --foo b",
+      "before": "b",
+      "after": "a",
+      "scope": "Merge of two already parsed namespaces with explicit values."
+    },
+    "P14": {
+      "input": "Source stored only under generated.py in linecache",
+      "before": "x=1",
+      "after": "IOError",
+      "scope": "Python 2 lookup order modeled with a local cache and preset file results."
+    },
+    "P15": {
+      "input": "'  \\ta\\n \\tb'",
+      "before": "'  \\ta\\n \\tb'",
+      "after": "' \\ta\\n\\tb'",
+      "scope": "Two mixed indents. commonprefix models the new first-mismatch loop."
+    },
+    "P16": {
+      "input": "Incremental build with no changes or requested targets",
+      "before": "0 environment writes",
+      "after": "1 environment writes",
+      "scope": "Counts entry into the write block. No disk access or measurement of rebuilds."
+    },
+    "P17": {
+      "input": "Local table of contents is None",
+      "before": "AttributeError",
+      "after": "empty fragment",
+      "scope": "Models traversal as a method call and uses the stated empty rendering."
+    },
+    "P18": {
+      "input": "Descriptor with __get__ and __delete__ only",
+      "before": "True",
+      "after": "False",
+      "scope": "Final method-descriptor predicate for an ordinary instance."
+    },
+    "P19": {
+      "input": "int conversion of None, default -1",
+      "before": "TypeError",
+      "after": "-1",
+      "scope": "Value conversion on a present key. No mapping lookup is simulated."
+    },
+    "P20": {
+      "input": "Indexed module directly after a section title",
+      "before": "ID on section",
+      "after": "ID on target",
+      "scope": "Uses the two append calls and the original transform's child-1 rule."
+    }
+  },
+  "other_inputs": {
+    "P03_bytes": [
+      [
+        "file",
+        true
+      ],
+      [
+        "stdin",
+        false
+      ]
+    ],
+    "P04_root": [
+      "/",
+      "/srv/app/"
+    ],
+    "P12": {
+      "A": {
+        "input": "'9007199254740993'",
+        "before": "9007199254740993.00",
+        "after": "9007199254740992.00"
+      },
+      "B": {
+        "input": "'9007199254740993.25'",
+        "before": "9007199254740993.25",
+        "after": "9007199254740994.00"
+      },
+      "C": {
+        "input": "Decimal('9007199254740993.25')",
+        "before": "9007199254740993.25",
+        "after": "9007199254740994.00"
+      }
+    }
+  }
+}

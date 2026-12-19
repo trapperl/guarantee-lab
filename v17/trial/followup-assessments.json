@@ -1,0 +1,46 @@
+{
+  "P03": {
+    "match": false,
+    "why": "The change intentionally supports Path('-') for standard streams, and the flag concerns integer file descriptors."
+  },
+  "P04": {
+    "match": true,
+    "why": "The setter calls rstrip on a pathlib.Path before os.path.join can convert it, reproducing the documented AttributeError."
+  },
+  "P06": {
+    "match": false,
+    "why": "A custom timezone raises KeyError during formatting, whereas the historical fixed-offset zone returned the wrong database identifier."
+  },
+  "P07": {
+    "match": false,
+    "why": "The flag reports an OSError from tell() with input remaining, whereas the historical failure was EOFError on normal stdin exhaustion."
+  },
+  "P08": {
+    "match": false,
+    "why": "Serializing Decimal as a string was intentional, and the flag concerns a subclass that also qualifies as a dataclass."
+  },
+  "P09": {
+    "match": false,
+    "why": "The flag loses microseconds on naive dates, whereas the historical TypeError arose from subtracting a naive pivot from an aware datetime."
+  },
+  "P12": {
+    "match": false,
+    "why": "The custom object produces an empty string when float conversion fails, whereas the documented Decimal conversion succeeded with lost precision."
+  },
+  "P13": {
+    "match": false,
+    "why": "The custom action fails before defaults are assigned and never exercises the subparser merge that discarded an explicit argument."
+  },
+  "P14": {
+    "match": false,
+    "why": "The same early IOError follows suffix rejection of a real .so file, leaving the documented failure for source held solely in linecache untested."
+  },
+  "P16": {
+    "match": false,
+    "why": "The flag requires a serialization failure that corrupts the cache, whereas the documented successful no-op rewrite invalidated outputs by changing the timestamp."
+  },
+  "P18": {
+    "match": false,
+    "why": "Excluding descriptors with __delete__ was intentional, and the flag concerns a method supplied by the metaclass."
+  }
+}

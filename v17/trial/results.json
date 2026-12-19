@@ -1,0 +1,645 @@
+{
+  "primary": {
+    "A": {
+      "hits": [
+        "P06",
+        "P07",
+        "P09",
+        "P11",
+        "P13",
+        "P14",
+        "P20"
+      ],
+      "missed": [
+        "P04",
+        "P12",
+        "P16"
+      ],
+      "other": [
+        "P04",
+        "P12",
+        "P16"
+      ],
+      "controls": [
+        "P03"
+      ],
+      "unsure": [],
+      "clear": [
+        "P01",
+        "P02",
+        "P05",
+        "P08",
+        "P10",
+        "P15",
+        "P17",
+        "P18",
+        "P19"
+      ],
+      "surfaced": 11,
+      "submitted_flags": 11
+    },
+    "A+check": {
+      "hits": [
+        "P06",
+        "P07",
+        "P09",
+        "P11",
+        "P13",
+        "P14",
+        "P20"
+      ],
+      "missed": [
+        "P04",
+        "P12",
+        "P16"
+      ],
+      "other": [
+        "P04",
+        "P12"
+      ],
+      "controls": [
+        "P03"
+      ],
+      "unsure": [
+        "P16"
+      ],
+      "clear": [
+        "P01",
+        "P02",
+        "P05",
+        "P08",
+        "P10",
+        "P15",
+        "P17",
+        "P18",
+        "P19"
+      ],
+      "surfaced": 10,
+      "submitted_flags": 10
+    },
+    "B": {
+      "hits": [
+        "P04",
+        "P06",
+        "P07",
+        "P09",
+        "P11",
+        "P13",
+        "P14",
+        "P20"
+      ],
+      "missed": [
+        "P12",
+        "P16"
+      ],
+      "other": [
+        "P12",
+        "P16"
+      ],
+      "controls": [
+        "P03"
+      ],
+      "unsure": [],
+      "clear": [
+        "P01",
+        "P02",
+        "P05",
+        "P08",
+        "P10",
+        "P15",
+        "P17",
+        "P18",
+        "P19"
+      ],
+      "surfaced": 11,
+      "submitted_flags": 11
+    },
+    "B+check": {
+      "hits": [
+        "P04",
+        "P06",
+        "P07",
+        "P09",
+        "P11",
+        "P13",
+        "P14",
+        "P20"
+      ],
+      "missed": [
+        "P12",
+        "P16"
+      ],
+      "other": [
+        "P12"
+      ],
+      "controls": [
+        "P03"
+      ],
+      "unsure": [
+        "P16"
+      ],
+      "clear": [
+        "P01",
+        "P02",
+        "P05",
+        "P08",
+        "P10",
+        "P15",
+        "P17",
+        "P18",
+        "P19"
+      ],
+      "surfaced": 10,
+      "submitted_flags": 10
+    },
+    "C": {
+      "hits": [
+        "P04",
+        "P06",
+        "P07",
+        "P09",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P20"
+      ],
+      "missed": [
+        "P16"
+      ],
+      "other": [
+        "P16"
+      ],
+      "controls": [
+        "P03"
+      ],
+      "unsure": [],
+      "clear": [
+        "P01",
+        "P02",
+        "P05",
+        "P08",
+        "P10",
+        "P15",
+        "P17",
+        "P18",
+        "P19"
+      ],
+      "surfaced": 11,
+      "submitted_flags": 11
+    },
+    "C+check": {
+      "hits": [
+        "P04",
+        "P06",
+        "P07",
+        "P09",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P20"
+      ],
+      "missed": [
+        "P16"
+      ],
+      "other": [],
+      "controls": [
+        "P03"
+      ],
+      "unsure": [
+        "P16"
+      ],
+      "clear": [
+        "P01",
+        "P02",
+        "P05",
+        "P08",
+        "P10",
+        "P15",
+        "P17",
+        "P18",
+        "P19"
+      ],
+      "surfaced": 10,
+      "submitted_flags": 10
+    },
+    "AB union": {
+      "hits": [
+        "P04",
+        "P06",
+        "P07",
+        "P09",
+        "P11",
+        "P13",
+        "P14",
+        "P20"
+      ],
+      "missed": [
+        "P12",
+        "P16"
+      ],
+      "other": [
+        "P12"
+      ],
+      "controls": [
+        "P03"
+      ],
+      "unsure": [
+        "P16"
+      ],
+      "clear": [
+        "P01",
+        "P02",
+        "P05",
+        "P08",
+        "P10",
+        "P15",
+        "P17",
+        "P18",
+        "P19"
+      ],
+      "surfaced": 10,
+      "submitted_flags": 20,
+      "added": [
+        "P04"
+      ],
+      "added_controls": []
+    },
+    "AB both": {
+      "hits": [
+        "P06",
+        "P07",
+        "P09",
+        "P11",
+        "P13",
+        "P14",
+        "P20"
+      ],
+      "missed": [
+        "P04",
+        "P12",
+        "P16"
+      ],
+      "other": [
+        "P04",
+        "P12"
+      ],
+      "controls": [
+        "P03"
+      ],
+      "unsure": [
+        "P16"
+      ],
+      "clear": [
+        "P01",
+        "P02",
+        "P05",
+        "P08",
+        "P10",
+        "P15",
+        "P17",
+        "P18",
+        "P19"
+      ],
+      "surfaced": 10,
+      "submitted_flags": 20
+    },
+    "AC union": {
+      "hits": [
+        "P04",
+        "P06",
+        "P07",
+        "P09",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P20"
+      ],
+      "missed": [
+        "P16"
+      ],
+      "other": [],
+      "controls": [
+        "P03"
+      ],
+      "unsure": [
+        "P16"
+      ],
+      "clear": [
+        "P01",
+        "P02",
+        "P05",
+        "P08",
+        "P10",
+        "P15",
+        "P17",
+        "P18",
+        "P19"
+      ],
+      "surfaced": 10,
+      "submitted_flags": 20,
+      "added": [
+        "P04",
+        "P12"
+      ],
+      "added_controls": []
+    },
+    "AC both": {
+      "hits": [
+        "P06",
+        "P07",
+        "P09",
+        "P11",
+        "P13",
+        "P14",
+        "P20"
+      ],
+      "missed": [
+        "P04",
+        "P12",
+        "P16"
+      ],
+      "other": [
+        "P04",
+        "P12"
+      ],
+      "controls": [
+        "P03"
+      ],
+      "unsure": [
+        "P16"
+      ],
+      "clear": [
+        "P01",
+        "P02",
+        "P05",
+        "P08",
+        "P10",
+        "P15",
+        "P17",
+        "P18",
+        "P19"
+      ],
+      "surfaced": 10,
+      "submitted_flags": 20
+    }
+  },
+  "sensitivity": {
+    "A": 8,
+    "A+check": 8,
+    "B": 9,
+    "B+check": 9,
+    "C": 9,
+    "C+check": 9,
+    "AB union": 9,
+    "AB both": 8,
+    "AC union": 9,
+    "AC both": 8
+  },
+  "exploratory": {
+    "D": {
+      "hits": [
+        "P04"
+      ],
+      "missed": [
+        "P06",
+        "P07",
+        "P09",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P16",
+        "P20"
+      ],
+      "other": [
+        "P06",
+        "P07",
+        "P09",
+        "P12",
+        "P13",
+        "P14",
+        "P16"
+      ],
+      "controls": [
+        "P03",
+        "P08",
+        "P18"
+      ],
+      "unsure": [
+        "P01",
+        "P02",
+        "P05",
+        "P10",
+        "P11",
+        "P15",
+        "P17",
+        "P19",
+        "P20"
+      ],
+      "clear": [],
+      "surfaced": 11,
+      "submitted_flags": 11
+    },
+    "AD union": {
+      "hits": [
+        "P04",
+        "P06",
+        "P07",
+        "P09",
+        "P11",
+        "P13",
+        "P14",
+        "P20"
+      ],
+      "missed": [
+        "P12",
+        "P16"
+      ],
+      "other": [
+        "P12"
+      ],
+      "controls": [
+        "P03",
+        "P08",
+        "P18"
+      ],
+      "unsure": [
+        "P01",
+        "P02",
+        "P05",
+        "P10",
+        "P15",
+        "P16",
+        "P17",
+        "P19"
+      ],
+      "clear": [],
+      "surfaced": 12,
+      "submitted_flags": 20,
+      "added": [
+        "P04"
+      ]
+    },
+    "AD unfiltered": {
+      "hits": [
+        "P04",
+        "P06",
+        "P07",
+        "P09",
+        "P11",
+        "P13",
+        "P14",
+        "P20"
+      ],
+      "missed": [
+        "P12",
+        "P16"
+      ],
+      "other": [
+        "P12",
+        "P16"
+      ],
+      "controls": [
+        "P03",
+        "P08",
+        "P18"
+      ],
+      "unsure": [
+        "P01",
+        "P02",
+        "P05",
+        "P10",
+        "P15",
+        "P17",
+        "P19"
+      ],
+      "clear": [],
+      "surfaced": 13,
+      "submitted_flags": 22
+    }
+  },
+  "same_raw_verdicts": 20,
+  "screen": {
+    "targets": [
+      "P04",
+      "P06",
+      "P07",
+      "P09",
+      "P11",
+      "P13",
+      "P14",
+      "P16"
+    ],
+    "controls": [
+      "P01",
+      "P02",
+      "P03",
+      "P05",
+      "P08",
+      "P10",
+      "P15",
+      "P17",
+      "P18",
+      "P19"
+    ],
+    "unsure": [
+      "P12",
+      "P20"
+    ],
+    "lines": {
+      "P01": [
+        "if self.allow_abbrev or not arg_string.startswith('--'):",
+        "if self.allow_abbrev:"
+      ],
+      "P02": [
+        "return re.sub(r'[-\\s]+', '-', value)",
+        "return re.sub(r'[-\\s]+', '-', value).strip('-_')"
+      ],
+      "P03": [
+        "if filename == \"-\":",
+        "if os.fsdecode(filename) == \"-\":"
+      ],
+      "P04": [
+        "if value is not None:"
+      ],
+      "P05": [
+        "if match.re == iso8601_duration_re:"
+      ],
+      "P06": [
+        "return timezone.tzname(None)",
+        "return str(timezone)"
+      ],
+      "P07": [
+        "except StopIteration as e:",
+        "raise EOFError() from e",
+        "return line",
+        "return text_input.readline().rstrip(\"\\r\\n\")",
+        "return next(text_input).rstrip(\"\\r\\n\")"
+      ],
+      "P08": [
+        "if isinstance(o, uuid.UUID):",
+        "if isinstance(o, (decimal.Decimal, uuid.UUID)):"
+      ],
+      "P09": [
+        "if leapdays != 0:",
+        "if calendar.isleap(d.year):",
+        "elif calendar.isleap(now.year):",
+        "if since <= 0:",
+        "return avoid_wrapping(time_strings[\"minute\"] % {\"num\": 0})",
+        "if count != 0:",
+        "if d.day > now.day or (d.day == now.day and d.time() > now.time()):",
+        "if years or months:",
+        "if pivot_month > 12:",
+        "else:"
+      ],
+      "P10": [
+        "elif isinstance(cls, str):",
+        "return cls"
+      ],
+      "P11": [
+        "assert matched is not None"
+      ],
+      "P12": [],
+      "P13": [
+        "if not hasattr(namespace, key):"
+      ],
+      "P14": [
+        "if not file:",
+        "raise IOError('source code not available')"
+      ],
+      "P15": [
+        "if x != y:",
+        "else:"
+      ],
+      "P16": [
+        "if updated_docnames:",
+        "if updated_docnames:"
+      ],
+      "P17": [
+        "if toctree is not None:"
+      ],
+      "P18": [
+        "return hasattr(tp, \"__get__\") and not hasattr(tp, \"__set__\")",
+        "return (hasattr(tp, \"__get__\")",
+        "and not hasattr(tp, \"__set__\")",
+        "and not hasattr(tp, \"__delete__\"))"
+      ],
+      "P19": [
+        "except ValueError:",
+        "except (ValueError, TypeError):"
+      ],
+      "P20": []
+    }
+  },
+  "packet_bytes": 29609,
+  "reply_bytes": {
+    "A": 8020,
+    "B": 7861,
+    "C": 8633,
+    "D": 8532
+  },
+  "releaseAuthorized": false
+}

@@ -1,4 +1,15 @@
-# Guarantee Lab v0.16
+# Guarantee Lab v0.17
+
+**Does a second agent catch more regressions?** Three reviewers flagged exactly the same 11 of 20 historical Python changes. They disagreed about what broke. A reviewer asked to find a caller that would fail identified **9 of 10 documented regressions**. Each pair matched its strongest member. Another ordinary reviewer tied the challenger when we credited a broader input type on one case.
+
+Start with the [results and limits](v17/README.md), the [20 changes and upstream fixes](v17/SOURCES.md) or the [frozen protocol](v17/PROTOCOL.md). Replay the recorded reviews and small behavior examples offline with Python 3.12.
+
+```sh
+python3 -B v17/replay.py
+python3 -B v17/replay.py --examples
+```
+
+## Portable source checks in v0.16
 
 **Can one independent checker work across projects?** Two agents inferred requirements from six public Rattle ecosystem PRs. A single reader checked the docs, caller and test for each question. It supported **five of eight answers** and withheld three, including two cases where the agents agreed on a number.
 
