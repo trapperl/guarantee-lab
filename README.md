@@ -1,4 +1,31 @@
-# Guarantee Lab v0.20
+# Guarantee Lab v0.21
+
+**Can an agent find the test the author missed?** Guarantee Lab is an importable Python library and CLI for comparing two versions of a project. An agent can look up callers, propose concrete inputs, run approved checks and challenge its first explanation. A human or host application controls execution.
+
+[Use the library](v21/LIBRARY.md) · [Read the discovery study](v21/README.md) · [Try the example](v21/examples/consumer.py)
+
+A booking function has five seats left. Tests for three seats and seven seats still pass. The new tools read those examples and propose booking exactly five. That call used to accept the group. Now it rejects everyone.
+
+Install from this checkout with Python 3.12 or later in a development environment. These commands inspect the bundled example without running its code.
+
+```sh
+python3 -m pip install .
+guarantee-lab v18/demo/before v18/demo/after --intent "Simplify seat allocation" callers reserve
+guarantee-lab v18/demo/before v18/demo/after --intent "Simplify seat allocation" suggest --limit 2
+```
+
+Use `from guarantee_lab import Review, callers, suggest, select_probes, measure, challenge, assess` in your project. The [worked example](v21/examples/consumer.py) executes the bundled fixture with explicit trust. Inspect and isolate untrusted projects before execution. No report authorizes a release.
+
+In 56 fresh reviews across 28 changes, agents with the new tools exposed **10 of 10** historical regressions under a six-call budget. The baseline exposed **9 of 10**. Both groups identified the same nine as regressions. In the remaining case, the written specification conflicted with behavior later restored for existing Python users.
+
+Inspect the recorded comparison without executing upstream code.
+
+```sh
+python3 -B v21/study.py
+python3 -B v21/study.py --case elm
+```
+
+## Per-probe review in v0.20
 
 **Which parts of a code change work as intended, and which break a promise to callers?** Guarantee Lab gives a human or an agent tools to inspect two Python source trees, run the same calls on both and explain each difference with citations.
 
