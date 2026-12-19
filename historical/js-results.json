@@ -1,0 +1,112 @@
+{
+  "node": "v24.24.0",
+  "method": "pinned JS/TS functions vs local models",
+  "nativeProof": "not-run",
+  "ok": true,
+  "results": [
+    {
+      "id": "d3-bisect",
+      "inputs": 512,
+      "differences": 7,
+      "beforeMismatches": 0,
+      "afterMismatches": 0,
+      "first": {
+        "args": [
+          2,
+          0
+        ],
+        "before": 2,
+        "after": 0
+      },
+      "upstreamExample": {
+        "args": [
+          3,
+          1
+        ],
+        "before": 3,
+        "after": 0
+      },
+      "parent": "14efbe0f0f39331df0578e3527e4a0f5d30cc50d",
+      "fix": "4e126a75c1c4fea42a047dc702fd973a7be661ef",
+      "ok": true
+    },
+    {
+      "id": "date-overlap",
+      "inputs": 34048,
+      "differences": 10640,
+      "beforeMismatches": 0,
+      "afterMismatches": 0,
+      "first": {
+        "args": [
+          34,
+          35
+        ],
+        "before": 0,
+        "after": 1
+      },
+      "upstreamExample": {
+        "args": [
+          120,
+          150
+        ],
+        "before": 0,
+        "after": 1
+      },
+      "parent": "a49902e17c89f84642c30e52bc8d67d56dbe6afe",
+      "fix": "9ac551ce5c4f87b298c75cc961f50f9019b3f38b",
+      "ok": true
+    },
+    {
+      "id": "ramda-swap",
+      "inputs": 65025,
+      "differences": 255,
+      "beforeMismatches": 0,
+      "afterMismatches": 0,
+      "first": {
+        "args": [
+          1,
+          1
+        ],
+        "before": 1,
+        "after": 0
+      },
+      "upstreamExample": {
+        "args": [
+          1,
+          1
+        ],
+        "before": 1,
+        "after": 0
+      },
+      "parent": "5c8f6e6baab263685df807a94ce9ffbce9df1404",
+      "fix": "f64d990d06110b1a33e37bc57ea475fd7a095977",
+      "ok": true
+    },
+    {
+      "id": "underscore-index",
+      "inputs": 32896,
+      "differences": 32640,
+      "beforeMismatches": 0,
+      "afterMismatches": 0,
+      "first": {
+        "args": [
+          1,
+          0
+        ],
+        "before": 0,
+        "after": 1
+      },
+      "upstreamExample": {
+        "args": [
+          2,
+          1
+        ],
+        "before": 1,
+        "after": 2
+      },
+      "parent": "869257551e235c487346d7076c691734e3a54e56",
+      "fix": "eade422174c8eaf5f54af68f48bce701cf7674cc",
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "id": "utf8-signature-v1",
+  "function": "strip_count",
+  "parameters": [
+    "length",
+    "has_bom"
+  ],
+  "rows": [
+    {"when": [["length", "<", 3]], "exclude": true},
+    {"when": [["length", ">=", 3], ["has_bom", ">", 1]], "exclude": true},
+    {"when": [["length", ">=", 3], ["has_bom", "==", 0]], "allow": [0]},
+    {"when": [["length", ">=", 3], ["has_bom", "==", 1]], "allow": [3]}
+  ]
+}

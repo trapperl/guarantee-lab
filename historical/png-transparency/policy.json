@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "id": "png-transparency-v1",
+  "function": "grayscale",
+  "parameters": [
+    "white",
+    "sample"
+  ],
+  "rows": [
+    {"when": [["white", "!=", 1], ["white", "!=", 255]], "exclude": true},
+    {"when": [["white", "==", 1], ["sample", ">", 1]], "exclude": true},
+    {"when": [["white", "==", 1], ["sample", "==", 0]], "allow": [0]},
+    {"when": [["white", "==", 1], ["sample", "==", 1]], "allow": [255]},
+    {"when": [["white", "==", 255]], "allow": ["sample"]}
+  ]
+}

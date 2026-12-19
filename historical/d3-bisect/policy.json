@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "id": "d3-bisect-v1",
+  "function": "box_left",
+  "parameters": [
+    "size",
+    "key"
+  ],
+  "rows": [
+    {"when": [["size", "<", 2]], "exclude": true},
+    {"when": [["size", ">", 3]], "exclude": true},
+    {"when": [["size", ">=", 2], ["size", "<=", 3], ["key", "<", 2]], "allow": [0]},
+    {"when": [["size", ">=", 2], ["size", "<=", 3], ["key", "==", 2]], "allow": [1]},
+    {"when": [["size", ">=", 2], ["size", "<=", 3], ["key", "==", 3]], "allow": [2]},
+    {"when": [["size", ">=", 2], ["size", "<=", 3], ["key", ">", 3]], "allow": ["size"]}
+  ]
+}

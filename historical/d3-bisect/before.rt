@@ -1,0 +1,10 @@
+#[total]
+pub fn box_left(size: u8, key: u8) -> u8
+    requires boxes { (2 ≤ size) × (size ≤ 3) }
+    ensures low { key ≤ 1 → result ≡ 0 }
+    ensures second { key ≡ 2 → result ≡ 1 }
+    ensures third { key ≡ 3 → result ≡ 2 }
+    ensures past { 3 < key → result ≡ size }
+{
+    size
+}

@@ -1,0 +1,8 @@
+#[total]
+pub fn overlap(start: u8, end: u8) -> u8
+    requires window { (34 ≤ start) × (start ≤ 166) }
+    ensures touch { end ≤ start → result ≡ 0 }
+    ensures cross { start < end → result ≡ 1 }
+{
+    if end > 180 { 1 } else { 0 }
+}

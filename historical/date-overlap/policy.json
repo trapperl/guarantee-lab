@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "id": "date-overlap-v1",
+  "function": "overlap",
+  "parameters": [
+    "start",
+    "end"
+  ],
+  "rows": [
+    {"when": [["start", "<", 34]], "exclude": true},
+    {"when": [["start", ">", 166]], "exclude": true},
+    {"when": [["start", ">=", 34], ["start", "<=", 166], ["end", ">", "start"]], "allow": [1]},
+    {"when": [["start", ">=", 34], ["start", "<=", 166], ["end", "<=", "start"]], "allow": [0]}
+  ]
+}

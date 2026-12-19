@@ -1,0 +1,10 @@
+#[total]
+pub fn grayscale(white: u8, sample: u8) -> u8
+    requires format { (white ≡ 1) ⊎ (white ≡ 255) }
+    requires valid { sample ≤ white }
+    ensures maximum { sample ≡ white → result ≡ 255 }
+    ensures black { sample ≡ 0 → result ≡ 0 }
+    ensures byte { white ≡ 255 → result ≡ sample }
+{
+    if white == sample { 255 } else { sample }
+}

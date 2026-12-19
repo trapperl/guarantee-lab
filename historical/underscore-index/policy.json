@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "id": "underscore-index-v1",
+  "function": "nan_index",
+  "parameters": [
+    "absolute",
+    "offset"
+  ],
+  "rows": [
+    {"when": [["offset", ">", "absolute"]], "exclude": true},
+    {"when": [["offset", "<=", "absolute"]], "allow": ["absolute"]}
+  ]
+}

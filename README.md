@@ -4,7 +4,7 @@ Check whether a small Rattle function **and its contract** agree with an indepen
 
 A sensor should turn on when its reading reaches a threshold. If the code and the contract both use `>` instead of `>=`, they agree with each other. The policy comparison catches all **256** equal-input cases they get wrong.
 
-[Policy specification](Guarantee-Lab-Spec.md) · [17-case benchmark](benchmark.json) · [Saved results](results.json) · [Interactive demo](#interactive-demo)
+[Policy specification](Guarantee-Lab-Spec.md) · [17-case pilot](benchmark.json) · [7 historical regressions](historical/README.md) · [Saved results](results.json) · [Interactive demo](#interactive-demo)
 
 This research prototype interprets a limited Rattle fragment locally. A pass covers the modeled function. Native Rattle and AnTT proofs have not run.
 
@@ -29,7 +29,7 @@ The checker does not infer a policy from the candidate. The reviewer supplies it
 ## Reproduce the policy benchmark
 
 ```sh
-node --test compare.test.js tests/*.test.js
+node --test historical/run.test.js compare.test.js tests/*.test.js
 node benchmark.js > fresh-results.json
 ```
 
@@ -38,6 +38,10 @@ The benchmark returns 0 when all expected outcomes and checked counts agree, inc
 The unsupported addition example tests the language boundary before comparison. It has no executable policy in this format. Every other fixture has an explicit decision table. To try a new case, add a separate JSON policy and a supported .rt file and run `node compare.js policy.json candidate.rt`. The CLI writes JSON on standard output and never changes its inputs.
 
 The optional [Pillow experiment](reference/README.md) requires Python and Pillow. It uses synthetic 8-bit channels and has its own results. The core commands above require neither Python nor Pillow.
+
+## Historical regressions
+
+Run `node historical/run.js` to check seven pairs of reduced examples from six projects. Each pair uses the same policy before and after a documented bug fix. The [case guide](historical/README.md) links the original fixes, describes the modeled inputs and explains how to rerun the independent references. The authored pilot and these historical results are scored separately.
 
 ## Interactive demo
 
@@ -112,7 +116,7 @@ The separate Python adapter in [native/README.md](native/README.md) stages one t
 
 ```sh
 node report/build.js
-node --test compare.test.js tests/*.test.js
+node --test historical/run.test.js compare.test.js tests/*.test.js
 python3 tests/oracle.py
 python3 -B -m unittest discover -s native -v
 ```

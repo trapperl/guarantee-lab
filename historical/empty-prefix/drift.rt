@@ -1,0 +1,6 @@
+#[total]
+pub fn empty_prefix(start: u8, stop: u8) -> u8
+    ensures empty { result ≡ 1 }
+{
+    1
+}

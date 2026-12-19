@@ -1,0 +1,8 @@
+#[total]
+pub fn grayscale(white: u8, sample: u8) -> u8
+    requires format { (white ≡ 1) ⊎ (white ≡ 255) }
+    requires valid { sample ≤ white }
+    ensures raw { result ≡ sample }
+{
+    sample
+}

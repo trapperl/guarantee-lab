@@ -1,0 +1,7 @@
+#[total]
+pub fn empty_prefix(start: u8, stop: u8) -> u8
+    ensures valid { start ≤ stop → result ≡ 1 }
+    ensures past { stop < start → result ≡ 0 }
+{
+    1
+}

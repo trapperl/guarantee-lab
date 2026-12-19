@@ -1,0 +1,259 @@
+{
+  "format": "guarantee-lab-historical/1",
+  "scope": "paired reductions of published fixes",
+  "nativeProof": "not-run",
+  "count": 7,
+  "reproduced": 7,
+  "projects": 6,
+  "beforeBlocked": 7,
+  "afterMatched": 7,
+  "syntheticDriftBlocked": 7,
+  "ok": true,
+  "results": [
+    {
+      "id": "d3-bisect",
+      "inputs": 512,
+      "excluded": 65024,
+      "before": {
+        "verdict": "block",
+        "differences": 7
+      },
+      "after": {
+        "verdict": "match",
+        "differences": 0
+      },
+      "syntheticDrift": {
+        "localPass": true,
+        "verdict": "block",
+        "differences": 7
+      },
+      "first": {
+        "args": [
+          2,
+          0
+        ],
+        "before": 2,
+        "after": 0
+      },
+      "upstreamExample": {
+        "args": [
+          3,
+          1
+        ],
+        "before": 3,
+        "after": 0
+      },
+      "fix": "4e126a75c1c4fea42a047dc702fd973a7be661ef"
+    },
+    {
+      "id": "date-overlap",
+      "inputs": 34048,
+      "excluded": 31488,
+      "before": {
+        "verdict": "block",
+        "differences": 10640
+      },
+      "after": {
+        "verdict": "match",
+        "differences": 0
+      },
+      "syntheticDrift": {
+        "localPass": true,
+        "verdict": "block",
+        "differences": 10640
+      },
+      "first": {
+        "args": [
+          34,
+          35
+        ],
+        "before": 0,
+        "after": 1
+      },
+      "upstreamExample": {
+        "args": [
+          120,
+          150
+        ],
+        "before": 0,
+        "after": 1
+      },
+      "fix": "9ac551ce5c4f87b298c75cc961f50f9019b3f38b"
+    },
+    {
+      "id": "empty-prefix",
+      "inputs": 65536,
+      "excluded": 0,
+      "before": {
+        "verdict": "block",
+        "differences": 32640
+      },
+      "after": {
+        "verdict": "match",
+        "differences": 0
+      },
+      "syntheticDrift": {
+        "localPass": true,
+        "verdict": "block",
+        "differences": 32640
+      },
+      "first": {
+        "args": [
+          1,
+          0
+        ],
+        "before": 1,
+        "after": 0
+      },
+      "upstreamExample": {
+        "args": [
+          1,
+          0
+        ],
+        "before": 1,
+        "after": 0
+      },
+      "fix": "442a894d1efb2664648cb05eae6fb8b54c810a6b"
+    },
+    {
+      "id": "png-transparency",
+      "inputs": 258,
+      "excluded": 65278,
+      "before": {
+        "verdict": "block",
+        "differences": 1
+      },
+      "after": {
+        "verdict": "match",
+        "differences": 0
+      },
+      "syntheticDrift": {
+        "localPass": true,
+        "verdict": "block",
+        "differences": 1
+      },
+      "first": {
+        "args": [
+          1,
+          1
+        ],
+        "before": 1,
+        "after": 255
+      },
+      "upstreamExample": {
+        "args": [
+          1,
+          1
+        ],
+        "before": 1,
+        "after": 255
+      },
+      "fix": "2150f088edfa7e4c3ee071110024c7b965c31659"
+    },
+    {
+      "id": "ramda-swap",
+      "inputs": 65025,
+      "excluded": 511,
+      "before": {
+        "verdict": "block",
+        "differences": 255
+      },
+      "after": {
+        "verdict": "match",
+        "differences": 0
+      },
+      "syntheticDrift": {
+        "localPass": true,
+        "verdict": "block",
+        "differences": 255
+      },
+      "first": {
+        "args": [
+          1,
+          1
+        ],
+        "before": 1,
+        "after": 0
+      },
+      "upstreamExample": {
+        "args": [
+          1,
+          1
+        ],
+        "before": 1,
+        "after": 0
+      },
+      "fix": "f64d990d06110b1a33e37bc57ea475fd7a095977"
+    },
+    {
+      "id": "underscore-index",
+      "inputs": 32896,
+      "excluded": 32640,
+      "before": {
+        "verdict": "block",
+        "differences": 32640
+      },
+      "after": {
+        "verdict": "match",
+        "differences": 0
+      },
+      "syntheticDrift": {
+        "localPass": true,
+        "verdict": "block",
+        "differences": 32640
+      },
+      "first": {
+        "args": [
+          1,
+          0
+        ],
+        "before": 0,
+        "after": 1
+      },
+      "upstreamExample": {
+        "args": [
+          2,
+          1
+        ],
+        "before": 1,
+        "after": 2
+      },
+      "fix": "eade422174c8eaf5f54af68f48bce701cf7674cc"
+    },
+    {
+      "id": "utf8-signature",
+      "inputs": 506,
+      "excluded": 65030,
+      "before": {
+        "verdict": "block",
+        "differences": 252
+      },
+      "after": {
+        "verdict": "match",
+        "differences": 0
+      },
+      "syntheticDrift": {
+        "localPass": true,
+        "verdict": "block",
+        "differences": 252
+      },
+      "first": {
+        "args": [
+          4,
+          1
+        ],
+        "before": 0,
+        "after": 3
+      },
+      "upstreamExample": {
+        "args": [
+          7,
+          1
+        ],
+        "before": 0,
+        "after": 3
+      },
+      "fix": "4234827e99eb73adbd387e15619cd6290f80f655"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "id": "ramda-swap-v1",
+  "function": "swap_changes",
+  "parameters": [
+    "length",
+    "index"
+  ],
+  "rows": [
+    {"when": [["length", "==", 0]], "exclude": true},
+    {"when": [["length", ">", 0], ["index", "==", 0]], "exclude": true},
+    {"when": [["length", ">", 0], ["index", ">=", "length"]], "allow": [0]},
+    {"when": [["index", ">", 0], ["index", "<", "length"]], "allow": [1]}
+  ]
+}

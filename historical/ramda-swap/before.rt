@@ -1,0 +1,8 @@
+#[total]
+pub fn swap_changes(length: u8, index: u8) -> u8
+    requires distinct { (0 < length) × (0 < index) }
+    ensures outside { length ≤ index → result ≡ 0 }
+    ensures inside { index < length → result ≡ 1 }
+{
+    if index > length { 0 } else { 1 }
+}

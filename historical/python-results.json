@@ -1,0 +1,64 @@
+{
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "node": "v24.24.0",
+  "pillow": "13.0.0",
+  "native_rattle": "not run",
+  "cases": [
+    {
+      "case": "empty-prefix",
+      "status": "pass",
+      "included_pairs": 65536,
+      "domain_mismatches": 0,
+      "before_mismatches": 32640,
+      "expected_before_mismatches": 32640,
+      "after_mismatches": 0,
+      "first_difference": {
+        "inputs": [
+          1,
+          0
+        ],
+        "before": 1,
+        "after": 0,
+        "reference": 0
+      }
+    },
+    {
+      "case": "utf8-signature",
+      "status": "pass",
+      "included_pairs": 506,
+      "domain_mismatches": 0,
+      "before_mismatches": 252,
+      "expected_before_mismatches": 252,
+      "after_mismatches": 0,
+      "first_difference": {
+        "inputs": [
+          4,
+          1
+        ],
+        "before": 0,
+        "after": 3,
+        "reference": 3
+      }
+    },
+    {
+      "case": "png-transparency",
+      "status": "pass",
+      "included_pairs": 258,
+      "domain_mismatches": 0,
+      "before_mismatches": 1,
+      "expected_before_mismatches": 1,
+      "after_mismatches": 0,
+      "first_difference": {
+        "inputs": [
+          1,
+          1
+        ],
+        "before": 1,
+        "after": 255,
+        "reference": 255
+      }
+    }
+  ],
+  "ok": true
+}

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "id": "empty-prefix-v1",
+  "function": "empty_prefix",
+  "parameters": [
+    "start",
+    "stop"
+  ],
+  "rows": [
+    {"when": [["stop", ">=", "start"]], "allow": [1]},
+    {"when": [["stop", "<", "start"]], "allow": [0]}
+  ]
+}

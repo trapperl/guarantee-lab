@@ -1,0 +1,7 @@
+#[total]
+pub fn nan_index(absolute: u8, offset: u8) -> u8
+    requires found { offset ≤ absolute }
+    ensures position { result ≡ absolute }
+{
+    offset
+}

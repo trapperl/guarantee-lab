@@ -1,0 +1,9 @@
+#[total]
+pub fn strip_count(length: u8, has_bom: u8) -> u8
+    requires complete { 3 ≤ length }
+    requires flag { has_bom ≤ 1 }
+    ensures strip { has_bom ≡ 1 → result ≡ 3 }
+    ensures plain { has_bom ≡ 0 → result ≡ 0 }
+{
+    if has_bom == 0 { 0 } else { 3 }
+}
