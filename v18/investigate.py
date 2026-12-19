@@ -133,6 +133,15 @@ def main():
     weigh = sub.add_parser("assess-contracts", help="Validate documentation, goal and compatibility decisions")
     weigh.add_argument("measurement", type=Path)
     weigh.add_argument("response", type=Path)
+    trace = sub.add_parser("trace-callers", help="Trace possible callers of a changed input")
+    trace.add_argument("measurement", type=Path)
+    trace.add_argument("--probe", type=int, default=1)
+    trace.add_argument("--depth", type=int, default=3)
+    trace.add_argument("--limit", type=int, default=20)
+    effects = sub.add_parser("impact", help="Check downstream inputs and trace the selected call")
+    effects.add_argument("measurement", type=Path)
+    effects.add_argument("request", type=Path)
+    effects.add_argument("--trust-code", action="store_true")
     uses = sub.add_parser("callers", help="Find definitions, tests and possible callers")
     uses.add_argument("function")
     uses.add_argument("--limit", type=int, default=20)
@@ -182,6 +191,16 @@ def main():
             result = contracts(review, packet, limit=a.limit)
         else:
             result = assess_contracts(review, packet, read(a.response, limit=4 * 1024**2))
+    elif a.action in ("trace-callers", "impact"):
+        if __package__:
+            from .impact import plan_impact, impact
+        else:
+            from impact import plan_impact, impact
+        packet = read(a.measurement, limit=4 * 1024**2)
+        if a.action == "trace-callers":
+            result = plan_impact(review, packet, a.probe, depth=a.depth, limit=a.limit)
+        else:
+            result = impact(review, packet, read(a.request, limit=4 * 1024**2), trusted=a.trust_code)
     elif a.action in ("measure", "assess"):
         if __package__:
             from .effects import assess, measure

@@ -4,6 +4,7 @@ Each call imports and executes project code. Process isolation, a temporary
 working directory and size limits do not provide a sandbox.
 """
 from collections.abc import Iterator
+from functools import lru_cache
 import importlib
 import inspect
 import json
@@ -19,6 +20,7 @@ TIMEOUT = 3
 MAX_BYTES = 32 * 1024
 MAX_NODES = 1024
 MAX_DEPTH = 12
+MAX_FRAMES = 12
 
 
 class Invalid(ValueError):
@@ -61,8 +63,9 @@ def _normalize(value, *, result=False):
     return walk(value, 0)
 
 
-def _encode(value):
-    data = json.dumps(value, allow_nan=False, ensure_ascii=False, separators=(",", ":")).encode()
+def _encode(value, *, sort_keys=False):
+    data = json.dumps(value, allow_nan=False, ensure_ascii=False, sort_keys=sort_keys,
+                      separators=(",", ":")).encode()
     if len(data) > MAX_BYTES:
         raise Invalid("Message exceeds 32 KiB")
     return data
@@ -93,35 +96,212 @@ def _local(path, root):
     return bool(path) and Path(path).is_file() and Path(path).resolve().is_relative_to(root)
 
 
-def _observe(root, probe):
+def _module_error(source, name):
+    target = source
+    for component in name.split("."):
+        target = target / component
+        if target.is_symlink() or (target / "__init__.py").is_symlink():
+            return "Linked modules are unsupported"
+    file = target.with_suffix(".py")
+    if file.is_symlink() or not (_local(file, source) or _local(target / "__init__.py", source)):
+        return "No local Python module"
+
+
+def _local_function(module, name, source):
+    func = vars(module).get(name)
+    if (_local(getattr(module, "__file__", None), source) and inspect.isfunction(func)
+            and _local(func.__code__.co_filename, source)):
+        return func
+
+
+def _unknown_trace():
+    return dict(status="unknown", hits=0, matched=0, frames=[])
+
+
+class _Trace:
+    """Watch Python function entries during one call, including iterator consumption."""
+
+    def __init__(self, root, target):
+        self.root = root
+        self.source = root / target["import_root"]
+        self.target = target
+        self.func = None
+        self.unresolved = {}
+        self.hits = self.matched = 0
+        self.frames = []
+        self.failed = self.unsupported = False
+        self.active = False
+
+    def _resolve(self):
+        # A caller can import the target lazily. Never import anything for the trace.
+        module = sys.modules.get(self.target["module"])
+        if module is None:
+            return
+        if type(module) is not type(sys):  # Accessing a lazy module can trigger an import.
+            raise Invalid("Unsupported module")
+        if self.target["function"] not in vars(module):
+            return
+        func = _local_function(module, self.target["function"], self.source)
+        if (func is None or _module_error(self.source, self.target["module"])
+                or func.__code__ is self.caller or func.__code__.co_flags & inspect.CO_NESTED
+                or hasattr(func, "__signature__") or hasattr(func, "__wrapped__")):
+            # In particular, distinct closures can share a wrapper's code object.
+            raise Invalid("Unverifiable target")
+        signature = inspect.signature(func, follow_wrapped=False)
+        bound = signature.bind(*self.target["args"], **self.target["kwargs"])
+        bound.apply_defaults()
+        self.params = signature.parameters
+        self.expected = self._inputs(bound.arguments)
+        self.func = func
+        self.code = func.__code__
+        if id(self.code) in self.unresolved:
+            # The implementation ran before its re-export was available.
+            raise Invalid("Target resolved too late")
+
+    def _inputs(self, values):
+        # Only *args packs positional inputs into a tuple. Other tuples are
+        # unsupported. Canonical JSON distinguishes True, 1 and 1.0 recursively.
+        args = {name: list(values[name]) if param.kind == param.VAR_POSITIONAL else values[name]
+                for name, param in self.params.items()}
+        return _encode(_normalize(args), sort_keys=True)
+
+    @lru_cache(maxsize=128)
+    def _path(self, filename):
+        path = Path(filename).resolve()
+        if path.is_relative_to(self.source) and path.is_file():
+            return path.relative_to(self.root).as_posix()
+
+    def _chain(self, frame):
+        frames = []
+        outer = None
+        while frame is not None and frame.f_code is not _observe.__code__:
+            code = frame.f_code
+            if code.co_name == "<module>":  # A side effect of an import inside the probe.
+                return []
+            path = self._path(code.co_filename)
+            if path is not None and frame.f_globals is not globals():
+                if len(frames) >= MAX_FRAMES or not frame.f_lineno:
+                    raise Invalid("Unverifiable call stack")
+                frames.append(dict(path=path, function=code.co_name, line=frame.f_lineno))
+                outer = code
+            elif code is self.code:
+                raise Invalid("Missing target source")
+            frame = frame.f_back
+        # Returning an unstarted generator can detach its body from the caller.
+        if frame is None or outer is not self.caller or len(frames) < 2:
+            raise Invalid("Unverifiable call stack")
+        return frames[::-1]
+
+    def _entry(self, code, offset):
+        if self.failed:
+            return
+        try:
+            if self.func is None:
+                self._resolve()
+                if self.func is None:
+                    self.unresolved[id(code)] = code  # Keep the identity alive until resolution.
+                    if len(self.unresolved) > MAX_NODES:
+                        self.failed = True
+                    return
+            if code is not self.code:
+                return
+            frame = sys._getframe(1)
+            if frame.f_code is not code or frame.f_globals is not self.func.__globals__:
+                raise Invalid("Unverifiable target frame")
+            chain = self._chain(frame)
+            if not chain:
+                return
+            self.hits += 1
+            try:
+                match = self._inputs(frame.f_locals) == self.expected
+            except (Invalid, UnicodeEncodeError):
+                self.unsupported = True
+                return
+            if not self.frames or (match and not self.matched):
+                self.frames = chain
+            self.matched += int(match)
+        except Exception:
+            # A failed trace must not raise into the observed program.
+            self.failed = True
+
+    def start(self, caller):
+        self.caller = caller.__code__
+        try:
+            self._resolve()
+            # PY_START fires once per frame. Generator resumes are separate events.
+            monitor = sys.monitoring
+            tool = monitor.PROFILER_ID
+            monitor.use_tool_id(tool, "guarantee-lab")
+            monitor.register_callback(tool, monitor.events.PY_START, self._entry)
+            monitor.set_events(tool, monitor.events.PY_START)
+            self.active = True
+        except Exception:
+            self.failed = True
+
+    def stop(self):
+        if not self.active:
+            return
+        try:
+            monitor = sys.monitoring
+            tool = monitor.PROFILER_ID
+            if monitor.get_events(tool) != monitor.events.PY_START:
+                self.failed = True
+            monitor.set_events(tool, 0)
+            callback = monitor.register_callback(tool, monitor.events.PY_START, None)
+            monitor.free_tool_id(tool)
+            if callback != self._entry:
+                self.failed = True
+            if self.func is not None:
+                module = sys.modules[self.target["module"]]
+                if (vars(module).get(self.target["function"]) is not self.func
+                        or self.func.__code__ is not self.code):
+                    self.failed = True
+        except Exception:
+            self.failed = True
+
+    def report(self):
+        if self.failed or self.func is None or (self.unsupported and not self.matched):
+            return _unknown_trace()
+        status = "matched" if self.matched else "other_input" if self.hits else "not_reached"
+        return dict(status=status, hits=self.hits, matched=self.matched, frames=self.frames)
+
+
+def _observe(root, probe, trace=None):
     source = root
     for component in Path(probe["import_root"]).parts:
         source = source / component
         if source.is_symlink() or not source.is_dir():
             return _unknown("Invalid source root")
-    target = source
-    for component in probe["module"].split("."):
-        target = target / component
-        if target.is_symlink() or (target / "__init__.py").is_symlink():
-            return _unknown("Linked modules are unsupported")
-    file = target.with_suffix(".py")
-    if file.is_symlink() or not (_local(file, source) or _local(target / "__init__.py", source)):
-        return _unknown("No local Python module")
+    error = _module_error(source, probe["module"])
+    if error:
+        return _unknown(error)
     sys.path.insert(0, str(source))
     module = importlib.import_module(probe["module"])
-    func = vars(module).get(probe["function"])
-    if (not _local(getattr(module, "__file__", None), source) or not inspect.isfunction(func)
-            or not _local(func.__code__.co_filename, source)):
+    func = _local_function(module, probe["function"], source)
+    if func is None:
         return _unknown("Expected a Python function implemented in the checkout")
     args, kwargs = probe["args"], probe["kwargs"]
     # Binding is observable behavior. A previously valid keyword can disappear.
+    if trace is not None:
+        trace.start(func)
     try:
         value = _normalize(func(*args, **kwargs), result=True)
     except (Invalid, UnicodeEncodeError, ImportError, MemoryError, RecursionError):
         return _unknown("Unsupported result or runtime dependency")
     except Exception as error:
         return {"kind": "raise", "type": type(error).__name__}
+    finally:
+        if trace is not None:
+            trace.stop()
     return {"kind": "return", "value": value}
+
+
+def _trace_request(probe, target):
+    _request(probe)
+    _request(target)
+    if probe["import_root"] != target["import_root"]:
+        raise Invalid("Calls must share one import root")
+    return _encode(dict(probe=probe, target=target))
 
 
 def _worker():
@@ -136,9 +316,16 @@ def _worker():
                 if soft == resource.RLIM_INFINITY or soft > limit:
                     resource.setrlimit(resource.RLIMIT_AS, (limit, hard))
             root = Path(sys.argv[2]).resolve(strict=True)
-            probe = json.loads(sys.stdin.buffer.read(MAX_BYTES + 1))
-            _request(probe)
-            record = _encode(_observe(root, probe))
+            request = json.loads(sys.stdin.buffer.read(MAX_BYTES + 1))
+            if sys.argv[1] == "--trace":
+                probe, target = request["probe"], request["target"]
+                _trace_request(probe, target)
+                trace = _Trace(root, target)
+                observation = _observe(root, probe, trace)
+                record = _encode(dict(observation=observation, trace=trace.report()))
+            else:
+                _request(request)
+                record = _encode(_observe(root, request))
         except Invalid as error:
             record = _encode(_unknown(str(error)))
         except Exception:
@@ -146,13 +333,12 @@ def _worker():
         reply.write(record)
 
 
-def run_probe(root: Path, probe: dict) -> dict:
-    """Call a public local function in a fresh process. Trust is the host's decision."""
+def _run(root, probe, *, traced=False, target=None):
     try:
-        request = _request(probe)
+        request = _trace_request(probe, target) if traced else _request(probe)
         checkout = Path(root).resolve(strict=True)
         command = [sys.executable, "-I", "-B", "-S", str(Path(__file__).resolve()),
-                   "--worker", str(checkout)]
+                   "--trace" if traced else "--worker", str(checkout)]
         with tempfile.TemporaryDirectory() as cwd:
             result = subprocess.run(command, input=request, cwd=cwd, env={},
                                     stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
@@ -168,5 +354,18 @@ def run_probe(root: Path, probe: dict) -> dict:
         return _unknown("Invalid request, checkout or worker response")
 
 
-if __name__ == "__main__" and len(sys.argv) == 3 and sys.argv[1] == "--worker":
+def run_probe(root: Path, probe: dict) -> dict:
+    """Call a public local function in a fresh process. Trust is the host's decision."""
+    return _run(root, probe)
+
+
+def run_traced(root: Path, probe: dict, target: dict) -> dict:
+    """Execute one trusted caller and check for the target's bound inputs at entry."""
+    result = _run(root, probe, traced=True, target=target)
+    if "trace" not in result:
+        return dict(observation=result, trace=_unknown_trace())
+    return result
+
+
+if __name__ == "__main__" and len(sys.argv) == 3 and sys.argv[1] in ("--worker", "--trace"):
     _worker()
