@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "guarantee-lab"
-version = "0.19.0"
+version = "0.20.0"
 description = "Inspect two Python source trees and replay concrete compatibility probes"
 requires-python = ">=3.12"
 dependencies = []
@@ -16,4 +16,4 @@ guarantee-lab = "guarantee_lab.investigate:cli"
 # Ship the investigation engine alone. Study records and tests stay in Git.
 packages = []
 package-dir = {guarantee_lab = "v18"}
-py-modules = ["guarantee_lab.__init__", "guarantee_lab.discover", "guarantee_lab.runner", "guarantee_lab.investigate"]
+py-modules = ["guarantee_lab.__init__", "guarantee_lab.discover", "guarantee_lab.runner", "guarantee_lab.investigate", "guarantee_lab.effects"]

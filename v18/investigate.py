@@ -33,8 +33,13 @@ def validate(review, plan):
     require(plan["pin"] == review.pin, "Stale plan or changed intent")
     require(plan["assessment"] in ("concern", "intended", "uncertain"), "Invalid assessment")
     require(type(plan["claim"]) is str and 0 < len(plan["claim"].strip()) <= 1500, "Invalid claim")
-    refs, probes = plan["evidence"], plan["probes"]
-    require(type(refs) is list and 1 <= len(refs) <= 12, "Expected 1 to 12 citations")
+    citations = validate_evidence(review, plan["evidence"])
+    validate_probes(plan["probes"], allow_empty=plan["assessment"] == "uncertain")
+    return citations
+
+
+def validate_evidence(review, refs, maximum=12):
+    require(type(refs) is list and 1 <= len(refs) <= maximum, f"Expected 1 to {maximum} citations")
     citations = []
     for r in refs:
         require(type(r) is dict and set(r) == {"side", "path", "start", "end"}, "Invalid citation")
@@ -43,12 +48,15 @@ def validate(review, plan):
         require(any(s.strip() for s in lines), "Empty citation")
         citations.append(dict(src, excerpt_hash=digest(lines)))
     require(any(r["path"] in review.paths for r in citations), "Cite a changed file")
+    return citations
+
+
+def validate_probes(probes, *, allow_empty=False):
     require(type(probes) is list and len(probes) <= 6, "At most six probes")
-    require(probes or plan["assessment"] == "uncertain", "A claim requires a probe")
+    require(probes or allow_empty, "A claim requires a probe")
     for probe in probes:
         _request(probe)
     require(len({dump(p) for p in probes}) == len(probes), "Duplicate probe")
-    return citations
 
 
 def investigate(review, plan, *, trusted=False, fix=None):
@@ -89,10 +97,10 @@ def unique(pairs):
     return d
 
 
-def read(path):
+def read(path, *, limit=262144):
     with Path(path).open("rb") as f:
-        raw = f.read(262145)
-    require(len(raw) <= 262144, "Plan too large")
+        raw = f.read(limit + 1)
+    require(len(raw) <= limit, "Input too large")
     return json.loads(raw, object_pairs_hook=unique)
 
 
@@ -113,6 +121,12 @@ def main():
     check.add_argument("plan", type=Path)
     check.add_argument("--trust-code", action="store_true", help="Run the supplied functions in trusted checkouts")
     check.add_argument("--fix", type=Path)
+    capture = sub.add_parser("measure", help="Validate calls or measure trusted snapshots")
+    capture.add_argument("request", type=Path)
+    capture.add_argument("--trust-code", action="store_true")
+    verdict = sub.add_parser("assess", help="Attach cited verdicts without executing project code")
+    verdict.add_argument("measurement", type=Path)
+    verdict.add_argument("response", type=Path)
     a = p.parse_args()
     review = Review(a.before, a.after, a.intent)
     if a.action == "brief":
@@ -121,6 +135,15 @@ def main():
         result = review.search(a.term)
     elif a.action == "show":
         result = review.excerpt(a.side, a.path, a.start, a.end)
+    elif a.action in ("measure", "assess"):
+        if __package__:
+            from .effects import assess, measure
+        else:
+            from effects import assess, measure
+        if a.action == "measure":
+            result = measure(review, read(a.request), trusted=a.trust_code)
+        else:
+            result = assess(review, read(a.measurement, limit=4 * 1024**2), read(a.response))
     else:
         result = investigate(review, read(a.plan), trusted=a.trust_code, fix=a.fix)
     print(json.dumps(result, ensure_ascii=True, indent=2, allow_nan=False))
