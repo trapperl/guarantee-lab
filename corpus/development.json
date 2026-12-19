@@ -1,0 +1,3597 @@
+[
+  {
+    "id": "Cli-5",
+    "project": "Cli",
+    "bug": 5,
+    "revisions": {
+      "buggy": "2b0a94aee899d9e7d855c402ad40eb4e318f46e7",
+      "fixed": "3880640ee6268a2ecb2912e1ae896153dc2229e5"
+    },
+    "issue": "https://issues.apache.org/jira/browse/CLI-133",
+    "triggerBlob": "89ed29c66c5845a642bc520bb55bbfceae944692",
+    "title": "Leading-hyphen normalization dereferences null",
+    "test": "org.apache.commons.cli.UtilTest::testStripLeadingHyphens",
+    "scope": "Apply stripLeadingHyphens once to x. A null option name must stay null. For the non-null controls, observe the option name after removing its prefix.",
+    "x": [
+      "null reference",
+      "-f",
+      "--foo",
+      "foo"
+    ],
+    "y": [
+      "normalize once"
+    ],
+    "outputs": [
+      "null",
+      "f",
+      "foo",
+      "NullPointerException"
+    ],
+    "before": "if x == 0 { 3 } else { if x == 1 { 1 } else { 2 } }",
+    "after": "if x == 0 { 0 } else { if x == 1 { 1 } else { 2 } }",
+    "oracle": [
+      [
+        0,
+        1,
+        2,
+        2
+      ]
+    ],
+    "witness": [
+      0,
+      0,
+      3,
+      0
+    ],
+    "reason": "Prefix detection called a string method before handling an absent name. An early null return preserves the optional value and leaves regular option names unchanged."
+  },
+  {
+    "id": "Cli-10",
+    "project": "Cli",
+    "bug": 10,
+    "revisions": {
+      "buggy": "d0f6128191443bbf49e1c9fde616f87c16486db4",
+      "fixed": "d72a578a8949e4b1c437ec55997d8786836f139c"
+    },
+    "issue": "https://issues.apache.org/jira/browse/CLI-156",
+    "triggerBlob": "4c0cff389877d862db0dc32960fd77d72cee5508",
+    "title": "A successful parse consumes a required option for future calls",
+    "test": "org.apache.commons.cli.ParseRequiredTest::testReuseOptionsTwice",
+    "scope": "Parse the invocation x with GnuParser and a required flag v. The y axis distinguishes a new Options object from one used successfully with -v already. Reusing it for an empty invocation must raise MissingOptionException.",
+    "x": [
+      "no arguments",
+      "-v"
+    ],
+    "y": [
+      "first use",
+      "reuse after parsing -v"
+    ],
+    "outputs": [
+      "command line returned",
+      "MissingOptionException"
+    ],
+    "before": "if y == 1 { 0 } else { if x == 0 { 1 } else { 0 } }",
+    "after": "if x == 0 { 1 } else { 0 }",
+    "oracle": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "witness": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "reason": "The parser removed satisfied requirements from the original configuration. Copying the required-option list for each parse keeps the next invocation independent."
+  },
+  {
+    "id": "Cli-11",
+    "project": "Cli",
+    "bug": 11,
+    "revisions": {
+      "buggy": "33abc034037e3ef5d85d1b03010122617c386827",
+      "fixed": "d36adebd3547279b709960c902c3fb7b89a9a4ef"
+    },
+    "issue": "https://issues.apache.org/jira/browse/CLI-1",
+    "triggerBlob": "6755ea1fec234b91d90c98426e49d37be0eefe6f",
+    "title": "Help output emits empty argument brackets",
+    "test": "org.apache.commons.cli.HelpFormatterTest::testPrintOptionWithEmptyArgNameUsage",
+    "scope": "Print usage for app with required option -f at width 80. The x axis gives its explicit argument name and y specifies whether it takes an argument. Observe the placeholder appended to -f. A value-taking option with an empty name should display only -f.",
+    "x": [
+      "empty string",
+      "file",
+      "null"
+    ],
+    "y": [
+      "no argument",
+      "takes an argument"
+    ],
+    "outputs": [
+      "no placeholder",
+      "<file>",
+      "<>"
+    ],
+    "before": "if y == 0 { 0 } else { if x == 0 { 2 } else { if x == 1 { 1 } else { 0 } } }",
+    "after": "if y == 0 { 0 } else { if x == 1 { 1 } else { 0 } }",
+    "oracle": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "witness": [
+      0,
+      1,
+      2,
+      0
+    ],
+    "reason": "A non-null check treated an empty string as a printable name. Testing for a meaningful argument name omits the stray brackets."
+  },
+  {
+    "id": "Cli-12",
+    "project": "Cli",
+    "bug": 12,
+    "revisions": {
+      "buggy": "b8f825936796e2f5b6663de021aefa53fa728f67",
+      "fixed": "aa050a69b2395f496f953f4f9c4f63a475dcf430"
+    },
+    "issue": "https://issues.apache.org/jira/browse/CLI-1",
+    "triggerBlob": "ba2cd7e56d900ea7699e117b8a6bda35edf4b463",
+    "title": "GNU short option keeps the equals delimiter",
+    "test": "org.apache.commons.cli.GnuParserTest::testShortWithEqual",
+    "scope": "Define short option f with long name foo taking one argument. Parse a single token with syntax x and value y. Retrieve the value by the long name. For -f=bar the value must be bar.",
+    "x": [
+      "-f followed immediately by the value",
+      "-f= followed by the value"
+    ],
+    "y": [
+      "bar",
+      "abc"
+    ],
+    "outputs": [
+      "bar",
+      "abc",
+      "=bar",
+      "=abc"
+    ],
+    "before": "if x == 0 { y } else { if y == 0 { 2 } else { 3 } }",
+    "after": "y",
+    "oracle": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "witness": [
+      1,
+      0,
+      2,
+      0
+    ],
+    "reason": "Splitting the option at its second character kept the equals sign in the value. The fixed parser recognizes the option before the delimiter and takes only the suffix following it."
+  },
+  {
+    "id": "Cli-15",
+    "project": "Cli",
+    "bug": 15,
+    "revisions": {
+      "buggy": "c338c8aca40d43efda580057f6d41ba228e26ec1",
+      "fixed": "a93139165b160af1c908c85a06b0af6b3dda3387"
+    },
+    "issue": "https://issues.apache.org/jira/browse/CLI-158",
+    "triggerBlob": "d600a13f688176a4b9ab682d069cceb17301396f",
+    "title": "Partial CLI arguments discard trailing defaults",
+    "test": "org.apache.commons.cli2.bug.BugCLI158Test::testSingleOptionSingleArgument",
+    "scope": "Option -b accepts zero to two values and defaults to [100, 1000]. The x axis is the list supplied by the user and y selects the returned list position, with absent denoting a short list. For -b 1 the second value should still be 1000.",
+    "x": [
+      "-b",
+      "-b 1",
+      "-b 1 2"
+    ],
+    "y": [
+      "first result",
+      "second result"
+    ],
+    "outputs": [
+      "100",
+      "1000",
+      "1",
+      "2",
+      "absent"
+    ],
+    "before": "if x == 0 { y } else { if y == 0 { 2 } else { if x == 1 { 4 } else { 3 } } }",
+    "after": "if x == 0 { y } else { if y == 0 { 2 } else { if x == 1 { 1 } else { 3 } } }",
+    "oracle": [
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        1,
+        1,
+        3
+      ]
+    ],
+    "witness": [
+      1,
+      1,
+      4,
+      1
+    ],
+    "reason": "The parser consulted the defaults only when no values were supplied. Filling the remaining positions from the corresponding default indices preserves the explicit leading value."
+  },
+  {
+    "id": "Cli-17",
+    "project": "Cli",
+    "bug": 17,
+    "revisions": {
+      "buggy": "cfbb46adb163d9b8af00e9a29e6b42d597f8804f",
+      "fixed": "9c5ce3501938cff01d78b7a1fff10a60abe9e0cf"
+    },
+    "issue": "https://issues.apache.org/jira/browse/CLI-163",
+    "triggerBlob": "0aca04d854758bd616b2721ed594abd43113ffe8",
+    "title": "POSIX option bursting repeats the unrecognized suffix",
+    "test": "org.apache.commons.cli.PosixParserTest::testStopBursting",
+    "scope": "Run the POSIX parser with stopAtNonOption enabled. Count positional arguments produced from x. a and c are registered flags while z is unknown. In -azc the suffix zc must be emitted as a single argument.",
+    "x": [
+      "-ac",
+      "-az",
+      "-azc"
+    ],
+    "y": [
+      "stop at first non-option"
+    ],
+    "outputs": [
+      "no positional arguments",
+      "one positional argument",
+      "two positional arguments"
+    ],
+    "before": "x",
+    "after": "if x == 0 { 0 } else { 1 }",
+    "oracle": [
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "witness": [
+      2,
+      0,
+      2,
+      1
+    ],
+    "reason": "After handing the unknown suffix to positional processing, the loop continued examining its characters. Ending the loop immediately avoids generating a second positional argument."
+  },
+  {
+    "id": "Cli-19",
+    "project": "Cli",
+    "bug": 19,
+    "revisions": {
+      "buggy": "c8606251c904dfaf5303f71b788e12f7fff15fab",
+      "fixed": "b1331806960001da95424315b6103d755107b519"
+    },
+    "issue": "https://issues.apache.org/jira/browse/CLI-164",
+    "triggerBlob": "d79b5629ea37b6ea5895d56981dacea312afe17a",
+    "title": "POSIX parser silently drops an unknown short option",
+    "test": "org.apache.commons.cli.PosixParserTest::testUnrecognizedOption2",
+    "scope": "Take the first token x followed by -abtoast, foo and bar. Flags a and b are recognized, b takes toast and z is unknown. Observe whether the parser reports the first token as unrecognized. Strict parsing of the sequence beginning with -z must raise an exception.",
+    "x": [
+      "-a",
+      "-z"
+    ],
+    "y": [
+      "strict parsing",
+      "stop at first non-option"
+    ],
+    "outputs": [
+      "no unknown-option exception",
+      "UnrecognizedOptionException for -z"
+    ],
+    "before": "0",
+    "after": "if x == 1 { if y == 0 { 1 } else { 0 } } else { 0 }",
+    "oracle": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "witness": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "reason": "The token list included a short option only when recognized or when parsing stopped at a non-option. Forwarding it even in strict mode lets the validation stage reject the unknown flag."
+  },
+  {
+    "id": "Cli-21",
+    "project": "Cli",
+    "bug": 21,
+    "revisions": {
+      "buggy": "028893dad71e4823f67a427903699999d6eedd4b",
+      "fixed": "9cd78b4c83df53ba302baadac4c976ca84f428f9"
+    },
+    "issue": "https://issues.apache.org/jira/browse/CLI-150",
+    "triggerBlob": "39c79b88a4d0008b5cc028f815bd6658bb1b9206",
+    "title": "Negative numbers are mistaken for option names",
+    "test": "org.apache.commons.cli2.bug.BugCLI150Test::testNegativeNumber",
+    "scope": "Configure only --num with exactly one numeric argument. Use x as its sign and y as its magnitude. Observe the parsed integer or the option exception. The pair --num -42 must yield negative forty-two.",
+    "x": [
+      "nonnegative decimal",
+      "leading minus sign"
+    ],
+    "y": [
+      "42",
+      "1"
+    ],
+    "outputs": [
+      "42",
+      "1",
+      "-42",
+      "-1",
+      "OptionException"
+    ],
+    "before": "if x == 1 { 4 } else { y }",
+    "after": "if x == 0 { y } else { if y == 0 { 2 } else { 3 } }",
+    "oracle": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "witness": [
+      1,
+      0,
+      4,
+      2
+    ],
+    "reason": "Checking only the prefix classified a negative number as another option. Looking for an option that can actually handle the token allows numeric validation to consume it."
+  },
+  {
+    "id": "Closure-10",
+    "project": "Closure",
+    "bug": 10,
+    "revisions": {
+      "buggy": "f681fd8045bfa4a41f3a66c942b97fb04335b7cc",
+      "fixed": "0884a4cbef1c82153ef306477a12af0480385a35"
+    },
+    "issue": "https://storage.googleapis.com/google-code-archive/v2/code.google.com/closure-compiler/issues/issue-821.json",
+    "triggerBlob": "03a6911d8c9d1d89362e397c26c6df10445c5ecb",
+    "title": "Detect concatenation when either branch can be a string",
+    "test": "com.google.javascript.jscomp.PeepholeFoldConstantsTest::testIssue821",
+    "scope": "x and y are the true and false branch literals of a conditional with an unknown condition, followed by additions of 3 and 4. Observe the recursive may-be-a-string decision for the conditional. In the trigger, the true branch is the string 1 and the false branch the number 2, so concatenation is possible.",
+    "x": [
+      "number 1",
+      "string 1"
+    ],
+    "y": [
+      "number 2",
+      "string 2"
+    ],
+    "outputs": [
+      "numeric branches only",
+      "a string is possible"
+    ],
+    "before": "if x == 1 { y } else { 0 }",
+    "after": "if x == 1 { 1 } else { y }",
+    "oracle": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "witness": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "reason": "Requiring every branch to admit a string misclassified mixed conditionals. One string alternative suffices. A true branch yielding the string 1 should concatenate to the string 134, which regrouping the additions can change."
+  },
+  {
+    "id": "Closure-18",
+    "project": "Closure",
+    "bug": 18,
+    "revisions": {
+      "buggy": "686146c4de7d2bd985156ae15175365633dd0f94",
+      "fixed": "ea119a2d06328852763f9ee447c3bf74fa1f83dc"
+    },
+    "issue": "https://storage.googleapis.com/google-code-archive/v2/code.google.com/closure-compiler/issues/issue-768.json",
+    "triggerBlob": "bad2f33e92d82d1370183c25ee96694b7d5465f6",
+    "title": "Honor dependency sorting independently of Closure rewrites",
+    "test": "com.google.javascript.jscomp.IntegrationTest::testDependencySorting",
+    "scope": "Two input files provide and require the same namespace x. x labels their original order and y selects dependency sorting. Keep the separate Closure rewriting pass off and assume no pruning or other management. Observe the order of the two real files, ignoring synthetic files. Sorting with the consumer first must move the provider ahead.",
+    "x": [
+      "consumer then provider",
+      "provider then consumer"
+    ],
+    "y": [
+      "sorting disabled",
+      "sorting enabled"
+    ],
+    "outputs": [
+      "consumer first",
+      "provider first"
+    ],
+    "before": "x",
+    "after": "if y == 1 { 1 } else { x }",
+    "oracle": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "witness": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "reason": "The compiler skipped dependency management whenever the separate Closure pass was disabled. The repair consults the dependency options directly so a requested topological ordering takes effect independently."
+  },
+  {
+    "id": "Closure-20",
+    "project": "Closure",
+    "bug": 20,
+    "revisions": {
+      "buggy": "7e98b9c9511d197ed572b73214814ccb546a4b78",
+      "fixed": "ebf229b05f4ee71bc05d70830f5dd5683271d661"
+    },
+    "issue": "https://storage.googleapis.com/google-code-archive/v2/code.google.com/closure-compiler/issues/issue-759.json",
+    "triggerBlob": "16b8d76845f07d370658a622baa78af345d76991",
+    "title": "Preserve extra argument evaluation in String conversions",
+    "test": "com.google.javascript.jscomp.PeepholeSubstituteAlternateSyntaxTest::testSimpleFunctionCall",
+    "scope": "At the isolated String call substitution, x identifies the first argument and y specifies whether a second argument invokes another function. The outcome records whether this rule keeps the original call or rewrites it as addition with an empty string. A greeting literal followed by a bar call must keep that second call.",
+    "x": [
+      "literal greeting hello",
+      "numeric literal 7",
+      "object with valueOf returning 1"
+    ],
+    "y": [
+      "first argument only",
+      "additional call to bar"
+    ],
+    "outputs": [
+      "keep String call",
+      "rewrite as addition"
+    ],
+    "before": "1",
+    "after": "if y == 1 { 0 } else { if x == 2 { 0 } else { 1 } }",
+    "oracle": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "witness": [
+      0,
+      1,
+      1,
+      0
+    ],
+    "reason": "Testing only for a first argument let the rewrite discard later arguments and their effects. It could also change object coercion. Requiring exactly one immutable argument prevents both transformations."
+  },
+  {
+    "id": "Closure-38",
+    "project": "Closure",
+    "bug": 38,
+    "revisions": {
+      "buggy": "f067d0e1d84d631ec0c1e8e8cd812bbda1497958",
+      "fixed": "8cf08115c6b252f8c6b54348a4089dccc45a01fb"
+    },
+    "issue": "https://storage.googleapis.com/google-code-archive/v2/code.google.com/closure-compiler/issues/issue-657.json",
+    "triggerBlob": "7c5c10ac4094d694228f95f7f675f4d02b0bfd1a",
+    "title": "Separate subtraction from a printed negative zero",
+    "test": "com.google.javascript.jscomp.CodePrinterTest::testMinusNegativeZero",
+    "scope": "x selects a numeric value at emission. y identifies the operator immediately preceding that value in compact output. Observe whether the number printer inserts a separating space before the literal. In a subtraction of negative zero the printer must separate the two minus signs.",
+    "x": [
+      "positive zero",
+      "negative zero",
+      "negative four",
+      "positive four"
+    ],
+    "y": [
+      "subtraction sign",
+      "addition sign"
+    ],
+    "outputs": [
+      "no separator",
+      "insert one space"
+    ],
+    "before": "if y == 0 { if x == 2 { 1 } else { 0 } } else { 0 }",
+    "after": "if y == 1 { 0 } else { if x == 1 { 1 } else { if x == 2 { 1 } else { 0 } } }",
+    "oracle": [
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "witness": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "reason": "A numerical comparison against zero misses negative zero, despite its printed minus sign. Including the sign of zero avoids merging the binary and unary minus into a decrement token."
+  },
+  {
+    "id": "Closure-57",
+    "project": "Closure",
+    "bug": 57,
+    "revisions": {
+      "buggy": "2d3b9a6c591ef14e8c9208a3f049a1630c993d84",
+      "fixed": "f759f431d5a7a2261b44440bca9cfab93ae25302"
+    },
+    "issue": "https://storage.googleapis.com/google-code-archive/v2/code.google.com/closure-compiler/issues/issue-530.json",
+    "triggerBlob": "89ea7caa454c552fe67d4f86d9f540b6cc40342d",
+    "title": "Require a string literal for a dependency name",
+    "test": "com.google.javascript.jscomp.ClosureCodingConventionTest::testRequire",
+    "scope": "x is the first argument syntax and y identifies the callee of a standalone call. Observe the namespace extracted by the require recognizer. A bare identifier named foo supplied to goog.require should yield no namespace, whereas a quoted foo names a dependency.",
+    "x": [
+      "no argument",
+      "string literal foo",
+      "identifier foo"
+    ],
+    "y": [
+      "goog.require",
+      "ordinary function foo"
+    ],
+    "outputs": [
+      "no namespace",
+      "namespace foo"
+    ],
+    "before": "if y == 1 { 0 } else { if x == 0 { 0 } else { 1 } }",
+    "after": "if y == 1 { 0 } else { if x == 1 { 1 } else { 0 } }",
+    "oracle": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "witness": [
+      2,
+      0,
+      1,
+      0
+    ],
+    "reason": "The recognizer used the text of any supplied node, conflating a variable name with a literal dependency. Checking the token kind before extracting text distinguishes the two."
+  },
+  {
+    "id": "Closure-62",
+    "project": "Closure",
+    "bug": 62,
+    "revisions": {
+      "buggy": "1e07047234938543ea364f68ec0f29686dbc12f1",
+      "fixed": "b12d1d6489329c989b15635f6f7f06681b3f6582"
+    },
+    "issue": "https://storage.googleapis.com/google-code-archive/v2/code.google.com/closure-compiler/issues/issue-487.json",
+    "triggerBlob": "e0f3c2fda48284855c02936b92b68e28d3edc6fc",
+    "title": "Print a diagnostic caret at the end of a line",
+    "test": "com.google.javascript.jscomp.LightweightMessageFormatterTest::testFormatErrorSpaceEndOfLine1",
+    "scope": "x gives an absolute zero-based error column. y identifies a single-line source excerpt without tabs. The two regression examples are an incomplete statement of length 10 and an incomplete condition of length 7. The first must place a caret after ten spaces at column 10.",
+    "x": [
+      "column −1",
+      "column 0",
+      "column 6",
+      "column 7",
+      "column 8",
+      "column 9",
+      "column 10",
+      "column 11"
+    ],
+    "y": [
+      "10 characters, statement ending in semicolon",
+      "7 characters, unfinished if condition"
+    ],
+    "outputs": [
+      "omit caret",
+      "show caret at requested column"
+    ],
+    "before": "if x == 0 { 0 } else { if y == 0 { if x < 6 { 1 } else { 0 } } else { if x < 3 { 1 } else { 0 } } }",
+    "after": "if x == 0 { 0 } else { if y == 0 { if x <= 6 { 1 } else { 0 } } else { if x <= 3 { 1 } else { 0 } } }",
+    "oracle": [
+      [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "witness": [
+      6,
+      0,
+      0,
+      1
+    ],
+    "reason": "The old formatter treated the end position as out of bounds. A missing token can be diagnosed immediately after the last character. An inclusive upper limit restores that caret without admitting larger columns."
+  },
+  {
+    "id": "Collections-1",
+    "project": "Collections",
+    "bug": 1,
+    "revisions": {
+      "buggy": "b1cd358495cae3df8e0e32147ef433cce83390c8",
+      "fixed": "f8aa3e033c1fde4a434864f666315b433498d32c"
+    },
+    "issue": "https://issues.apache.org/jira/browse/COLLECTIONS-217",
+    "triggerBlob": "000e4be5e770643ad25ec417a2e6eaf7524fdb93",
+    "title": "Flat3Map updates neighboring entries",
+    "test": "org.apache.commons.collections.map.TestFlat3Map::testEntryIteratorSetValue2",
+    "scope": "Start with keys 1, 2 and 3 mapped to 10, 20 and 30 in slot order. Update entry x via its iterator, then read key y. Updating the second entry to a fresh value must preserve key 1 at 10.",
+    "x": [
+      "update key 1",
+      "update key 2",
+      "update key 3"
+    ],
+    "y": [
+      "read key 1",
+      "read key 2",
+      "read key 3"
+    ],
+    "outputs": [
+      "10",
+      "20",
+      "30",
+      "replacement"
+    ],
+    "before": "if y <= x { 3 } else { y }",
+    "after": "if y == x { 3 } else { y }",
+    "oracle": [
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        2,
+        2,
+        3
+      ]
+    ],
+    "witness": [
+      1,
+      0,
+      3,
+      0
+    ],
+    "reason": "The three-slot setter fell through from the selected slot to lower slots. Stopping each switch branch confines the replacement to the selected key."
+  },
+  {
+    "id": "Collections-2",
+    "project": "Collections",
+    "bug": 2,
+    "revisions": {
+      "buggy": "f8aa3e033c1fde4a434864f666315b433498d32c",
+      "fixed": "3f09772b742d7886c5a18427c9838fb267cc335b"
+    },
+    "issue": "https://issues.apache.org/jira/browse/COLLECTIONS-214",
+    "triggerBlob": "b3990a61642c1fd32c23e1a0e6ed7e558ccdd05f",
+    "title": "Include configuration leaks across property instances",
+    "test": "org.apache.commons.collections.TestExtendedProperties::testInclude",
+    "scope": "Create fresh ExtendedProperties instances A and B with default token include. Change A as specified by x and query y. After A selects import, B must still report include. Each cell starts from the original default.",
+    "x": [
+      "no change",
+      "set import",
+      "set hi",
+      "set empty string",
+      "set null"
+    ],
+    "y": [
+      "read A",
+      "read B"
+    ],
+    "outputs": [
+      "include",
+      "import",
+      "hi",
+      "empty string",
+      "null"
+    ],
+    "before": "x",
+    "after": "if y == 1 { 0 } else { if x == 3 { 4 } else { x } }",
+    "oracle": [
+      [
+        0,
+        1,
+        2,
+        4,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "witness": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "reason": "The setter mutated a shared default. An instance override keeps B independent and represents disabled includes as null when A supplies an empty token."
+  },
+  {
+    "id": "Collections-3",
+    "project": "Collections",
+    "bug": 3,
+    "revisions": {
+      "buggy": "3f09772b742d7886c5a18427c9838fb267cc335b",
+      "fixed": "66c4b99ddc7daea806c1318a40736d0f5c8fa7bd"
+    },
+    "issue": "https://issues.apache.org/jira/browse/COLLECTIONS-219",
+    "triggerBlob": "7b2302bc1422e7ab6e00ee1a417ec681dd3d49b5",
+    "title": "removeAll keeps the excluded members",
+    "test": "org.apache.commons.collections.TestCollectionUtils::testRemoveAll",
+    "scope": "For distinct letters in the base list y, remove the letters in x and report the resulting size. Removing A, C and X from A, B and C leaves just B. X is absent from all base lists.",
+    "x": [
+      "remove X",
+      "remove A and X",
+      "remove A, C and X"
+    ],
+    "y": [
+      "base A, C",
+      "base A, B, C",
+      "empty base"
+    ],
+    "outputs": [
+      "0 items",
+      "1 item",
+      "2 items",
+      "3 items"
+    ],
+    "before": "if y == 2 { 0 } else { x }",
+    "after": "if y == 2 { 0 } else { if y == 0 { if x == 0 { 2 } else { if x == 1 { 1 } else { 0 } } } else { if x == 0 { 3 } else { if x == 1 { 2 } else { 1 } } } }",
+    "oracle": [
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        3,
+        2,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "witness": [
+      2,
+      1,
+      2,
+      1
+    ],
+    "reason": "The operation used intersection instead of difference. Its result size equaled the number of shared letters. Removing matching items leaves the complementary count."
+  },
+  {
+    "id": "Collections-4",
+    "project": "Collections",
+    "bug": 4,
+    "revisions": {
+      "buggy": "139636b502dd144b7f6070a8f30b46913ef6965a",
+      "fixed": "5e313d14b2a10ce0aea529ac4db50e183f0b1e49"
+    },
+    "issue": "https://issues.apache.org/jira/browse/COLLECTIONS-228",
+    "triggerBlob": "49cd93fcfb6a51aef3c2a5ac0d86c3717bf04447",
+    "title": "MultiValueMap hides successful first insertions",
+    "test": "org.apache.commons.collections.map.TestMultiValueMap::testPutWithList",
+    "scope": "Insert the string a under key A. The x axis gives its initial mapping and y selects the backing collection. The first insertion into an empty list-backed map must return a. An unchanged set returns null.",
+    "x": [
+      "A absent",
+      "A contains only b",
+      "A contains only a"
+    ],
+    "y": [
+      "ArrayList",
+      "HashSet"
+    ],
+    "outputs": [
+      "null",
+      "a"
+    ],
+    "before": "if x == 0 { 0 } else { if x == 2 { if y == 1 { 0 } else { 1 } } else { 1 } }",
+    "after": "if x == 2 { if y == 1 { 0 } else { 1 } } else { 1 }",
+    "oracle": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "witness": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "reason": "Creating and populating the first bucket mistakenly reset the change flag. The corrected path marks the new mapping as a change while preserving duplicate handling in existing sets."
+  },
+  {
+    "id": "Collections-5",
+    "project": "Collections",
+    "bug": 5,
+    "revisions": {
+      "buggy": "d0128142ff08d9a9dc5c1ca483594abb21f90353",
+      "fixed": "f43e0a53c1f4d3335e720131973dfc8e1103f5f9"
+    },
+    "issue": "https://issues.apache.org/jira/browse/COLLECTIONS-249",
+    "triggerBlob": "dd5c4bfb8ca221d52373757ef1a18d84d8fb0db9",
+    "title": "SetUniqueList ignores the insertion position",
+    "test": "org.apache.commons.collections.list.TestSetUniqueList::testIntCollectionAddAll",
+    "scope": "Begin with the unique list [1]. Insert [2, 3] at position y using indexed addAll and read position x. Inserting at zero places 2 at the head. Inserting at the end leaves the first element alone.",
+    "x": [
+      "read index 0",
+      "read index 1",
+      "read index 2"
+    ],
+    "y": [
+      "insert at 0",
+      "insert at 1"
+    ],
+    "outputs": [
+      "1",
+      "2",
+      "3"
+    ],
+    "before": "x",
+    "after": "if y == 1 { x } else { if x == 0 { 1 } else { if x == 1 { 2 } else { 0 } } }",
+    "oracle": [
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    "witness": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "reason": "The bulk operation always appended its arguments. Using the requested index and advancing after each successful insertion preserves both position and order."
+  },
+  {
+    "id": "Collections-6",
+    "project": "Collections",
+    "bug": 6,
+    "revisions": {
+      "buggy": "95a3fecee0f7a87624e490f0026b391188f9aceb",
+      "fixed": "1d5610521f5846c1d6f7d0a65f93c384dbf33e8d"
+    },
+    "issue": "https://issues.apache.org/jira/browse/COLLECTIONS-261",
+    "triggerBlob": "68aa3c9ec43dd0f015a8c07b8d9721fe0d9e222d",
+    "title": "Flat3Map remove returns the moved value",
+    "test": "org.apache.commons.collections.map.TestFlat3Map::testCollections261",
+    "scope": "Build a fresh map by inserting the integer keys in order y, each mapped to itself. Remove key x once and observe the return value. In the two-entry map, removing key 1 must return 1 even though the slot is then reused for 0.",
+    "x": [
+      "remove 0",
+      "remove 1",
+      "remove 2"
+    ],
+    "y": [
+      "insert 1 then 0",
+      "insert 2 then 1 then 0"
+    ],
+    "outputs": [
+      "0",
+      "1",
+      "2",
+      "null"
+    ],
+    "before": "if x == 2 { if y == 0 { 3 } else { 0 } } else { 0 }",
+    "after": "if x == 2 { if y == 0 { 3 } else { 2 } } else { x }",
+    "oracle": [
+      [
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    "witness": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "reason": "When moving the last slot to fill a gap, remove saved the value from the last slot, which is 0 here. Saving the removed slot's value first restores the return contract."
+  },
+  {
+    "id": "Collections-7",
+    "project": "Collections",
+    "bug": 7,
+    "revisions": {
+      "buggy": "142a6dd5eedf83e9bd5f077d64977969cc4be40c",
+      "fixed": "01086ef5b312d7aa5ad231277950618cb93664ee"
+    },
+    "issue": "https://issues.apache.org/jira/browse/COLLECTIONS-278",
+    "triggerBlob": "71a24aa17c95d8d36b7c97c18ab09026b756ccef",
+    "title": "ExtendedProperties put omits keys from iteration",
+    "test": "org.apache.commons.collections.TestExtendedProperties::testKeySet2",
+    "scope": "Insert distinct keys a, b and c with simple string values in that order, all via y. Query getKeys and observe the next call at ordinal x, treating any earlier exhaustion as exhaustion. Ordinary put must expose a first, just as addProperty does.",
+    "x": [
+      "first key",
+      "second key",
+      "third key",
+      "fourth key"
+    ],
+    "y": [
+      "addProperty",
+      "put"
+    ],
+    "outputs": [
+      "a",
+      "b",
+      "c",
+      "NoSuchElementException"
+    ],
+    "before": "if y == 1 { 3 } else { x }",
+    "after": "x",
+    "oracle": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ],
+    "witness": [
+      0,
+      1,
+      3,
+      0
+    ],
+    "reason": "Inherited put populated the table without maintaining the ordered keys. Routing it through property insertion synchronizes iteration with the stored keys."
+  },
+  {
+    "id": "JacksonCore-3",
+    "project": "JacksonCore",
+    "bug": 3,
+    "revisions": {
+      "buggy": "7ee38785ecdd2f5a56a41302d4482675ce0d7e68",
+      "fixed": "911cca0254267decd90a4b6a9c0610549309a451"
+    },
+    "issue": "https://github.com/FasterXML/jackson-core/issues/111",
+    "triggerBlob": "4181a794237802368ff68a18b1c9e4540f2883f5",
+    "title": "Relative byte positions for a sliced JSON buffer",
+    "test": "com.fasterxml.jackson.core.json.TestLocation::testOffsetWithInputOffset",
+    "scope": "Read the opening brace in UTF-8 bytes for { } starting at x’s chosen array offset. The trigger skips three leading spaces and excludes two trailing spaces. Report the byte offset at the position y selects. The first token in a slice starts at byte 0.",
+    "x": [
+      "no prefix",
+      "three bytes skipped"
+    ],
+    "y": [
+      "token start",
+      "cursor after opening brace"
+    ],
+    "outputs": [
+      "0",
+      "1",
+      "3",
+      "4"
+    ],
+    "before": "if x == 0 { y } else { if y == 0 { 2 } else { 3 } }",
+    "after": "y",
+    "oracle": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "witness": [
+      1,
+      0,
+      2,
+      0
+    ],
+    "reason": "The reader started at the correct array position but counted the prefix as consumed input. The fix offsets the processed byte count and initializes the row start at the slice boundary."
+  },
+  {
+    "id": "JacksonCore-5",
+    "project": "JacksonCore",
+    "bug": 5,
+    "revisions": {
+      "buggy": "bfdc2852923f671452c66ddf261c87e7e2e5b497",
+      "fixed": "0d9cd9fa434c0070638332b7f2243af0277461eb"
+    },
+    "issue": "https://github.com/FasterXML/jackson-core/issues/173",
+    "triggerBlob": "3d34eb3343740f4c398238a97f791702ddbd959d",
+    "title": "Classify the middle character of a JSON pointer segment",
+    "test": "com.fasterxml.jackson.core.TestJsonPointer::testWonkyNumber173",
+    "scope": "Compile a pointer with one three-character segment. x varies where a letter occurs. Classify the segment as a decimal index, a property name or a numeric parsing exception. The trigger /1e0 is an ordinary property name, not an index in scientific notation.",
+    "x": [
+      "/120",
+      "/1e0",
+      "/e10",
+      "/10e"
+    ],
+    "y": [
+      "pointer compilation"
+    ],
+    "outputs": [
+      "index 120",
+      "property name",
+      "NumberFormatException"
+    ],
+    "before": "if x == 0 { 0 } else { if x == 1 { 2 } else { 1 } }",
+    "after": "if x == 0 { 0 } else { 1 }",
+    "oracle": [
+      [
+        0,
+        1,
+        1,
+        1
+      ]
+    ],
+    "witness": [
+      1,
+      0,
+      2,
+      1
+    ],
+    "reason": "Advancing the cursor both while reading a character and at loop end skipped position one. An unseen letter reached integer conversion. Advancing only once recognizes all three nonnumeric examples as names."
+  },
+  {
+    "id": "JacksonCore-6",
+    "project": "JacksonCore",
+    "bug": 6,
+    "revisions": {
+      "buggy": "0d9cd9fa434c0070638332b7f2243af0277461eb",
+      "fixed": "d99951470163764b3e01a119dab2822e5fd98204"
+    },
+    "issue": "https://github.com/FasterXML/jackson-core/issues/176",
+    "triggerBlob": "6bd399e1425d8b2bea7b398c9ab44c513a9cd0e8",
+    "title": "Distinguish a zero array index from a zero-padded property",
+    "test": "com.fasterxml.jackson.core.TestJsonPointer::testIZeroIndex",
+    "scope": "For a one-segment JSON pointer, x selects the decimal value and y adds an optional leading zero. Return the matching array index or the sentinel −1 for a property. In particular /0 is an index and /00 is not.",
+    "x": [
+      "value 0",
+      "value 1"
+    ],
+    "y": [
+      "plain /0 or /1",
+      "padded /00 or /01"
+    ],
+    "outputs": [
+      "0",
+      "1",
+      "−1"
+    ],
+    "before": "x",
+    "after": "if y == 1 { 2 } else { x }",
+    "oracle": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "witness": [
+      0,
+      1,
+      0,
+      2
+    ],
+    "reason": "The old all-digit check allowed a padded property to alias an array element. The revised first-character rule accepts a leading zero only in a one-digit index."
+  },
+  {
+    "id": "JacksonCore-7",
+    "project": "JacksonCore",
+    "bug": 7,
+    "revisions": {
+      "buggy": "b0ceb4eeb69f20f0e4242736ae3e19ed2b9c5da3",
+      "fixed": "5cddffa133e7de41fa9efb5962cf3d0cff9b3e89"
+    },
+    "issue": "https://github.com/FasterXML/jackson-core/issues/177",
+    "triggerBlob": "bd0bf4a0463e36d4a1fb7fc33101ddf5a8f9e7e8",
+    "title": "Require a field name before writing an object value",
+    "test": "com.fasterxml.jackson.core.json.GeneratorFailTest::testFailOnWritingStringNotFieldNameBytes",
+    "scope": "After starting a JSON object, x selects whether a field name has already been supplied. Write string value a through the generator y. The byte-stream trigger writes immediately after the opening brace, when a name is still required.",
+    "x": [
+      "awaiting a name",
+      "name already written"
+    ],
+    "y": [
+      "UTF-8 byte stream",
+      "character writer"
+    ],
+    "outputs": [
+      "value accepted after colon",
+      "JsonProcessingException for missing name"
+    ],
+    "before": "0",
+    "after": "if x == 0 { 1 } else { 0 }",
+    "oracle": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "witness": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "reason": "The object context unconditionally accepted a value, which could put a colon before any name. Checking for a pending name before moving the object cursor rejects the invalid sequence on both output paths."
+  },
+  {
+    "id": "JacksonCore-8",
+    "project": "JacksonCore",
+    "bug": 8,
+    "revisions": {
+      "buggy": "ac6d8e22847c19b2695cbd7d1f418e07a9a3dbb2",
+      "fixed": "11f0b4090937b2aa998734aa2bf032ee8c428e84"
+    },
+    "issue": "https://github.com/FasterXML/jackson-core/issues/182",
+    "triggerBlob": "20f74a85bd2a8f15ca4cd3975dfaf602514e1a29",
+    "title": "Expose an empty character array after a fresh reset",
+    "test": "com.fasterxml.jackson.core.util.TestTextBuffer::testEmpty",
+    "scope": "Start with a new text buffer and reset to empty without allocating a current segment. x selects whether a cached empty string has been requested. Classify the result of reading the backing character array and taking its length. Both orders should yield length zero.",
+    "x": [
+      "first read directly after reset",
+      "first materialize the empty string"
+    ],
+    "y": [
+      "array length read"
+    ],
+    "outputs": [
+      "length 0",
+      "NullPointerException on length access"
+    ],
+    "before": "if x == 0 { 1 } else { 0 }",
+    "after": "0",
+    "oracle": [
+      [
+        0,
+        0
+      ]
+    ],
+    "witness": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "reason": "The fast path for a single segment returned a missing segment. A cached string already had a safe conversion path. Testing the segment for null lets a fresh reset fall through to empty array materialization."
+  },
+  {
+    "id": "JacksonCore-9",
+    "project": "JacksonCore",
+    "bug": 9,
+    "revisions": {
+      "buggy": "4b041e97686325afb2341ea009eb005e0b42d112",
+      "fixed": "698f3a73d4e20594357e10fc7bb5db57bb8f7780"
+    },
+    "issue": "https://github.com/FasterXML/jackson-core/issues/188",
+    "triggerBlob": "76e9e82879454dc901363fe10b9d46802d4fe95a",
+    "title": "Read JSON field names through the string-value accessor",
+    "test": "com.fasterxml.jackson.core.json.TestJsonParser::testGetValueAsTextBytes",
+    "scope": "Inspect the token selected by x as a string, without supplying a fallback, on UTF-8 or character input y. Use an object with an integer member a equal to 1 and another null member. The name token must produce a, while structural and null tokens yield Java null.",
+    "x": [
+      "object start",
+      "field name a",
+      "integer value 1",
+      "null value"
+    ],
+    "y": [
+      "UTF-8 bytes",
+      "character input"
+    ],
+    "outputs": [
+      "Java null",
+      "string a",
+      "string 1"
+    ],
+    "before": "if x == 2 { 2 } else { 0 }",
+    "after": "if x == 3 { 0 } else { x }",
+    "oracle": [
+      [
+        0,
+        1,
+        2,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        0
+      ]
+    ],
+    "witness": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "reason": "The accessor did not recognize the name token as text and returned the fallback. A dedicated field-name branch retrieves the current key without changing scalar or structural token behavior."
+  },
+  {
+    "id": "JacksonDatabind-1",
+    "project": "JacksonDatabind",
+    "bug": 1,
+    "revisions": {
+      "buggy": "a1bb6f2dcb82eb9f880f87c480d6086a8e0bee34",
+      "fixed": "88f44d87d4c2251d7cf55d9aa9c3452a397ae19b"
+    },
+    "issue": "https://github.com/FasterXML/jackson-databind/issues/223",
+    "triggerBlob": "0f0faa3ddffa3a4c53f7414ab574ff406160c0ad",
+    "title": "Preserve array positions for null bean properties",
+    "test": "com.fasterxml.jackson.databind.struct.TestPOJOAsArray::testNullColumn",
+    "scope": "Serialize a bean as an alphabetically ordered two-element array. The first string property takes x and the second holds bar. Report array length. The null case must produce one null followed by bar, with no extra column.",
+    "x": [
+      "first field is a nonempty string",
+      "first field is null"
+    ],
+    "y": [
+      "array representation"
+    ],
+    "outputs": [
+      "2 entries",
+      "3 entries"
+    ],
+    "before": "x",
+    "after": "0",
+    "oracle": [
+      [
+        0,
+        0
+      ]
+    ],
+    "witness": [
+      1,
+      0,
+      1,
+      0
+    ],
+    "reason": "After writing the null placeholder, the property writer continued into its ordinary serialization path. Returning immediately keeps a null column from moving the next value one position to the right."
+  },
+  {
+    "id": "JacksonDatabind-3",
+    "project": "JacksonDatabind",
+    "bug": 3,
+    "revisions": {
+      "buggy": "fd9b65dc45657bb7cd236df5396b901f36469c76",
+      "fixed": "fa1d99255915f21c868f28307fd6e3adb2029ea0"
+    },
+    "issue": "https://github.com/FasterXML/jackson-databind/issues/479",
+    "triggerBlob": "2ff5704e7dd197609dedfccbc941f8b0936af43b",
+    "title": "Handle a null item in a one-element string array",
+    "test": "com.fasterxml.jackson.databind.deser.TestArrayDeserialization::testStringArray",
+    "scope": "Decode a JSON array containing just x into a Java string array. y selects the default conversion or a custom element deserializer that echoes strings and supplies the literal missing for null. Observe the only stored element or an exception. The trigger uses the default conversion and [null].",
+    "x": [
+      "string hello",
+      "JSON null"
+    ],
+    "y": [
+      "default fast path",
+      "custom element deserializer with null replacement"
+    ],
+    "outputs": [
+      "string hello",
+      "Java null",
+      "string missing",
+      "NullPointerException"
+    ],
+    "before": "if x == 0 { 0 } else { if y == 0 { 3 } else { 1 } }",
+    "after": "if x == 0 { 0 } else { if y == 0 { 1 } else { 2 } }",
+    "oracle": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "witness": [
+      1,
+      0,
+      3,
+      1
+    ],
+    "reason": "Null conversion was dispatched to a nonexistent deserializer on the fast path, while the path with a real deserializer ignored its null policy. The fix stores null directly for the default and asks the deserializer when one exists."
+  },
+  {
+    "id": "JacksonDatabind-6",
+    "project": "JacksonDatabind",
+    "bug": 6,
+    "revisions": {
+      "buggy": "a4849c115f097ad8304b385a279871a4d44a9f16",
+      "fixed": "5e799a2e2265cbb6a056b37b50f82cc1eebf1d45"
+    },
+    "issue": "https://github.com/FasterXML/jackson-databind/issues/570",
+    "triggerBlob": "0ca05b4f39bf8598ef7ca02c7ca5a369183799d2",
+    "title": "Read an ISO timestamp with minute precision and an offset",
+    "test": "com.fasterxml.jackson.databind.deser.TestDateDeserialization::testISO8601MissingSeconds",
+    "scope": "Parse a date on 1997-07-16 at 19:20 with offset +01:00. x varies the explicit precision. Report the resulting time of day in UTC or conversion failure. The trigger 1997-07-16T19:20+01:00 describes the same instant as a version with seconds and milliseconds set to zero.",
+    "x": [
+      "minute only",
+      "seconds :00",
+      "seconds :00.000",
+      "seconds :30.000"
+    ],
+    "y": [
+      "offset +01:00"
+    ],
+    "outputs": [
+      "18:20:00.000 UTC",
+      "18:20:30.000 UTC",
+      "InvalidFormatException"
+    ],
+    "before": "if x == 0 { 2 } else { if x == 3 { 1 } else { 0 } }",
+    "after": "if x == 3 { 1 } else { 0 }",
+    "oracle": [
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "witness": [
+      0,
+      0,
+      2,
+      0
+    ],
+    "reason": "The old date normalization could add fractional digits yet leave out the entire seconds field. Measuring the time portion separately from the zone lets the parser insert zero seconds and milliseconds before applying the offset."
+  },
+  {
+    "id": "JacksonDatabind-7",
+    "project": "JacksonDatabind",
+    "bug": 7,
+    "revisions": {
+      "buggy": "7471116f2457073ccb895a0eb452591b71c043e4",
+      "fixed": "bcccd3e82241db25a2f34ed655dab88395089f39"
+    },
+    "issue": "https://github.com/FasterXML/jackson-databind/issues/592",
+    "triggerBlob": "8ee78f5ca10c11ee70c5dbbe89ce73940ce90786",
+    "title": "Reconstruct the enclosing object in a delegated token buffer",
+    "test": "com.fasterxml.jackson.databind.creators.TestCreatorsDelegating::testDelegateWithTokenBuffer",
+    "scope": "For an object containing a=1 followed by b=2, x is the parser position when copying starts. The delegated creator reaches the buffer at field a. Report the first or second replayed token according to y. The replay must begin with an object boundary, then the first field name.",
+    "x": [
+      "opening object token",
+      "first field name a"
+    ],
+    "y": [
+      "first replayed token",
+      "second replayed token"
+    ],
+    "outputs": [
+      "START_OBJECT",
+      "FIELD_NAME a",
+      "integer 1"
+    ],
+    "before": "if x == 0 { y } else { if y == 0 { 1 } else { 2 } }",
+    "after": "y",
+    "oracle": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "witness": [
+      1,
+      0,
+      1,
+      0
+    ],
+    "reason": "Copying only the current structure at the first field preserved that field and its value but omitted the enclosing object. The revised field-entry path recreates the opening token and collects the fields through the matching end."
+  },
+  {
+    "id": "JacksonDatabind-9",
+    "project": "JacksonDatabind",
+    "bug": 9,
+    "revisions": {
+      "buggy": "ae101c63bc8c74466fc137b766faa8793c1e1f10",
+      "fixed": "00bb11edc3581f42e1f3c78a047538c8ea9eb0d9"
+    },
+    "issue": "https://github.com/FasterXML/jackson-databind/issues/682",
+    "triggerBlob": "f9fb44def63781386ebdbde4d8f985b97ed6ad34",
+    "title": "Serialize class-valued map keys as binary names",
+    "test": "com.fasterxml.jackson.databind.ser.TestMapSerialization::testClassKey",
+    "scope": "Write a one-entry map with integer value 2. x chooses a text key or a Class object for the type selected by y. Report the JSON member name. For String.class the expected key is java.lang.String without the Java display prefix.",
+    "x": [
+      "binary name as a string",
+      "class object"
+    ],
+    "y": [
+      "java.lang.String",
+      "java.lang.Integer"
+    ],
+    "outputs": [
+      "java.lang.String",
+      "java.lang.Integer",
+      "class java.lang.String",
+      "class java.lang.Integer"
+    ],
+    "before": "if x == 0 { y } else { if y == 0 { 2 } else { 3 } }",
+    "after": "y",
+    "oracle": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "witness": [
+      1,
+      0,
+      2,
+      0
+    ],
+    "reason": "The generic text representation of a class includes a descriptive prefix. Selecting the binary name for class keys restores the expected name while preserving ordinary string keys."
+  },
+  {
+    "id": "JacksonXml-2",
+    "project": "JacksonXml",
+    "bug": 2,
+    "revisions": {
+      "buggy": "a96d27d4c74707965b257b6ecced4d337357545e",
+      "fixed": "37eb331acce08142ad027f127c355f9b462fe9e0"
+    },
+    "issue": "https://github.com/FasterXML/jackson-dataformat-xml/issues/196",
+    "triggerBlob": "ee36b3e157db358a7cb3862dcb22f08774b615ac",
+    "title": "Retain parent text before a nested XML element",
+    "test": "com.fasterxml.jackson.dataformat.xml.misc.XmlTextTest::testMixedContent",
+    "scope": "Bind windSpeed with units kt to an integer text property. x selects the numeric text. y selects whether a radius child with value 20 follows. Report the parent value only. In the trigger, the number 27 must survive before the radius child.",
+    "x": [
+      "number 27 surrounded by spaces",
+      "number 0 surrounded by spaces"
+    ],
+    "y": [
+      "closing tag next",
+      "radius child next"
+    ],
+    "outputs": [
+      "0",
+      "27"
+    ],
+    "before": "if y == 1 { 0 } else { if x == 0 { 1 } else { 0 } }",
+    "after": "if x == 0 { 1 } else { 0 }",
+    "oracle": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "witness": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "reason": "The token stream jumped directly to the next child and lost numeric text before it. The fix emits nonblank text first and remembers that a child follows. A zero reading also illustrates how the primitive default could mask the omission."
+  },
+  {
+    "id": "JacksonXml-3",
+    "project": "JacksonXml",
+    "bug": 3,
+    "revisions": {
+      "buggy": "23ab583c46a6a20b0c1232ebb91b16d4058c7502",
+      "fixed": "79a4b57f2bbe08ce46e6dabb0a8b76f4a787141c"
+    },
+    "issue": "https://github.com/FasterXML/jackson-dataformat-xml/issues/204",
+    "triggerBlob": "333368d2a286a51c563465af9c5386c4fe065be3",
+    "title": "Return XML attribute text while advancing the parser",
+    "test": "com.fasterxml.jackson.dataformat.xml.stream.XmlParserNextXxxTest::testXmlAttributesWithNextTextValue",
+    "scope": "Read the attributes max=7 and offset=9 on a single data element. At the selected attribute name x call nextTextValue. y chooses its direct return or the text of the resulting current token. Both observations must expose that attribute’s digit.",
+    "x": [
+      "max",
+      "offset"
+    ],
+    "y": [
+      "direct nextTextValue result",
+      "current text immediately afterward"
+    ],
+    "outputs": [
+      "Java null",
+      "string 7",
+      "string 9"
+    ],
+    "before": "if y == 0 { 0 } else { if x == 0 { 1 } else { 2 } }",
+    "after": "if x == 0 { 1 } else { 2 }",
+    "oracle": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "witness": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "reason": "The attribute branch populated the current text and marked a string token, then fell through to a null return. Returning the stored text from that branch makes the convenience method agree with the token."
+  },
+  {
+    "id": "JacksonXml-4",
+    "project": "JacksonXml",
+    "bug": 4,
+    "revisions": {
+      "buggy": "4c6a8b996ac608251fa63286d6c322251910ca63",
+      "fixed": "2c5f6f4e0f7bbcfa566fbc91ee57baf8dd7a371a"
+    },
+    "issue": "https://github.com/FasterXML/jackson-dataformat-xml/issues/213",
+    "triggerBlob": "84c13d37d965b7f587e85fdac02b13fd0d81c1aa",
+    "title": "Honor a configured root name for a null XML document",
+    "test": "com.fasterxml.jackson.dataformat.xml.misc.RootNameTest::testDynamicRootName",
+    "scope": "Serialize one root value chosen by x through a writer configured to use rudy. Report only the root element name. The null document should be an empty rudy element just like the other two documents share that root.",
+    "x": [
+      "bean with text foo",
+      "bean with a null text field",
+      "null root value"
+    ],
+    "y": [
+      "writer root override rudy"
+    ],
+    "outputs": [
+      "rudy",
+      "null"
+    ],
+    "before": "if x == 2 { 1 } else { 0 }",
+    "after": "0",
+    "oracle": [
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "witness": [
+      2,
+      0,
+      1,
+      0
+    ],
+    "reason": "The null serialization path chose the default null tag without looking for a writer override. The fix consults the configured name before using the fallback. A null field inside a bean already kept the proper root."
+  },
+  {
+    "id": "JacksonXml-5",
+    "project": "JacksonXml",
+    "bug": 5,
+    "revisions": {
+      "buggy": "ce61138456e10580c6bf78bc4009de926105c4d6",
+      "fixed": "8aa276ba6b2092a562195f9a94eb562686a3352c"
+    },
+    "issue": "https://github.com/FasterXML/jackson-dataformat-xml/issues/282",
+    "triggerBlob": "6ba56bda9e1f2b25066ade6ef834c1d9a09fe7c8",
+    "title": "Keep XML root name caches isolated across mapper copies",
+    "test": "com.fasterxml.jackson.dataformat.xml.MapperCopyTest::testCopyWith",
+    "scope": "Copy a mapper for Pojo282 and disable annotations on the copy. The object has field a equal to 3 and an XML root annotation naming AnnotatedName. Serialize with the original first and the copy second. x chooses the observed write. The copy must choose the class name.",
+    "x": [
+      "original with annotations",
+      "copy ignoring annotations"
+    ],
+    "y": [
+      "original populates the name cache first"
+    ],
+    "outputs": [
+      "AnnotatedName",
+      "Pojo282"
+    ],
+    "before": "0",
+    "after": "x",
+    "oracle": [
+      [
+        0,
+        1
+      ]
+    ],
+    "witness": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "reason": "Sharing a root name lookup let the original mapper’s annotation-derived answer leak into the copy. A fresh lookup for the copied provider lets its own annotation setting determine the result."
+  },
+  {
+    "id": "Jsoup-4",
+    "project": "Jsoup",
+    "bug": 4,
+    "revisions": {
+      "buggy": "f548940dd8be5f8c93ef17a8896b2807aa2a08bc",
+      "fixed": "5e52f1b266173593fab32fe9d8a4963066b2f2fe"
+    },
+    "issue": "https://github.com/jhy/jsoup/issues/31",
+    "triggerBlob": "e424faa0fd99ee3e52dc4500ef042906a3f81c12",
+    "title": "ASCII escaping distinguishes upper and lower case entities",
+    "test": "org.jsoup.nodes.EntitiesTest::escape",
+    "scope": "Escape character x with an ASCII encoder using entity table y. The output is the encoded token for this character alone. For the base table the uppercase Å must have an uppercase A in its entity name. The extended table uses a different name for Å.",
+    "x": [
+      "Å",
+      "å",
+      "π"
+    ],
+    "y": [
+      "base table",
+      "extended table"
+    ],
+    "outputs": [
+      "&Aring;",
+      "&aring;",
+      "&angst;",
+      "&#960;",
+      "&pi;"
+    ],
+    "before": "if x == 2 { if y == 0 { 3 } else { 4 } } else { if x == 0 { if y == 1 { 2 } else { 1 } } else { 1 } }",
+    "after": "if x == 2 { if y == 0 { 3 } else { 4 } } else { if y == 1 { if x == 0 { 2 } else { 1 } } else { x } }",
+    "oracle": [
+      [
+        0,
+        1,
+        3
+      ],
+      [
+        2,
+        1,
+        4
+      ]
+    ],
+    "witness": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "reason": "Lowercasing every name in the reverse lookup table confused two distinct ringed letters. Keeping each registered spelling preserves case, including uppercase Å in the base table."
+  },
+  {
+    "id": "Jsoup-8",
+    "project": "Jsoup",
+    "bug": 8,
+    "revisions": {
+      "buggy": "82855b07f5336d30c70dc20548ab7ab8adeac05e",
+      "fixed": "da9b977ef99e2595602a964561906a930b4332f3"
+    },
+    "issue": "https://github.com/jhy/jsoup/issues/45",
+    "triggerBlob": "7a18cbbbe69cff4fdb0a2fc239cbdbdee9b23751",
+    "title": "Serializing an image after detaching it",
+    "test": "org.jsoup.nodes.ElementTest::parentlessToString",
+    "scope": "Stringify an image with src set to foo, using default output settings. The x axis is its attachment to the parsed document. The y axis fixes the operation. Distinguish the leading line break of the attached output from the bare image tag expected after removal.",
+    "x": [
+      "still attached",
+      "removed from document"
+    ],
+    "y": [
+      "element toString"
+    ],
+    "outputs": [
+      "image markup with leading newline",
+      "image markup alone",
+      "NullPointerException"
+    ],
+    "before": "if x == 0 { 0 } else { 2 }",
+    "after": "x",
+    "oracle": [
+      [
+        0,
+        1
+      ]
+    ],
+    "witness": [
+      1,
+      0,
+      2,
+      1
+    ],
+    "reason": "The serializer always retrieved settings through the owning document. A removed node has no owner. Using default settings when detached preserves its markup without requiring a parent."
+  },
+  {
+    "id": "Jsoup-10",
+    "project": "Jsoup",
+    "bug": 10,
+    "revisions": {
+      "buggy": "9dcc488f3c6afb691e49af42755cfd61b0a69d04",
+      "fixed": "adce18ec3d06b849886d203fe932205f312cc37f"
+    },
+    "issue": "https://github.com/jhy/jsoup/issues/49",
+    "triggerBlob": "005c243e00fdd1e8bec2d1fcef654f2acd252c28",
+    "title": "A query-only link preserves the base filename",
+    "test": "org.jsoup.nodes.NodeTest::absHandlesRelativeQuery",
+    "scope": "Resolve href x at base path y on the same HTTP origin. The outputs list the resolved path and query. With base /path/file?bar, the relative reference ?foo should change only the query. A directory base and an explicit relative filename supply controls.",
+    "x": [
+      "?foo",
+      "bar.html?foo"
+    ],
+    "y": [
+      "/path/file?bar",
+      "/path/?bar"
+    ],
+    "outputs": [
+      "/path/file?foo",
+      "/path/?foo",
+      "/path/bar.html?foo"
+    ],
+    "before": "if x == 0 { 1 } else { 2 }",
+    "after": "if x == 0 { y } else { 2 }",
+    "oracle": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "witness": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "reason": "Resolving the bare query through the URL constructor dropped the last path component. Prepending the current path to query-only references keeps the file while leaving normal relative links unchanged."
+  },
+  {
+    "id": "Jsoup-13",
+    "project": "Jsoup",
+    "bug": 13,
+    "revisions": {
+      "buggy": "71608a8424e1ad5d110a71d93313c370b2923411",
+      "fixed": "411c01ff53f56f0b84bee210ad75c8c2114efa55"
+    },
+    "issue": "https://github.com/jhy/jsoup/issues/97",
+    "triggerBlob": "953acec139a14964b9aa6721be1adcffdc4f9589",
+    "title": "Computed absolute attributes can be present",
+    "test": "org.jsoup.nodes.NodeTest::handlesAbsPrefixOnHasAttr",
+    "scope": "For an anchor with no base URL and no literal attribute named abs:href, x selects the stored href and y selects the hasAttr query. The absolute HTTP link must expose both href and abs:href. The relative link cannot be resolved here.",
+    "x": [
+      "no href",
+      "/foo",
+      "http://jsoup.org/"
+    ],
+    "y": [
+      "href",
+      "abs:href"
+    ],
+    "outputs": [
+      "absent",
+      "present"
+    ],
+    "before": "if y == 1 { 0 } else { if x == 0 { 0 } else { 1 } }",
+    "after": "if x > y { 1 } else { 0 }",
+    "oracle": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "witness": [
+      2,
+      1,
+      0,
+      1
+    ],
+    "reason": "The presence check only inspected stored attribute names. It now also checks that the underlying attribute exists and resolves to a nonempty URL when the caller requests the computed absolute form."
+  },
+  {
+    "id": "Jsoup-14",
+    "project": "Jsoup",
+    "bug": 14,
+    "revisions": {
+      "buggy": "35ba2dd27d69d1d09fed6f7a3c690f2bd121cb0f",
+      "fixed": "437d8eca9f51dd0ed7af5b828412ee96ac192f17"
+    },
+    "issue": "https://github.com/jhy/jsoup/issues/82",
+    "triggerBlob": "61e9618bf93987a50aef0e5777f4ddfbac549c84",
+    "title": "Unclosed text container stops at the next start tag",
+    "test": "org.jsoup.parser.ParserTest::parsesUnterminatedTextarea",
+    "scope": "Measure whether the next apparent start tag is retained in the container text. The textarea example contains one followed by a paragraph start and two. The title example uses an apparent bold start instead. The x axis locates the matching container end tag, and y chooses the example. With no textarea end tag, only one belongs to the textarea.",
+    "x": [
+      "no matching end tag",
+      "end tag after the second word",
+      "end tag before the apparent start tag"
+    ],
+    "y": [
+      "textarea with <p>",
+      "title with <b>"
+    ],
+    "outputs": [
+      "container ends before new tag",
+      "new tag occurs literally in text"
+    ],
+    "before": "if x == 2 { 0 } else { 1 }",
+    "after": "if x == 1 { 1 } else { 0 }",
+    "oracle": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "witness": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "reason": "The tokenizer stayed in text mode until an explicit closing tag or the end of input. The library’s recovery rule now closes the container at a new start tag if no matching close lies ahead. A genuine later closing tag still permits literal markup inside."
+  },
+  {
+    "id": "Jsoup-16",
+    "project": "Jsoup",
+    "bug": 16,
+    "revisions": {
+      "buggy": "f16c0c17aa38ecff097f5fc50db7cd5e247c8737",
+      "fixed": "f36b950de16f6db134bd98969cd8fbe578d37480"
+    },
+    "issue": "https://github.com/jhy/jsoup/issues/109",
+    "triggerBlob": "104816ede014fae0ae294ba352d0952548744e33",
+    "title": "DOCTYPE preserves its name and quotes the system identifier",
+    "test": "org.jsoup.nodes.DocumentTypeTest::outerHtmlGeneration",
+    "scope": "Serialize a document type. The x axis specifies which identifiers are nonempty and y is the declared name. Classify the emitted name and the quotation marks around the system identifier only. The HTML fixture with an IBM DTD URL and no public ID must delimit the URL at both ends.",
+    "x": [
+      "no identifiers",
+      "public ID only",
+      "system ID only",
+      "both IDs"
+    ],
+    "y": [
+      "html",
+      "notHtml"
+    ],
+    "outputs": [
+      "html without system ID",
+      "html with closing quote only",
+      "html with paired quotes",
+      "notHtml without system ID",
+      "notHtml with paired quotes"
+    ],
+    "before": "if x < 2 { 0 } else { 1 }",
+    "after": "if y == 0 { if x < 2 { 0 } else { 2 } } else { if x < 2 { 3 } else { 4 } }",
+    "oracle": [
+      [
+        0,
+        0,
+        2,
+        2
+      ],
+      [
+        3,
+        3,
+        4,
+        4
+      ]
+    ],
+    "witness": [
+      2,
+      0,
+      1,
+      2
+    ],
+    "reason": "The emitter hardcoded html and wrote only a trailing quote for a nonempty system ID. Emitting the declared name and delimiting the ID on both sides restores both parts of the declaration."
+  },
+  {
+    "id": "Jsoup-17",
+    "project": "Jsoup",
+    "bug": 17,
+    "revisions": {
+      "buggy": "f36b950de16f6db134bd98969cd8fbe578d37480",
+      "fixed": "3d6f1e47ccf93d01364ed5f7603fa66d43eae0e2"
+    },
+    "issue": "https://github.com/jhy/jsoup/issues/107",
+    "triggerBlob": "c321828f98b3d8682531a14d1f26323536b6991d",
+    "title": "A literal zero survives HTML text parsing",
+    "test": "org.jsoup.parser.ParserTest::handles0CharacterAsText",
+    "scope": "Parse a body containing one digit x followed by a paragraph containing one digit y. Count the two text positions whose input digits survive in the parsed HTML. For a zero on each side of the paragraph start tag, both zeros must remain.",
+    "x": [
+      "body digit 0",
+      "body digit 1"
+    ],
+    "y": [
+      "paragraph digit 0",
+      "paragraph digit 1"
+    ],
+    "outputs": [
+      "0 digits retained",
+      "1 digit retained",
+      "2 digits retained"
+    ],
+    "before": "if x == 0 { y } else { if y == 0 { 1 } else { 2 } }",
+    "after": "2",
+    "oracle": [
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "witness": [
+      0,
+      0,
+      0,
+      2
+    ],
+    "reason": "The null-character sentinel used the decimal rendering of the integer zero, causing ordinary zero tokens to be discarded. Building the sentinel from the null character distinguishes it from the printed digit."
+  },
+  {
+    "id": "Jsoup-18",
+    "project": "Jsoup",
+    "bug": 18,
+    "revisions": {
+      "buggy": "3d6f1e47ccf93d01364ed5f7603fa66d43eae0e2",
+      "fixed": "128b3f8212e357468cb608546a52da3826903fad"
+    },
+    "issue": "https://github.com/jhy/jsoup/issues/110",
+    "triggerBlob": "636a0ceb51cf8a6967c57a3b0ddd3b707832e027",
+    "title": "Reading a line honors carriage-return boundaries",
+    "test": "org.jsoup.parser.CharacterReaderTest::handleCarriageReturnAsLineFeed",
+    "scope": "Use the character reader to consume text before the first line feed in three words separated by x and y. The words are one, two and three with one space on both sides of each separator. Count the characters returned, including spaces. With CR then CRLF, only the first word and its trailing space should be returned.",
+    "x": [
+      "LF",
+      "CR",
+      "CRLF"
+    ],
+    "y": [
+      "LF",
+      "CRLF"
+    ],
+    "outputs": [
+      "4 characters",
+      "5 characters",
+      "10 characters",
+      "11 characters"
+    ],
+    "before": "if x == 0 { 0 } else { if x == 2 { 1 } else { if y == 0 { 2 } else { 3 } } }",
+    "after": "0",
+    "oracle": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "witness": [
+      1,
+      1,
+      3,
+      0
+    ],
+    "reason": "The reader searched for a line feed in unnormalized text. It could retain a carriage return or consume the next word too. Normalizing both CR and CRLF to a single line feed preserves the first line boundary."
+  },
+  {
+    "id": "Jsoup-22",
+    "project": "Jsoup",
+    "bug": 22,
+    "revisions": {
+      "buggy": "5d56ace149ae3264d2502d49dd85302fc613a27c",
+      "fixed": "4b0dde413a3c38a77461ac64ad278a042d6eea68"
+    },
+    "issue": "https://github.com/jhy/jsoup/issues/184",
+    "triggerBlob": "dce25e0e5be0c7f2f88dc59418c4abd575c39059",
+    "title": "An element is excluded from its own sibling list",
+    "test": "org.jsoup.nodes.ElementTest::elementIsNotASiblingOfItself",
+    "scope": "A div contains three successive paragraphs labelled One, Two and Three. For the paragraph selected by y, test whether candidate x occurs in siblingElements. The middle paragraph must return exactly the other two paragraphs, excluding itself.",
+    "x": [
+      "candidate One",
+      "candidate Two",
+      "candidate Three"
+    ],
+    "y": [
+      "select One",
+      "select Two",
+      "select Three"
+    ],
+    "outputs": [
+      "excluded",
+      "included"
+    ],
+    "before": "1",
+    "after": "if x == y { 0 } else { 1 }",
+    "oracle": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "witness": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "reason": "Returning all of the parent’s elements included the selected object in its own sibling list. Filtering out that object by identity leaves the two other elements in their original order."
+  },
+  {
+    "id": "JxPath-1",
+    "project": "JxPath",
+    "bug": 1,
+    "revisions": {
+      "buggy": "932131e698e669cd7e0743a6999eab455f9de6b0",
+      "fixed": "fab38abb27f2f92b9340cfc232eb5517434bf138"
+    },
+    "issue": "https://issues.apache.org/jira/browse/JXPATH-12",
+    "triggerBlob": "009229ca5c1e427693965f9a17df51208df40241",
+    "title": "Descendant lookup includes the document element",
+    "test": "org.apache.commons.jxpath.ri.model.dom.DOMModelTest::testGetNode",
+    "scope": "In the DOM vendor document, x names the wanted element and y selects a rooted path or a descendant search. Return the kind of the first matching element, or no node. The query //vendor must find the outer vendor itself.",
+    "x": [
+      "vendor root",
+      "nested location"
+    ],
+    "y": [
+      "explicit path from document",
+      "double slash then name"
+    ],
+    "outputs": [
+      "vendor element",
+      "location element",
+      "no node"
+    ],
+    "before": "if y == 1 { if x == 0 { 2 } else { 1 } } else { x }",
+    "after": "x",
+    "oracle": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "witness": [
+      0,
+      1,
+      2,
+      0
+    ],
+    "reason": "The implicit node test in a descendant search excluded the document. It could reach children of elements but missed the vendor directly under the document. Accepting a document at that step restores the root match."
+  },
+  {
+    "id": "JxPath-14",
+    "project": "JxPath",
+    "bug": 14,
+    "revisions": {
+      "buggy": "2c5243995eceb0de0a71271ce2ea7c02c38649fb",
+      "fixed": "8a04f62fa755ec165152a03a516c186d20e8cd46"
+    },
+    "issue": "https://issues.apache.org/jira/browse/JXPATH-102",
+    "triggerBlob": "3b4d5a5bed1542edf44b89ea2c7c2b4bb7cb1a1a",
+    "title": "XPath rounding preserves non-finite numbers",
+    "test": "org.apache.commons.jxpath.ri.compiler.CoreFunctionTest::testCoreFunctions",
+    "scope": "Evaluate the selected XPath numeric function y on x and classify the resulting double. The string NaN must round to NaN. Positive and negative infinity come from dividing 2 and −2 by zero. The finite inputs exercise ordinary rounding.",
+    "x": [
+      "'NaN'",
+      "2 div 0",
+      "−2 div 0",
+      "1.5",
+      "−1.5"
+    ],
+    "y": [
+      "round",
+      "floor",
+      "ceiling"
+    ],
+    "outputs": [
+      "NaN",
+      "positive infinity",
+      "negative infinity",
+      "2",
+      "−1",
+      "0",
+      "positive finite saturation",
+      "negative finite saturation",
+      "1",
+      "−2"
+    ],
+    "before": "if x < 3 { if y == 0 { if x == 0 { 5 } else { if x == 1 { 6 } else { 7 } } } else { x } } else { if y == 1 { if x == 3 { 8 } else { 9 } } else { x } }",
+    "after": "if y == 1 { if x == 3 { 8 } else { if x == 4 { 9 } else { x } } } else { x }",
+    "oracle": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      [
+        0,
+        1,
+        2,
+        8,
+        9
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    ],
+    "witness": [
+      0,
+      0,
+      5,
+      0
+    ],
+    "reason": "The integer rounding operation mapped NaN to zero and infinities to finite integer limits. An early return preserves non-finite inputs. Ordinary finite cases and the already compatible floor and ceiling behavior remain unchanged."
+  },
+  {
+    "id": "JxPath-15",
+    "project": "JxPath",
+    "bug": 15,
+    "revisions": {
+      "buggy": "33cabe52b5ab65bcbb67a2b725b3d97d09749f18",
+      "fixed": "497ed5f8b0bb95ad7a97ea5f0cc517a0420e422f"
+    },
+    "issue": "https://issues.apache.org/jira/browse/JXPATH-100",
+    "triggerBlob": "bd30d4c9fb9215609a684dfceeb3d70c2c3470ad",
+    "title": "XPath union uses document order",
+    "test": "org.apache.commons.jxpath.ri.model.dom.DOMModelTest::testUnion",
+    "scope": "For the first vendor, x and y select the left and right contacts in a union. Report the first contact value when the union is read as a scalar. Contact 1 is John and contact 4 is Jack Black. The reversed union must still yield John.",
+    "x": [
+      "contact 1",
+      "contact 4"
+    ],
+    "y": [
+      "contact 1",
+      "contact 4"
+    ],
+    "outputs": [
+      "John",
+      "Jack Black"
+    ],
+    "before": "x",
+    "after": "if x < y { x } else { y }",
+    "oracle": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "witness": [
+      1,
+      0,
+      1,
+      0
+    ],
+    "reason": "Adding each node to the result on discovery preserved operand order. Collecting unique pointers and sorting by document position first makes either ordering of the same two contacts return the earlier one."
+  },
+  {
+    "id": "JxPath-20",
+    "project": "JxPath",
+    "bug": 20,
+    "revisions": {
+      "buggy": "a48b10d2a39eab2eb5a6a7309edc98803ceffe81",
+      "fixed": "820a69d81b3b5d33f4a2b2cd9f153450f7535452"
+    },
+    "issue": "https://issues.apache.org/jira/browse/JXPATH-149",
+    "triggerBlob": "a11530fa081794fd69f4b5d4bc5e0be49ab2be6b",
+    "title": "Scalar comparison keeps its left operand",
+    "test": "org.apache.commons.jxpath.ri.compiler.JXPath149Test::testComplexOperationWithVariables",
+    "scope": "Test the expression $a + $b <= $c with a equal to zero, x selecting b and y selecting c. The sum is a scalar and c is evaluated through a singleton iterator. In particular, a zero sum is at most one.",
+    "x": [
+      "b = 0",
+      "b = 1",
+      "b = 2"
+    ],
+    "y": [
+      "c = 0",
+      "c = 1",
+      "c = 2"
+    ],
+    "outputs": [
+      "false",
+      "true"
+    ],
+    "before": "if y <= x { 1 } else { 0 }",
+    "after": "if x <= y { 1 } else { 0 }",
+    "oracle": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "witness": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "reason": "The iterator comparison helper placed values from the right operand on the left, reversing the inequality. A separate loop for an iterator on the right keeps the scalar first. Equal values control for the boundary."
+  },
+  {
+    "id": "JxPath-21",
+    "project": "JxPath",
+    "bug": 21,
+    "revisions": {
+      "buggy": "820a69d81b3b5d33f4a2b2cd9f153450f7535452",
+      "fixed": "99a20785daf2bfc018552e2eabed1067bf225013"
+    },
+    "issue": "https://issues.apache.org/jira/browse/JXPATH-151",
+    "triggerBlob": "c6baa31eae94aad73f898be290cff9f8a0c00199",
+    "title": "Map inequality retains a null property",
+    "test": "org.apache.commons.jxpath.ri.model.JXPath151Test::testMapValueEquality",
+    "scope": "Evaluate map/key != map/a with x selecting an existing key and y fixing the right-hand entry a to 1. The fixture stores null at b, 1 at c and 0 at d. The null property b is a value in this comparison and differs from 1.",
+    "x": [
+      "b holds null",
+      "c holds 1",
+      "d holds 0"
+    ],
+    "y": [
+      "a holds 1"
+    ],
+    "outputs": [
+      "false",
+      "true"
+    ],
+    "before": "if x == 2 { 1 } else { 0 }",
+    "after": "if x == 1 { 0 } else { 1 }",
+    "oracle": [
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "witness": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "reason": "A pointer for a null property was assigned length zero, leaving no value to compare. Counting that property once lets inequality see the null, while equal and unequal integer properties retain their ordinary outcomes."
+  },
+  {
+    "id": "Lang-1",
+    "project": "Lang",
+    "bug": 1,
+    "revisions": {
+      "buggy": "396afc3e4693cfee182efe582455f2d97058c068",
+      "fixed": "d1a45e9738de5b3e299bb51e987565dcce55fee6"
+    },
+    "issue": "https://issues.apache.org/jira/browse/LANG-747",
+    "triggerBlob": "19cb8bb83c515a6fe46babd211f48dacd1699099",
+    "title": "Hexadecimal width at the signed integer boundary",
+    "test": "org.apache.commons.lang3.math.NumberUtilsTest::TestLang747",
+    "scope": "NumberUtils.createNumber with a positive 0x prefix. x is the significant hexadecimal magnitude, y inserts a zero immediately after the prefix. Classify the numeric wrapper or conversion exception. The test requires 0x80000000 to yield a Long.",
+    "x": [
+      "8000000",
+      "7FFFFFFF",
+      "80000000",
+      "FFFFFFFF",
+      "800000000"
+    ],
+    "y": [
+      "no padding",
+      "one leading zero"
+    ],
+    "outputs": [
+      "Integer",
+      "Long",
+      "NumberFormatException"
+    ],
+    "before": "if x == 0 { 0 } else { if y == 1 { 1 } else { if x == 1 { 0 } else { if x == 4 { 1 } else { 2 } } } }",
+    "after": "if x < 2 { 0 } else { 1 }",
+    "oracle": [
+      [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    ],
+    "witness": [
+      2,
+      0,
+      2,
+      1
+    ],
+    "reason": "A raw digit count sent eight-digit positive values with the top bit set to a signed 32-bit parser. Ignoring padding and considering the first significant digit selects a wrapper that fits the magnitude."
+  },
+  {
+    "id": "Lang-5",
+    "project": "Lang",
+    "bug": 5,
+    "revisions": {
+      "buggy": "bc255ccf5c239666ab54e5a31720d3f482ae78eb",
+      "fixed": "4d46f014fb8ee44386feb5fec52509f35d0e36ea"
+    },
+    "issue": "https://issues.apache.org/jira/browse/LANG-865",
+    "triggerBlob": "7a442903c8f3f8eff62a85c78632d301b1bc9f05",
+    "title": "Locale with no language and a valid country",
+    "test": "org.apache.commons.lang3.LocaleUtilsTest::testLang865",
+    "scope": "Parse a locale beginning with an underscore. x is the country part and y appends a variant suffix. Classify rejection or the resulting variant. In particular, _GB denotes country GB with empty language and variant.",
+    "x": [
+      "GB",
+      "US",
+      "Gb",
+      "G"
+    ],
+    "y": [
+      "no suffix",
+      "_P",
+      "_POSIX",
+      "trailing underscore only"
+    ],
+    "outputs": [
+      "IllegalArgumentException",
+      "country only",
+      "variant P",
+      "variant POSIX"
+    ],
+    "before": "0",
+    "after": "if x >= 2 { 0 } else { if y == 3 { 0 } else { if y == 0 { 1 } else { if y == 1 { 2 } else { 3 } } } }",
+    "oracle": [
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        2,
+        0,
+        0
+      ],
+      [
+        3,
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "witness": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "reason": "The parser insisted on a two-letter language at the beginning. A separate country-only branch permits two uppercase country letters and an optional nonempty variant. Short or mixed-case country codes stay invalid."
+  },
+  {
+    "id": "Lang-14",
+    "project": "Lang",
+    "bug": 14,
+    "revisions": {
+      "buggy": "a31570673477b8d8f4f0f2429002ec219e83369f",
+      "fixed": "dfa6882a3b9ae6d17c386312ad5e5902d852fb4e"
+    },
+    "issue": "https://issues.apache.org/jira/browse/LANG-786",
+    "triggerBlob": "966829d7b1691ae6a1bc768d5f366df08a8b04b4",
+    "title": "Text equality across character sequence implementations",
+    "test": "org.apache.commons.lang3.StringUtilsEqualsIndexOfTest::testEquals",
+    "scope": "StringUtils.equals with a String containing foo on the left. x selects the right operand's representation and y its text. A distinct StringBuilder holding foo must compare equal, while fOO must not.",
+    "x": [
+      "String",
+      "StringBuilder",
+      "custom sequence requiring same type in equals"
+    ],
+    "y": [
+      "foo",
+      "fOO",
+      "foobar"
+    ],
+    "outputs": [
+      "different text",
+      "equal text"
+    ],
+    "before": "if x == 0 { if y == 0 { 1 } else { 0 } } else { 0 }",
+    "after": "if y == 0 { 1 } else { 0 }",
+    "oracle": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "witness": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "reason": "String.equals rejects a different representation even if every character matches. Comparing the complete sequences across types preserves case and length sensitivity."
+  },
+  {
+    "id": "Lang-16",
+    "project": "Lang",
+    "bug": 16,
+    "revisions": {
+      "buggy": "c98fbe27b2822e669461a061ee916e7ce5bf188f",
+      "fixed": "41326bf5266ecc6472bab28481b77cecd6f7fb5c"
+    },
+    "issue": "https://issues.apache.org/jira/browse/LANG-746",
+    "triggerBlob": "b2976b983732551ba1f33801367ca2786c4336e4",
+    "title": "Uppercase hexadecimal prefix recognition",
+    "test": "org.apache.commons.lang3.math.NumberUtilsTest::testCreateNumber",
+    "scope": "Parse the magnitude FADE using the indicated prefix and digit case, optionally prepending a minus sign. The trigger expects 0Xfade to give the integer 64222.",
+    "x": [
+      "0xFADE",
+      "0Xfade"
+    ],
+    "y": [
+      "positive",
+      "negative"
+    ],
+    "outputs": [
+      "64222",
+      "-64222",
+      "NumberFormatException"
+    ],
+    "before": "if x == 1 { 2 } else { y }",
+    "after": "y",
+    "oracle": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "witness": [
+      1,
+      0,
+      2,
+      0
+    ],
+    "reason": "The hexadecimal branch checked only a lowercase prefix letter. Accepting uppercase X with either sign keeps the base and magnitude unchanged."
+  },
+  {
+    "id": "Lang-19",
+    "project": "Lang",
+    "bug": 19,
+    "revisions": {
+      "buggy": "23a71e792bf4ff7263d196047c2f378e888ce04f",
+      "fixed": "8914d7f617f78aae8c85405856283c98d4e43990"
+    },
+    "issue": "https://issues.apache.org/jira/browse/LANG-710",
+    "triggerBlob": "ae07052ac95c9a0ea5393d2409e846db588151c5",
+    "title": "Numeric entities without a semicolon",
+    "test": "org.apache.commons.lang3.text.translate.NumericEntityUnescaperTest::testUnfinishedEntity",
+    "scope": "NumericEntityUnescaper translates a numeric reference between the prefix Test followed by a space and the suffix consisting of a space and not test. x represents the reference before any semicolon. y controls whether it is terminated. The trigger's &#x30 followed by a space should become the character 0 while preserving the surrounding text.",
+    "x": [
+      "&#x30",
+      "&#48",
+      "&#x41"
+    ],
+    "y": [
+      "space follows directly",
+      "semicolon then space"
+    ],
+    "outputs": [
+      "character 0",
+      "character A",
+      "StringIndexOutOfBoundsException"
+    ],
+    "before": "if y == 0 { 2 } else { if x == 2 { 1 } else { 0 } }",
+    "after": "if x == 2 { 1 } else { 0 }",
+    "oracle": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "witness": [
+      0,
+      0,
+      2,
+      0
+    ],
+    "reason": "Scanning exclusively for a semicolon could run beyond an unterminated reference. The replacement stops at the first non-digit of the represented numeric text and consumes a semicolon only if present."
+  },
+  {
+    "id": "Lang-24",
+    "project": "Lang",
+    "bug": 24,
+    "revisions": {
+      "buggy": "7df70a8c6b14452767ac932a14640e32a1dc16da",
+      "fixed": "8e2f4ddb9a1ecd7a1bf7d752c2c891d630287036"
+    },
+    "issue": "https://issues.apache.org/jira/browse/LANG-664",
+    "triggerBlob": "26cee4f9e1c9467a6a252eb1f76ee369cfa08c19",
+    "title": "Long suffix after a decimal point",
+    "test": "org.apache.commons.lang3.math.NumberUtilsTest::testIsNumber",
+    "scope": "NumberUtils.isNumber on x followed by suffix y. The specific token 1.1L must be rejected. Cases with an exponent supply a separate rejection control.",
+    "x": [
+      "1",
+      "1.1",
+      "1e1",
+      "1.1e1"
+    ],
+    "y": [
+      "L",
+      "l"
+    ],
+    "outputs": [
+      "invalid",
+      "valid"
+    ],
+    "before": "if x < 2 { 1 } else { 0 }",
+    "after": "if x == 0 { 1 } else { 0 }",
+    "oracle": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "witness": [
+      1,
+      0,
+      1,
+      0
+    ],
+    "reason": "The long suffix requires integral syntax. The earlier guard ruled out exponents alone and let a fractional part through. The new rule also rules out a decimal point."
+  },
+  {
+    "id": "Lang-31",
+    "project": "Lang",
+    "bug": 31,
+    "revisions": {
+      "buggy": "8a8859cb88a49a8b967217bfc1daafe0805e7c86",
+      "fixed": "1ced894df70d66f3a786c2c8cd6e23e0d4263d91"
+    },
+    "issue": "https://issues.apache.org/jira/browse/LANG-607",
+    "triggerBlob": "fc0b5907d5842125ce19856c512c7f88c194b6dc",
+    "title": "Supplementary Unicode character membership",
+    "test": "org.apache.commons.lang3.StringUtilsEqualsIndexOfTest::testContainsAnyCharArrayWithSupplementaryChars",
+    "scope": "StringUtils.containsAny with a single character x as the input and the UTF-16 units of y as the search array. U+20000 and U+20001 have the same high surrogate. Searching the former for the latter must be false.",
+    "x": [
+      "U+20000",
+      "U+20001",
+      "ASCII A"
+    ],
+    "y": [
+      "U+20000",
+      "U+20001",
+      "ASCII A"
+    ],
+    "outputs": [
+      "absent",
+      "present"
+    ],
+    "before": "if x == y { 1 } else { if x == 2 { 0 } else { if y == 2 { 0 } else { 1 } } }",
+    "after": "if x == y { 1 } else { 0 }",
+    "oracle": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "witness": [
+      0,
+      1,
+      1,
+      0
+    ],
+    "reason": "A shared high surrogate alone was accepted as a match. When two full pairs are available, their trailing units must agree as well."
+  },
+  {
+    "id": "Math-4",
+    "project": "Math",
+    "bug": 4,
+    "revisions": {
+      "buggy": "0ee817712b9e8330fdfd6985752aa8f1b25ba9d9",
+      "fixed": "d270055e874148a2742604be36ab977eec030fba"
+    },
+    "issue": "https://issues.apache.org/jira/browse/MATH-988",
+    "triggerBlob": "bffc3c75abd19b35dd2bf19afdd67ad9287fbd81",
+    "title": "Intersection of skew line segments",
+    "test": "org.apache.commons.math3.geometry.euclidean.threed.SubLineTest::testIntersectionNotIntersecting",
+    "scope": "Use the 3D segment from (1,1,1) to (1.5,1,1). x specifies a second segment parallel to the z axis. The first x choice is the test's skew segment from (2,3,0) to (2,3,0.5), where no point should be returned. y controls whether touching an endpoint counts.",
+    "x": [
+      "(2,3,0) to (2,3,0.5)",
+      "(1.25,1,0) to (1.25,1,2)",
+      "(1.5,1,0) to (1.5,1,2)",
+      "(2,1,0) to (2,1,2)"
+    ],
+    "y": [
+      "include endpoints",
+      "exclude endpoints"
+    ],
+    "outputs": [
+      "null",
+      "intersection point",
+      "NullPointerException"
+    ],
+    "before": "if x == 0 { 2 } else { if x == 1 { 1 } else { if x == 2 { if y == 0 { 1 } else { 0 } } else { 0 } } }",
+    "after": "if x == 1 { 1 } else { if x == 2 { if y == 0 { 1 } else { 0 } } else { 0 } }",
+    "oracle": [
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ]
+    ],
+    "witness": [
+      0,
+      0,
+      2,
+      0
+    ],
+    "reason": "The infinite supporting lines can themselves miss. Projecting a nonexistent intersection caused a null dereference. Returning null early leaves the separate checks for interior, endpoint and exterior intersections intact."
+  },
+  {
+    "id": "Math-5",
+    "project": "Math",
+    "bug": 5,
+    "revisions": {
+      "buggy": "8c2199df0f613c63bd362303c953cee66712d56c",
+      "fixed": "724795b5513651e1e34fae3904d1b58229ce9c17"
+    },
+    "issue": "https://issues.apache.org/jira/browse/MATH-934",
+    "triggerBlob": "24f1c555b7694297e359895a3b1c6b947879ac7f",
+    "title": "Complex reciprocal of zero",
+    "test": "org.apache.commons.math3.complex.ComplexTest::testReciprocalZero",
+    "scope": "x is the real part and y the imaginary part of a finite complex number. Classify the result of reciprocal using this library's exceptional-value convention. The trigger asks for the reciprocal of 0 + 0i to be the library's complex infinity.",
+    "x": [
+      "0",
+      "1",
+      "-1"
+    ],
+    "y": [
+      "0",
+      "1"
+    ],
+    "outputs": [
+      "finite complex value",
+      "complex infinity",
+      "complex NaN"
+    ],
+    "before": "if x == 0 { if y == 0 { 2 } else { 0 } } else { 0 }",
+    "after": "if x == 0 { if y == 0 { 1 } else { 0 } } else { 0 }",
+    "oracle": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "witness": [
+      0,
+      0,
+      2,
+      1
+    ],
+    "reason": "Both components must vanish to reach the special zero case. The old branch chose the undefined-value sentinel instead of the infinity sentinel required by the API. Nonzero finite inputs here have ordinary reciprocals."
+  },
+  {
+    "id": "Math-11",
+    "project": "Math",
+    "bug": 11,
+    "revisions": {
+      "buggy": "fea4dd914bebc7eb4f2b4ec8086f4241a9bd28e6",
+      "fixed": "cedf0d27f9e9341a9e9fa8a192735a0c2e11be40"
+    },
+    "issue": "https://issues.apache.org/jira/browse/MATH-929",
+    "triggerBlob": "f67688715dba2effc7daeac0aac64a37f8f7b522",
+    "title": "Gaussian density normalization in odd dimensions",
+    "test": "org.apache.commons.math3.distribution.MultivariateNormalDistributionTest::testUnivariateDistribution",
+    "scope": "Model only the exponent applied to 2π in a multivariate normal density. x gives dimension, y fixes identity covariance. The trigger compares a 1D distribution with mean -1.5 and variance 1 to the ordinary normal density, requiring exponent -0.5 independently of the sample point.",
+    "x": [
+      "1 dimension",
+      "2 dimensions",
+      "3 dimensions",
+      "4 dimensions",
+      "5 dimensions",
+      "6 dimensions"
+    ],
+    "y": [
+      "identity covariance"
+    ],
+    "outputs": [
+      "0",
+      "-0.5",
+      "-1",
+      "-1.5",
+      "-2",
+      "-2.5",
+      "-3"
+    ],
+    "before": "if x == 0 { 0 } else { if x < 3 { 2 } else { if x < 5 { 4 } else { 6 } } }",
+    "after": "if x == 0 { 1 } else { if x == 1 { 2 } else { if x == 2 { 3 } else { if x == 3 { 4 } else { if x == 4 { 5 } else { 6 } } } } }",
+    "oracle": [
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    ],
+    "witness": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "reason": "The normalizing factor contributes a power of negative one half per dimension. Integer division truncated negative halves toward zero, inflating odd-dimensional densities. Real multiplication preserves the half unit."
+  },
+  {
+    "id": "Math-17",
+    "project": "Math",
+    "bug": 17,
+    "revisions": {
+      "buggy": "0912bac5201d98af64a832766146797a9d75bb6f",
+      "fixed": "5b9302d5be3c35f6336ebb6b7f6cbfe732761d72"
+    },
+    "issue": "https://issues.apache.org/jira/browse/MATH-778",
+    "triggerBlob": "47c07822c37b73a2637213e4e3591626764e6432",
+    "title": "Decimal multiplication across the single-digit radix",
+    "test": "org.apache.commons.math3.dfp.DfpTest::testMultiply",
+    "scope": "Dfp multiplication by an integer x with positive decimal multiplicand y. Classify the sign of the exact product or an invalid-operation NaN. The original boundary case multiplies 1 by 10000, which must yield positive 10000 without the invalid flag.",
+    "x": [
+      "-1",
+      "0",
+      "1",
+      "9999",
+      "10000",
+      "1000000"
+    ],
+    "y": [
+      "1",
+      "2"
+    ],
+    "outputs": [
+      "negative finite",
+      "zero",
+      "positive finite",
+      "NaN with invalid flag"
+    ],
+    "before": "if x == 0 { 3 } else { if x >= 4 { 3 } else { if x == 1 { 1 } else { 2 } } }",
+    "after": "if x == 0 { 0 } else { if x == 1 { 1 } else { 2 } }",
+    "oracle": [
+      [
+        0,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        0,
+        1,
+        2,
+        2,
+        2,
+        2
+      ]
+    ],
+    "witness": [
+      4,
+      0,
+      3,
+      2
+    ],
+    "reason": "The optimized multiplier only accepts one nonnegative base-10000 digit. Other integers need the general multiplication path. The products on this grid are all exactly representable."
+  },
+  {
+    "id": "Math-26",
+    "project": "Math",
+    "bug": 26,
+    "revisions": {
+      "buggy": "63a48705a496bf2506121dcddbd8cac2a78f877c",
+      "fixed": "d7c0f27e9fac104f613dcb672c243d3dc7eaf655"
+    },
+    "issue": "https://issues.apache.org/jira/browse/MATH-836",
+    "triggerBlob": "e47a0a77eaec0b24a919b407e014ec177e911463",
+    "title": "Fraction conversion with a large negative integer",
+    "test": "org.apache.commons.math3.fraction.FractionTest::testIntegerOverflow",
+    "scope": "Inspect the initial overflow check for exact integer-valued doubles converted to Fraction. x is the magnitude, y the sign. The test requires an exception for -1.0e10. Output describes only the first range check on the integral term.",
+    "x": [
+      "42",
+      "2147483647",
+      "2147483649",
+      "10000000000"
+    ],
+    "y": [
+      "positive",
+      "negative"
+    ],
+    "outputs": [
+      "continue conversion",
+      "FractionConversionException"
+    ],
+    "before": "if y == 1 { 0 } else { if x >= 2 { 1 } else { 0 } }",
+    "after": "if x >= 2 { 1 } else { 0 }",
+    "oracle": [
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        1
+      ]
+    ],
+    "witness": [
+      3,
+      1,
+      0,
+      1
+    ],
+    "reason": "A signed greater-than check missed large negative magnitudes. The corrected first check compares magnitude to the positive numerator limit. The grid excludes the asymmetric minimum of a signed 32-bit integer."
+  },
+  {
+    "id": "Math-27",
+    "project": "Math",
+    "bug": 27,
+    "revisions": {
+      "buggy": "a49e443c44766df45d254e13bea377d4133f5ee6",
+      "fixed": "63a48705a496bf2506121dcddbd8cac2a78f877c"
+    },
+    "issue": "https://issues.apache.org/jira/browse/MATH-835",
+    "triggerBlob": "4f10cc2af5f0a7fff21feb5f3e6015c09c2b5182",
+    "title": "Fraction percentage before integer overflow",
+    "test": "org.apache.commons.math3.fraction.FractionTest::testMath835",
+    "scope": "Positive Fraction x/1 converted to a percentage. x is the numerator and y the unit denominator. The regression uses the integer quotient of 2147483647 by 99, namely 21691754, with expected percentage 2169175400.",
+    "x": [
+      "1",
+      "21474836",
+      "21474837",
+      "21691754"
+    ],
+    "y": [
+      "denominator 1"
+    ],
+    "outputs": [
+      "100",
+      "2147483600",
+      "2147483700",
+      "2169175400",
+      "-2147483596",
+      "-2125791896"
+    ],
+    "before": "if x < 2 { x } else { if x == 2 { 4 } else { 5 } }",
+    "after": "x",
+    "oracle": [
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ],
+    "witness": [
+      3,
+      0,
+      5,
+      3
+    ],
+    "reason": "For the last two inputs the integer numerator times 100 exceeds the signed 32-bit range and wraps before conversion. Converting the unit-denominator fraction to double first keeps these integer products exact."
+  },
+  {
+    "id": "Math-34",
+    "project": "Math",
+    "bug": 34,
+    "revisions": {
+      "buggy": "0d61a96330afa923801c585c7d60be48b26e99b2",
+      "fixed": "ebadb558aaac32dd82e1355a915d42c521a3e740"
+    },
+    "issue": "https://issues.apache.org/jira/browse/MATH-779",
+    "triggerBlob": "e7f034f7f420621ca28ba009e5accf8c0bd8430a",
+    "title": "Population iteration and removal",
+    "test": "org.apache.commons.math3.genetics.ListPopulationTest::testIterator",
+    "scope": "Use a population with limit 10 and y members. x is the operation sequence on a fresh iterator. The test attempts removal after advancing over the first of three members. Removal through this read-only iterator must throw.",
+    "x": [
+      "advance once",
+      "advance once then remove",
+      "query hasNext"
+    ],
+    "y": [
+      "one member",
+      "three members"
+    ],
+    "outputs": [
+      "member returned",
+      "true",
+      "member removed",
+      "UnsupportedOperationException"
+    ],
+    "before": "if x == 0 { 0 } else { if x == 1 { 2 } else { 1 } }",
+    "after": "if x == 0 { 0 } else { if x == 1 { 3 } else { 1 } }",
+    "oracle": [
+      [
+        0,
+        3,
+        1
+      ],
+      [
+        0,
+        3,
+        1
+      ]
+    ],
+    "witness": [
+      1,
+      1,
+      2,
+      3
+    ],
+    "reason": "Returning an iterator over the backing collection exposed mutation. Iteration through the read-only view still permits traversal but refuses removal."
+  },
+  {
+    "id": "Math-35",
+    "project": "Math",
+    "bug": 35,
+    "revisions": {
+      "buggy": "c016eb832b7ceedadcce85fb8fc7864611d7a0ef",
+      "fixed": "b9ca51f09f38e5a4d73bcdafd09080c91670379c"
+    },
+    "issue": "https://issues.apache.org/jira/browse/MATH-776",
+    "triggerBlob": "240109308b2cf17059604f93966c0ab76375f62a",
+    "title": "Elitism rate validation on construction",
+    "test": "org.apache.commons.math3.genetics.ElitisticListPopulationTest::testChromosomeListConstructorTooLow",
+    "scope": "Set rate x in a population with limit 100 through route y. The setter route starts with a valid rate of 0.203. The trigger constructs with an empty chromosome list and rate -0.25, which must raise OutOfRangeException.",
+    "x": [
+      "-0.25",
+      "0",
+      "0.25",
+      "1",
+      "1.25"
+    ],
+    "y": [
+      "constructor with empty list",
+      "constructor with limit only",
+      "setter on existing population"
+    ],
+    "outputs": [
+      "rate accepted",
+      "OutOfRangeException"
+    ],
+    "before": "if y == 2 { if x == 0 { 1 } else { if x == 4 { 1 } else { 0 } } } else { 0 }",
+    "after": "if x == 0 { 1 } else { if x == 4 { 1 } else { 0 } }",
+    "oracle": [
+      [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "witness": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "reason": "The proportion of individuals retained must lie in the closed unit interval. Both constructors bypassed the setter and its range validation. Calling the setter from each constructor restores identical handling across entry points."
+  },
+  {
+    "id": "Mockito-2",
+    "project": "Mockito",
+    "bug": 2,
+    "revisions": {
+      "buggy": "d30450fa1172d79cc051b2fe8064744c2ac7a003",
+      "fixed": "80452c7a42777513c35fd30c4e12bcd7ee438fb9"
+    },
+    "issue": "https://github.com/mockito/mockito/issues/197",
+    "triggerBlob": "f7576a3368dcbde8c64b2cf712d9a234845303ae",
+    "title": "Reject negative timer durations at construction",
+    "test": "org.mockito.internal.util.TimerTest::should_throw_friendly_reminder_exception_when_duration_is_negative",
+    "scope": "x is a duration in milliseconds. y selects one of three creation paths that use the timer. Observe only whether creation succeeds, before any clock reads or verification. The trigger directly constructs a timer with −1 ms and requires a FriendlyReminderException.",
+    "x": [
+      "−1 ms",
+      "0 ms",
+      "1 ms"
+    ],
+    "y": [
+      "Timer constructor",
+      "Mockito.timeout",
+      "Mockito.after"
+    ],
+    "outputs": [
+      "created",
+      "FriendlyReminderException"
+    ],
+    "before": "0",
+    "after": "if x == 0 { 1 } else { 0 }",
+    "oracle": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "witness": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "reason": "The timer accepted any signed duration. Validation at the common constructor now rejects values below zero and preserves zero as an immediate deadline."
+  },
+  {
+    "id": "Mockito-6",
+    "project": "Mockito",
+    "bug": 6,
+    "revisions": {
+      "buggy": "a7ba606944563adcdc631a2c04463a8124d26b02",
+      "fixed": "dc205824dbc289acbcde919e430176ad72da847f"
+    },
+    "issue": "https://github.com/mockito/mockito/issues/134",
+    "triggerBlob": "0cf83c5399b0e27963f3470152e32e553ece0593",
+    "title": "Keep null outside typed wrapper matchers",
+    "test": "org.mockitousage.matchers.AnyXMatchersAcceptNullsTest::shouldNotAcceptNullInAllAnyPrimitiveWrapperMatchers",
+    "scope": "x selects a null or a non-null instance of the declared wrapper. y selects the sole stub for that method. Observe its string return or the default null response. Passing null to the Integer stub must return null, even though the stub would return the string 0 on a match.",
+    "x": [
+      "null",
+      "boxed zero or null character",
+      "boxed 7 or letter Q"
+    ],
+    "y": [
+      "Integer argument with anyInt",
+      "Character argument with anyChar"
+    ],
+    "outputs": [
+      "null return",
+      "string 0",
+      "string 1"
+    ],
+    "before": "if y == 0 { 1 } else { 2 }",
+    "after": "if x == 0 { 0 } else { if y == 0 { 1 } else { 2 } }",
+    "oracle": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        2,
+        2
+      ]
+    ],
+    "witness": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "reason": "The wildcard originally accepted null and selected the matching stub. Testing for the corresponding wrapper type excludes null while preserving legitimate boxed values."
+  },
+  {
+    "id": "Mockito-12",
+    "project": "Mockito",
+    "bug": 12,
+    "revisions": {
+      "buggy": "a154b66c1a87eb4ff26d91781414dde042bb9a9f",
+      "fixed": "7a647a702c8af81ccf5d37b09c11529c6c0cb1b7"
+    },
+    "issue": "https://code.google.com/archive/p/mockito/issues/188",
+    "triggerBlob": "845c8b590fa7576f4f05f4d296445012759da781",
+    "title": "Resolve the outer class of nested type arguments",
+    "test": "org.mockito.internal.util.reflection.GenericMasterTest::shouldDealWithNestedGenerics",
+    "scope": "x labels a reflected field declaration. y fixes first-argument lookup, with Object as the fallback for an unparameterized field. The trigger expects Set for both a list of sets of strings and a list with a second level of nesting inside the sets.",
+    "x": [
+      "String",
+      "Set<Integer>",
+      "Map<Double, String>",
+      "List<Set<String>>",
+      "List<Set<Collection<String>>>"
+    ],
+    "y": [
+      "first generic argument"
+    ],
+    "outputs": [
+      "Object.class",
+      "Integer.class",
+      "Double.class",
+      "Set.class",
+      "ClassCastException"
+    ],
+    "before": "if x < 3 { x } else { 4 }",
+    "after": "if x < 3 { x } else { 3 }",
+    "oracle": [
+      [
+        0,
+        1,
+        2,
+        3,
+        3
+      ]
+    ],
+    "witness": [
+      3,
+      0,
+      4,
+      3
+    ],
+    "reason": "A nested type argument is a parameterized descriptor. Casting it directly to Class raised an exception. The repair obtains its raw class, stopping at Set regardless of the deeper element type."
+  },
+  {
+    "id": "Mockito-15",
+    "project": "Mockito",
+    "bug": 15,
+    "revisions": {
+      "buggy": "77c6703f60d87b88b0e5b175b8fb0462483a8f69",
+      "fixed": "81a380951402d2a158af115ed616ab36e94793b8"
+    },
+    "issue": "https://code.google.com/archive/p/mockito/issues/211",
+    "triggerBlob": "c3a19bacf67c6e06df0afeb8be76c9d251d633cd",
+    "title": "Prefer a bean setter during mock injection",
+    "test": "org.mockitousage.bugs.InjectMocksShouldTryPropertySettersFirstBeforeFieldAccessTest::shouldInjectUsingPropertySetterIfAvailable",
+    "scope": "x describes a writable List property on a bean with exactly one matching mock. y selects which side effect of injection is observed. The optional setter only marks a flag and deliberately leaves the initially null field untouched. The regression test requires that flag to be true when the setter exists.",
+    "x": [
+      "no setter",
+      "public setter that only sets a flag"
+    ],
+    "y": [
+      "setter flag became true",
+      "field now contains the mock"
+    ],
+    "outputs": [
+      "no",
+      "yes"
+    ],
+    "before": "if y == 0 { 0 } else { 1 }",
+    "after": "if x == y { 0 } else { 1 }",
+    "oracle": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "witness": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "reason": "Direct field assignment bypassed the setter's observable effect. The correction gives a usable setter first choice and falls back to writing the field only when no setter is available."
+  },
+  {
+    "id": "Mockito-18",
+    "project": "Mockito",
+    "bug": 18,
+    "revisions": {
+      "buggy": "6237bd6e841dcae7b0e4d8cc3d0b7e14bf6694cc",
+      "fixed": "8ceb04ad7317d8db24476b3b5f56ec9f658bc43a"
+    },
+    "issue": "https://github.com/mockito/mockito/issues/210",
+    "triggerBlob": "ee204935ade24bdc8d338d0e234fe58dca5f899b",
+    "title": "Provide an empty default for Iterable",
+    "test": "org.mockito.internal.stubbing.defaultanswers.ReturnsEmptyValuesTest::should_return_empty_iterable",
+    "scope": "x is the exact return type passed to the default answer helper. y fixes an unstubbed call. Distinguish null, a non-null collection with an exhausted iterator, and the numeric default. The test asks for Iterable and expects its iterator to have no next element.",
+    "x": [
+      "int",
+      "Collection",
+      "Iterable"
+    ],
+    "y": [
+      "default return value"
+    ],
+    "outputs": [
+      "null",
+      "empty iterable",
+      "integer zero"
+    ],
+    "before": "if x == 0 { 2 } else { if x == 1 { 1 } else { 0 } }",
+    "after": "if x == 0 { 2 } else { 1 }",
+    "oracle": [
+      [
+        2,
+        1,
+        1
+      ]
+    ],
+    "witness": [
+      2,
+      0,
+      0,
+      1
+    ],
+    "reason": "The implementation covered Collection but missed the broader Iterable interface and returned null. Providing an empty list for Iterable makes iteration safe and preserves existing defaults for collections and primitives."
+  },
+  {
+    "id": "Mockito-22",
+    "project": "Mockito",
+    "bug": 22,
+    "revisions": {
+      "buggy": "920ec4c3efe3133aa5009fcc9757a3cd07c5ac02",
+      "fixed": "d0c872e4b0837aef1e1635bf5f15d33c3d8d9698"
+    },
+    "issue": "https://code.google.com/archive/p/mockito/issues/484",
+    "triggerBlob": "b58fb42ef4853e28684f03ba85c7e36cb0f4eb55",
+    "title": "Short-circuit equality for identical objects",
+    "test": "org.mockito.internal.matchers.EqualityTest::shouldKnowIfObjectsAreEqual",
+    "scope": "x describes the second argument relative to a non-null, non-array object. y describes the first object's equals method. Compare the boolean result or thrown exception. The trigger passes one object twice whose equals method always throws. Identity alone should establish equality.",
+    "x": [
+      "same reference",
+      "distinct reference with same key",
+      "distinct reference with different key",
+      "null"
+    ],
+    "y": [
+      "compares keys",
+      "throws RuntimeException on every equals call"
+    ],
+    "outputs": [
+      "false",
+      "true",
+      "RuntimeException"
+    ],
+    "before": "if x == 3 { 0 } else { if y == 1 { 2 } else { if x < 2 { 1 } else { 0 } } }",
+    "after": "if x == 0 { 1 } else { if x == 3 { 0 } else { if y == 1 { 2 } else { if x == 1 { 1 } else { 0 } } } }",
+    "oracle": [
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        2,
+        0
+      ]
+    ],
+    "witness": [
+      0,
+      1,
+      2,
+      1
+    ],
+    "reason": "The matcher delegated even a self-comparison to user-defined equality. Comparing references first proves the identical case immediately. Other non-null objects still require the normal equality method."
+  },
+  {
+    "id": "Mockito-24",
+    "project": "Mockito",
+    "bug": 24,
+    "revisions": {
+      "buggy": "585b06d890b5e78857a5c5d5a2301065c2cac08b",
+      "fixed": "c17169c2cbb0b3d055d64ec2c4859122ca919c42"
+    },
+    "issue": "https://code.google.com/archive/p/mockito/issues/467",
+    "triggerBlob": "af4069fb83e9ded3abecab01ac3cb7575ecbfa91",
+    "title": "Make mock ordering reflexive",
+    "test": "org.mockito.internal.stubbing.defaultanswers.ReturnsEmptyValuesTest::should_return_zero_if_mock_is_compared_to_itself",
+    "scope": "x specifies whether the second Date mock is the first object or a different mock. y selects the default compareTo result or the size of an initially empty, naturally ordered TreeSet after adding those two references in order. The triggering self-comparison must return zero.",
+    "x": [
+      "same Date mock",
+      "different Date mock"
+    ],
+    "y": [
+      "compareTo result",
+      "TreeSet size after two additions"
+    ],
+    "outputs": [
+      "0",
+      "1",
+      "2"
+    ],
+    "before": "if y == 0 { 1 } else { 2 }",
+    "after": "if y == 0 { x } else { if x == 0 { 1 } else { 2 } }",
+    "oracle": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "witness": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "reason": "Returning one for every comparison made a repeated reference appear distinct in the ordered set. The correction returns zero for the same mock and retains the existing positive response for different mocks."
+  },
+  {
+    "id": "Mockito-29",
+    "project": "Mockito",
+    "bug": 29,
+    "revisions": {
+      "buggy": "df41fbe00b1300cfe5076bb4e9242214fbe677f9",
+      "fixed": "918f0a5aed6454b307004b6c9c86afc8e96353ff"
+    },
+    "issue": "https://code.google.com/archive/p/mockito/issues/229",
+    "triggerBlob": "4bb69968b23275074244fc957690fae983386ee4",
+    "title": "Describe null identity matchers in verification errors",
+    "test": "org.mockitousage.bugs.NPEWithCertainMatchersTest::shouldNotThrowNPEWhenNullPassedToSame",
+    "scope": "One invocation is recorded. x is the wanted reference passed to same and y is the reference actually recorded. Non-null choices refer to one shared string object. A verification asking for null after a call with a non-null string should report an assertion mismatch.",
+    "x": [
+      "wanted null",
+      "wanted shared string"
+    ],
+    "y": [
+      "recorded null",
+      "recorded shared string"
+    ],
+    "outputs": [
+      "verification succeeds",
+      "AssertionError",
+      "NullPointerException"
+    ],
+    "before": "if x == y { 0 } else { if x == 0 { 2 } else { 1 } }",
+    "after": "if x == y { 0 } else { 1 }",
+    "oracle": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "witness": [
+      0,
+      1,
+      2,
+      1
+    ],
+    "reason": "Rendering a mismatched identity matcher called toString on the expected reference even when it was null. Rendering null explicitly preserves the assertion error and leaves successful identity matches untouched."
+  }
+]
