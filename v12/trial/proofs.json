@@ -1,0 +1,526 @@
+{
+  "commit": "224ad0ad570d835c8e12cc2d17df095afe0f8d0d",
+  "run": 50451371099,
+  "job": 155670052843,
+  "conclusion": "success",
+  "records": [
+    {
+      "project": "prune",
+      "planId": "d97651e4ed64ff8f4ef5bf79ff44a3bb82e481ee2e78945eae7c93a9b25c4932",
+      "id": "original",
+      "sha256": "6e76d941efae9db5ac276e54f5d2e35ab96cc1c210ca17a826fa1245e19a2de4",
+      "compiled": "682df5b00914b2850a3c2547fcdb13f2c7f098a0b0af47bba5649bcb8634fcd9",
+      "artifacts": {
+        "rti": "4e18d1907640644011e72c704d9ac70591706c7f9ff9ca6d8d617f591818d50c",
+        "rto": "ec88faf6b646a9cdfc52c0facdb6796f6e35710edbc0c23c23aee2aed7c5c982",
+        "contracts": "e4771e246637328eadb554fc497b20010dfd34a0bd43f13eccf6a88ddd30bcf3",
+        "theorem": "750de8fb3690f11f47d23c3222d9b1d180a24e64eff1c8911b72bfec80016aff",
+        "typing": "c957259957e367b88faa4cfa3be7e0c353226805836462aa1e26c9eec961f56c"
+      },
+      "status": "proved",
+      "exit": 0,
+      "diagnostic": null
+    },
+    {
+      "project": "prune",
+      "planId": "d97651e4ed64ff8f4ef5bf79ff44a3bb82e481ee2e78945eae7c93a9b25c4932",
+      "id": "6827621a2326ba1d90c5534c",
+      "sha256": "4a92973cd68e064d0946c067918e853dcc5834008a394fa231abdb5800f7f616",
+      "compiled": "33f0fa633bd4d6b5feed71ac21d30f215be5b10b6b9c07354ba1e33f0d9476ed",
+      "artifacts": {
+        "rti": "4e18d1907640644011e72c704d9ac70591706c7f9ff9ca6d8d617f591818d50c",
+        "rto": "2c18c6ea7299efa5b796e8038fd53eb336ca306a958400cec8356b3dd2dd78a3",
+        "contracts": "e4771e246637328eadb554fc497b20010dfd34a0bd43f13eccf6a88ddd30bcf3"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `prune` has goals that its tactic doesn't prove"
+    },
+    {
+      "project": "prune",
+      "planId": "d97651e4ed64ff8f4ef5bf79ff44a3bb82e481ee2e78945eae7c93a9b25c4932",
+      "id": "9122cfabf8ac5d09abbe7dc5",
+      "sha256": "7b3ef5e1f175a21e96757c89e0861c50599fb7ef1e8a760114d32d177a26cfd4",
+      "compiled": "97aa154b50dd24a58730da118f10797b4ae49862e9ebeb92fc46ea608217000d",
+      "artifacts": {
+        "rti": "4e18d1907640644011e72c704d9ac70591706c7f9ff9ca6d8d617f591818d50c",
+        "rto": "da4c88a785aff64ea4356d891e1716f027f57dfd980da3fc7e51858e59144f58",
+        "contracts": "e4771e246637328eadb554fc497b20010dfd34a0bd43f13eccf6a88ddd30bcf3"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `prune` has goals that its tactic doesn't prove"
+    },
+    {
+      "project": "prune",
+      "planId": "d97651e4ed64ff8f4ef5bf79ff44a3bb82e481ee2e78945eae7c93a9b25c4932",
+      "id": "0b46f41512297da20fb7ddb0",
+      "sha256": "ee4355d3e572871665614d8821fca513a0aba3284a2f3c039795c14dc57e5f68",
+      "compiled": "817b740f30c6b4809b70d70cf65395daf3542b6bb36e36021c79a523e2b8e160",
+      "artifacts": {
+        "rti": "4e18d1907640644011e72c704d9ac70591706c7f9ff9ca6d8d617f591818d50c",
+        "rto": "40fdf706a19d708b5c0e2aa759ca8ba759bf246033f666bd4cc66697872aca5d",
+        "contracts": "e4771e246637328eadb554fc497b20010dfd34a0bd43f13eccf6a88ddd30bcf3"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `prune` has goals that its tactic doesn't prove"
+    },
+    {
+      "project": "prune",
+      "planId": "d97651e4ed64ff8f4ef5bf79ff44a3bb82e481ee2e78945eae7c93a9b25c4932",
+      "id": "a137713a9ac7f846564b8080",
+      "sha256": "3de73065a21f98e8b18691929cbf4264918a999ee6fc2e707470cf9e7472a529",
+      "compiled": "f3c30fc389b970f5d426f28238e372e55993ed8ffe6ebb37d2a08014c9e57988",
+      "artifacts": {
+        "rti": "4e18d1907640644011e72c704d9ac70591706c7f9ff9ca6d8d617f591818d50c",
+        "rto": "ff61d798613c27d006eff98dd1cb38eca45a1f09630343495986ef9bc596bbee",
+        "contracts": "e4771e246637328eadb554fc497b20010dfd34a0bd43f13eccf6a88ddd30bcf3"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `prune` has goals that its tactic doesn't prove"
+    },
+    {
+      "project": "prune",
+      "planId": "d97651e4ed64ff8f4ef5bf79ff44a3bb82e481ee2e78945eae7c93a9b25c4932",
+      "id": "cd701f0b6f0793086a5996c0",
+      "sha256": "28cc0286a6ce8c2b45361afe649aecc69b69304e754aebae63c0b1f232b8d77b",
+      "compiled": "92fa3e8d2f8b33e0d40754136379aef4629f1bc2b1e1370f5dc88048b5834ac2",
+      "artifacts": {
+        "rti": "4e18d1907640644011e72c704d9ac70591706c7f9ff9ca6d8d617f591818d50c",
+        "rto": "380c5b2e72abea28d40cb10a2fdae99cb9a0edfe9520dd30a99425286512ad51",
+        "contracts": "e4771e246637328eadb554fc497b20010dfd34a0bd43f13eccf6a88ddd30bcf3"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `prune` has goals that its tactic doesn't prove"
+    },
+    {
+      "project": "prune",
+      "planId": "d97651e4ed64ff8f4ef5bf79ff44a3bb82e481ee2e78945eae7c93a9b25c4932",
+      "id": "288a33168f8e0e0d34fa3931",
+      "sha256": "df584c40a478a50f0445899c0ea9d372846536286ed8369dba259962df8235b6",
+      "compiled": "15558e4e36971d58e7a8f4641f0ccb55a8908d610a328d26625a61bdb974e42c",
+      "artifacts": {
+        "rti": "4e18d1907640644011e72c704d9ac70591706c7f9ff9ca6d8d617f591818d50c",
+        "rto": "0e00f89644146c567e1e3d33d9316949344fc50eee7d1d5ba4596e4ad3989225",
+        "contracts": "e4771e246637328eadb554fc497b20010dfd34a0bd43f13eccf6a88ddd30bcf3"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `prune` has goals that its tactic doesn't prove"
+    },
+    {
+      "project": "prune",
+      "planId": "d97651e4ed64ff8f4ef5bf79ff44a3bb82e481ee2e78945eae7c93a9b25c4932",
+      "id": "c8379b96194a2f0cbc9e138b",
+      "sha256": "35f318627c501ac83693ed3e382549a9ed2936ad44acde4f422522bbcf79da3a",
+      "compiled": "bbc0c0793991f51755c144ad8b451c91797fd70d3f27916302eeeb8660d83d3e",
+      "artifacts": {
+        "rti": "4e18d1907640644011e72c704d9ac70591706c7f9ff9ca6d8d617f591818d50c",
+        "rto": "788ce97c8420c591b0c121e024f76910d55fe9b50f63d4b9707547044925aad3",
+        "contracts": "e4771e246637328eadb554fc497b20010dfd34a0bd43f13eccf6a88ddd30bcf3"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `prune` has goals that its tactic doesn't prove"
+    },
+    {
+      "project": "prune",
+      "planId": "d97651e4ed64ff8f4ef5bf79ff44a3bb82e481ee2e78945eae7c93a9b25c4932",
+      "id": "2eb3ef2724a5bddcafc253b0",
+      "sha256": "aa353c4cf554f75237f36676fc72b38d2cfe99bedf1da65c62aaff6d07faaf78",
+      "compiled": "6082e47165763a33be1e3f7a6362678dea6d0fa7f7b22791f7476798f8e03a1b",
+      "artifacts": {
+        "rti": "4e18d1907640644011e72c704d9ac70591706c7f9ff9ca6d8d617f591818d50c",
+        "rto": "13b105779f32d9ca9d5c8666ea7f21deaab2b6de2427a6fe5c783b5f10d4c2d7",
+        "contracts": "e4771e246637328eadb554fc497b20010dfd34a0bd43f13eccf6a88ddd30bcf3"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `prune` has goals that its tactic doesn't prove"
+    },
+    {
+      "project": "credit",
+      "planId": "d8f09166e707f6cbf4fa46295d619dfa07389e4ba395d467af2c6ff07e1b59ac",
+      "id": "original",
+      "sha256": "8620554b25a11817492ce394e6afb482a22e03d4416b19bc8f642b4b97a7c46c",
+      "compiled": "31094030bb67094243dfe0e7347c971bdfb435db6eb09a6eadda14fc7d955a19",
+      "artifacts": {
+        "rti": "675dd58df913ce84d21b6a76bfba665d3f2fde9003f5c0de08aaa28405fd641c",
+        "rto": "99877052815e0ce60d7d7a8adcd70ffa82d828c9de1109a637e59381988034d0",
+        "contracts": "0cf86dfbae5fc8f0d7ac9aafdee51ef49b97aba8d778f09f6b5e7c6eedb5ae2a",
+        "theorem": "eb9a4830149d1aea4bbeba1feda6b95ceee50e9c194ca70a9379fe85fa1f2df1",
+        "typing": "9fe82b52cc350c7dbb64bcb8f0623361bfa2a3fc4267b5824f25960185141c25"
+      },
+      "status": "proved",
+      "exit": 0,
+      "diagnostic": null
+    },
+    {
+      "project": "credit",
+      "planId": "d8f09166e707f6cbf4fa46295d619dfa07389e4ba395d467af2c6ff07e1b59ac",
+      "id": "5e0a651c8425209e82d5d39c",
+      "sha256": "a225e1a17fdbdcc3309545e494a97f4f1ed92327749adbe754b860bb080941bb",
+      "compiled": "341367e6d889ddc747abb9e6362d86bce40e229f21ed90ff69db8931f25c01bf",
+      "artifacts": {
+        "rti": "675dd58df913ce84d21b6a76bfba665d3f2fde9003f5c0de08aaa28405fd641c",
+        "rto": "9d7e6e9fa13d149b433d3efe32a16696a34c9acffcea295f079a8137a010812f",
+        "contracts": "0cf86dfbae5fc8f0d7ac9aafdee51ef49b97aba8d778f09f6b5e7c6eedb5ae2a"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `credit` has goals that its tactic doesn't prove"
+    },
+    {
+      "project": "credit",
+      "planId": "d8f09166e707f6cbf4fa46295d619dfa07389e4ba395d467af2c6ff07e1b59ac",
+      "id": "6ed138fe4f9ea9313c7f67fb",
+      "sha256": "69b4d4e05591071fd0351c4197c035ad6c2614d68f5091e892729660943da284",
+      "compiled": "c79ec584de44df26adb762868eb403deeb4e39ce0f68f243c8b4cba7afdd65a5",
+      "artifacts": {
+        "rti": "675dd58df913ce84d21b6a76bfba665d3f2fde9003f5c0de08aaa28405fd641c",
+        "rto": "3d8f4dc8bcefd505866e18fb3f3d63282269c81808832920c40c6d0d069cd2a6",
+        "contracts": "0cf86dfbae5fc8f0d7ac9aafdee51ef49b97aba8d778f09f6b5e7c6eedb5ae2a"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `credit` has goals that its tactic doesn't prove"
+    },
+    {
+      "project": "credit",
+      "planId": "d8f09166e707f6cbf4fa46295d619dfa07389e4ba395d467af2c6ff07e1b59ac",
+      "id": "1867c73df5ba21294b92e08c",
+      "sha256": "565cef15789eec7ddc07d8977ab620afabe64ec2680dc4179ae76cfaf028dd4f",
+      "compiled": "5c64e211983d1ad8845d8014933ccc9a8737dac9c224c8a69a4b5b3fd540227a",
+      "artifacts": {
+        "rti": "675dd58df913ce84d21b6a76bfba665d3f2fde9003f5c0de08aaa28405fd641c",
+        "rto": "7af6c211fdea0955f30d33f7f0e8875540b0b895ecb7501c89a98056939e96fc",
+        "contracts": "0cf86dfbae5fc8f0d7ac9aafdee51ef49b97aba8d778f09f6b5e7c6eedb5ae2a"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `credit` has goals that its tactic doesn't prove"
+    },
+    {
+      "project": "credit",
+      "planId": "d8f09166e707f6cbf4fa46295d619dfa07389e4ba395d467af2c6ff07e1b59ac",
+      "id": "727c134c66b0e265aac715ca",
+      "sha256": "4de38c270d19e3c52e1bab183ef0e942b4ff53e77eaf240611913d3fa063d4ec",
+      "compiled": "808b678169bf5ecf59745cdeea50dd4f32117f4f089b98b49ba0def9fcda4a40",
+      "artifacts": {
+        "rti": "675dd58df913ce84d21b6a76bfba665d3f2fde9003f5c0de08aaa28405fd641c",
+        "rto": "da6ea1c53c569176d9fbdbd7b9f8f87fd1fa90f9186b52393d4f2b6f0faaa259",
+        "contracts": "0cf86dfbae5fc8f0d7ac9aafdee51ef49b97aba8d778f09f6b5e7c6eedb5ae2a"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `credit` has goals that its tactic doesn't prove"
+    },
+    {
+      "project": "credit",
+      "planId": "d8f09166e707f6cbf4fa46295d619dfa07389e4ba395d467af2c6ff07e1b59ac",
+      "id": "c8e9e18e154ae748584406f0",
+      "sha256": "2088f0c0785eaa01c3e874570ad4a70da11b663fac835b500d2fba6fd9f43164",
+      "compiled": "5d79e74d95ffc12d6fb6ab269a12704e00724f8a2dd50f0d8da251cf7135b5a0",
+      "artifacts": {
+        "rti": "675dd58df913ce84d21b6a76bfba665d3f2fde9003f5c0de08aaa28405fd641c",
+        "rto": "289ec9e23ed1bfe8f9c0f876fe757b1e5de6cf862dcea65abdc3c3b74762a70d",
+        "contracts": "0cf86dfbae5fc8f0d7ac9aafdee51ef49b97aba8d778f09f6b5e7c6eedb5ae2a"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `credit` has goals that its tactic doesn't prove"
+    },
+    {
+      "project": "credit",
+      "planId": "d8f09166e707f6cbf4fa46295d619dfa07389e4ba395d467af2c6ff07e1b59ac",
+      "id": "b908161225e50318b6373d22",
+      "sha256": "2e77f07e88e0870cb72520a163293ef102d8d28de5cf20cabee8520582116d93",
+      "compiled": "50a2a4c47cd344c906bf405f39ff2f38d2999b6a49ce16b37c7bead2644b665d",
+      "artifacts": {
+        "rti": "675dd58df913ce84d21b6a76bfba665d3f2fde9003f5c0de08aaa28405fd641c",
+        "rto": "172a0a2d21e544c6ec9d6a496a5d31f6f25a48768dfc843e89aab5af5e036aac",
+        "contracts": "0cf86dfbae5fc8f0d7ac9aafdee51ef49b97aba8d778f09f6b5e7c6eedb5ae2a"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `credit` has goals that its tactic doesn't prove"
+    },
+    {
+      "project": "credit",
+      "planId": "d8f09166e707f6cbf4fa46295d619dfa07389e4ba395d467af2c6ff07e1b59ac",
+      "id": "38763bab73245e79f4163146",
+      "sha256": "2b71fed500b48527d715c19a9a2da2aad4c875481f77939f05f097b5e997c10a",
+      "compiled": "8dea875a21e2cfa54f8e897beb4ce45405beb0bb624f1769f6308916bceecdf1",
+      "artifacts": {
+        "rti": "675dd58df913ce84d21b6a76bfba665d3f2fde9003f5c0de08aaa28405fd641c",
+        "rto": "6651015306969fdc2010a4f5e0399c8bb977f102adc004991201ba9c44381ca8",
+        "contracts": "0cf86dfbae5fc8f0d7ac9aafdee51ef49b97aba8d778f09f6b5e7c6eedb5ae2a"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `credit` has goals that its tactic doesn't prove"
+    },
+    {
+      "project": "credit",
+      "planId": "d8f09166e707f6cbf4fa46295d619dfa07389e4ba395d467af2c6ff07e1b59ac",
+      "id": "afd45844d915f150bcfc8c43",
+      "sha256": "8f195f1b036246cc757a704db82d0356e4f0d694852ce329a2429e055fafcc58",
+      "compiled": "d1601141cab86af056b2a5d461e498760477b3a8be5b64c7f6b6384a6d6a518f",
+      "artifacts": {
+        "rti": "675dd58df913ce84d21b6a76bfba665d3f2fde9003f5c0de08aaa28405fd641c",
+        "rto": "7d058a10028e5d9b3282bd8219a6acff5e422df50430583d6db1fb16aa71d07e",
+        "contracts": "0cf86dfbae5fc8f0d7ac9aafdee51ef49b97aba8d778f09f6b5e7c6eedb5ae2a"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `credit` has goals that its tactic doesn't prove"
+    },
+    {
+      "project": "credit",
+      "planId": "d8f09166e707f6cbf4fa46295d619dfa07389e4ba395d467af2c6ff07e1b59ac",
+      "id": "1cdc244936a89d908ec6790a",
+      "sha256": "4cce26c5b7c9fb40e012ab68174b44ea3a8aa2f648eab124ee69a7349764efd5",
+      "compiled": "1dcd6f2e0ebc48fb767b6ca5745895c470afcd7e8d0493f9a1fa9be57107e977",
+      "artifacts": {
+        "rti": "675dd58df913ce84d21b6a76bfba665d3f2fde9003f5c0de08aaa28405fd641c",
+        "rto": "a9a6aa6906d1ba8d6b029be9c97c281e4f1ceaeb70997ee880a46c37f1f610bf",
+        "contracts": "0cf86dfbae5fc8f0d7ac9aafdee51ef49b97aba8d778f09f6b5e7c6eedb5ae2a"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `credit` has goals that its tactic doesn't prove"
+    },
+    {
+      "project": "credit",
+      "planId": "d8f09166e707f6cbf4fa46295d619dfa07389e4ba395d467af2c6ff07e1b59ac",
+      "id": "fc5b625d7794f932abb07845",
+      "sha256": "3f23518206ba44e39237822499416af9a258d349e8d5bba9e9f9241e54f70027",
+      "compiled": "d86d3b15a40d4e195614fd371cf02a0893cc6a7b50312e02281a7aa7a6f30722",
+      "artifacts": {
+        "rti": "675dd58df913ce84d21b6a76bfba665d3f2fde9003f5c0de08aaa28405fd641c",
+        "rto": "7117013103b41cabcf543955b09ae0da4205b743adbd55cf33977dc0d969a430",
+        "contracts": "0cf86dfbae5fc8f0d7ac9aafdee51ef49b97aba8d778f09f6b5e7c6eedb5ae2a"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `credit` has goals that its tactic doesn't prove"
+    },
+    {
+      "project": "credit",
+      "planId": "d8f09166e707f6cbf4fa46295d619dfa07389e4ba395d467af2c6ff07e1b59ac",
+      "id": "f16386987f6a2405de203867",
+      "sha256": "b16787ea6be3df578cf3c5e5ccfe78770e204e3dc59b3408e0336ffc12bb89d6",
+      "compiled": "5e0da845584d00addc5d12dca532b818f773d2b61f487a1655ba66041189d9de",
+      "artifacts": {
+        "rti": "675dd58df913ce84d21b6a76bfba665d3f2fde9003f5c0de08aaa28405fd641c",
+        "rto": "9d6847f43b53435bbe41091c35fba7c42092bfbd3b7d606ab95a810d2695d816",
+        "contracts": "0cf86dfbae5fc8f0d7ac9aafdee51ef49b97aba8d778f09f6b5e7c6eedb5ae2a"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `credit` has goals that its tactic doesn't prove"
+    },
+    {
+      "project": "credit",
+      "planId": "d8f09166e707f6cbf4fa46295d619dfa07389e4ba395d467af2c6ff07e1b59ac",
+      "id": "6dfdcae87fedb595606e8588",
+      "sha256": "ce8ca0f5ef8f23c43c5bfdb8e0dfa96294518a81259a39ce00581e89fec7fe62",
+      "compiled": "da0e028473ac762ba57c090bf36ff25465aa0be853667a6b2023717d7ec4c99a",
+      "artifacts": {
+        "rti": "675dd58df913ce84d21b6a76bfba665d3f2fde9003f5c0de08aaa28405fd641c",
+        "rto": "a5f9331191e45be0a97b97d47cfd5c1cff20274bb62bd7a2d60096838c6a0a68",
+        "contracts": "0cf86dfbae5fc8f0d7ac9aafdee51ef49b97aba8d778f09f6b5e7c6eedb5ae2a"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `credit` has goals that its tactic doesn't prove"
+    },
+    {
+      "project": "credit",
+      "planId": "d8f09166e707f6cbf4fa46295d619dfa07389e4ba395d467af2c6ff07e1b59ac",
+      "id": "635bb8d70b057ab1847b79f5",
+      "sha256": "8a5feae3c337737ba36508d75605e72211787001b7cc8d176c4af9d4a3434a18",
+      "compiled": "dbf5724b9ca07401f31aee8310a49dff4f4add437cd4f630125e9a85174d609d",
+      "artifacts": {
+        "rti": "675dd58df913ce84d21b6a76bfba665d3f2fde9003f5c0de08aaa28405fd641c",
+        "rto": "eb0f18f90df5c01ee021cb78388113c94c7887ee32486e214a4c5547a0da8121",
+        "contracts": "0cf86dfbae5fc8f0d7ac9aafdee51ef49b97aba8d778f09f6b5e7c6eedb5ae2a"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `credit` has goals that its tactic doesn't prove"
+    },
+    {
+      "project": "credit",
+      "planId": "d8f09166e707f6cbf4fa46295d619dfa07389e4ba395d467af2c6ff07e1b59ac",
+      "id": "a6d369b31ad571046423acd3",
+      "sha256": "c6125220cad7788a503dd0f06e830fc4d18a3dbada426f0cfc67032e222f4539",
+      "compiled": "a5d042a422e6b2011f40d243a61cdf7d746a47402eefe4a0a3143ae7d6ff71d6",
+      "artifacts": {
+        "rti": "675dd58df913ce84d21b6a76bfba665d3f2fde9003f5c0de08aaa28405fd641c",
+        "rto": "8ed19e2fcb00f4485f7554ac93093a04cb6f5c0235bfd64aa0ef29db652f53d2",
+        "contracts": "0cf86dfbae5fc8f0d7ac9aafdee51ef49b97aba8d778f09f6b5e7c6eedb5ae2a"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `credit` has goals that its tactic doesn't prove"
+    },
+    {
+      "project": "credit",
+      "planId": "d8f09166e707f6cbf4fa46295d619dfa07389e4ba395d467af2c6ff07e1b59ac",
+      "id": "affaaf5c6963c664adb7e8d7",
+      "sha256": "e77f3a99f1128e8a93c095e89690c351353d478739594d1f0413246ffbaa3fdf",
+      "compiled": "1643543306548ceb7dc3a52523383d024dcab3bae4b47ba85212fb03caef11c3",
+      "artifacts": {
+        "rti": "675dd58df913ce84d21b6a76bfba665d3f2fde9003f5c0de08aaa28405fd641c",
+        "rto": "5e76990f92a99dc7a8eb3b8cc9a8d6f659feba86ef9126526f6b542adee9f876",
+        "contracts": "0cf86dfbae5fc8f0d7ac9aafdee51ef49b97aba8d778f09f6b5e7c6eedb5ae2a"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `credit` has goals that its tactic doesn't prove"
+    },
+    {
+      "project": "credit",
+      "planId": "d8f09166e707f6cbf4fa46295d619dfa07389e4ba395d467af2c6ff07e1b59ac",
+      "id": "846cbcb28523369c76a3710b",
+      "sha256": "e40301625af3422317b8fca400a9414289db6ce7a072a068d7b404b52cef6ab5",
+      "compiled": "f96ab80d80572ad4e22bd595767b3d0474d849128f0b46bed4dc5ce5982e2847",
+      "artifacts": {
+        "rti": "675dd58df913ce84d21b6a76bfba665d3f2fde9003f5c0de08aaa28405fd641c",
+        "rto": "37cf3007cf445714b3e789efdedf768a3a29e16ca6cc2988969f5c05a22ada2e",
+        "contracts": "0cf86dfbae5fc8f0d7ac9aafdee51ef49b97aba8d778f09f6b5e7c6eedb5ae2a"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `credit` has goals that its tactic doesn't prove"
+    },
+    {
+      "project": "credit",
+      "planId": "d8f09166e707f6cbf4fa46295d619dfa07389e4ba395d467af2c6ff07e1b59ac",
+      "id": "a680636f58d1d3388410a26a",
+      "sha256": "6c56864c81d05ab0b339fd10a586e8f31d60ef76e0e8e6e76baa4fe6a05f6f1d",
+      "compiled": "140f82cf1a9fc7aba11027d9e5b4b7a963bfbbde6e89148d11d6c23c83ca7e0e",
+      "artifacts": {
+        "rti": "675dd58df913ce84d21b6a76bfba665d3f2fde9003f5c0de08aaa28405fd641c",
+        "rto": "ba1d340a7f7f78412277c6cf989d7d85b68c5cd735968fd2dc47279c0bed8b59",
+        "contracts": "0cf86dfbae5fc8f0d7ac9aafdee51ef49b97aba8d778f09f6b5e7c6eedb5ae2a"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `credit` has goals that its tactic doesn't prove"
+    },
+    {
+      "project": "credit",
+      "planId": "d8f09166e707f6cbf4fa46295d619dfa07389e4ba395d467af2c6ff07e1b59ac",
+      "id": "746704473e19e7319b430e7b",
+      "sha256": "879e0140e053d6a0d8747e78d718c26fcd75dd1f0f392664109438f24a5c4df0",
+      "compiled": "de1d000bd90e781d3865b0b19e0312ae5f2865d17c6e95b5d923d167b86a81f6",
+      "artifacts": {
+        "rti": "675dd58df913ce84d21b6a76bfba665d3f2fde9003f5c0de08aaa28405fd641c",
+        "rto": "6b061246cb294b4d28eccee1364266df5a15cc65396989e6ffbc238c77d1fdc9",
+        "contracts": "0cf86dfbae5fc8f0d7ac9aafdee51ef49b97aba8d778f09f6b5e7c6eedb5ae2a"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `credit` has goals that its tactic doesn't prove"
+    },
+    {
+      "project": "credit",
+      "planId": "d8f09166e707f6cbf4fa46295d619dfa07389e4ba395d467af2c6ff07e1b59ac",
+      "id": "66c43558ba6d4bbe3ae644c7",
+      "sha256": "7d2478e974e22840c89ca47c3012d46532e39479aff90477e6d4bac23b7721c5",
+      "compiled": "d51d43061607545a15eefc8e738475c7dd0b1d7f1202983f81a073ba46bdde42",
+      "artifacts": {
+        "rti": "675dd58df913ce84d21b6a76bfba665d3f2fde9003f5c0de08aaa28405fd641c",
+        "rto": "2205e6a302b8648f8176a554f8ffb6988517bd8ef3c8235fc92d7cf725d98eea",
+        "contracts": "0cf86dfbae5fc8f0d7ac9aafdee51ef49b97aba8d778f09f6b5e7c6eedb5ae2a"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `credit` has goals that its tactic doesn't prove"
+    },
+    {
+      "project": "credit",
+      "planId": "d8f09166e707f6cbf4fa46295d619dfa07389e4ba395d467af2c6ff07e1b59ac",
+      "id": "0e4fcd298e247df4990739f4",
+      "sha256": "b25308c0f0506d4127493d701e2f703569d2161daa81d342d10554243cf606ae",
+      "compiled": "45c13f5a2ee319bae08b2ed4c360025812275276201fcf6cd3b3196659f142ae",
+      "artifacts": {
+        "rti": "675dd58df913ce84d21b6a76bfba665d3f2fde9003f5c0de08aaa28405fd641c",
+        "rto": "0a5d2ca1a2efb338766a7f1f2f79550db378fc95b90adf63b9dbbfb2b0dcf90e",
+        "contracts": "0cf86dfbae5fc8f0d7ac9aafdee51ef49b97aba8d778f09f6b5e7c6eedb5ae2a"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `credit` has goals that its tactic doesn't prove"
+    },
+    {
+      "project": "credit",
+      "planId": "d8f09166e707f6cbf4fa46295d619dfa07389e4ba395d467af2c6ff07e1b59ac",
+      "id": "b1b7ee75707672ab8e912fa5",
+      "sha256": "a94df1e0fe171d0c920fa7a671f52adb4688f8440d5022c69c62fb5544f19fb6",
+      "compiled": "7d369730c61e862fa8d40db7300ce30bd8c572863c0c0f778cc577c51cd3e94f",
+      "artifacts": {
+        "rti": "675dd58df913ce84d21b6a76bfba665d3f2fde9003f5c0de08aaa28405fd641c",
+        "rto": "a40cfa379d40357375da24f4ebb2d1e269aa577030fb984cf10cd30a86f0ad29",
+        "contracts": "0cf86dfbae5fc8f0d7ac9aafdee51ef49b97aba8d778f09f6b5e7c6eedb5ae2a"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `credit` has goals that its tactic doesn't prove"
+    },
+    {
+      "project": "search",
+      "planId": "d313e78e678c71eca395d692777c4ef9a7a7eee6946963e8633a32b6b9049881",
+      "id": "original",
+      "sha256": "360505a2eb590257ea775d5a01983f46499e9a2fa838bd113c8e5ccde3d4fe5c",
+      "compiled": "360505a2eb590257ea775d5a01983f46499e9a2fa838bd113c8e5ccde3d4fe5c",
+      "artifacts": {
+        "rti": "47be1c5d894c7ed3c114ee090ff727cd7fb08d0368d6f4e58a572a96664ccc80",
+        "rto": "7d9a3202d9571c0849aa207ca8b3945430a31d31f4a685a86a21216abdeaaded",
+        "contracts": "9fb2db273b4c20de902efc64be976598608e0449057906783b8441c7f25bf0e1",
+        "theorem": "f615b7c3afe886faad466efe4098fa8247b2fa19e3e5dd878ea9bd0aeb50cce8",
+        "typing": "1857c2ac41cfe8ef05669173d4d6398914734a8a697d2f1895838c6989ec3084"
+      },
+      "status": "proved",
+      "exit": 0,
+      "diagnostic": null
+    },
+    {
+      "project": "search",
+      "planId": "d313e78e678c71eca395d692777c4ef9a7a7eee6946963e8633a32b6b9049881",
+      "id": "6a637c6714778aaf33dd3542",
+      "sha256": "7df355cceb57d86741969b99ad64336b9c6a73df6244477b62784a53e8394778",
+      "compiled": "7df355cceb57d86741969b99ad64336b9c6a73df6244477b62784a53e8394778",
+      "artifacts": {
+        "rti": "47be1c5d894c7ed3c114ee090ff727cd7fb08d0368d6f4e58a572a96664ccc80",
+        "rto": "c27b7a3beaad6852244104778deda18bfaf0e68c5c9d8f47ab875da5b836e89f",
+        "contracts": "9fb2db273b4c20de902efc64be976598608e0449057906783b8441c7f25bf0e1",
+        "theorem": "2a5576c0c6f67d9c928c3a4aa4cc31425c911a02c29d4cfc441acb29d49044b0",
+        "typing": "a6e25bd925866f6ef16dd3dde39207b4d1ee080c1f86f44ecf33a3b71f2189c1"
+      },
+      "status": "proved",
+      "exit": 0,
+      "diagnostic": null
+    },
+    {
+      "project": "search",
+      "planId": "d313e78e678c71eca395d692777c4ef9a7a7eee6946963e8633a32b6b9049881",
+      "id": "6dc6e0152ba0921b4206bd5a",
+      "sha256": "42041b10dfa594480ec67196ddf1396e4c71249947683d51dcc271c026575dc5",
+      "compiled": "42041b10dfa594480ec67196ddf1396e4c71249947683d51dcc271c026575dc5",
+      "artifacts": {
+        "rti": "47be1c5d894c7ed3c114ee090ff727cd7fb08d0368d6f4e58a572a96664ccc80",
+        "rto": "b188ad945b4134ea51597916fd14cdbac4b183d70cef3e7329597a64571c5b66",
+        "contracts": "9fb2db273b4c20de902efc64be976598608e0449057906783b8441c7f25bf0e1"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `find` has goals that its tactic doesn't prove"
+    }
+  ]
+}

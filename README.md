@@ -1,4 +1,21 @@
-# Guarantee Lab v0.11
+# Guarantee Lab v0.12
+
+**When two agents agree, try changing the implementation anyway.** Guarantee Lab generates alternative Rattle function bodies while preserving the written contract. It checks measured results against what the rule permits and suggests regression tests for demonstrated violations.
+
+Two independent agents agreed on three original functions from [archtuner #2](https://github.com/hoklims/archtuner/pull/2), [AssertLedger #178](https://github.com/hoklims/assertledger/pull/178) and [a Rattle fork #1](https://github.com/gabrielmanhaes/rattle/pull/1). Their probes distinguished 15 of 31 generated copies. [Wider probes](https://github.com/trapperl/guarantee-lab/actions/runs/50451964188) exposed 30 contract violations. **Nine inputs cover all 30.**
+
+The remaining copy [passed the native proof](https://github.com/trapperl/guarantee-lab/actions/runs/50451964232) and changed 75 answers. Given two equal keys, it sometimes returned the second position. Both reviewers recognized the ambiguity, but neither tried adjacent duplicates. The promise allows any matching position. Callers who need the first match would need a stronger promise.
+
+Replay the public trial offline with Node 24, then try the small example. The second command exits 1 with a concrete difference.
+
+```sh
+node v12/trial/replay.js
+node v12/cli.js scalar v12/examples/limit.rt limit v12/examples/limit-pair.json
+```
+
+[Agent workflow and MCP setup](v12/README.md) · [PR trial, regression inputs and credits](v12/trial/README.md) · [Generated edits](v12/trial/plans.json) · [Review records](v12/trial/reviews.json)
+
+## Adversarial repair in v0.11
 
 **Give one agent a repair and two others a chance to prove it wrong.** We ran this loop on [Rattle #21](https://github.com/anthropics/rattle/pull/21) and [#22](https://github.com/anthropics/rattle/pull/22). Starting from the original code, the author fixed two expansion problems, specified two helper functions and wrote 32 executable examples. The [repair passed 31 upstream tests and two theorem targets](https://github.com/trapperl/guarantee-lab/actions/runs/50449286000).
 

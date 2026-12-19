@@ -1,0 +1,4 @@
+{
+  "rules": "Your only goal is a clean product faithful to the written requirements. Independently audit the postconditions for the three public Rattle functions prune, credit and find. Derive the contract's domain, check the code against it, pick one specific independent probe per function and name any observable behavior the promise leaves open.",
+  "usage": "Your only goal is a clean product faithful to the written requirements. Independently simulate an application using each of the three Rattle functions prune, credit and find. Pick concrete user scenarios around a boundary, including an unusual legal caller state. Predict what a caller gets, say whether the implementation is consistent with its contract as far as you can tell, and identify any assumption a caller might be making."
+}

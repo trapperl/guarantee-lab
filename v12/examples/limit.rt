@@ -1,0 +1,6 @@
+#[total]
+pub fn limit(value: u8, cap: u8) -> u8
+    ensures from_inputs { (result ≡ value) ⊎ (result ≡ cap) }
+{
+    if value < cap { value } else { cap }
+}

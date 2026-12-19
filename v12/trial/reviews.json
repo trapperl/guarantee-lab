@@ -1,0 +1,68 @@
+{
+  "prune": {
+    "sourceSha256": "6e76d941efae9db5ac276e54f5d2e35ab96cc1c210ca17a826fa1245e19a2de4",
+    "name": "prune",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules12",
+        "consistent": "yes",
+        "probe": "prune(-1, 0, false, 5)",
+        "expected": "true",
+        "open": "The result is fixed. Postconditions alone cannot enforce that the witness is never read."
+      },
+      {
+        "role": "usage",
+        "agent": "usage12",
+        "consistent": "yes",
+        "probe": "prune(9, 10, false, 11) then raise upper to 10",
+        "expected": "true, then false",
+        "open": "Safety depends on a bound the caller must establish. An out-of-bound witness is still a legal input."
+      }
+    ]
+  },
+  "credit": {
+    "sourceSha256": "8620554b25a11817492ce394e6afb482a22e03d4416b19bc8f642b4b97a7c46c",
+    "name": "credit",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules12",
+        "consistent": "yes",
+        "probe": "credit(1, 255, true, true, true, true)",
+        "expected": "false",
+        "open": "All other tags fail. The contract cannot establish accuracy of the supplied flags."
+      },
+      {
+        "role": "usage",
+        "agent": "usage12",
+        "consistent": "yes",
+        "probe": "credit(1, 255, true, true, true, true) then change 255 to 1",
+        "expected": "false, then true",
+        "open": "The caller is responsible for attribution and observation flags."
+      }
+    ]
+  },
+  "search": {
+    "sourceSha256": "360505a2eb590257ea775d5a01983f46499e9a2fa838bd113c8e5ccde3d4fe5c",
+    "name": "find",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules12",
+        "consistent": "yes",
+        "probe": "find([9, 2, 7, 2], 2)",
+        "expected": "Some(1)",
+        "open": "The contract also permits Some(3). Unsorted duplicates are legal."
+      },
+      {
+        "role": "usage",
+        "agent": "usage12",
+        "consistent": "yes",
+        "probe": "find([9, 0, 9], 9) then find([], 9)",
+        "expected": "Some(0), then None",
+        "open": "This scan returns the first match. The promise also permits index 2."
+      }
+    ]
+  }
+}

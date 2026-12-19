@@ -1,0 +1,22 @@
+{
+  "sourceSha256": "8e56f35867ae33e150354324c24140dd932430ccc9b07b82affa934faa5237d0",
+  "name": "late",
+  "reviews": [
+    {
+      "role": "rules",
+      "agent": "demo-a",
+      "consistent": "yes",
+      "probe": "late(5,5)",
+      "expected": "false",
+      "open": "The rule is strict. The time unit is up to the caller."
+    },
+    {
+      "role": "usage",
+      "agent": "demo-b",
+      "consistent": "yes",
+      "probe": "late(6,5)",
+      "expected": "true",
+      "open": "Caller must supply comparable timestamps."
+    }
+  ]
+}

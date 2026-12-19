@@ -1,0 +1,50 @@
+{
+  "planId": "2b6e8df315bdc599c804eea3f16f5e2cfbd077b7f51599baca607d769fe56387",
+  "probes": [
+    {
+      "input": "late(5,5)",
+      "original": "false",
+      "policy": {
+        "expected": "false",
+        "source": "cutoff.rt ensures due < now"
+      }
+    },
+    {
+      "input": "late(6,5)",
+      "original": "true",
+      "policy": {
+        "expected": "true",
+        "source": "cutoff.rt ensures due < now"
+      }
+    }
+  ],
+  "runs": [
+    {
+      "id": "7180280ce6be88471b419095",
+      "sha256": "fb0372c5082c2ea01b0d99aa7791c95d4ea097d7559466daf2d938d679ad2572",
+      "status": "executed",
+      "outputs": [
+        "false",
+        "false"
+      ]
+    },
+    {
+      "id": "24ee609eb26546747521a742",
+      "sha256": "de9d8b0b3aaa493ab3cefa1a6fd2e19e8077a3344b10e25d424f5afbe9ed3fc9",
+      "status": "executed",
+      "outputs": [
+        "true",
+        "true"
+      ]
+    },
+    {
+      "id": "18e90e884acf504eab736793",
+      "sha256": "44b32d6b587597aeffc7e8ea10e8a6fbe54dd18b2e27efb8dea502519fc70fec",
+      "status": "executed",
+      "outputs": [
+        "false",
+        "false"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+#[total]
+pub fn late(now: u32, due: u32) -> bool
+    ensures { (result ≡ true) ↔ (due < now) }
+{
+    now > due
+}

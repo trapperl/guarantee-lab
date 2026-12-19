@@ -1,0 +1,22 @@
+{
+  "sourceSha256": "f9ea6bc56aebb3fac15cb2d06906beebff3afffc7676609d775a585bf04eaea7",
+  "name": "limit",
+  "reviews": [
+    {
+      "role": "rules",
+      "agent": "example-rules",
+      "consistent": "yes",
+      "probe": "limit(7, 20)",
+      "expected": "7",
+      "open": "The promise would also allow 20. It does not require the smaller input."
+    },
+    {
+      "role": "usage",
+      "agent": "example-usage",
+      "consistent": "yes",
+      "probe": "limit(255, 1)",
+      "expected": "1",
+      "open": "A caller expecting a hard cap needs a stronger promise. Returning 255 would also satisfy this one."
+    }
+  ]
+}

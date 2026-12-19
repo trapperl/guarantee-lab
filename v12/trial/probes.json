@@ -1,0 +1,14 @@
+{
+  "prune": {
+    "rules": [[["-1", "0", false, "5"], "true"]],
+    "usage": [[["9", "10", false, "11"], "true"], [["10", "10", false, "11"], "false"]]
+  },
+  "credit": {
+    "rules": [[[1, 255, true, true, true, true], "false"]],
+    "usage": [[[1, 255, true, true, true, true], "false"], [[1, 1, true, true, true, true], "true"]]
+  },
+  "search": {
+    "rules": [[[[9, 2, 7, 2], 2], "Some(1)"]],
+    "usage": [[[[9, 0, 9], 9], "Some(0)"], [[[], 9], "None"]]
+  }
+}
