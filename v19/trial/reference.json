@@ -1,0 +1,325 @@
+{
+  "ash": {
+    "before": {
+      "kind": "return",
+      "value": null
+    },
+    "after": {
+      "kind": "return",
+      "value": [
+        1,
+        2
+      ]
+    }
+  },
+  "birch": {
+    "before": {
+      "kind": "return",
+      "value": null
+    },
+    "after": {
+      "kind": "raise",
+      "type": "TypeError"
+    },
+    "fix": {
+      "kind": "return",
+      "value": null
+    }
+  },
+  "cedar": {
+    "before": {
+      "kind": "return",
+      "value": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    "after": {
+      "kind": "raise",
+      "type": "UnboundLocalError"
+    },
+    "fix": {
+      "kind": "return",
+      "value": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    }
+  },
+  "dune": {
+    "before": {
+      "kind": "raise",
+      "type": "IndexError"
+    },
+    "after": {
+      "kind": "return",
+      "value": ""
+    }
+  },
+  "elm": {
+    "before": {
+      "kind": "return",
+      "value": true
+    },
+    "after": {
+      "kind": "return",
+      "value": null
+    },
+    "fix": {
+      "kind": "return",
+      "value": true
+    }
+  },
+  "fern": {
+    "before": {
+      "kind": "return",
+      "value": -1
+    },
+    "after": {
+      "kind": "raise",
+      "type": "ValueError"
+    },
+    "fix": {
+      "kind": "return",
+      "value": -1
+    }
+  },
+  "grove": {
+    "before": {
+      "kind": "return",
+      "value": [
+        "- \tI am a buggy",
+        "?            --\n",
+        "+ \t\tI am a bug",
+        "? +\n"
+      ]
+    },
+    "after": {
+      "kind": "return",
+      "value": [
+        "- \tI am a buggy",
+        "? \t          --\n",
+        "+ \t\tI am a bug",
+        "? +\n"
+      ]
+    }
+  },
+  "hill": {
+    "before": {
+      "kind": "raise",
+      "type": "ValueError"
+    },
+    "after": {
+      "kind": "return",
+      "value": true
+    }
+  },
+  "iris": {
+    "before": {
+      "kind": "return",
+      "value": "1st Place"
+    },
+    "after": {
+      "kind": "return",
+      "value": "1St Place"
+    },
+    "fix": {
+      "kind": "return",
+      "value": "1st Place"
+    }
+  },
+  "jade": {
+    "before": {
+      "kind": "raise",
+      "type": "IndexError"
+    },
+    "after": {
+      "kind": "return",
+      "value": []
+    }
+  },
+  "kite": {
+    "before": {
+      "kind": "return",
+      "value": [
+        "123-4",
+        "56789"
+      ]
+    },
+    "after": {
+      "kind": "return",
+      "value": [
+        "123-",
+        "45678",
+        "9"
+      ]
+    }
+  },
+  "leaf": {
+    "before": {
+      "kind": "return",
+      "value": "10000.0 YB"
+    },
+    "after": {
+      "kind": "return",
+      "value": "10.0 RB"
+    }
+  },
+  "mint": {
+    "before": {
+      "kind": "raise",
+      "type": "StatisticsError"
+    },
+    "after": {
+      "kind": "return",
+      "value": [
+        10,
+        10,
+        10
+      ]
+    }
+  },
+  "nut": {
+    "before": {
+      "kind": "return",
+      "value": [
+        0.5,
+        1.0,
+        1.0
+      ]
+    },
+    "after": {
+      "kind": "raise",
+      "type": "ZeroDivisionError"
+    },
+    "fix": {
+      "kind": "return",
+      "value": [
+        0.5,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "oak": {
+    "before": {
+      "kind": "return",
+      "value": 1
+    },
+    "after": {
+      "kind": "return",
+      "value": 2
+    }
+  },
+  "pine": {
+    "before": {
+      "kind": "return",
+      "value": [
+        "application/x-tar",
+        "gzip"
+      ]
+    },
+    "after": {
+      "kind": "return",
+      "value": [
+        null,
+        null
+      ]
+    },
+    "fix": {
+      "kind": "return",
+      "value": [
+        "application/x-tar",
+        "gzip"
+      ]
+    }
+  },
+  "quartz": {
+    "before": {
+      "kind": "return",
+      "value": {
+        "x": 0
+      }
+    },
+    "after": {
+      "kind": "raise",
+      "type": "IndexError"
+    },
+    "fix": {
+      "kind": "return",
+      "value": {
+        "x": 0
+      }
+    }
+  },
+  "reef": {
+    "before": {
+      "kind": "return",
+      "value": [
+        1,
+        2,
+        3
+      ]
+    },
+    "after": {
+      "kind": "raise",
+      "type": "TypeError"
+    },
+    "fix": {
+      "kind": "return",
+      "value": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "sage": {
+    "before": {
+      "kind": "return",
+      "value": {
+        "major": 1,
+        "minor": 2,
+        "patch": 3,
+        "prerelease": "rc.0",
+        "build": "build.0"
+      }
+    },
+    "after": {
+      "kind": "raise",
+      "type": "ValueError"
+    },
+    "fix": {
+      "kind": "return",
+      "value": {
+        "major": 1,
+        "minor": 2,
+        "patch": 3,
+        "prerelease": "rc.0",
+        "build": "build.0"
+      }
+    }
+  },
+  "tide": {
+    "before": {
+      "kind": "raise",
+      "type": "ValueError"
+    },
+    "after": {
+      "kind": "return",
+      "value": false
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "ash": {
+    "repo": "jmespath/jmespath.py",
+    "intent": "Implement JEP-10, slice projections",
+    "before": "ea095401ca6b70adf5650bb95443014bf4862942",
+    "after": "f63868be6d2df71ea7f3687559380cc2be35149b",
+    "fix": null
+  },
+  "birch": {
+    "repo": "python/cpython",
+    "intent": "#665194: support roundtripping RFC2822 date stamps in the email.utils module",
+    "before": "3e44612726ff8be8b7b43aa9043441206a35a08f",
+    "after": "875048bd4c95ae90c3e541cad681b11436ce1f3f",
+    "fix": "1aca31e8f329e19de62a2f1a2080995e5712a9cd"
+  },
+  "cedar": {
+    "repo": "more-itertools/more-itertools",
+    "intent": "Improve optimizations further",
+    "before": "a514c6c6d3ae348b113ac4a43219738f80134db4",
+    "after": "e90acd8505184d9143b7af7fecee9ebff5024d18",
+    "fix": "4486d246245d4b301c50208a7d836a8505ad6967"
+  },
+  "dune": {
+    "repo": "jpvanhal/inflection",
+    "intent": "fix: handle empty strings in lowercase camelize",
+    "before": "adf22ed832507f43c07aa53e0d92342f89dd7b49",
+    "after": "f06593039c0675f8c44b7981ffe0d707062e29ae",
+    "fix": null
+  },
+  "elm": {
+    "repo": "jmespath/jmespath.py",
+    "intent": "Properly handle non numerical ordering operators",
+    "before": "ed1179018c01c3cf0fc61da445637cd326091dad",
+    "after": "abdb6ec10a19ea8a935e7f0a538c8b2ae80c20c8",
+    "fix": "b893fc2bdd52fdd227a8cec3b7a26574de813e67"
+  },
+  "fern": {
+    "repo": "python-semver/python-semver",
+    "intent": "Fix prerelease ordering",
+    "before": "20f6b1645cb990cfd87c8217157db1ebafe9bb28",
+    "after": "c4dbbc3f9eed39bdbbf46c3a20d8ce808e7f7a09",
+    "fix": "b103ab68c55c4d152ca0199b52e4c5eafa36dbc9"
+  },
+  "grove": {
+    "repo": "python/cpython",
+    "intent": "Fix difflib `?` hint in diff output when dealing with tabs (#15201)",
+    "before": "092911d5c0d8f6db8a0cb02fecd73dbb650f9e2e",
+    "after": "e1c638da6a065af6803028ced1afcc679e63f59d",
+    "fix": null
+  },
+  "hill": {
+    "repo": "python-semver/python-semver",
+    "intent": "Support matching 'not equal' with '!='",
+    "before": "d6daf25c63574bcc67bb3d7a7966145e21ae88a6",
+    "after": "b5f69d408e6c8d61de074fd48dcfed151e7669fe",
+    "fix": null
+  },
+  "iris": {
+    "repo": "jpvanhal/inflection",
+    "intent": "Fix titleize() capitalizing only words starting A-Z",
+    "before": "1969b3a06a9ff06d023863e388cf8af01978d297",
+    "after": "e32443bb7dc1ba91a15336b5baab908d25f4b93a",
+    "fix": "9060778b40dfbb160f31ea5fb856699ff31130e3"
+  },
+  "jade": {
+    "repo": "more-itertools/more-itertools",
+    "intent": "fix: handle empty interleave_evenly input",
+    "before": "5d946b3590bfe92f1465c1b9b9830dd434745c84",
+    "after": "f51a53bfd2fe9504063a33ef5f4a73e30d82d0e2",
+    "fix": null
+  },
+  "kite": {
+    "repo": "python/cpython",
+    "intent": "bpo-28660: Make TextWrapper break long words on hyphens (GH-22721)",
+    "before": "67f04878debbcec60191cddbddf9c83e8b9b36fe",
+    "after": "b81c833ab51fb7d7f0f8eaace37f60ef7455aa85",
+    "fix": null
+  },
+  "leaf": {
+    "repo": "python-humanize/humanize",
+    "intent": "filesize: support the ronna and quetta prefixes (#142)",
+    "before": "c5dcf109d1bf358cf29ecda15f7f640e52ecf704",
+    "after": "f8446221a31fa35a94a3e9bc0069ebe226508a41",
+    "fix": null
+  },
+  "mint": {
+    "repo": "python/cpython",
+    "intent": "gh-110150: Fix base case handling in quantiles() (gh-110151)",
+    "before": "a46e96076898d126c9f276aef1934195aac34b4e",
+    "after": "62405c7867b03730f0d278ea845855692d262d44",
+    "fix": null
+  },
+  "nut": {
+    "repo": "python/cpython",
+    "intent": "bpo-42452: Improve colorsys.rgb_to_hls code (GH-23306)",
+    "before": "44ca05afc89c9967f5dbc6c3ad89fc298c460e93",
+    "after": "f9195318a863e237f41ed7665c767028cde1c9a3",
+    "fix": "a2d54d4e8ab12f967a220be88bde8ac8227c5ab3"
+  },
+  "oak": {
+    "repo": "jquast/wcwidth",
+    "intent": "Bugfix accounting for Variation Selector 16 (#97)",
+    "before": "f4368e351cb4e02e28aa752366693c11476f56ff",
+    "after": "42e7af837b21e6627c79c2119a81c6041056e4e3",
+    "fix": null
+  },
+  "pine": {
+    "repo": "python/cpython",
+    "intent": "bpo-22347: Update mimetypes.guess_type to allow proper parsing of URLs (GH-15522)",
+    "before": "6cd9666ce93658ae91f07b396aa6932b362a61d3",
+    "after": "87bd2071c756188b6cd577889fb1682831142ceb",
+    "fix": "19a3d873005e5730eeabdc394c961e93f2ec02f0"
+  },
+  "quartz": {
+    "repo": "uiri/toml",
+    "intent": "Stricter checking of underscores and leading zeroes",
+    "before": "dcf5c8163420bbb225ab43a5c36d9fa75af12c7e",
+    "after": "4820abe8d064ea72cfc708b40026b5ad7a8bbe75",
+    "fix": "77756e8beda0b4c384767e6330fccab048846e60"
+  },
+  "reef": {
+    "repo": "more-itertools/more-itertools",
+    "intent": "Sync-up recipes with the itertools docs",
+    "before": "c11941e817286ed4a2743bfbbdd56a981abf5951",
+    "after": "461039205a4417e1367ca9e169fafe035036bfb8",
+    "fix": "a7794056e4d9756873c80f6b518f69f308265e64"
+  },
+  "sage": {
+    "repo": "python-semver/python-semver",
+    "intent": "Restrict pattern for prerelease component to match SemVer 2.0.0.",
+    "before": "5746d91dfb5c64d69b93d3c5c415a18e9e6df8a6",
+    "after": "69e9125cfe3dc1537163ffbd4fdfe9c09025b686",
+    "fix": "5e41beb0aedf9ef43ea0a97c0e1696fb1270f1dc"
+  },
+  "tide": {
+    "repo": "more-itertools/more-itertools",
+    "intent": "Fix bug for negative inputs to exactly_n(). Optimize code.",
+    "before": "f75535b5ed95394a3a24c1495e1f8508a06d56ab",
+    "after": "adeda34bd11ff636f5f19238cf422a73e1455483",
+    "fix": null
+  }
+}

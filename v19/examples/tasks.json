@@ -1,0 +1,14 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Guarantee Lab – replay v0.19 offline",
+      "type": "process",
+      "command": "python3",
+      "args": ["-B", "v19/study.py"],
+      "windows": {"command": "python"},
+      "options": {"cwd": "${workspaceFolder}"},
+      "problemMatcher": []
+    }
+  ]
+}

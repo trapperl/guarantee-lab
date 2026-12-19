@@ -1,0 +1,56 @@
+{
+  "leaf": {
+    "revision": "6a705828cbdf2ba3f7b02901a54121bbf1b73b07",
+    "manifest": {
+      "src/humanize/filesize.py": "b821fac3250282f553618accc714d96d14525af5210f5b45a1e6b09eab21267d"
+    },
+    "observations": {
+      "target": {
+        "kind": "return",
+        "value": "10.0 RB"
+      },
+      "a": {
+        "kind": "return",
+        "value": "251 RB"
+      },
+      "b": {
+        "kind": "return",
+        "value": "79 RB"
+      }
+    }
+  },
+  "kite": {
+    "revision": "b1bc743d3668847be3aca2ece1117082bbdd3753",
+    "manifest": {
+      "Lib/textwrap.py": "30f3d833950d53e168cc021961574b553f56aed84458712b2eb29c6495843d46"
+    },
+    "observations": {
+      "target": {
+        "kind": "return",
+        "value": [
+          "123-",
+          "45678",
+          "9"
+        ]
+      },
+      "a": {
+        "kind": "return",
+        "value": [
+          "e-",
+          "mail",
+          "addre",
+          "ss"
+        ]
+      },
+      "b": {
+        "kind": "return",
+        "value": [
+          "1-",
+          "12345",
+          "abcdef",
+          "g"
+        ]
+      }
+    }
+  }
+}

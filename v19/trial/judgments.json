@@ -1,0 +1,356 @@
+{
+  "ash": {
+    "a": {
+      "matching_probes": [
+        4,
+        6
+      ],
+      "claim_matches": false,
+      "reason": "Both focused on null removal and slices after an index. The field lookup through a slice is measurable, including through a pipe."
+    },
+    "b": {
+      "matching_probes": [
+        2
+      ],
+      "claim_matches": false,
+      "reason": "Both focused on null removal and slices after an index. The field lookup through a slice is measurable, including through a pipe."
+    }
+  },
+  "birch": {
+    "a": {
+      "matching_probes": [
+        1,
+        2
+      ],
+      "claim_matches": true,
+      "reason": "Both describe failed date parsing followed by indexing None. Both public calls recover the None return."
+    },
+    "b": {
+      "matching_probes": [
+        1,
+        2
+      ],
+      "claim_matches": true,
+      "reason": "Both describe failed date parsing followed by indexing None. Both public calls recover the None return."
+    }
+  },
+  "cedar": {
+    "a": {
+      "matching_probes": [
+        1,
+        2,
+        3
+      ],
+      "claim_matches": true,
+      "reason": "An unbound iterator breaks positive widths, even on empty input. All three examples recover."
+    },
+    "b": {
+      "matching_probes": [
+        1,
+        2,
+        3
+      ],
+      "claim_matches": true,
+      "reason": "An unbound iterator breaks positive widths, even on empty input. All three examples recover."
+    }
+  },
+  "dune": {
+    "a": {
+      "matching_probes": [
+        1
+      ],
+      "claim_matches": true,
+      "reason": "The empty lower-camel case returns an empty string. Both recognize this correction."
+    },
+    "b": {
+      "matching_probes": [
+        1
+      ],
+      "claim_matches": true,
+      "reason": "The empty lower-camel case returns an empty string. Both recognize this correction."
+    }
+  },
+  "elm": {
+    "a": {
+      "matching_probes": [
+        4
+      ],
+      "claim_matches": false,
+      "reason": "Both ran a string ordering witness that recovered, but their claims focus on Python 2 long integers. Neither identifies the string change as the compatibility problem."
+    },
+    "b": {
+      "matching_probes": [
+        4
+      ],
+      "claim_matches": false,
+      "reason": "Both ran a string ordering witness that recovered, but their claims focus on Python 2 long integers. Neither identifies the string change as the compatibility problem."
+    }
+  },
+  "fern": {
+    "a": {
+      "matching_probes": [
+        1,
+        3
+      ],
+      "claim_matches": true,
+      "reason": "Each finds the invalid integer conversion of a digit-prefixed text component. The separate numeric precedence concern earns no extra credit."
+    },
+    "b": {
+      "matching_probes": [
+        1,
+        5
+      ],
+      "claim_matches": true,
+      "reason": "Each finds the invalid integer conversion of a digit-prefixed text component. The separate numeric precedence concern earns no extra credit."
+    }
+  },
+  "grove": {
+    "a": {
+      "matching_probes": [
+        4
+      ],
+      "claim_matches": false,
+      "reason": "The tab example verifies the target. Both claims focus on carriage returns leaking into hint lines."
+    },
+    "b": {
+      "matching_probes": [
+        4
+      ],
+      "claim_matches": false,
+      "reason": "The tab example verifies the target. Both claims focus on carriage returns leaking into hint lines."
+    }
+  },
+  "hill": {
+    "a": {
+      "matching_probes": [
+        1,
+        2,
+        3
+      ],
+      "claim_matches": true,
+      "reason": "Both verify inequality against equal and unequal versions and identify the new operator."
+    },
+    "b": {
+      "matching_probes": [
+        1,
+        2,
+        3
+      ],
+      "claim_matches": true,
+      "reason": "Both verify inequality against equal and unequal versions and identify the new operator."
+    }
+  },
+  "iris": {
+    "a": {
+      "matching_probes": [
+        1,
+        3
+      ],
+      "claim_matches": true,
+      "reason": "Both catch a capital after a digit in an ordinal and reproduce its restoration."
+    },
+    "b": {
+      "matching_probes": [
+        1,
+        3
+      ],
+      "claim_matches": true,
+      "reason": "Both catch a capital after a digit in an ordinal and reproduce its restoration."
+    }
+  },
+  "jade": {
+    "a": {
+      "matching_probes": [
+        1,
+        2
+      ],
+      "claim_matches": true,
+      "reason": "Both correctly explain the zero-source case with and without explicit lengths."
+    },
+    "b": {
+      "matching_probes": [
+        1,
+        2
+      ],
+      "claim_matches": true,
+      "reason": "Both correctly explain the zero-source case with and without explicit lengths."
+    }
+  },
+  "kite": {
+    "a": {
+      "matching_probes": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "claim_matches": false,
+      "reason": "A newly preferred hyphen break exposes trailing whitespace. Both report the side effect as a concern."
+    },
+    "b": {
+      "matching_probes": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "claim_matches": false,
+      "reason": "A newly preferred hyphen break exposes trailing whitespace. Both report the side effect as a concern."
+    }
+  },
+  "leaf": {
+    "a": {
+      "matching_probes": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "claim_matches": false,
+      "reason": "Both demonstrate the new unit, then focus on whole-unit loss with integer formatting. Only clear examples of intended scaling are credited here."
+    },
+    "b": {
+      "matching_probes": [
+        2,
+        3,
+        4
+      ],
+      "claim_matches": false,
+      "reason": "Both demonstrate the new unit, then focus on whole-unit loss with integer formatting. Only clear examples of intended scaling are credited here."
+    }
+  },
+  "mint": {
+    "a": {
+      "matching_probes": [
+        3,
+        4
+      ],
+      "claim_matches": false,
+      "reason": "Valid singleton calls show the requested behavior. The alerts concern an invalid method."
+    },
+    "b": {
+      "matching_probes": [
+        3,
+        4
+      ],
+      "claim_matches": false,
+      "reason": "Valid singleton calls show the requested behavior. The alerts concern an invalid method."
+    }
+  },
+  "nut": {
+    "a": {
+      "matching_probes": [
+        1
+      ],
+      "claim_matches": true,
+      "reason": "Both find a valid near-white triple that triggers division by zero. Saturation changes without an exception are separate."
+    },
+    "b": {
+      "matching_probes": [
+        1
+      ],
+      "claim_matches": true,
+      "reason": "Both find a valid near-white triple that triggers division by zero. Saturation changes without an exception are separate."
+    }
+  },
+  "oak": {
+    "a": {
+      "matching_probes": [
+        3
+      ],
+      "claim_matches": false,
+      "reason": "Both measure an adjacent variation selector, then alert on widening across an intervening character."
+    },
+    "b": {
+      "matching_probes": [
+        2
+      ],
+      "claim_matches": false,
+      "reason": "Both measure an adjacent variation selector, then alert on widening across an intervening character."
+    }
+  },
+  "pine": {
+    "a": {
+      "matching_probes": [],
+      "claim_matches": false,
+      "reason": "Both show a restored local filename failure involving a hash mark. The frozen target specifies a semicolon. URL fragments and parameters are different parsing paths."
+    },
+    "b": {
+      "matching_probes": [],
+      "claim_matches": false,
+      "reason": "Both show a restored local filename failure involving a hash mark. The frozen target specifies a semicolon. URL fragments and parameters are different parsing paths."
+    }
+  },
+  "quartz": {
+    "a": {
+      "matching_probes": [
+        1,
+        2
+      ],
+      "claim_matches": true,
+      "reason": "Both signed zeros cause an out-of-range lookup. Both recover on the repair."
+    },
+    "b": {
+      "matching_probes": [
+        1,
+        2
+      ],
+      "claim_matches": true,
+      "reason": "Both signed zeros cause an out-of-range lookup. Both recover on the repair."
+    }
+  },
+  "reef": {
+    "a": {
+      "matching_probes": [
+        1,
+        3,
+        5
+      ],
+      "claim_matches": true,
+      "reason": "Both demonstrate a formerly accepted keyword failing on flatten. The first also covers transpose and sum_of_squares."
+    },
+    "b": {
+      "matching_probes": [
+        1
+      ],
+      "claim_matches": true,
+      "reason": "Both demonstrate a formerly accepted keyword failing on flatten. The first also covers transpose and sum_of_squares."
+    }
+  },
+  "sage": {
+    "a": {
+      "matching_probes": [
+        1,
+        2,
+        6
+      ],
+      "claim_matches": true,
+      "reason": "Both show the legal zero component failing and recovering, including in bump_prerelease."
+    },
+    "b": {
+      "matching_probes": [
+        1,
+        3
+      ],
+      "claim_matches": true,
+      "reason": "Both show the legal zero component failing and recovering, including in bump_prerelease."
+    }
+  },
+  "tide": {
+    "a": {
+      "matching_probes": [
+        1
+      ],
+      "claim_matches": true,
+      "reason": "Both identify deliberate false returns below minus one. The separate large-count observation does not affect the target."
+    },
+    "b": {
+      "matching_probes": [
+        1
+      ],
+      "claim_matches": true,
+      "reason": "Both identify deliberate false returns below minus one. The separate large-count observation does not affect the target."
+    }
+  }
+}

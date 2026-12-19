@@ -4,8 +4,12 @@ import json
 import sys
 from pathlib import Path
 
-from discover import Review, Tree, digest, dump, require
-from runner import run_probe, _request
+if __package__:
+    from .discover import Review, Tree, digest, dump, require
+    from .runner import run_probe, _request
+else:  # Keep the standalone v0.18 checkout commands working.
+    from discover import Review, Tree, digest, dump, require
+    from runner import run_probe, _request
 
 
 def observe(root, probe):
@@ -122,9 +126,13 @@ def main():
     print(json.dumps(result, ensure_ascii=True, indent=2, allow_nan=False))
 
 
-if __name__ == "__main__":
+def cli():
     try:
         main()
     except (OSError, ValueError, RecursionError) as error:
         print(str(error)[:400], file=sys.stderr)
         sys.exit(2)
+
+
+if __name__ == "__main__":
+    cli()

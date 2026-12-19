@@ -28,6 +28,8 @@ def main():
     info = read(folder / "assignment.json")
     rev = Review(folder / "before", folder / "after", info["intent"])
     require(rev.pin == info["pin"], "Assignment changed")
+    if a.action == "submit":
+        require(not (folder / "plan.json").exists(), "This review is already submitted")
     plan = None
     if a.action == "brief":
         result = rev.brief()
@@ -41,13 +43,13 @@ def main():
         plan = convert(rev, json.loads(sys.stdin.read(262145), object_pairs_hook=unique))
         report = investigate(rev, plan, trusted=a.trust_code)
         result = {k:report[k] for k in ("status", "observations", "plan_hash")}
-    with (folder / "trace.jsonl").open("a", encoding="utf8") as f:
-        print(dump(dict(action=a.action, params=a.params, trusted=a.trust_code,
-                        plan_hash=result.get("plan_hash"))), file=f)
     if a.action == "submit":
         require(a.trust_code or not plan["probes"], "Submit only after observing the calls")
         with (folder / "plan.json").open("x", encoding="utf8") as f:
             print(json.dumps(plan, ensure_ascii=False, indent=2), file=f)
+    with (folder / "trace.jsonl").open("a", encoding="utf8") as f:
+        print(dump(dict(action=a.action, params=a.params, trusted=a.trust_code,
+                        plan_hash=result.get("plan_hash"))), file=f)
     print(json.dumps(result, ensure_ascii=False))
 
 

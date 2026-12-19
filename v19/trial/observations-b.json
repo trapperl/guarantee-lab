@@ -1,0 +1,3716 @@
+{
+  "ash": {
+    "version": "0.18",
+    "pin": "750e035bed273f076df4124b36ae0645a420902f97523b41a6445958d1395d63",
+    "trees": {
+      "before": "aec6df37f0eb53a00da1c201f23d4f82f4f413d36629181fb039aa54fedac6b4",
+      "after": "5db63927f6c30aa593e0d19bb391a2ef9f64f705777031a91fb7ad6537d3b020"
+    },
+    "plan_hash": "df105fa2ae4ae7e6d7ba81817d071a35ea4b2bb497cb5ca28714ab322ec115de",
+    "citations": [
+      {
+        "side": "after",
+        "path": "jmespath/parser.py",
+        "start": 167,
+        "end": 174,
+        "kind": "code",
+        "sha256": "88cfc2329978be8752454f01cddc6dffa7edeecdaed1da2a43e1dcea34be1221",
+        "excerpt_hash": "d7cedffb87659e06affd4da37b7fcc113d61cd61e5fd5552c6ea3091d00f4c67"
+      },
+      {
+        "side": "after",
+        "path": "jmespath/parser.py",
+        "start": 304,
+        "end": 330,
+        "kind": "code",
+        "sha256": "88cfc2329978be8752454f01cddc6dffa7edeecdaed1da2a43e1dcea34be1221",
+        "excerpt_hash": "4600dc42285460ed3d3941b7ba0575accf7ce02ec873aa7a45e03233f8f653d6"
+      },
+      {
+        "side": "after",
+        "path": "jmespath/parser.py",
+        "start": 367,
+        "end": 378,
+        "kind": "code",
+        "sha256": "88cfc2329978be8752454f01cddc6dffa7edeecdaed1da2a43e1dcea34be1221",
+        "excerpt_hash": "f4a6c8425d9f9b15cc26b59986e1ea980b7d2273d2bb4c527988a16e8e62a9ae"
+      },
+      {
+        "side": "after",
+        "path": "jmespath/visitor.py",
+        "start": 149,
+        "end": 159,
+        "kind": "code",
+        "sha256": "5332e97f69f7ad35997ed0ecc11dc8c71eccbe75e0e2903f074a68374609f3a7",
+        "excerpt_hash": "c0d245d18d98951b508fc2b48ea14ba89473916d07f461218397dca1886e367f"
+      },
+      {
+        "side": "after",
+        "path": "jmespath/visitor.py",
+        "start": 189,
+        "end": 204,
+        "kind": "code",
+        "sha256": "5332e97f69f7ad35997ed0ecc11dc8c71eccbe75e0e2903f074a68374609f3a7",
+        "excerpt_hash": "011bc80f5ea93d60afa6597c09987532485463e7245c521edf5dcc003d591478"
+      },
+      {
+        "side": "after",
+        "path": "tests/compliance/slice.json",
+        "start": 159,
+        "end": 168,
+        "kind": "test",
+        "sha256": "dc40dd6338cb7a5eac891af0fd21a4341c0057a6a64e4ab236314909eeaefdc3",
+        "excerpt_hash": "96d9c1da7baf2c74347500479742bcb582cb5ab31cfeb8aeea58b68a7b72d5dd"
+      },
+      {
+        "side": "after",
+        "path": "docs/specification.rst",
+        "start": 244,
+        "end": 262,
+        "kind": "docs",
+        "sha256": "ef92399ba5dacf865511815ada383fc8233a06f4494b517ea7d3666c2708233d",
+        "excerpt_hash": "d7b96778ce8b25e16a03d4799ffc2e2114bc9be9faaeb605892a52b0d008fa2a"
+      },
+      {
+        "side": "after",
+        "path": "docs/specification.rst",
+        "start": 274,
+        "end": 281,
+        "kind": "docs",
+        "sha256": "ef92399ba5dacf865511815ada383fc8233a06f4494b517ea7d3666c2708233d",
+        "excerpt_hash": "c7f69c26dda747b521dfb38ac3ddd6898fc3adcf80aa1c988b3e58957f7d8f03"
+      },
+      {
+        "side": "before",
+        "path": "jmespath/parser.py",
+        "start": 166,
+        "end": 174,
+        "kind": "code",
+        "sha256": "7fa77b23439c61338d04d65e7dd4c213087ede23434c8605315be1437eb70dc8",
+        "excerpt_hash": "719170fca44b4781f891fda09c5fadd769b02bab333760ca653dc86769eb4b74"
+      }
+    ],
+    "observations": [
+      {
+        "probe": 1,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": null
+        },
+        "after": {
+          "kind": "return",
+          "value": null
+        }
+      },
+      {
+        "probe": 2,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": null
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            1,
+            2
+          ]
+        }
+      },
+      {
+        "probe": 3,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": [
+            1,
+            2,
+            3
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "probe": 4,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": [
+            null,
+            1
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            null,
+            1
+          ]
+        }
+      },
+      {
+        "probe": 5,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": [
+            null,
+            1
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            1
+          ]
+        }
+      },
+      {
+        "probe": 6,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": null
+        },
+        "after": {
+          "kind": "return",
+          "value": 1
+        }
+      }
+    ],
+    "assessment": "concern",
+    "claim": "A bare [:] now drops nulls even with no field to project. On [null,1], [:] | [0] changes from null to 1. The parser skips projection after an integer index, so [0][:] on [[null,1]] still preserves both entries and [0][:2].a on a nested list of objects still returns null where [0] | [:2].a now returns [1,2].",
+    "releaseAuthorized": false,
+    "status": "difference_observed"
+  },
+  "birch": {
+    "version": "0.18",
+    "pin": "05628b88b22eeb4eddab2ec8c4719be52cd89d8b734d57b7cd7f0f6281d22e1c",
+    "trees": {
+      "before": "fc6164d2ce556a11c68ea94fa1084b310e34625f65c4935fd58aeeff5295544c",
+      "after": "64629f0ecd7a211a5c6cf89707983fb5dc47afad1bb4fb740fccda6fd7aefd0b",
+      "fix": "6f02573c01fd8f225aec143a192d65b02b6d92efd5da8110d557e8cc9e71d52d"
+    },
+    "plan_hash": "21b111c9d41738f5a18a9a810cc268b9e0ec69451eb0f64b0b57c52e48e6710d",
+    "citations": [
+      {
+        "side": "before",
+        "path": "Lib/email/_parseaddr.py",
+        "start": 64,
+        "end": 74,
+        "kind": "code",
+        "sha256": "22a87f53fc734eef3a32b73ab4dd18cf4ffb5d4bda859089f000486d919a62f4",
+        "excerpt_hash": "4ad9b7e719e52d88fed86c7ee76b48b7bd389aaec59c7bc4fad39e385cb68652"
+      },
+      {
+        "side": "before",
+        "path": "Lib/email/_parseaddr.py",
+        "start": 132,
+        "end": 150,
+        "kind": "code",
+        "sha256": "22a87f53fc734eef3a32b73ab4dd18cf4ffb5d4bda859089f000486d919a62f4",
+        "excerpt_hash": "dd0bc894d889d1b71335dbc7f2e81363a12ffff5aaee8aa3353487682176296d"
+      },
+      {
+        "side": "after",
+        "path": "Lib/email/_parseaddr.py",
+        "start": 45,
+        "end": 62,
+        "kind": "code",
+        "sha256": "47097f4efa5283d4462573b5883614c29ebed0374f21304c5709bb174f3efa81",
+        "excerpt_hash": "6f7500eccd42c765602a15f786f5cc5f6550ba67f9fcd402850eba04ac271a2f"
+      },
+      {
+        "side": "after",
+        "path": "Lib/email/_parseaddr.py",
+        "start": 79,
+        "end": 89,
+        "kind": "code",
+        "sha256": "47097f4efa5283d4462573b5883614c29ebed0374f21304c5709bb174f3efa81",
+        "excerpt_hash": "4ad9b7e719e52d88fed86c7ee76b48b7bd389aaec59c7bc4fad39e385cb68652"
+      },
+      {
+        "side": "after",
+        "path": "Lib/email/_parseaddr.py",
+        "start": 147,
+        "end": 167,
+        "kind": "code",
+        "sha256": "47097f4efa5283d4462573b5883614c29ebed0374f21304c5709bb174f3efa81",
+        "excerpt_hash": "54ef8feca31420c3ba6341614cd507f0c89d83b9efee267649bc0fad75d2ced2"
+      },
+      {
+        "side": "after",
+        "path": "Lib/email/_parseaddr.py",
+        "start": 170,
+        "end": 186,
+        "kind": "code",
+        "sha256": "47097f4efa5283d4462573b5883614c29ebed0374f21304c5709bb174f3efa81",
+        "excerpt_hash": "e315b5c1954409faaa9fa0be337944f1d71a789859742edc687edf6ca73aeda8"
+      },
+      {
+        "side": "after",
+        "path": "Lib/email/utils.py",
+        "start": 36,
+        "end": 43,
+        "kind": "code",
+        "sha256": "a1a272d6d7caab6d0bba29712044a8bdbb4d48c503fa472b040e2beb3543b1ff",
+        "excerpt_hash": "dfd88b0cef33b35da77e17c7165134564696fe52c1b151a5071a265527d6ea09"
+      },
+      {
+        "side": "after",
+        "path": "Lib/email/utils.py",
+        "start": 218,
+        "end": 236,
+        "kind": "code",
+        "sha256": "a1a272d6d7caab6d0bba29712044a8bdbb4d48c503fa472b040e2beb3543b1ff",
+        "excerpt_hash": "48da277e4b65be851f8edef37874a9ffaffef20a8553a5633f45a5782f5b8188"
+      },
+      {
+        "side": "after",
+        "path": "Lib/test/test_email/test_utils.py",
+        "start": 37,
+        "end": 45,
+        "kind": "test",
+        "sha256": "e03ed24854f1ce179a8e6edf3d206d95090a4dfb01384570b2b84b10f5280532",
+        "excerpt_hash": "4a6ed230b371ef75ff0117784bcbaf20fa35e2473ee76ab24a8d983fad0beafc"
+      },
+      {
+        "side": "before",
+        "path": "Lib/email/_parseaddr.py",
+        "start": 153,
+        "end": 169,
+        "kind": "code",
+        "sha256": "22a87f53fc734eef3a32b73ab4dd18cf4ffb5d4bda859089f000486d919a62f4",
+        "excerpt_hash": "e315b5c1954409faaa9fa0be337944f1d71a789859742edc687edf6ca73aeda8"
+      },
+      {
+        "side": "before",
+        "path": "Lib/test/test_email/test_email.py",
+        "start": 2617,
+        "end": 2628,
+        "kind": "test",
+        "sha256": "a9e04eb336ce9ecc82b5333a7d4e50602fc9334f399f80fe836b86e4b5d5800f",
+        "excerpt_hash": "47e1d77b026b7ec12d1325cd62cf24d9eb7dc79d53506672a04fc84959ff4230"
+      }
+    ],
+    "observations": [
+      {
+        "probe": 1,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": null
+        },
+        "after": {
+          "kind": "raise",
+          "type": "TypeError"
+        },
+        "fix": {
+          "kind": "return",
+          "value": null
+        },
+        "restored": true
+      },
+      {
+        "probe": 2,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": null
+        },
+        "after": {
+          "kind": "raise",
+          "type": "TypeError"
+        },
+        "fix": {
+          "kind": "return",
+          "value": null
+        },
+        "restored": true
+      },
+      {
+        "probe": 3,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": [
+            2003,
+            2,
+            25,
+            13,
+            47,
+            26,
+            0,
+            1,
+            -1,
+            null
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            2003,
+            2,
+            25,
+            13,
+            47,
+            26,
+            0,
+            1,
+            -1,
+            0
+          ]
+        },
+        "fix": {
+          "kind": "return",
+          "value": [
+            2003,
+            2,
+            25,
+            13,
+            47,
+            26,
+            0,
+            1,
+            -1,
+            0
+          ]
+        },
+        "restored": false
+      },
+      {
+        "probe": 4,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": [
+            2003,
+            2,
+            25,
+            13,
+            47,
+            26,
+            0,
+            1,
+            -1,
+            0
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            2003,
+            2,
+            25,
+            13,
+            47,
+            26,
+            0,
+            1,
+            -1,
+            0
+          ]
+        },
+        "fix": {
+          "kind": "return",
+          "value": [
+            2003,
+            2,
+            25,
+            13,
+            47,
+            26,
+            0,
+            1,
+            -1,
+            0
+          ]
+        },
+        "restored": false
+      },
+      {
+        "probe": 5,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": [
+            2003,
+            2,
+            25,
+            13,
+            47,
+            26,
+            0,
+            1,
+            -1,
+            -28800
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            2003,
+            2,
+            25,
+            13,
+            47,
+            26,
+            0,
+            1,
+            -1,
+            -28800
+          ]
+        },
+        "fix": {
+          "kind": "return",
+          "value": [
+            2003,
+            2,
+            25,
+            13,
+            47,
+            26,
+            0,
+            1,
+            -1,
+            -28800
+          ]
+        },
+        "restored": false
+      },
+      {
+        "probe": 6,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": [
+            2003,
+            2,
+            25,
+            13,
+            47,
+            26,
+            0,
+            1,
+            -1,
+            null
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            2003,
+            2,
+            25,
+            13,
+            47,
+            26,
+            0,
+            1,
+            -1,
+            0
+          ]
+        },
+        "fix": {
+          "kind": "return",
+          "value": [
+            2003,
+            2,
+            25,
+            13,
+            47,
+            26,
+            0,
+            1,
+            -1,
+            0
+          ]
+        },
+        "restored": false
+      }
+    ],
+    "assessment": "concern",
+    "claim": "Both email.utils.parsedate_tz and parsedate now raise TypeError for '25 Feb 2003' because the wrapper indexes a None result, breaking callers that check for None. Adding ' 13:47:26' with a missing or unknown zone now yields offset 0 instead of None, so mktime_tz treats local time as UTC. Explicit -0000 still yields 0.",
+    "releaseAuthorized": false,
+    "status": "difference_observed"
+  },
+  "cedar": {
+    "version": "0.18",
+    "pin": "15c2628777e2c68d23cd8d5ae6fc1f31317394efe3f32615a7813980da6515e2",
+    "trees": {
+      "before": "ab694af36e8b6ac9fa3e143df9eb38e08f9618ca9f48e17d484a3fb32d9db9c9",
+      "after": "3bf1b800c418faed0d281173b8fdadc0c7579e0c8eeca3de6ca6479e1a6d7a8a",
+      "fix": "a4f4b496fd949fef49ab8058892ddcccf88d25106de8aab610c74e5a57a25e7c"
+    },
+    "plan_hash": "f0a51d1e2b0aff6b284c4c07192ece33f83445df7bb5dbeccf963b109b76601c",
+    "citations": [
+      {
+        "side": "before",
+        "path": "more_itertools/more.py",
+        "start": 813,
+        "end": 818,
+        "kind": "code",
+        "sha256": "7e9e2b5901f8528f8bfdb32cc79a970536bba6a95cb64b7b85c8b375abaf6982",
+        "excerpt_hash": "fe0686d34c111bf50fe9ee1a3ccf57d61595b9b45f0a81f0ceb1e22f4b1de1cb"
+      },
+      {
+        "side": "before",
+        "path": "more_itertools/more.py",
+        "start": 840,
+        "end": 855,
+        "kind": "code",
+        "sha256": "7e9e2b5901f8528f8bfdb32cc79a970536bba6a95cb64b7b85c8b375abaf6982",
+        "excerpt_hash": "87fc134abfa69fbf5cbe2cddde521f759b32b328f0dec0f7c2826bcba1d185f4"
+      },
+      {
+        "side": "after",
+        "path": "more_itertools/more.py",
+        "start": 813,
+        "end": 818,
+        "kind": "code",
+        "sha256": "34aedd065e5d140f75f905bdddd693426d312de292426bb8f74bfb6a3db106e6",
+        "excerpt_hash": "fe0686d34c111bf50fe9ee1a3ccf57d61595b9b45f0a81f0ceb1e22f4b1de1cb"
+      },
+      {
+        "side": "after",
+        "path": "more_itertools/more.py",
+        "start": 840,
+        "end": 859,
+        "kind": "code",
+        "sha256": "34aedd065e5d140f75f905bdddd693426d312de292426bb8f74bfb6a3db106e6",
+        "excerpt_hash": "40190f133972723e395cbe8150965e1905ddf7895cde1df104edae1183ca686b"
+      },
+      {
+        "side": "before",
+        "path": "tests/test_more.py",
+        "start": 724,
+        "end": 739,
+        "kind": "test",
+        "sha256": "ab6ba526ea6383f54987e030eb23459e92f9dd6ace4ab291598fc5b9ff939e49",
+        "excerpt_hash": "5b695975076da3ca91f76a1ff7af3ca510a39558a7849bcd78ffb04cfc2d7dc7"
+      },
+      {
+        "side": "before",
+        "path": "tests/test_more.py",
+        "start": 746,
+        "end": 759,
+        "kind": "test",
+        "sha256": "ab6ba526ea6383f54987e030eb23459e92f9dd6ace4ab291598fc5b9ff939e49",
+        "excerpt_hash": "bf3a5e5b37ef610042c2856d925c4e78107ac775335a33aafb62ec044227fe82"
+      },
+      {
+        "side": "before",
+        "path": "tests/test_more.py",
+        "start": 775,
+        "end": 778,
+        "kind": "test",
+        "sha256": "ab6ba526ea6383f54987e030eb23459e92f9dd6ace4ab291598fc5b9ff939e49",
+        "excerpt_hash": "95ade96d61c6b966a249491c4180017fece5df17c9a9c1af688a93cbc7cfc5b6"
+      }
+    ],
+    "observations": [
+      {
+        "probe": 1,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              2,
+              3,
+              4
+            ],
+            [
+              3,
+              4,
+              5
+            ]
+          ]
+        },
+        "after": {
+          "kind": "raise",
+          "type": "UnboundLocalError"
+        },
+        "fix": {
+          "kind": "return",
+          "value": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              2,
+              3,
+              4
+            ],
+            [
+              3,
+              4,
+              5
+            ]
+          ]
+        },
+        "restored": true
+      },
+      {
+        "probe": 2,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6
+            ],
+            [
+              7,
+              null,
+              null
+            ]
+          ]
+        },
+        "after": {
+          "kind": "raise",
+          "type": "UnboundLocalError"
+        },
+        "fix": {
+          "kind": "return",
+          "value": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6
+            ],
+            [
+              7,
+              null,
+              null
+            ]
+          ]
+        },
+        "restored": true
+      },
+      {
+        "probe": 3,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": []
+        },
+        "after": {
+          "kind": "raise",
+          "type": "UnboundLocalError"
+        },
+        "fix": {
+          "kind": "return",
+          "value": []
+        },
+        "restored": true
+      },
+      {
+        "probe": 4,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": [
+            []
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            []
+          ]
+        },
+        "fix": {
+          "kind": "return",
+          "value": [
+            []
+          ]
+        },
+        "restored": false
+      }
+    ],
+    "assessment": "concern",
+    "claim": "Iterating windowed([1, 2, 3, 4, 5], 3) now raises UnboundLocalError instead of yielding three windows. The generator reads the local iterable before assigning it, so every positive width with a valid step fails before either windowing branch. Width zero still yields one empty tuple.",
+    "releaseAuthorized": false,
+    "status": "difference_observed"
+  },
+  "dune": {
+    "version": "0.18",
+    "pin": "55ebe730066cf7ac7c5c7ff425714f6727b3e46fff644a631f51edc91a376cbb",
+    "trees": {
+      "before": "5b20cf9e9997d0d9dbc40943a7d882711ce77aab06898be92bcf7792e24dd170",
+      "after": "8f660231775ec50a545df692038c22ed8f273a42a7ba6d53eaf3c95beeec3c88"
+    },
+    "plan_hash": "80bcb19467d64f8b99ff8381320719e2ab3bee24eff6a06a99409c37e637b727",
+    "citations": [
+      {
+        "side": "before",
+        "path": "inflection/__init__.py",
+        "start": 168,
+        "end": 171,
+        "kind": "code",
+        "sha256": "709591c4185ff9667512773e48d308ef940747a68598d3f9c512504bba9d6af4",
+        "excerpt_hash": "7a1487b92b98277178241f9c30844d099d3fb778544d2eb74544bf7651fa1421"
+      },
+      {
+        "side": "after",
+        "path": "inflection/__init__.py",
+        "start": 147,
+        "end": 171,
+        "kind": "code",
+        "sha256": "2f7a1dbef3b6908672e43473c85231b0e7b68fd9c5d72241ea86f9e25f238ed7",
+        "excerpt_hash": "e63eb0efcdff110fc63d1176e2005b13d5d66714cde4c33c1b79edb9581a5f0a"
+      },
+      {
+        "side": "after",
+        "path": "test_inflection.py",
+        "start": 352,
+        "end": 358,
+        "kind": "test",
+        "sha256": "56417fd6fd3ef96bf246d30b3ee497fbe0402cd9c3b349678e50ecff2dc62664",
+        "excerpt_hash": "e93d2f662fa16900ea3ffb69a3ddd200e242b16ad95815417c4fcd4c2527fb48"
+      }
+    ],
+    "observations": [
+      {
+        "probe": 1,
+        "comparison": "changed_from_exception",
+        "before": {
+          "kind": "raise",
+          "type": "IndexError"
+        },
+        "after": {
+          "kind": "return",
+          "value": ""
+        }
+      },
+      {
+        "probe": 2,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": ""
+        },
+        "after": {
+          "kind": "return",
+          "value": ""
+        }
+      },
+      {
+        "probe": 3,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": "a"
+        },
+        "after": {
+          "kind": "return",
+          "value": "a"
+        }
+      },
+      {
+        "probe": 4,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": "deviceType"
+        },
+        "after": {
+          "kind": "return",
+          "value": "deviceType"
+        }
+      },
+      {
+        "probe": 5,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": "i̇temName"
+        },
+        "after": {
+          "kind": "return",
+          "value": "i̇temName"
+        }
+      }
+    ],
+    "assessment": "intended",
+    "claim": "camelize('', False) now returns an empty string instead of raising IndexError, matching the default mode. The slice keeps the same first character for every nonempty string, so lower camel casing is unchanged for 'A' and 'device_type'.",
+    "releaseAuthorized": false,
+    "status": "difference_observed"
+  },
+  "elm": {
+    "version": "0.18",
+    "pin": "bbe06828c85e606ed24e190e7ba6e1725af9a16b78bf4e66d70a53cc6a06e094",
+    "trees": {
+      "before": "427e90eb8c5a5180d9350d0c21e8aa82160e6b30025a70d321c7f2153a99fdf5",
+      "after": "173e5c3e57e4b6502de75ad7c2103abdb639b6c7093db94eb8e538115168335c",
+      "fix": "ab58fad65151aa72f5bbe3133963891e71af68ee8f14f6e485524a47ade1c6fd"
+    },
+    "plan_hash": "85a888c8262f1cbf594d5ba41646ef2318dead59fc4cfeef159559ea31c42da5",
+    "citations": [
+      {
+        "side": "before",
+        "path": "setup.py",
+        "start": 26,
+        "end": 31,
+        "kind": "code",
+        "sha256": "924a757ea56076172f19ce58a0b40f7eeed8811fd80962b7e504773dd0dd5333",
+        "excerpt_hash": "c133a40ec0506f9d8918e0f1cea26d0277016dcb5286782cbc2209a4bf78fa41"
+      },
+      {
+        "side": "before",
+        "path": "docs/specification.rst",
+        "start": 615,
+        "end": 620,
+        "kind": "docs",
+        "sha256": "ef92399ba5dacf865511815ada383fc8233a06f4494b517ea7d3666c2708233d",
+        "excerpt_hash": "a47fd47317c0d35025a59ce9e60bb58b0e422465ef9b7bd3ae387e405f7044fa"
+      },
+      {
+        "side": "before",
+        "path": "docs/specification.rst",
+        "start": 668,
+        "end": 675,
+        "kind": "docs",
+        "sha256": "ef92399ba5dacf865511815ada383fc8233a06f4494b517ea7d3666c2708233d",
+        "excerpt_hash": "dcc93960c09b4f826532cb8dc8db24bba293d648b13bb4364e855b3c711dcd27"
+      },
+      {
+        "side": "before",
+        "path": "jmespath/lexer.py",
+        "start": 1,
+        "end": 3,
+        "kind": "code",
+        "sha256": "00358d1a44efd2537df633f309f0ac9af29a19a70698124957484c3004738d92",
+        "excerpt_hash": "a00e34278a9e250745f4ab3371601c619e4bd67f43a2688782fe0e10999aa61e"
+      },
+      {
+        "side": "before",
+        "path": "jmespath/lexer.py",
+        "start": 150,
+        "end": 155,
+        "kind": "code",
+        "sha256": "00358d1a44efd2537df633f309f0ac9af29a19a70698124957484c3004738d92",
+        "excerpt_hash": "d393fb947620e4783f1d722f62a2ad160b0472cb8d65a314b909de72f759f8d9"
+      },
+      {
+        "side": "before",
+        "path": "jmespath/visitor.py",
+        "start": 78,
+        "end": 86,
+        "kind": "code",
+        "sha256": "9ea144ea29fb3d22376096bc69f0ce4e0fe096ed6a8a601771f1cfaf4554b888",
+        "excerpt_hash": "1788f2da771f07a3e7865adc140118282cd7212f913152151de7f67b1a029cc9"
+      },
+      {
+        "side": "before",
+        "path": "jmespath/visitor.py",
+        "start": 117,
+        "end": 122,
+        "kind": "code",
+        "sha256": "9ea144ea29fb3d22376096bc69f0ce4e0fe096ed6a8a601771f1cfaf4554b888",
+        "excerpt_hash": "febddec7d8ccb157e5e5af09c87f9fe063079a66717e7cdf17a258fdb2dad91b"
+      },
+      {
+        "side": "after",
+        "path": "jmespath/visitor.py",
+        "start": 36,
+        "end": 46,
+        "kind": "code",
+        "sha256": "eff5c061b6c63eb1abfc8e4841191d5f473dd91861af29537187f91f32395158",
+        "excerpt_hash": "a781dc9e648bf66b89a8773f7f33cb3dd683fa7a6b41e16a064c70de61262cb8"
+      },
+      {
+        "side": "after",
+        "path": "jmespath/visitor.py",
+        "start": 130,
+        "end": 148,
+        "kind": "code",
+        "sha256": "eff5c061b6c63eb1abfc8e4841191d5f473dd91861af29537187f91f32395158",
+        "excerpt_hash": "235af6e70db95f86896305f21452eb39ab4f15f9d0a31581416cdb8eb696c9d1"
+      },
+      {
+        "side": "after",
+        "path": "jmespath/visitor.py",
+        "start": 163,
+        "end": 174,
+        "kind": "code",
+        "sha256": "eff5c061b6c63eb1abfc8e4841191d5f473dd91861af29537187f91f32395158",
+        "excerpt_hash": "c66820b650b3bbce9b4262fde5fc825f4a856078de6744aa0ccb3067abf9feb4"
+      },
+      {
+        "side": "before",
+        "path": "tests/compliance/filters.json",
+        "start": 446,
+        "end": 460,
+        "kind": "test",
+        "sha256": "98dddfab200894422fd43c04f8d7628812326b41c6ee4d7e6da47d944fa63f06",
+        "excerpt_hash": "9abda992740b8d63d9db54a802b79fd50630c1037dc82747c0a3a0906eaced2e"
+      },
+      {
+        "side": "before",
+        "path": "tests/compliance/boolean.json",
+        "start": 205,
+        "end": 256,
+        "kind": "test",
+        "sha256": "942f39cbda335207bf957260c233a01f8c7984c6766f143ce2c3cb4bde1b66d7",
+        "excerpt_hash": "c0c22ae19b210fff2026cbf59b9c2891b89f0bb8a204e69f96ce98f186b4240c"
+      }
+    ],
+    "observations": [
+      {
+        "probe": 1,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": [
+            1,
+            2
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            1,
+            2
+          ]
+        },
+        "fix": {
+          "kind": "return",
+          "value": [
+            1,
+            2
+          ]
+        },
+        "restored": false
+      },
+      {
+        "probe": 2,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": [
+            1,
+            2
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            1,
+            2
+          ]
+        },
+        "fix": {
+          "kind": "return",
+          "value": [
+            1,
+            2
+          ]
+        },
+        "restored": false
+      },
+      {
+        "probe": 3,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": [
+            1,
+            2,
+            true,
+            false,
+            4.5
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            1,
+            2,
+            4.5
+          ]
+        },
+        "fix": {
+          "kind": "return",
+          "value": [
+            1,
+            2,
+            4.5
+          ]
+        },
+        "restored": false
+      },
+      {
+        "probe": 4,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": true
+        },
+        "after": {
+          "kind": "return",
+          "value": null
+        },
+        "fix": {
+          "kind": "return",
+          "value": true
+        },
+        "restored": true
+      },
+      {
+        "probe": 5,
+        "comparison": "changed_from_exception",
+        "before": {
+          "kind": "raise",
+          "type": "TypeError"
+        },
+        "after": {
+          "kind": "return",
+          "value": null
+        },
+        "fix": {
+          "kind": "return",
+          "value": null
+        },
+        "restored": false
+      },
+      {
+        "probe": 6,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": [
+            false,
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            false,
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        "fix": {
+          "kind": "return",
+          "value": [
+            false,
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        "restored": false
+      }
+    ],
+    "assessment": "concern",
+    "claim": "On supported Python 2.7, JSON decodes 9223372036854775808 as a long. By inspection, the new int/float check makes [?@ < `9223372036854775808`] on [1,2] silently return [] instead of [1,2]. Python 3 retained both in the probe. Excluding booleans and strings matches the spec.",
+    "releaseAuthorized": false,
+    "status": "difference_observed"
+  },
+  "fern": {
+    "version": "0.18",
+    "pin": "3e65ee4140fbb36eb1810af8949a7c8f220b684b088b04dbac529c7dfe9a73ce",
+    "trees": {
+      "before": "e1d22508cac5f7ad629a41af41a166276122593844e51629f7c3684008a867dd",
+      "after": "3edcd573e8f22b9c051ec8c832119feefc59d5ec6daf8241574c0a039c19ff37",
+      "fix": "5ffdccb4e555b27aa0e0f475f1c248aa97632b7dc97559ec3edd304be7370afc"
+    },
+    "plan_hash": "4de79c7d325fde287f854d8e2175cc0531b2ad815b3acea02ec9496f920af46d",
+    "citations": [
+      {
+        "side": "after",
+        "path": "semver.py",
+        "start": 5,
+        "end": 9,
+        "kind": "code",
+        "sha256": "65f5ce8bc1ebb9470a8b80dad03e3c1ac61899e580fe216b2130bc73cbad8472",
+        "excerpt_hash": "c2f91b1ca35b9d24d1bc25aec770dc3cea8791338ae2157383649659c3b14a69"
+      },
+      {
+        "side": "before",
+        "path": "semver.py",
+        "start": 34,
+        "end": 39,
+        "kind": "code",
+        "sha256": "d92aaead0a5dcd9c22f8475455c2bbdf5cf59252d3b299a9def5292ac87fecd7",
+        "excerpt_hash": "fb3eca13d0ebefde3b6cce5bdcc6359e5a9c9593b2cd0d1df95dc801ea8260de"
+      },
+      {
+        "side": "after",
+        "path": "semver.py",
+        "start": 34,
+        "end": 58,
+        "kind": "code",
+        "sha256": "65f5ce8bc1ebb9470a8b80dad03e3c1ac61899e580fe216b2130bc73cbad8472",
+        "excerpt_hash": "efd1e669e3df20589b983db74d9750ecf2d5bb6c5fba8e21d4608992c89d720d"
+      },
+      {
+        "side": "after",
+        "path": "tests/semver_test.py",
+        "start": 131,
+        "end": 141,
+        "kind": "test",
+        "sha256": "04cfc6a8af1ef27c03021409b6b8be0b414ee7d5c80ea7b44607c4a19c7d0c83",
+        "excerpt_hash": "05ad5c77d953c6cdc081c8014223d0eb204c7d7bab2d3465a87b57475d83cc5a"
+      },
+      {
+        "side": "after",
+        "path": "semver.py",
+        "start": 95,
+        "end": 100,
+        "kind": "code",
+        "sha256": "65f5ce8bc1ebb9470a8b80dad03e3c1ac61899e580fe216b2130bc73cbad8472",
+        "excerpt_hash": "67a8126a3e40b54ad656d9a58793dc8aa410c1fd0c9f9c7e264f07a22185a68e"
+      }
+    ],
+    "observations": [
+      {
+        "probe": 1,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": -1
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "fix": {
+          "kind": "return",
+          "value": -1
+        },
+        "restored": true
+      },
+      {
+        "probe": 2,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": {
+            "major": 1,
+            "minor": 2,
+            "patch": 3,
+            "prerelease": "2a",
+            "build": null
+          }
+        },
+        "after": {
+          "kind": "return",
+          "value": {
+            "major": 1,
+            "minor": 2,
+            "patch": 3,
+            "prerelease": "2a",
+            "build": null
+          }
+        },
+        "fix": {
+          "kind": "return",
+          "value": {
+            "major": 1,
+            "minor": 2,
+            "patch": 3,
+            "prerelease": "2a",
+            "build": null
+          }
+        },
+        "restored": false
+      },
+      {
+        "probe": 3,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": -1
+        },
+        "after": {
+          "kind": "return",
+          "value": -1
+        },
+        "fix": {
+          "kind": "return",
+          "value": -1
+        },
+        "restored": false
+      },
+      {
+        "probe": 4,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": -1
+        },
+        "after": {
+          "kind": "return",
+          "value": 1
+        },
+        "fix": {
+          "kind": "return",
+          "value": 1
+        },
+        "restored": false
+      },
+      {
+        "probe": 5,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": -1
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "fix": {
+          "kind": "return",
+          "value": -1
+        },
+        "restored": true
+      },
+      {
+        "probe": 6,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": "1.2.3-2"
+        },
+        "after": {
+          "kind": "return",
+          "value": "1.2.3-rc"
+        },
+        "fix": {
+          "kind": "return",
+          "value": "1.2.3-2"
+        },
+        "restored": true
+      }
+    ],
+    "assessment": "concern",
+    "claim": "compare('1.2.3-2a', '1.2.3-2b') now raises ValueError instead of returning -1. A leading digit sends the entire valid identifier to int(). The new tuple ranks also reverse numeric precedence, so min_ver picks 1.2.3-rc over 1.2.3-2 despite the rule stated in the test.",
+    "releaseAuthorized": false,
+    "status": "difference_observed"
+  },
+  "grove": {
+    "version": "0.18",
+    "pin": "3829af738487e6be82f0f5c0f97f01bb418aa11b39fed1e26d550bbba6908b8d",
+    "trees": {
+      "before": "c1a0a38e1d48b0bd1261e2a7062b90a7b0935de85e3889c13a03da77c99931e4",
+      "after": "78b528adf5f844629484d5b5c3ae66d980430a97de411342abc9cda2b64e0d07"
+    },
+    "plan_hash": "531b6692dc44210a822cd83fa0d182b20a10d790c013555522630e7788edead2",
+    "citations": [
+      {
+        "side": "before",
+        "path": "Lib/difflib.py",
+        "start": 1050,
+        "end": 1065,
+        "kind": "code",
+        "sha256": "d2c1a06edb78b19ce0014c2da68b84250de0269cf67b55071559e623e0ce696b",
+        "excerpt_hash": "8d8ca8c6204182f4cb6e9d23b3163ae499257d7aa5ac3a5f21dbd90c303b98b2"
+      },
+      {
+        "side": "after",
+        "path": "Lib/difflib.py",
+        "start": 737,
+        "end": 742,
+        "kind": "code",
+        "sha256": "1e42a9efb13807161d2ce1339fb25c3ac09e06b365d50e49f8c034a8da689852",
+        "excerpt_hash": "0474f73684ef33281215b32471961b557b7cb129ae747b822e08707cda72c126"
+      },
+      {
+        "side": "after",
+        "path": "Lib/difflib.py",
+        "start": 1045,
+        "end": 1054,
+        "kind": "code",
+        "sha256": "1e42a9efb13807161d2ce1339fb25c3ac09e06b365d50e49f8c034a8da689852",
+        "excerpt_hash": "0fe9c1bf69c70b7bbc72becfc0b9f4df15805f91aeea13912ffe07e52e436d10"
+      },
+      {
+        "side": "after",
+        "path": "Lib/difflib.py",
+        "start": 1333,
+        "end": 1368,
+        "kind": "code",
+        "sha256": "1e42a9efb13807161d2ce1339fb25c3ac09e06b365d50e49f8c034a8da689852",
+        "excerpt_hash": "f3f98807e2ca803ed090fcd8d97701eb2481b9fa0fce79edc2b289fbc75fa727"
+      },
+      {
+        "side": "before",
+        "path": "Doc/library/difflib.rst",
+        "start": 65,
+        "end": 81,
+        "kind": "docs",
+        "sha256": "46745ea0b0985d7cb36d1bbe37d4b2e25ac81c14996c4fb5f7d19a922541d58c",
+        "excerpt_hash": "314502faf72adaadf8c2dd7ecdf1b2e2dc92edccd4195ea31b2ad1113e5d8c35"
+      },
+      {
+        "side": "after",
+        "path": "Lib/test/test_difflib.py",
+        "start": 88,
+        "end": 100,
+        "kind": "test",
+        "sha256": "88b90cbf10e21efb0e3e043890d942eed25474d87bd6ef43d30100d6b17f7aea",
+        "excerpt_hash": "4bdec207e16f24073bd6a316a1b6e6a1073e100dafa0eac669d984692a2866c3"
+      },
+      {
+        "side": "before",
+        "path": "Doc/library/difflib.rst",
+        "start": 668,
+        "end": 677,
+        "kind": "docs",
+        "sha256": "46745ea0b0985d7cb36d1bbe37d4b2e25ac81c14996c4fb5f7d19a922541d58c",
+        "excerpt_hash": "21f27c4be99b34655fb7e1e90537768a52f375ddd94d926197b50ae7fbe81737"
+      },
+      {
+        "side": "after",
+        "path": "Lib/difflib.py",
+        "start": 989,
+        "end": 1009,
+        "kind": "code",
+        "sha256": "1e42a9efb13807161d2ce1339fb25c3ac09e06b365d50e49f8c034a8da689852",
+        "excerpt_hash": "c70df40a9ac813a65c326f8a4743d1469d0749c70208519b0a3820c013646b56"
+      }
+    ],
+    "observations": [
+      {
+        "probe": 1,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": [
+            "- page\r\n",
+            "?      -\n",
+            "+ page\r"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "- page\r\n",
+            "?     \r-\n",
+            "+ page\r"
+          ]
+        }
+      },
+      {
+        "probe": 2,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": [
+            "- page\r",
+            "+ page\r\n",
+            "?      +\n"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "- page\r",
+            "+ page\r\n",
+            "?     \r+\n"
+          ]
+        }
+      },
+      {
+        "probe": 3,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": [
+            "- page\r\n",
+            "?     -\n",
+            "+ page\n"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "- page\r\n",
+            "?     -\n",
+            "+ page\n"
+          ]
+        }
+      },
+      {
+        "probe": 4,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": [
+            "- page\t1234\n",
+            "?         ^\n",
+            "+ page\t1235\n",
+            "?         ^\n"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "- page\t1234\n",
+            "?     \t   ^\n",
+            "+ page\t1235\n",
+            "?     \t   ^\n"
+          ]
+        }
+      },
+      {
+        "probe": 5,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": [
+            "- page 1234\n",
+            "?         ^\n",
+            "+ page 1235\n",
+            "?         ^\n"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "- page 1234\n",
+            "?         ^\n",
+            "+ page 1235\n",
+            "?         ^\n"
+          ]
+        }
+      },
+      {
+        "probe": 6,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": [
+            "- page\f1234\n",
+            "?         ^\n",
+            "+ page\f1235\n",
+            "?         ^\n"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "- page\f1234\n",
+            "?     \f   ^\n",
+            "+ page\f1235\n",
+            "?     \f   ^\n"
+          ]
+        }
+      }
+    ],
+    "assessment": "concern",
+    "claim": "When ndiff compares ['page\\r\\n'] with ['page\\r'], it now copies the shared carriage return into the hint ('?     \\r-\\n'). On a terminal the minus overwrites the question mark, and universal-newline readers see a separate unprefixed '-' line. Previously the hint used spaces. Only horizontal tabs need copying for the tab fix.",
+    "releaseAuthorized": false,
+    "status": "difference_observed"
+  },
+  "hill": {
+    "version": "0.18",
+    "pin": "f5adf16279128a703519029455cd4ab946d0b96d01fc376d1c315f362d055fa6",
+    "trees": {
+      "before": "58f358492a7a04cf1e651d42b0ffa58e6742f4f632f9b1884d87bf4a2a521461",
+      "after": "3bd5b2cb71099d99f89035709d478afee00a743310acdd70ac063d444f2a1c66"
+    },
+    "plan_hash": "957272ed53a645c7ecbe841d146da56c622c2bf3980236de606324b43b4db784",
+    "citations": [
+      {
+        "side": "before",
+        "path": "semver.py",
+        "start": 77,
+        "end": 100,
+        "kind": "code",
+        "sha256": "e969f27200255d94464ce744635d77abdd2f891133b488bfb2b8d9654310af53",
+        "excerpt_hash": "4b02f7b8941ba1c81693ed54cc0aecacedfbb6c42682cff005304e11af6fb63f"
+      },
+      {
+        "side": "after",
+        "path": "semver.py",
+        "start": 77,
+        "end": 101,
+        "kind": "code",
+        "sha256": "34eca93580832b68cdd45414aaff9f53363d24296fbe46ca45fc71b2840e29c7",
+        "excerpt_hash": "a737d93f7f5ce7ef096acbe6851ec90412a07749093e4c6cb33d6f24b37f888c"
+      },
+      {
+        "side": "after",
+        "path": "tests.py",
+        "start": 52,
+        "end": 74,
+        "kind": "code",
+        "sha256": "05ccfe97a374be25739dd50d0d564044bc6e4aa6f5f0cb84c9a570154cc68b89",
+        "excerpt_hash": "d5a99973d06b13e20a1d49604e7f23d82aa0b7540e05148bcfce4ff0eeb50383"
+      },
+      {
+        "side": "before",
+        "path": "tests.py",
+        "start": 70,
+        "end": 76,
+        "kind": "code",
+        "sha256": "a4544531e58eb98eb13ce53d56742408fb4a970bad45e5034def288d7e32c277",
+        "excerpt_hash": "24258fdd1c1ac9f3d76314441dcb3699a60a9eb5284a9b1d7076c09f0a4f3299"
+      }
+    ],
+    "observations": [
+      {
+        "probe": 1,
+        "comparison": "changed_from_exception",
+        "before": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "after": {
+          "kind": "return",
+          "value": true
+        }
+      },
+      {
+        "probe": 2,
+        "comparison": "changed_from_exception",
+        "before": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "after": {
+          "kind": "return",
+          "value": true
+        }
+      },
+      {
+        "probe": 3,
+        "comparison": "changed_from_exception",
+        "before": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "after": {
+          "kind": "return",
+          "value": false
+        }
+      },
+      {
+        "probe": 4,
+        "comparison": "changed_from_exception",
+        "before": {
+          "kind": "raise",
+          "type": "KeyError"
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        }
+      },
+      {
+        "probe": 5,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": true
+        },
+        "after": {
+          "kind": "return",
+          "value": true
+        }
+      },
+      {
+        "probe": 6,
+        "comparison": "same",
+        "before": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        }
+      }
+    ],
+    "assessment": "intended",
+    "claim": "For 2.3.7, match now returns True for !=2.3.6 and !=2.3.8 and False for !=2.3.7. The unsupported =2.3.7 now raises the tested ValueError instead of leaking a KeyError from the operator table. Valid == still works and a lone ! remains invalid.",
+    "releaseAuthorized": false,
+    "status": "difference_observed"
+  },
+  "iris": {
+    "version": "0.18",
+    "pin": "40e3c6ff195eccde991d8f009a83adefecc03b63c922e07ad75ad96f190cf434",
+    "trees": {
+      "before": "be9d0bb5b13674607d16caad73dc9d0bfa9fbc54f7692d1c42ac9758c3c7a562",
+      "after": "45fb705ea10dd071b830f2fac3b83b805b7780e01c25182dde40d4b5741526d5",
+      "fix": "a4b95bb4e8fc7c43fa91df9d3888edfab457405ba8190ab5b3297a7771df8f42"
+    },
+    "plan_hash": "7e47bff5de088d163ada175bdc758f0f709ba190850d9f86413ad06cb0aa33c3",
+    "citations": [
+      {
+        "side": "before",
+        "path": "inflection.py",
+        "start": 354,
+        "end": 376,
+        "kind": "code",
+        "sha256": "827baa36dbe8a542d56318d6ea6308c8f02d4e0bff1e647c899fbd1100a6682d",
+        "excerpt_hash": "f2484922a0cda62d5c4cbbd708f57d3edbec30957bceee286765eed69419ee6a"
+      },
+      {
+        "side": "after",
+        "path": "inflection.py",
+        "start": 354,
+        "end": 376,
+        "kind": "code",
+        "sha256": "e16ccf2e7f8cdb575d732120eeed99575e8026629264efcee1567b149b9b434c",
+        "excerpt_hash": "fdb6c0678bc110f0d12fb168150544a067560b7438827ff084ce5ae786833cf7"
+      },
+      {
+        "side": "after",
+        "path": "inflection.py",
+        "start": 413,
+        "end": 416,
+        "kind": "code",
+        "sha256": "e16ccf2e7f8cdb575d732120eeed99575e8026629264efcee1567b149b9b434c",
+        "excerpt_hash": "78989af66ee667ce425563de898536d48b2f46b3c3cf5adbadeae880bcbbca2c"
+      },
+      {
+        "side": "after",
+        "path": "inflection.py",
+        "start": 236,
+        "end": 246,
+        "kind": "code",
+        "sha256": "e16ccf2e7f8cdb575d732120eeed99575e8026629264efcee1567b149b9b434c",
+        "excerpt_hash": "273d644bcf3a0e4d44a92f41f0cc58c0bf23e193e4ebf43b3d1e3e6a0871367a"
+      },
+      {
+        "side": "after",
+        "path": "test_inflection.py",
+        "start": 183,
+        "end": 196,
+        "kind": "test",
+        "sha256": "f92c5085ba83c07192ca12fd024d828a734b7996226893bf9d72e649fc10200b",
+        "excerpt_hash": "e034d16d6c1798255771af85294a4838dabc4ef89b9d08d6ffce2cb7167969d6"
+      }
+    ],
+    "observations": [
+      {
+        "probe": 1,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": "1st Place"
+        },
+        "after": {
+          "kind": "return",
+          "value": "1St Place"
+        },
+        "fix": {
+          "kind": "return",
+          "value": "1st Place"
+        },
+        "restored": true
+      },
+      {
+        "probe": 2,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": "1 St Place"
+        },
+        "after": {
+          "kind": "return",
+          "value": "1 St Place"
+        },
+        "fix": {
+          "kind": "return",
+          "value": "1st Place"
+        },
+        "restored": false
+      },
+      {
+        "probe": 3,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": "1st Place"
+        },
+        "after": {
+          "kind": "return",
+          "value": "1St Place"
+        },
+        "fix": {
+          "kind": "return",
+          "value": "1st Place"
+        },
+        "restored": true
+      },
+      {
+        "probe": 4,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": "Ana índia"
+        },
+        "after": {
+          "kind": "return",
+          "value": "Ana Índia"
+        },
+        "fix": {
+          "kind": "return",
+          "value": "Ana Índia"
+        },
+        "restored": false
+      },
+      {
+        "probe": 5,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": "First Place"
+        },
+        "after": {
+          "kind": "return",
+          "value": "First Place"
+        },
+        "fix": {
+          "kind": "return",
+          "value": "First Place"
+        },
+        "restored": false
+      },
+      {
+        "probe": 6,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": "1st"
+        },
+        "after": {
+          "kind": "return",
+          "value": "1st"
+        },
+        "fix": {
+          "kind": "return",
+          "value": "1st"
+        },
+        "restored": false
+      }
+    ],
+    "assessment": "concern",
+    "claim": "titleize('1st place') changes from '1st Place' to '1St Place'. The new str.title() capitalizes the first letter after a digit inside an ordinal. Calling titleize again on '1St Place' then splits the ordinal into '1 St Place' because underscore treats a digit followed by an uppercase letter as a word break.",
+    "releaseAuthorized": false,
+    "status": "difference_observed"
+  },
+  "jade": {
+    "version": "0.18",
+    "pin": "2b923d9134ecd60b5f88f0ad94b5643ad91af3ec0d86b4ec1c5a89e34e6d4193",
+    "trees": {
+      "before": "e04e70203112c122d96c2050f9b955a28255fa1db1d4f2d3b235df3da46ac3db",
+      "after": "645de60009a205df1d67651cbd7bff6f32a3eeee75a27e4c3ab76a1b06d7e56f"
+    },
+    "plan_hash": "7754c3c003f2d57ce86cb00477cd9c0d3a2754ca795870df9f246fbc06fbbcd7",
+    "citations": [
+      {
+        "side": "before",
+        "path": "more_itertools/more.py",
+        "start": 1336,
+        "end": 1352,
+        "kind": "code",
+        "sha256": "95e9af91c2d706004b7a1189607e708badf702018a1386ebfc1811131ec28d18",
+        "excerpt_hash": "bc00c7f815b3a5f3ddb97606154443e19e6ea12cd7d3743c920786c1f12f9ae0"
+      },
+      {
+        "side": "after",
+        "path": "more_itertools/more.py",
+        "start": 1328,
+        "end": 1355,
+        "kind": "code",
+        "sha256": "9c4160868f8f83a7b69a503b4b5f76c2a145a016ec2ad40f40c04e490265fdc6",
+        "excerpt_hash": "4b1cf2c4eaa9a8d401d85c8d1642157a7e28f194adf4d985d5576e407304fea9"
+      },
+      {
+        "side": "after",
+        "path": "tests/test_more.py",
+        "start": 1169,
+        "end": 1178,
+        "kind": "test",
+        "sha256": "104cfa27f49775dddb99475c6c2f472b99240179cc1a5e15f81397e815b265e0",
+        "excerpt_hash": "ce63e03a054d498c9b75be2e0e22ceeb5d422d95731342a1bd90788f8207e85b"
+      },
+      {
+        "side": "before",
+        "path": "tests/test_more.py",
+        "start": 1230,
+        "end": 1235,
+        "kind": "test",
+        "sha256": "463deb16bc9c4e40f4eafe2f2588915d354087bb41b95045459713e71c519e23",
+        "excerpt_hash": "f3d4d431d03fbe1f2a39e670f76559d30b14976e434dd390054685e126e1f29c"
+      },
+      {
+        "side": "before",
+        "path": "more_itertools/more.pyi",
+        "start": 273,
+        "end": 275,
+        "kind": "code",
+        "sha256": "2b37a92723b15e8f11cfa1bd549a5877c79875d5e58554761caf51639b65ed79",
+        "excerpt_hash": "f7def7bb79219f8bc232e5afe16f2bf673fc303544c8106f557b5b130fa46500"
+      }
+    ],
+    "observations": [
+      {
+        "probe": 1,
+        "comparison": "changed_from_exception",
+        "before": {
+          "kind": "raise",
+          "type": "IndexError"
+        },
+        "after": {
+          "kind": "return",
+          "value": []
+        }
+      },
+      {
+        "probe": 2,
+        "comparison": "changed_from_exception",
+        "before": {
+          "kind": "raise",
+          "type": "IndexError"
+        },
+        "after": {
+          "kind": "return",
+          "value": []
+        }
+      },
+      {
+        "probe": 3,
+        "comparison": "same",
+        "before": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        }
+      },
+      {
+        "probe": 4,
+        "comparison": "same",
+        "before": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        }
+      },
+      {
+        "probe": 5,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": []
+        },
+        "after": {
+          "kind": "return",
+          "value": []
+        }
+      },
+      {
+        "probe": 6,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": [
+            1,
+            2,
+            4,
+            3
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            1,
+            2,
+            4,
+            3
+          ]
+        }
+      }
+    ],
+    "assessment": "intended",
+    "claim": "Iterating interleave_evenly([]) with lengths omitted or set to [] now yields nothing instead of raising IndexError on lengths_desc[0]. The zero-input guard follows length-count validation, so mismatches still raise ValueError. Empty inner lists and mixed inputs retain their previous results.",
+    "releaseAuthorized": false,
+    "status": "difference_observed"
+  },
+  "kite": {
+    "version": "0.18",
+    "pin": "2c00c5b7cf877bf046e719ea25b4161496758b3adadd50e1a126afaa11b2d9e8",
+    "trees": {
+      "before": "8bb343e7cd57e95f44397569b83242d704447176fbfc5dddd9a59a62933ce615",
+      "after": "a3a6a82e6083252afd7c819889cf6f7c0bf84a2f8092068f9f2af8eff03aee95"
+    },
+    "plan_hash": "eff86b14e7ba05a444d2e13e3391fc238f03a4f9f334fc0b32a326e0e3cc3ea2",
+    "citations": [
+      {
+        "side": "before",
+        "path": "Doc/library/textwrap.rst",
+        "start": 199,
+        "end": 205,
+        "kind": "docs",
+        "sha256": "35d5ce525540e180adb180e5c5e063c4bba7627bf83bc4636548a9e375b896e3",
+        "excerpt_hash": "e20d23e42fa5bfde0c6df38265733cd6a3f4d14524a35dda40e36a8f329a976d"
+      },
+      {
+        "side": "before",
+        "path": "Lib/textwrap.py",
+        "start": 210,
+        "end": 219,
+        "kind": "code",
+        "sha256": "1c77f6f23a57bc4494c9d81d1e8d2cfb9cda241bf6d71b7db0af963ba9ad0190",
+        "excerpt_hash": "ba642e39347af92dfe6f44953011a94a70955d4d0e5ea075728c008a120922e4"
+      },
+      {
+        "side": "after",
+        "path": "Lib/textwrap.py",
+        "start": 208,
+        "end": 227,
+        "kind": "code",
+        "sha256": "e1541a31ac906294f915cadd0d780e1e5b256dc1897b560cdaf3fbf46d104cf0",
+        "excerpt_hash": "8ac382458de7a828137c007f5f000a776fa6e5f4cef2b796c6b24d2754830a1a"
+      },
+      {
+        "side": "after",
+        "path": "Lib/textwrap.py",
+        "start": 290,
+        "end": 322,
+        "kind": "code",
+        "sha256": "e1541a31ac906294f915cadd0d780e1e5b256dc1897b560cdaf3fbf46d104cf0",
+        "excerpt_hash": "054c2545b579352add4381c160a3f5985e9e4642b74ae320977cd54d627d5f58"
+      },
+      {
+        "side": "after",
+        "path": "Lib/textwrap.py",
+        "start": 376,
+        "end": 387,
+        "kind": "code",
+        "sha256": "e1541a31ac906294f915cadd0d780e1e5b256dc1897b560cdaf3fbf46d104cf0",
+        "excerpt_hash": "b7dfa2d0490b802cd1c923a7c159413590304d5b1eddbf54e4037e269d87155d"
+      },
+      {
+        "side": "after",
+        "path": "Lib/textwrap.py",
+        "start": 389,
+        "end": 399,
+        "kind": "code",
+        "sha256": "e1541a31ac906294f915cadd0d780e1e5b256dc1897b560cdaf3fbf46d104cf0",
+        "excerpt_hash": "d6e032368d08308291f0f2dd2934408cff8d0b2919ed0d3b5812c1a636ca68b2"
+      },
+      {
+        "side": "after",
+        "path": "Lib/test/test_textwrap.py",
+        "start": 653,
+        "end": 669,
+        "kind": "test",
+        "sha256": "72e5da91dbb14d19811eb3daf529abe62e7ccbab3bc3bb313fbe3cd08f4e9a0f",
+        "excerpt_hash": "ab9dc82cecb3568e67daeab6490be5b7e71dc39f7221b374b6eb4263ee75d542"
+      }
+    ],
+    "observations": [
+      {
+        "probe": 1,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": [
+            "1-1234",
+            "5 abcd",
+            "efg"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "1-",
+            "12345 ",
+            "abcdef",
+            "g"
+          ]
+        }
+      },
+      {
+        "probe": 2,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": [
+            "1-1234",
+            "5 abcd",
+            "efg"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "1-1234",
+            "5 abcd",
+            "efg"
+          ]
+        }
+      },
+      {
+        "probe": 3,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": [
+            "1-1234",
+            "5",
+            "abcdef"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "1-",
+            "12345",
+            "abcdef"
+          ]
+        }
+      },
+      {
+        "probe": 4,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": [
+            "1-1234",
+            "5 abcd",
+            "efg"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "1-",
+            "12345 ",
+            "abcdef",
+            "g"
+          ]
+        }
+      },
+      {
+        "probe": 5,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": "1-1234\n5 abcd\nefg"
+        },
+        "after": {
+          "kind": "return",
+          "value": "1-\n12345 \nabcdef\ng"
+        }
+      },
+      {
+        "probe": 6,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": [
+            "1-1234",
+            "5"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "1-",
+            "12345"
+          ]
+        }
+      }
+    ],
+    "assessment": "concern",
+    "claim": "wrap('1-12345 abcdefg', 6) now leaves a trailing space on line 2 ('12345 ') despite the default drop_whitespace=True. The intended break at '1-' exposes an existing cleanup bug. The five digits and space fill the line, so the oversized next word adds an empty slice. Cleanup removes only that slice. A six-letter next word leaves no trailing space.",
+    "releaseAuthorized": false,
+    "status": "difference_observed"
+  },
+  "leaf": {
+    "version": "0.18",
+    "pin": "f76fd9ce5086b79a73aff46e5ac25566111fbf736ff007a998937b584611225d",
+    "trees": {
+      "before": "f377f8e8510799c63b3c58666a6704c0519ae58aca1a6d4338d928a555dc8ad4",
+      "after": "6bc519d758edcf87b6090d6ac86cbce28a98b76c2a15062d947be145cb27470b"
+    },
+    "plan_hash": "824b760223665cd191238d377fd4e98ff5e81fcfe094c7a02aa1f0551ec64185",
+    "citations": [
+      {
+        "side": "before",
+        "path": "src/humanize/filesize.py",
+        "start": 5,
+        "end": 9,
+        "kind": "code",
+        "sha256": "9b0439ccec2e16b2f1f7fe272ccb19f727668eb3185979c4dfa4220548ca9a90",
+        "excerpt_hash": "067b24abd14d9a5b619581c21452a81dcf2edea4a46b21fb696a28647e6cd361"
+      },
+      {
+        "side": "before",
+        "path": "src/humanize/filesize.py",
+        "start": 61,
+        "end": 80,
+        "kind": "code",
+        "sha256": "9b0439ccec2e16b2f1f7fe272ccb19f727668eb3185979c4dfa4220548ca9a90",
+        "excerpt_hash": "b46887acaa4e5f9ead5b70aa7a475f40beb2e14b8609be181436aedc43abb298"
+      },
+      {
+        "side": "after",
+        "path": "src/humanize/filesize.py",
+        "start": 5,
+        "end": 31,
+        "kind": "code",
+        "sha256": "294971566311ee154b6de50989309b3e7bf78c734029dbf3b44536ab063a5707",
+        "excerpt_hash": "9a750f03abca13e87d5b3ee99ec1ae99840ff0744c6028458d560ebd7806e301"
+      },
+      {
+        "side": "after",
+        "path": "src/humanize/filesize.py",
+        "start": 58,
+        "end": 76,
+        "kind": "code",
+        "sha256": "294971566311ee154b6de50989309b3e7bf78c734029dbf3b44536ab063a5707",
+        "excerpt_hash": "d7ec5dcb0b55199e8a14aaa6d042fce5e52ae92c003caa614d3861f7dd267c8b"
+      },
+      {
+        "side": "after",
+        "path": "src/humanize/filesize.py",
+        "start": 85,
+        "end": 101,
+        "kind": "code",
+        "sha256": "294971566311ee154b6de50989309b3e7bf78c734029dbf3b44536ab063a5707",
+        "excerpt_hash": "d8dedb8ed82a7436858def9838850b54f67fd00e758ebf502dc5d66b49159471"
+      },
+      {
+        "side": "after",
+        "path": "tests/test_filesize.py",
+        "start": 21,
+        "end": 24,
+        "kind": "test",
+        "sha256": "4a62c7fd5d8a99d1b2d8bbf410d15ef1def19d286d9c2c8cae5bedb4f9b93193",
+        "excerpt_hash": "7bbc8b45a8bfb6feca75c628a9bc83f1875b2f8122d89d6b7b7584a65bef84d0"
+      },
+      {
+        "side": "after",
+        "path": "tests/test_filesize.py",
+        "start": 33,
+        "end": 35,
+        "kind": "test",
+        "sha256": "4a62c7fd5d8a99d1b2d8bbf410d15ef1def19d286d9c2c8cae5bedb4f9b93193",
+        "excerpt_hash": "be9a6b6f8c3a9cbf50f0b7fdf44426deae023d357365e83fe693d60afad32a17"
+      },
+      {
+        "side": "after",
+        "path": "tests/test_filesize.py",
+        "start": 53,
+        "end": 64,
+        "kind": "test",
+        "sha256": "4a62c7fd5d8a99d1b2d8bbf410d15ef1def19d286d9c2c8cae5bedb4f9b93193",
+        "excerpt_hash": "ba372df917f2214d62dc48f5e41ccaabc4b6aeb80c829e342776d762203d99f4"
+      }
+    ],
+    "observations": [
+      {
+        "probe": 1,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": "79000 YB"
+        },
+        "after": {
+          "kind": "return",
+          "value": "78 RB"
+        }
+      },
+      {
+        "probe": 2,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": "78000 YB"
+        },
+        "after": {
+          "kind": "return",
+          "value": "78 RB"
+        }
+      },
+      {
+        "probe": 3,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": "80000 YB"
+        },
+        "after": {
+          "kind": "return",
+          "value": "80 RB"
+        }
+      },
+      {
+        "probe": 4,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": "79000.0 YB"
+        },
+        "after": {
+          "kind": "return",
+          "value": "79.0 RB"
+        }
+      },
+      {
+        "probe": 5,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": "79000.0000000000000000 YB"
+        },
+        "after": {
+          "kind": "return",
+          "value": "78.9999999999999858 RB"
+        }
+      },
+      {
+        "probe": 6,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": "100 YB"
+        },
+        "after": {
+          "kind": "return",
+          "value": "100 YB"
+        }
+      }
+    ],
+    "assessment": "concern",
+    "claim": "naturalsize(79 * 10**27, format=\"%d\") previously returned the correct \"79000 YB\". It now prints \"78 RB\" for both 78 and 79 ronnabytes. The new scale produces 78.9999999999999858 for exactly 79 RB, so %d truncates a whole ronnabyte away. The default format still shows \"79.0 RB\".",
+    "releaseAuthorized": false,
+    "status": "difference_observed"
+  },
+  "mint": {
+    "version": "0.18",
+    "pin": "19a1bf05c3a26c58d845b4d245473fca03625ed4cb3da15f2a50b0bbdc3c713f",
+    "trees": {
+      "before": "a0a5ad0001d13ebf97abe5ac79b21e41f753233bc89de8187c1b8e9162b2c998",
+      "after": "84fb31bdb470edc33cf936068a1833b7d1cba2a7ff0063307ae9177e20632cf4"
+    },
+    "plan_hash": "ad339cc0a7a7d8ce9f6622ff05345a5243d3f0c9bbf0caaa8f994eea6bed2569",
+    "citations": [
+      {
+        "side": "before",
+        "path": "Lib/statistics.py",
+        "start": 842,
+        "end": 848,
+        "kind": "code",
+        "sha256": "d87d3a790494040b6991f40d456a79d9ba7e2edbd096efdf6381a732c61806ab",
+        "excerpt_hash": "41d24a9b906e5398d50b1bcee2297aeef6a54b17922c2f430ac099a592100c30"
+      },
+      {
+        "side": "after",
+        "path": "Lib/statistics.py",
+        "start": 842,
+        "end": 868,
+        "kind": "code",
+        "sha256": "fd5e22ae951c28551561f9a12559b1b749282a7dab6e742a6a760267b7b03f84",
+        "excerpt_hash": "ce4194b50da9394cce2fa0c2dc9b5b49092a75929b49f3bc48d86fc93bfa2657"
+      },
+      {
+        "side": "after",
+        "path": "Lib/test/test_statistics.py",
+        "start": 2509,
+        "end": 2512,
+        "kind": "test",
+        "sha256": "8a3f420ee02f5736d44435c610cd5bfa80ba2e6967e5a15fb895ee450c4fdd46",
+        "excerpt_hash": "a0d19b4ba77cebc9ddddc9bbb2ff09a586ae0d986f55d7163c2129d0086528d3"
+      },
+      {
+        "side": "after",
+        "path": "Doc/library/statistics.rst",
+        "start": 628,
+        "end": 631,
+        "kind": "docs",
+        "sha256": "56e84f5b824f8278fd604b01e398da5855795f5532d97f3811aa761cd1c68d14",
+        "excerpt_hash": "4bd318cfa333485e3136e67d8102fd0a3be1e93f3456dbcdb0c6dfb308932ccc"
+      },
+      {
+        "side": "after",
+        "path": "Lib/test/test_statistics.py",
+        "start": 2457,
+        "end": 2461,
+        "kind": "test",
+        "sha256": "8a3f420ee02f5736d44435c610cd5bfa80ba2e6967e5a15fb895ee450c4fdd46",
+        "excerpt_hash": "642721e4c737d73246269e494421c7fb55253d8bd9d3c97c4d13a5e2127e54c0"
+      }
+    ],
+    "observations": [
+      {
+        "probe": 1,
+        "comparison": "changed_from_exception",
+        "before": {
+          "kind": "raise",
+          "type": "StatisticsError"
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            10,
+            10,
+            10
+          ]
+        }
+      },
+      {
+        "probe": 2,
+        "comparison": "same",
+        "before": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        }
+      },
+      {
+        "probe": 3,
+        "comparison": "changed_from_exception",
+        "before": {
+          "kind": "raise",
+          "type": "StatisticsError"
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            10,
+            10,
+            10
+          ]
+        }
+      },
+      {
+        "probe": 4,
+        "comparison": "changed_from_exception",
+        "before": {
+          "kind": "raise",
+          "type": "StatisticsError"
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            10,
+            10,
+            10
+          ]
+        }
+      },
+      {
+        "probe": 5,
+        "comparison": "same",
+        "before": {
+          "kind": "raise",
+          "type": "StatisticsError"
+        },
+        "after": {
+          "kind": "raise",
+          "type": "StatisticsError"
+        }
+      },
+      {
+        "probe": 6,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": [
+            7.5,
+            15.0,
+            22.5
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            7.5,
+            15.0,
+            22.5
+          ]
+        }
+      }
+    ],
+    "assessment": "concern",
+    "claim": "The new single-point return bypasses method validation. quantiles([10], method='X') now returns [10, 10, 10] instead of raising StatisticsError. A caller building estimates one sample at a time gets plausible results for a misspelled method until the second sample triggers ValueError.",
+    "releaseAuthorized": false,
+    "status": "difference_observed"
+  },
+  "nut": {
+    "version": "0.18",
+    "pin": "f9aa1d8580cd1dda51cbcbaa57667f12ef1dcc3c868dde26917dc63c6c41aa23",
+    "trees": {
+      "before": "3d4129f1ec1d44cb9793bbd6de1b52a5d124c15bbc937b268a1c4e2f407eeeec",
+      "after": "715f971812d8ab5df89f5346add4fd4d984febbb2748362d54ab6fc844f0a06f",
+      "fix": "751145444fde4d914a8e37a42fef75552fc40f8d7d69319809f51e7cf6e78604"
+    },
+    "plan_hash": "9a4f7028226f643ac1ca26335c4d26c95c209626fe35a4089a259dd160a6687e",
+    "citations": [
+      {
+        "side": "before",
+        "path": "Doc/library/colorsys.rst",
+        "start": 13,
+        "end": 19,
+        "kind": "docs",
+        "sha256": "55abe40092d02ba8574b00884b0b3df1028cfb778e87b32d5c601a0b277cc59f",
+        "excerpt_hash": "866256218c6828f58796ab8093cb364a95156044d353d253c234ea0c14994fac"
+      },
+      {
+        "side": "before",
+        "path": "Doc/library/colorsys.rst",
+        "start": 40,
+        "end": 42,
+        "kind": "docs",
+        "sha256": "55abe40092d02ba8574b00884b0b3df1028cfb778e87b32d5c601a0b277cc59f",
+        "excerpt_hash": "babe6725a78914f1de48abea4d158f695d9e7878cfdce876c96e9b1499082be4"
+      },
+      {
+        "side": "before",
+        "path": "Lib/colorsys.py",
+        "start": 75,
+        "end": 86,
+        "kind": "code",
+        "sha256": "134f6ffca766df778fc0aa49ada506fc1b351911da50fd83191dde19d80ea9a1",
+        "excerpt_hash": "c018553766526e1c79c3453f7b6b01db916334693b94747dacfd99652e8d581d"
+      },
+      {
+        "side": "after",
+        "path": "Lib/colorsys.py",
+        "start": 75,
+        "end": 87,
+        "kind": "code",
+        "sha256": "ab78926242b393e09aeb37854f11cce2160cafce02ef713e4aac341abed9b040",
+        "excerpt_hash": "c8e58356012e8074eec7a39d6386980d9d6b046c36eee23ac33b983896e5d5fa"
+      },
+      {
+        "side": "before",
+        "path": "Lib/test/test_colorsys.py",
+        "start": 45,
+        "end": 53,
+        "kind": "test",
+        "sha256": "198abd1776985516063e74ebaf0f83f9a3b46dba40142720199f0f1d52e77f0b",
+        "excerpt_hash": "59b2f5ca7cce28dfae03077785c4f5fb01b41dacfe2e56fbb62ea5c08125bb38"
+      }
+    ],
+    "observations": [
+      {
+        "probe": 1,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": [
+            0.16666666666666666,
+            1.0,
+            1.0
+          ]
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ZeroDivisionError"
+        },
+        "fix": {
+          "kind": "return",
+          "value": [
+            0.16666666666666666,
+            1.0,
+            1.0
+          ]
+        },
+        "restored": true
+      },
+      {
+        "probe": 2,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "fix": {
+          "kind": "return",
+          "value": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "restored": false
+      },
+      {
+        "probe": 3,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": [
+            0.16666666666666666,
+            0.9999999999999999,
+            1.0
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            0.16666666666666666,
+            0.9999999999999999,
+            1.0
+          ]
+        },
+        "fix": {
+          "kind": "return",
+          "value": [
+            0.16666666666666666,
+            0.9999999999999999,
+            1.0
+          ]
+        },
+        "restored": false
+      },
+      {
+        "probe": 4,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": [
+            0.16666666666666666,
+            0.9999999999999998,
+            1.0
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            0.16666666666666666,
+            0.9999999999999998,
+            1.25
+          ]
+        },
+        "fix": {
+          "kind": "return",
+          "value": [
+            0.16666666666666666,
+            0.9999999999999998,
+            1.0
+          ]
+        },
+        "restored": true
+      },
+      {
+        "probe": 5,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": [
+            0.16666666666666666,
+            0.875,
+            1.0
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            0.16666666666666666,
+            0.875,
+            1.0
+          ]
+        },
+        "fix": {
+          "kind": "return",
+          "value": [
+            0.16666666666666666,
+            0.875,
+            1.0
+          ]
+        },
+        "restored": false
+      }
+    ],
+    "assessment": "concern",
+    "claim": "rgb_to_hls(1.0, 1.0, 0.9999999999999999) now raises ZeroDivisionError for a valid near-white color. Adding the unequal extremes first rounds their sum to 2.0, making the saturation denominator zero. With blue set to 0.9999999999999994, saturation exceeds the documented limit at 1.25. Subtracting each extreme in turn previously gave 1.0 saturation for both inputs.",
+    "releaseAuthorized": false,
+    "status": "difference_observed"
+  },
+  "oak": {
+    "version": "0.18",
+    "pin": "26b9cb7b8ca18349de4601bed5bf6b9ff469b18dc2b6887465d61e802034a977",
+    "trees": {
+      "before": "8965aee645d175d07aa6c9674aa174cb34eddec57a923e3d6685be29e3def30e",
+      "after": "133faff2c9f8935f205c6166da713e6762b3a5701799f00092ff4747fc707153"
+    },
+    "plan_hash": "f725c1ad94bf95fc84506b6ded41de8fae995a49fe51d595e00466e9fc7c1d39",
+    "citations": [
+      {
+        "side": "before",
+        "path": "wcwidth/wcwidth.py",
+        "start": 177,
+        "end": 194,
+        "kind": "code",
+        "sha256": "47463a6eb2fddf09b09e447fe0c87a63ce5063cdf4aacf9393f3e9f6d104f209",
+        "excerpt_hash": "af1b55ed35e21e0201c140287ac01ba05ac1e5f104fec4b19df66608f60d34ef"
+      },
+      {
+        "side": "after",
+        "path": "wcwidth/wcwidth.py",
+        "start": 179,
+        "end": 212,
+        "kind": "code",
+        "sha256": "3fdf9382fbfe52120047a1c772a9faf8e3af54b3ee1f8c736401498ae384cb2a",
+        "excerpt_hash": "b77e85b1b34173d0e8d94b29360a7fc27163894e015e3729cd29f5871ebec6d3"
+      },
+      {
+        "side": "after",
+        "path": "docs/specs.rst",
+        "start": 21,
+        "end": 44,
+        "kind": "docs",
+        "sha256": "7a348e8ee912c1d90a5118bb5ed4f2f48fd332f5d24d6d63c746e1b3fcf26d77",
+        "excerpt_hash": "b71e58b632de6a078306381a2508e2465393d5ecf0964f4932d45203384d4366"
+      },
+      {
+        "side": "after",
+        "path": "docs/specs.rst",
+        "start": 46,
+        "end": 57,
+        "kind": "docs",
+        "sha256": "7a348e8ee912c1d90a5118bb5ed4f2f48fd332f5d24d6d63c746e1b3fcf26d77",
+        "excerpt_hash": "c154a95c7db54526793f8c6be87f67ca89441916bd67f855bbad1458aafc0a24"
+      },
+      {
+        "side": "after",
+        "path": "tests/emoji-variation-sequences.txt",
+        "start": 12,
+        "end": 13,
+        "kind": "test",
+        "sha256": "8a67d0429a5831d91e744bc5170d43dc66ddccd42c6f532cbe421dc406b571fd",
+        "excerpt_hash": "c292bebb5e2f09f7000be03439bfd52f22aae0998d95b445edb534b9880d7c5a"
+      },
+      {
+        "side": "after",
+        "path": "wcwidth/table_vs16.py",
+        "start": 7,
+        "end": 13,
+        "kind": "code",
+        "sha256": "84f6eea05c66c6b19fb8169ea2178c4c01a6801d9ae04b9d87162c62890b7faa",
+        "excerpt_hash": "d308b5ec54b8724e87b5db84984dbaf3a2000ac45051b41f4635aff0046fc205"
+      },
+      {
+        "side": "after",
+        "path": "tests/test_emojis.py",
+        "start": 213,
+        "end": 243,
+        "kind": "test",
+        "sha256": "a9c48aa583d84978c5b777d591c1bf17e647fb2fa4321393276392b630972e89",
+        "excerpt_hash": "e48a74f6698bdf62c4718411392dd57103bf9a44580acef9ea7243d4d603406b"
+      }
+    ],
+    "observations": [
+      {
+        "probe": 1,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": 1
+        },
+        "after": {
+          "kind": "return",
+          "value": 2
+        }
+      },
+      {
+        "probe": 2,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": 1
+        },
+        "after": {
+          "kind": "return",
+          "value": 2
+        }
+      },
+      {
+        "probe": 3,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": 1
+        },
+        "after": {
+          "kind": "return",
+          "value": 1
+        }
+      },
+      {
+        "probe": 4,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": 0
+        },
+        "after": {
+          "kind": "return",
+          "value": 0
+        }
+      },
+      {
+        "probe": 5,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": 1
+        },
+        "after": {
+          "kind": "return",
+          "value": 2
+        }
+      },
+      {
+        "probe": 6,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": 1
+        },
+        "after": {
+          "kind": "return",
+          "value": 1
+        }
+      }
+    ],
+    "assessment": "concern",
+    "claim": "wcswidth now counts \"#\\u200b\\ufe0f\" as 2 cells instead of 1. The zero-width space leaves # as the last measured character, so VS16 widens it across a separator. Only the adjacent # + VS16 pair is listed as emoji style.",
+    "releaseAuthorized": false,
+    "status": "difference_observed"
+  },
+  "pine": {
+    "version": "0.18",
+    "pin": "766d14c47fafca69388801d0ae2c3d62637a67263e0e9422d6abbb0761398f68",
+    "trees": {
+      "before": "df0846d01d53c77aadb59d0f5712e3151ac7b34f5667a5c5e757882e682a0f19",
+      "after": "753f4b961a09bd9e26b7e2123dfa3e2ae347a4f4d8290c2f029c68f07bd7d292",
+      "fix": "25fcd9e535ab863684670c87dc7a4d507005f4d023280dd8890df9a762405a16"
+    },
+    "plan_hash": "129bb886ea733f8371b97409f06e8c2dd8347877a31e3864211545b0289b2f19",
+    "citations": [
+      {
+        "side": "before",
+        "path": "Doc/library/mimetypes.rst",
+        "start": 29,
+        "end": 45,
+        "kind": "docs",
+        "sha256": "49ad1667052280b80b03290b80541cfcd195c12609e88161daab161c910aaa99",
+        "excerpt_hash": "90b0108e94c26d2fc7e9d93c1adf00a2ba612c1583d0e780c8991aef0eed6926"
+      },
+      {
+        "side": "before",
+        "path": "Lib/mimetypes.py",
+        "start": 116,
+        "end": 118,
+        "kind": "code",
+        "sha256": "09ddf73811b3e00fe796cc4c2841c22094bf43cbf93889f66caea607a6488346",
+        "excerpt_hash": "ca59fb98325802a709f9f1fbaa753f14b6c363b0f8f7bdfaa6848d2ed4ce5db7"
+      },
+      {
+        "side": "after",
+        "path": "Lib/mimetypes.py",
+        "start": 116,
+        "end": 119,
+        "kind": "code",
+        "sha256": "ef5d3744d5a6b82359dcc1e3d3f2cf9a29666cd78eb3cc52143a6e0877e8696d",
+        "excerpt_hash": "2723895f537b828c1b4c88c9b196c45fc0c2b7b94b7c74852fbb13e87ff87c2c"
+      },
+      {
+        "side": "after",
+        "path": "Lib/mimetypes.py",
+        "start": 138,
+        "end": 152,
+        "kind": "code",
+        "sha256": "ef5d3744d5a6b82359dcc1e3d3f2cf9a29666cd78eb3cc52143a6e0877e8696d",
+        "excerpt_hash": "d87556b3ea008cd78ed8450ab302233d2f1d3915c752b44b461631deabc56efb"
+      },
+      {
+        "side": "after",
+        "path": "Lib/mimetypes.py",
+        "start": 291,
+        "end": 293,
+        "kind": "code",
+        "sha256": "ef5d3744d5a6b82359dcc1e3d3f2cf9a29666cd78eb3cc52143a6e0877e8696d",
+        "excerpt_hash": "8732e00e429ad834f38c50e9f70a39f7e25af4d47c121478bf92634a8271193c"
+      },
+      {
+        "side": "after",
+        "path": "Lib/test/test_mimetypes.py",
+        "start": 54,
+        "end": 60,
+        "kind": "test",
+        "sha256": "af6a43b1c9dfa4742f5e7b98e1916d161dd93fa284e26d8f94da6dec05911bae",
+        "excerpt_hash": "1455507c22c604cb1756df3496d815f8dd33eba215816f7db7e6edba5d8a7b94"
+      }
+    ],
+    "observations": [
+      {
+        "probe": 1,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": [
+            "text/html",
+            null
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            null,
+            null
+          ]
+        },
+        "fix": {
+          "kind": "return",
+          "value": [
+            "text/html",
+            null
+          ]
+        },
+        "restored": true
+      },
+      {
+        "probe": 2,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": [
+            "text/html",
+            null
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "text/html",
+            null
+          ]
+        },
+        "fix": {
+          "kind": "return",
+          "value": [
+            "text/html",
+            null
+          ]
+        },
+        "restored": false
+      },
+      {
+        "probe": 3,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": [
+            "application/x-tar",
+            "gzip"
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            null,
+            null
+          ]
+        },
+        "fix": {
+          "kind": "return",
+          "value": [
+            "application/x-tar",
+            "gzip"
+          ]
+        },
+        "restored": true
+      },
+      {
+        "probe": 4,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": [
+            "image/png",
+            null
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "text/html",
+            null
+          ]
+        },
+        "fix": {
+          "kind": "return",
+          "value": [
+            "image/png",
+            null
+          ]
+        },
+        "restored": true
+      },
+      {
+        "probe": 5,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": [
+            "text/html",
+            null
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            null,
+            null
+          ]
+        },
+        "fix": {
+          "kind": "return",
+          "value": [
+            "text/html",
+            null
+          ]
+        },
+        "restored": true
+      },
+      {
+        "probe": 6,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": [
+            "image/png",
+            null
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            "text/html",
+            null
+          ]
+        },
+        "fix": {
+          "kind": "return",
+          "value": [
+            "image/png",
+            null
+          ]
+        },
+        "restored": true
+      }
+    ],
+    "assessment": "concern",
+    "claim": "guess_type now strips everything after a literal # even in supported local filenames. C:\\docs\\report#2.html loses its text/html type, report#2.tar.gz loses both its type and gzip encoding, and report.html#2.png is mislabeled as HTML instead of PNG. Ignoring fragments is appropriate for the HTTP control.",
+    "releaseAuthorized": false,
+    "status": "difference_observed"
+  },
+  "quartz": {
+    "version": "0.18",
+    "pin": "db0d4b1fcd9fb368cd7088e4d67a1aeefb138773690905afe352d75f8265675d",
+    "trees": {
+      "before": "69ddeb2c1734817a80721539a4e380bc05776865c1c180a507568d1e4d804da7",
+      "after": "4009bf3f2fbb70419e185522b1db5f3a428eca49cc9f3de873264cdacafb31f2",
+      "fix": "0f59dafa9254b297903abd01d7274b0a52f7d23125480c4403af6daf7970ba89"
+    },
+    "plan_hash": "7e7b123fc23916855525be8063c88d5ab828747d1757cc624c2308a762597458",
+    "citations": [
+      {
+        "side": "before",
+        "path": "toml.py",
+        "start": 505,
+        "end": 524,
+        "kind": "code",
+        "sha256": "655407a08ed596bfb2a604a3cbaa90c1aa494d58669ef1db38959e792a827d21",
+        "excerpt_hash": "f7f248025ad3cf2346203bab52985be61d2f51485959e1ab5e7a69ada4736b71"
+      },
+      {
+        "side": "after",
+        "path": "toml.py",
+        "start": 313,
+        "end": 338,
+        "kind": "code",
+        "sha256": "33a03c14c0f877787689bd26ed83416dfa0b3830245fbfa3332b547e8f44c3ec",
+        "excerpt_hash": "e8ac13855816335294bbb2c26c92251451820de58ccaf665b9e99d6a3ae155a1"
+      },
+      {
+        "side": "after",
+        "path": "toml.py",
+        "start": 375,
+        "end": 376,
+        "kind": "code",
+        "sha256": "33a03c14c0f877787689bd26ed83416dfa0b3830245fbfa3332b547e8f44c3ec",
+        "excerpt_hash": "1bb0dd53a8401c874240e484d9ad589a4fa79139b00de26ee4896d64c9b58bbe"
+      },
+      {
+        "side": "after",
+        "path": "toml.py",
+        "start": 528,
+        "end": 550,
+        "kind": "code",
+        "sha256": "33a03c14c0f877787689bd26ed83416dfa0b3830245fbfa3332b547e8f44c3ec",
+        "excerpt_hash": "88eb4ca230f46783b80a4c44b76479707b9f6e8054dd90484b48fd932d3ea802"
+      }
+    ],
+    "observations": [
+      {
+        "probe": 1,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": {
+            "x": 0
+          }
+        },
+        "after": {
+          "kind": "raise",
+          "type": "IndexError"
+        },
+        "fix": {
+          "kind": "return",
+          "value": {
+            "x": 0
+          }
+        },
+        "restored": true
+      },
+      {
+        "probe": 2,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": {
+            "x": 0
+          }
+        },
+        "after": {
+          "kind": "raise",
+          "type": "IndexError"
+        },
+        "fix": {
+          "kind": "return",
+          "value": {
+            "x": 0
+          }
+        },
+        "restored": true
+      },
+      {
+        "probe": 3,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": {
+            "x": 0
+          }
+        },
+        "after": {
+          "kind": "return",
+          "value": {
+            "x": 0
+          }
+        },
+        "fix": {
+          "kind": "return",
+          "value": {
+            "x": 0
+          }
+        },
+        "restored": false
+      },
+      {
+        "probe": 4,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": {
+            "x": -1
+          }
+        },
+        "after": {
+          "kind": "return",
+          "value": {
+            "x": -1
+          }
+        },
+        "fix": {
+          "kind": "return",
+          "value": {
+            "x": -1
+          }
+        },
+        "restored": false
+      },
+      {
+        "probe": 5,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": {
+            "x": 1
+          }
+        },
+        "after": {
+          "kind": "raise",
+          "type": "TomlDecodeError"
+        },
+        "fix": {
+          "kind": "raise",
+          "type": "TomlDecodeError"
+        },
+        "restored": false
+      },
+      {
+        "probe": 6,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": {
+            "x": 12
+          }
+        },
+        "after": {
+          "kind": "raise",
+          "type": "TomlDecodeError"
+        },
+        "fix": {
+          "kind": "raise",
+          "type": "TomlDecodeError"
+        },
+        "restored": false
+      }
+    ],
+    "assessment": "concern",
+    "claim": "toml.loads now raises IndexError for x = +0 and x = -0, both previously parsed as integer zero. Neither has an extra leading zero. The validator strips the sign after its length check, then reads n[1] from the lone remaining digit. Unsigned 0 still works and 01 is rejected as intended.",
+    "releaseAuthorized": false,
+    "status": "difference_observed"
+  },
+  "reef": {
+    "version": "0.18",
+    "pin": "d34649ff4b6bdf3e3e8e291314658a1094b5fee711c2037a975baa7b6fb7b10f",
+    "trees": {
+      "before": "adcf4fe70b5487de9e1882a14a92d21df01dc67a959916e50fdadb88d44c0a78",
+      "after": "3f5ecbbb58d05a63916a6af99c022c2af726c68bd369990aeddae1d5da2ffd13",
+      "fix": "f78b2a6c2af0078207ee208d82640776a6801a0b37a0196c447103817b4a5c8d"
+    },
+    "plan_hash": "3efacfd056f98f2fcb62b5de5c0bcceae665e985105323e320aeb70c3303de9e",
+    "citations": [
+      {
+        "side": "before",
+        "path": "more_itertools/recipes.py",
+        "start": 284,
+        "end": 293,
+        "kind": "code",
+        "sha256": "a4263f4ed57994ea9b63e1b48809eb19d7cab7fea4d2589441e975ffe59dff6c",
+        "excerpt_hash": "8f42bbe03c1d1407a18b6083349ffda5298dc3177ba73ca97db4af0e75c609b7"
+      },
+      {
+        "side": "after",
+        "path": "more_itertools/recipes.py",
+        "start": 287,
+        "end": 296,
+        "kind": "code",
+        "sha256": "b609a7396632f1d143ae3fc4b6ae457dcf015240641b73ab076c09c8b46d7a16",
+        "excerpt_hash": "e4626bdc20e9551142335cd53be50a4fbbdc60bf298dfeb7f5878703cdfdc41f"
+      },
+      {
+        "side": "after",
+        "path": "more_itertools/recipes.pyi",
+        "start": 91,
+        "end": 91,
+        "kind": "code",
+        "sha256": "cc14aa6ee9120e08b9273a1a35e7e304b9a4e918163406bf6d519646ec222bb0",
+        "excerpt_hash": "1bf4bbec162d2dfc29bf974ebc23ed78e172069b0be28dc7fbfd339a858cc19b"
+      },
+      {
+        "side": "after",
+        "path": "more_itertools/recipes.py",
+        "start": 35,
+        "end": 45,
+        "kind": "code",
+        "sha256": "b609a7396632f1d143ae3fc4b6ae457dcf015240641b73ab076c09c8b46d7a16",
+        "excerpt_hash": "b6b20b7798e0eb7bc4d215701b13d018b685fc0c9aacdec7b4c1b3978f5649b6"
+      },
+      {
+        "side": "after",
+        "path": "more_itertools/__init__.py",
+        "start": 3,
+        "end": 4,
+        "kind": "code",
+        "sha256": "f87d6eaba8b64b58ef35f6aa971c7c0fc25a62e8c96e1b4a48f57076a623e126",
+        "excerpt_hash": "852a79567368dc012ff29d7016ac370e124b7742e26114b7b4b34c0039841cbe"
+      }
+    ],
+    "observations": [
+      {
+        "probe": 1,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "after": {
+          "kind": "raise",
+          "type": "TypeError"
+        },
+        "fix": {
+          "kind": "return",
+          "value": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "restored": true
+      },
+      {
+        "probe": 2,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "fix": {
+          "kind": "return",
+          "value": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "restored": false
+      },
+      {
+        "probe": 3,
+        "comparison": "changed_from_exception",
+        "before": {
+          "kind": "raise",
+          "type": "TypeError"
+        },
+        "after": {
+          "kind": "return",
+          "value": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "fix": {
+          "kind": "raise",
+          "type": "TypeError"
+        },
+        "restored": true
+      }
+    ],
+    "assessment": "concern",
+    "claim": "Renaming flatten’s parameter breaks callers using the keyword still advertised by the public type stub. list(flatten(listOfLists=[[0, 1], [2, 3]])) now raises TypeError instead of returning [0, 1, 2, 3]. Passing the same lists positionally still works.",
+    "releaseAuthorized": false,
+    "status": "difference_observed"
+  },
+  "sage": {
+    "version": "0.18",
+    "pin": "f1791077f5ae03dc01c837e5c8e9d65e6222706496d1b0a0c37ff3675374c2be",
+    "trees": {
+      "before": "9a442bd2422c439922bc867f407ec2fc2e163cc13c0f28a9db0022c00e2e4809",
+      "after": "8559e049c5c18cfd05ce9b85af3449871d7fa11f612b8f9fbc2c1a61dca15fef",
+      "fix": "655861594a4eac805be791c36174669298daf30ad91c160c6a4a4e636310887b"
+    },
+    "plan_hash": "8ed151bdc911dba06559cf5b566faf6276faac8bd2a9fd429cde9acae6c5ede4",
+    "citations": [
+      {
+        "side": "before",
+        "path": "semver.py",
+        "start": 18,
+        "end": 21,
+        "kind": "code",
+        "sha256": "aa7fd12fbd2ba3013505246bd592a0dda878018ea367d51da00f2b8da3097d68",
+        "excerpt_hash": "2e1c943811bf95183566f2cb1526504a12b1d06e7f56575a3785d5c1ec7f3c0a"
+      },
+      {
+        "side": "after",
+        "path": "semver.py",
+        "start": 18,
+        "end": 21,
+        "kind": "code",
+        "sha256": "76c78c25f2138bad52edf2ff01d5b411652703136aea7e6a2a081ccf221f963f",
+        "excerpt_hash": "cd614960975a36ee9fa03928b723fe48b6b5f4af063963466272beea70868382"
+      },
+      {
+        "side": "after",
+        "path": "semver.py",
+        "start": 36,
+        "end": 50,
+        "kind": "code",
+        "sha256": "76c78c25f2138bad52edf2ff01d5b411652703136aea7e6a2a081ccf221f963f",
+        "excerpt_hash": "c93f5c121a3200b3c744f46f33205e9bbf0cc44cfeafb616b812359c6a5369d3"
+      },
+      {
+        "side": "after",
+        "path": "semver.py",
+        "start": 171,
+        "end": 175,
+        "kind": "code",
+        "sha256": "76c78c25f2138bad52edf2ff01d5b411652703136aea7e6a2a081ccf221f963f",
+        "excerpt_hash": "1f5541df598553f1d1ba1d4538563f057b69f920fdb27b060aafc1e9efd34ac4"
+      }
+    ],
+    "observations": [
+      {
+        "probe": 1,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": {
+            "major": 1,
+            "minor": 2,
+            "patch": 3,
+            "prerelease": "0",
+            "build": null
+          }
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "fix": {
+          "kind": "return",
+          "value": {
+            "major": 1,
+            "minor": 2,
+            "patch": 3,
+            "prerelease": "0",
+            "build": null
+          }
+        },
+        "restored": true
+      },
+      {
+        "probe": 2,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": {
+            "major": 1,
+            "minor": 2,
+            "patch": 3,
+            "prerelease": "0alpha",
+            "build": null
+          }
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "fix": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "restored": false
+      },
+      {
+        "probe": 3,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": "1.2.3-rc.1"
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "fix": {
+          "kind": "return",
+          "value": "1.2.3-rc.1"
+        },
+        "restored": true
+      },
+      {
+        "probe": 4,
+        "comparison": "changed",
+        "before": {
+          "kind": "return",
+          "value": {
+            "major": 1,
+            "minor": 2,
+            "patch": 3,
+            "prerelease": "01",
+            "build": null
+          }
+        },
+        "after": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "fix": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "restored": false
+      },
+      {
+        "probe": 5,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": {
+            "major": 1,
+            "minor": 2,
+            "patch": 3,
+            "prerelease": "1",
+            "build": null
+          }
+        },
+        "after": {
+          "kind": "return",
+          "value": {
+            "major": 1,
+            "minor": 2,
+            "patch": 3,
+            "prerelease": "1",
+            "build": null
+          }
+        },
+        "fix": {
+          "kind": "return",
+          "value": {
+            "major": 1,
+            "minor": 2,
+            "patch": 3,
+            "prerelease": "1",
+            "build": null
+          }
+        },
+        "restored": false
+      },
+      {
+        "probe": 6,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": "1.2.3-rc.2"
+        },
+        "after": {
+          "kind": "return",
+          "value": "1.2.3-rc.2"
+        },
+        "fix": {
+          "kind": "return",
+          "value": "1.2.3-rc.2"
+        },
+        "restored": false
+      }
+    ],
+    "assessment": "concern",
+    "claim": "The pattern excludes every prerelease identifier starting with 0. SemVer only forbids leading zeros in multi-digit numeric identifiers such as 01. parse now raises ValueError for valid 1.2.3-0 and 1.2.3-0alpha, and bump_prerelease('1.2.3-rc.0') raises ValueError instead of returning 1.2.3-rc.1.",
+    "releaseAuthorized": false,
+    "status": "difference_observed"
+  },
+  "tide": {
+    "version": "0.18",
+    "pin": "4b784d832b925487620c1cff15568edc3b8928a44498bde7d4d31e0a593406c8",
+    "trees": {
+      "before": "3abdb3a3b8a96d3e9dd8cd309f1414bb5d5aa281065c922fe32ab91201ef47f1",
+      "after": "fc4f2f0379eb29004a1dcc6fb4e216a28fc2ba1d9ca3492f5c254a13fed79726"
+    },
+    "plan_hash": "1e8fcf6cfb50d6c598b343a6c4f684705ae69f9486cd0fd2a27a4d2c31105714",
+    "citations": [
+      {
+        "side": "before",
+        "path": "more_itertools/more.py",
+        "start": 3068,
+        "end": 3083,
+        "kind": "code",
+        "sha256": "d654299427a4522c5b021d99f1d795c83d8fcd87a02be83f295c311a1a303beb",
+        "excerpt_hash": "b17736a7af7c715286f90eb0e0ed4f65e59b45caa0da11f3566a6fa9d3a89748"
+      },
+      {
+        "side": "after",
+        "path": "more_itertools/more.py",
+        "start": 3083,
+        "end": 3096,
+        "kind": "code",
+        "sha256": "b2c899a284a5b4ae2ba30308b103f58f1ceac3f407d93ff6bed05fde902e9323",
+        "excerpt_hash": "d1143ca674e4bdb84653c040591da5e63ecc824fe0299fc7367ba7763c04f8b1"
+      },
+      {
+        "side": "before",
+        "path": "more_itertools/more.pyi",
+        "start": 572,
+        "end": 574,
+        "kind": "code",
+        "sha256": "2cb5a5fa5c7c5a75c6619083bec9cfc84d72c95fa0b8e1640e1b9cde0914a012",
+        "excerpt_hash": "d9b5c60338ae26a37e81e97c28f1c5ea41126cdffede2a1c6e76684666fed23a"
+      },
+      {
+        "side": "after",
+        "path": "tests/test_more.py",
+        "start": 3671,
+        "end": 3695,
+        "kind": "test",
+        "sha256": "cd9e15eb0ca6092d04523b5b88b0e37cb19eed795875eb49a05a7e0e44c85a6e",
+        "excerpt_hash": "f3477f2ab864264938f4b9a8c5c5fc93f879072af9d69abd6eebea9e08eb9715"
+      }
+    ],
+    "observations": [
+      {
+        "probe": 1,
+        "comparison": "changed_from_exception",
+        "before": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "after": {
+          "kind": "return",
+          "value": false
+        }
+      },
+      {
+        "probe": 2,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": false
+        },
+        "after": {
+          "kind": "return",
+          "value": false
+        }
+      },
+      {
+        "probe": 3,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": true
+        },
+        "after": {
+          "kind": "return",
+          "value": true
+        }
+      },
+      {
+        "probe": 4,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": false
+        },
+        "after": {
+          "kind": "return",
+          "value": false
+        }
+      },
+      {
+        "probe": 5,
+        "comparison": "same",
+        "before": {
+          "kind": "return",
+          "value": true
+        },
+        "after": {
+          "kind": "return",
+          "value": true
+        }
+      },
+      {
+        "probe": 6,
+        "comparison": "changed_from_exception",
+        "before": {
+          "kind": "raise",
+          "type": "ValueError"
+        },
+        "after": {
+          "kind": "return",
+          "value": false
+        }
+      }
+    ],
+    "assessment": "intended",
+    "claim": "exactly_n([True], -2) now returns False because a negative count is impossible. Previously n + 1 gave islice a negative stop and raised ValueError. The -1, zero and one controls agree. Using n - 1 as the start also lets a short list return False at sys.maxsize, where the old stop was too large.",
+    "releaseAuthorized": false,
+    "status": "difference_observed"
+  }
+}
