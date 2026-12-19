@@ -1,0 +1,128 @@
+"""Review two Python trees, trace citations and replay declarative probes."""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from discover import Review, Tree, digest, dump, require
+from runner import run_probe, _request
+
+
+def observe(root, probe):
+    first, second = run_probe(root, probe), run_probe(root, probe)
+    if dump(first) != dump(second):
+        return {"kind": "unknown", "reason": "Two runs differed"}
+    return first
+
+
+def classify(old, new):
+    if "unknown" in (old["kind"], new["kind"]):
+        return "unknown"
+    if dump(old) == dump(new):
+        return "same"
+    return "changed" if old["kind"] == "return" else "changed_from_exception"
+
+
+def validate(review, plan):
+    require(type(plan) is dict and set(plan) == {"pin", "assessment", "claim", "evidence", "probes"},
+            "Expected pin, assessment, claim, evidence and probes")
+    require(plan["pin"] == review.pin, "Stale plan or changed intent")
+    require(plan["assessment"] in ("concern", "intended", "uncertain"), "Invalid assessment")
+    require(type(plan["claim"]) is str and 0 < len(plan["claim"].strip()) <= 1500, "Invalid claim")
+    refs, probes = plan["evidence"], plan["probes"]
+    require(type(refs) is list and 1 <= len(refs) <= 12, "Expected 1 to 12 citations")
+    citations = []
+    for r in refs:
+        require(type(r) is dict and set(r) == {"side", "path", "start", "end"}, "Invalid citation")
+        src = review.excerpt(**r)
+        lines = src.pop("lines")
+        require(any(s.strip() for s in lines), "Empty citation")
+        citations.append(dict(src, excerpt_hash=digest(lines)))
+    require(any(r["path"] in review.paths for r in citations), "Cite a changed file")
+    require(type(probes) is list and len(probes) <= 6, "At most six probes")
+    require(probes or plan["assessment"] == "uncertain", "A claim requires a probe")
+    for probe in probes:
+        _request(probe)
+    require(len({dump(p) for p in probes}) == len(probes), "Duplicate probe")
+    return citations
+
+
+def investigate(review, plan, *, trusted=False, fix=None):
+    citations = validate(review, plan)
+    roots = dict(review.trees)
+    if fix is not None:
+        roots["fix"] = Tree(fix)
+    result = dict(version="0.18", pin=review.pin, trees={k:t.pin for k,t in roots.items()},
+                  plan_hash=digest(plan), citations=citations, observations=[],
+                  assessment=plan["assessment"], claim=plan["claim"], releaseAuthorized=False)
+    if not trusted:
+        return dict(result, status="not_executed")
+    for i, probe in enumerate(plan["probes"], 1):
+        values = {k: observe(t.root, probe) for k,t in roots.items()}
+        state = classify(values["before"], values["after"])
+        row = dict(probe=i, comparison=state, **values)
+        if fix is not None:
+            row["restored"] = (None if state == "unknown" or values["fix"]["kind"] == "unknown"
+                               else state.startswith("changed") and dump(values["before"]) == dump(values["fix"]))
+        result["observations"].append(row)
+    for t in roots.values():
+        require(t.pin == Tree(t.root).pin, "Source changed during execution")
+    states = {o["comparison"] for o in result["observations"]}
+    if states & {"changed", "changed_from_exception"}:
+        status = "difference_observed"
+    elif not states or "unknown" in states:
+        status = "inconclusive"
+    else:
+        status = "no_difference_observed"
+    return dict(result, status=status)
+
+
+def unique(pairs):
+    d = dict(pairs)
+    require(len(d) == len(pairs), "Duplicate JSON key")
+    return d
+
+
+def read(path):
+    with Path(path).open("rb") as f:
+        raw = f.read(262145)
+    require(len(raw) <= 262144, "Plan too large")
+    return json.loads(raw, object_pairs_hook=unique)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("before", type=Path)
+    p.add_argument("after", type=Path)
+    p.add_argument("--intent", required=True)
+    sub = p.add_subparsers(dest="action", required=True)
+    sub.add_parser("brief")
+    sub.add_parser("search").add_argument("term")
+    show = sub.add_parser("show")
+    show.add_argument("side", choices=["before", "after"])
+    show.add_argument("path")
+    show.add_argument("start", type=int)
+    show.add_argument("end", type=int)
+    check = sub.add_parser("check")
+    check.add_argument("plan", type=Path)
+    check.add_argument("--trust-code", action="store_true", help="Run the supplied functions in trusted checkouts")
+    check.add_argument("--fix", type=Path)
+    a = p.parse_args()
+    review = Review(a.before, a.after, a.intent)
+    if a.action == "brief":
+        result = review.brief()
+    elif a.action == "search":
+        result = review.search(a.term)
+    elif a.action == "show":
+        result = review.excerpt(a.side, a.path, a.start, a.end)
+    else:
+        result = investigate(review, read(a.plan), trusted=a.trust_code, fix=a.fix)
+    print(json.dumps(result, ensure_ascii=True, indent=2, allow_nan=False))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, RecursionError) as error:
+        print(str(error)[:400], file=sys.stderr)
+        sys.exit(2)
