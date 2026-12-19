@@ -1,0 +1,7 @@
+Two independent compatibility repairs to the pinned Rattle expansion library.
+
+Literals. In concat!, accept integer-looking decimal literals bearing f32 or f64 suffixes. Keep leading zeros and the minus sign, remove digit separators and the suffix. Preserve normal integer formatting, existing float handling, string-only contexts and legitimate rejections. Do not change the syntax crate. Example: 0007f64 should contribute 0007.
+
+Comments. In Rust source, a bare CR is permitted inside ordinary line and block comments but must still be reported at its original byte position inside actual documentation comments. Use Rust's doc-comment distinction. Preserve handling outside comments and for other characters. Example: four initial slashes introduce an ordinary comment, three a doc comment.
+
+Keep both fixes local to the expansion library. These are intended compatibility changes. Identify any limitation the interface or syntax crate imposes.

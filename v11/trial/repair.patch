@@ -1,0 +1,95 @@
+diff --git a/rattle/compiler/syntax/expand/src/rs_text.rt b/rattle/compiler/syntax/expand/src/rs_text.rt
+index c03a778..8b6ffcd 100644
+--- a/rattle/compiler/syntax/expand/src/rs_text.rt
++++ b/rattle/compiler/syntax/expand/src/rs_text.rt
+@@ -135 +135,2 @@ fn may_hold(unit: &[u8], character: &[u8]) -> bool {
+-        b'\r' => byte_at(unit, 0) == b'/' && !matches!(byte_at(unit, 2), b'/' | b'*' | b'!'),
++        b'\r' => byte_at(unit, 0) == b'/'
++            && ordinary_comment(byte_at(unit, 1), byte_at(unit, 2), byte_at(unit, 3)) == 1,
+@@ -141,0 +143,38 @@ fn may_hold(unit: &[u8], character: &[u8]) -> bool {
++/// The three bytes after the first slash. An inner doc starts with `//!` or `/*!`.
++/// An outer doc starts with `///` or `/**`, except for `////`, `/***` and the empty `/**/`.
++/// The ASCII codes for `!`, `*` and `/` are 33, 42 and 47.
++#[total]
++fn ordinary_comment(second: u8, third: u8, fourth: u8) -> u8
++    ensures inner { ((third ≡ 33) → (result ≡ 0)) }
++    ensures line {
++        (((second ≡ 47) × ((third ≡ 47) × ((fourth < 47) ⊎ (47 < fourth)))) → (result ≡ 0))
++    }
++    ensures block {
++        (((second ≡ 42) × ((third ≡ 42) ×
++            (((fourth < 42) ⊎ (42 < fourth)) × ((fourth < 47) ⊎ (47 < fourth))))) → (result ≡ 0))
++    }
++    ensures repeated {
++        ((((second ≡ 47) ⊎ (second ≡ 42)) × ((third ≡ second) × (fourth ≡ second))) → (result ≡ 1))
++    }
++    ensures empty { (((second ≡ 42) × ((third ≡ 42) × (fourth ≡ 47))) → (result ≡ 1)) }
++    ensures plain {
++        ((((second ≡ 47) ⊎ (second ≡ 42)) ×
++            (((third < 33) ⊎ (33 < third)) × ((third < second) ⊎ (second < third)))) → (result ≡ 1))
++    }
++    ensures invalid {
++        ((((second < 42) ⊎ (42 < second)) × ((second < 47) ⊎ (47 < second))) → (result ≡ 0))
++    }
++{
++    if second == 47 || second == 42 {
++        if third == 33 {
++            0
++        } else if third == second {
++            if fourth == second || fourth == 47 { 1 } else { 0 }
++        } else {
++            1
++        }
++    } else {
++        0
++    }
++}
++
+diff --git a/rattle/compiler/syntax/expand/src/splice/eager.rt b/rattle/compiler/syntax/expand/src/splice/eager.rt
+index 83ff2b1..c486783 100644
+--- a/rattle/compiler/syntax/expand/src/splice/eager.rt
++++ b/rattle/compiler/syntax/expand/src/splice/eager.rt
+@@ -245,0 +246,5 @@ pub(crate) fn text_of(spelling: &str, is_in_concat: bool) -> Option<String> {
++    // Syntax reads `0007f64` as an integer. Keep the spelling before converting to
++    // u128, which would lose leading zeros and can overflow even for a valid float.
++    if is_in_concat && let Some(digits) = whole_float(spelling) {
++        return Some(digits);
++    }
+@@ -248,0 +254,34 @@ pub(crate) fn text_of(spelling: &str, is_in_concat: bool) -> Option<String> {
++/// Only decimal digits and separators may precede the suffix here. In particular,
++/// the `f32` in `0xff32` is part of the hexadecimal integer.
++fn whole_float(spelling: &str) -> Option<String> {
++    let digits = spelling.strip_suffix("f32").or(spelling.strip_suffix("f64"))?;
++    if digits.is_empty() {
++        return None;
++    }
++    for (index, &byte) in digits.as_bytes().iter().enumerate() {
++        if decimal_byte(byte, (index == 0) as u8) == 0 {
++            return None;
++        }
++    }
++    Some(digits.replace("_", ""))
++}
++
++/// ASCII digits are 48 through 57. An underscore (95) may follow the first digit.
++#[total]
++fn decimal_byte(byte: u8, first: u8) -> u8
++    ensures digit { (((48 ≤ byte) × (byte ≤ 57)) → (result ≡ 1)) }
++    ensures separator { (((byte ≡ 95) × (first ≡ 0)) → (result ≡ 1)) }
++    ensures leading { (((byte ≡ 95) × (0 < first)) → (result ≡ 0)) }
++    ensures other {
++        ((((byte < 48) ⊎ (57 < byte)) × ((byte < 95) ⊎ (95 < byte))) → (result ≡ 0))
++    }
++{
++    if 48 <= byte && byte <= 57 {
++        1
++    } else if byte == 95 && first == 0 {
++        1
++    } else {
++        0
++    }
++}
++
+@@ -264 +303 @@ fn shown(literal: Literal<'_>, is_in_concat: bool) -> Option<String> {
+-/// An integer with a float's suffix would keep its leading zeros.
++/// Suffixes for integers displayed by value.
