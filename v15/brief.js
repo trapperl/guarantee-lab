@@ -10,9 +10,17 @@ const instructions=[
   "Use conflict with two distinct answer strings when a single excerpt demands incompatible concrete answers. Across excerpts always report the actual individual readings. Do not repair them.",
   "Return an array of {id,requirement,limit,readings:[{source,state,values,reason}]} with every question ID once and every source ID once per question. Give a short reason for each, including silence."
 ].join(" ");
+function validate(packet){
+  const pin=base.validate(packet);
+  // Downstream predicates identify the question by its text. A second ID
+  // cannot be used to issue a different answer for the same question.
+  const questions=packet.questions.map(q=>q.question.trim().normalize("NFC"));
+  base.check(new Set(questions).size===questions.length,"Duplicate question text");
+  return pin;
+}
 function brief(packet,role){
   base.check(["rules","usage"].includes(role),"Unknown reviewer role");
-  const packetId=base.validate(packet),prompt=prompts[role]+" "+instructions;
+  const packetId=validate(packet),prompt=prompts[role]+" "+instructions;
   return {role,packetId,prompt,promptSha256:base.hash(prompt),packet:structuredClone(packet)};
 }
-module.exports={...base,brief};
+module.exports={...base,validate,brief};
