@@ -1,4 +1,21 @@
-# Guarantee Lab v0.13
+# Guarantee Lab v0.14
+
+**What should the software guarantee when its callers, docs and tests disagree?** Two agents infer requirements independently, one from the rules and one from the caller's perspective. Each cites the evidence behind its answers. A separate check can block a proposed requirement even if both agents agree.
+
+We introduced three contradictions in copies of evidence from [rokio #13](https://github.com/KiwiPopLLC/rokio/pull/13), [archtuner #2](https://github.com/hoklims/archtuner/pull/2) and [Rattle #91](https://github.com/anthropics/rattle/pull/91). Both agents caught **all three**. Each disputed answer was withheld while the other decision stayed unchanged. On the original evidence, five of six answers were supported. The system was too cautious about a caller that simply forwards a skip count.
+
+Replay the recorded reviews offline with Node 24.
+
+```sh
+node v14/trial/replay.js --summary
+node v14/trial/replay.js
+```
+
+Each supported answer applies to one specific question. It still needs an implementation check. No result authorizes release.
+
+[Run two agents or use MCP](v14/README.md) · [Trial and credits](v14/trial/README.md) · [Independent reviews](v14/trial/reviews.json) · [Native comparison](https://github.com/trapperl/guarantee-lab/actions/runs/50462910574)
+
+## Specification challenges in v0.13
 
 **A stronger specification can rule out a perfectly good implementation.** Guarantee Lab proposes additional rules from observed behavior, then gives two independent agents different ways to challenge them. A separate check looks for valid answers each rule excludes and wrong answers it still permits.
 

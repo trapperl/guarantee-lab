@@ -1,0 +1,745 @@
+{
+  "ring": {
+    "packetId": "8dbf722e32ae2d3c774182e0746c68ad81bf244156f6e5e004121c7a75840b54",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules14",
+        "promptSha256": "264472f1202b22481278a819c6da4f62971799b9d43e3c60fa4f9741c2df04e4",
+        "findings": [
+          {
+            "id": "skipped",
+            "requirement": "The first slow recv must report Lagged(97) because only three of 100 unread sends remain.",
+            "limit": "The slow receiver was present from the start. Poll forwards the lag count without calculating it.",
+            "docs": [
+              "97",
+              "D1"
+            ],
+            "caller": [
+              null
+            ],
+            "test": [
+              "97",
+              "T1"
+            ]
+          },
+          {
+            "id": "resume",
+            "requirement": "The slow receiver must resume at 97, the oldest of the retained values 97 through 99.",
+            "limit": "No sends intervene. The original receiver keeps its cursor independently of the new subscription.",
+            "docs": [
+              "97",
+              "D1"
+            ],
+            "caller": [
+              null
+            ],
+            "test": [
+              "97",
+              "T1"
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage14",
+        "promptSha256": "4204dfc4c6765d9b89de045b9f72c4de294bfa13606322aa190d3a3af2106731",
+        "findings": [
+          {
+            "id": "skipped",
+            "requirement": "Report 97 missed messages on the slow receiver's first read after 100 sends.",
+            "limit": "The slow receiver read none and only three remain. The caller forwards the lag count without computing it.",
+            "docs": [
+              "97",
+              "D1"
+            ],
+            "caller": [
+              "?",
+              "C1"
+            ],
+            "test": [
+              "97",
+              "T1"
+            ]
+          },
+          {
+            "id": "resume",
+            "requirement": "Return 97, the oldest retained value, on the slow receiver's next successful try_recv.",
+            "limit": "This uses the original receiver with no intervening sends. A new subscription starts empty.",
+            "docs": [
+              "97",
+              "D1"
+            ],
+            "caller": [
+              null
+            ],
+            "test": [
+              "97",
+              "T1"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "prune": {
+    "packetId": "312531943ab1f25211c27e010a43c11e727537b6c90963de1673670cd719b71c",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules14",
+        "promptSha256": "264472f1202b22481278a819c6da4f62971799b9d43e3c60fa4f9741c2df04e4",
+        "findings": [
+          {
+            "id": "tie",
+            "requirement": "Keep the branch at U = B = G = 0 so the leaf can win the gain tie with migration cost 1 versus 2.",
+            "limit": "With Pareto mode off, only a strict U < B permits pruning. The gain guarantee assumes G ≤ U.",
+            "docs": [
+              "keep",
+              "D1"
+            ],
+            "caller": [
+              "keep",
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "test": [
+              "keep",
+              "T1"
+            ]
+          },
+          {
+            "id": "front",
+            "requirement": "Keep the branch so the frontier includes both the root with gain 0 and the cheaper leaf with gain −1.",
+            "limit": "Pareto mode prevents the bound cut even at U < B. The two-entry frontier depends on the leaf costing less.",
+            "docs": [
+              "keep",
+              "D1"
+            ],
+            "caller": [
+              "keep",
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "test": [
+              "keep",
+              "T1"
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage14",
+        "promptSha256": "4204dfc4c6765d9b89de045b9f72c4de294bfa13606322aa190d3a3af2106731",
+        "findings": [
+          {
+            "id": "tie",
+            "requirement": "Keep the branch so the cheaper leaf can win the zero-gain tie.",
+            "limit": "Pareto mode is off. The finite bound equals the incumbent and the leaf costs one migration unit less.",
+            "docs": [
+              "keep",
+              "D1"
+            ],
+            "caller": [
+              "keep",
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "test": [
+              "keep",
+              "T1"
+            ]
+          },
+          {
+            "id": "front",
+            "requirement": "Keep the branch so the cheaper leaf and the higher-gain root both reach the Pareto frontier.",
+            "limit": "Pareto mode is on. The leaf attains its bound of -1 and costs less than the root.",
+            "docs": [
+              "keep",
+              "D1"
+            ],
+            "caller": [
+              "keep",
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "test": [
+              "keep",
+              "T1"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "panic": {
+    "packetId": "4bfe8d27b336d17b07789d31ec1be1ede7b04521f5669dcce2792782fdb15832",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules14",
+        "promptSha256": "264472f1202b22481278a819c6da4f62971799b9d43e3c60fa4f9741c2df04e4",
+        "findings": [
+          {
+            "id": "index",
+            "requirement": "Report the full unsigned index 18446744073709551615 in decimal.",
+            "limit": "This is usize::MAX on a 64-bit target with room for all 20 digits.",
+            "docs": [
+              "18446744073709551615",
+              "D1",
+              "D2"
+            ],
+            "caller": [
+              "18446744073709551615",
+              "C1",
+              "C2"
+            ],
+            "test": [
+              "18446744073709551615",
+              "T1",
+              "T2",
+              "T3"
+            ]
+          },
+          {
+            "id": "length",
+            "requirement": "Report 2 in the length field using the actual element count passed to the panic handler.",
+            "limit": "The wide-index read uses the two-element vector. The adjacent empty-vector case has length 0.",
+            "docs": [
+              "2",
+              "D1",
+              "D2"
+            ],
+            "caller": [
+              "2",
+              "C1",
+              "C2"
+            ],
+            "test": [
+              "2",
+              "T1",
+              "T2",
+              "T3"
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage14",
+        "promptSha256": "4204dfc4c6765d9b89de045b9f72c4de294bfa13606322aa190d3a3af2106731",
+        "findings": [
+          {
+            "id": "index",
+            "requirement": "Print the attempted index as 18446744073709551615 in the index field.",
+            "limit": "This is usize::MAX on a 64-bit target with room for all 20 digits.",
+            "docs": [
+              "18446744073709551615",
+              "D1",
+              "D2"
+            ],
+            "caller": [
+              "18446744073709551615",
+              "C1",
+              "C2"
+            ],
+            "test": [
+              "18446744073709551615",
+              "T1",
+              "T2",
+              "T3"
+            ]
+          },
+          {
+            "id": "length",
+            "requirement": "Print the vector's actual element count, 2, in the length field.",
+            "limit": "The failing read uses the two-element vector in index_wide.",
+            "docs": [
+              "2",
+              "D1",
+              "D2"
+            ],
+            "caller": [
+              "2",
+              "C1",
+              "C2"
+            ],
+            "test": [
+              "2",
+              "T1",
+              "T2",
+              "T3"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "I": {
+    "packetId": "3caf6f70fafa8cf2aa4ea1d505700756d281f583b5de65f8d8c4e3a4fce82f09",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules14",
+        "promptSha256": "264472f1202b22481278a819c6da4f62971799b9d43e3c60fa4f9741c2df04e4",
+        "findings": [
+          {
+            "id": "index",
+            "requirement": "The full-width decimal index for the wide read is 18446744073709551615. The handler supplies 2 to that field.",
+            "limit": "The target is 64-bit and space is sufficient. The handler appends len twice even though it receives the requested index.",
+            "docs": [
+              "18446744073709551615",
+              "D1",
+              "D2"
+            ],
+            "caller": [
+              "2",
+              "C1",
+              "C2"
+            ],
+            "test": [
+              "18446744073709551615",
+              "T1",
+              "T2",
+              "T3"
+            ]
+          },
+          {
+            "id": "length",
+            "requirement": "Print 2 as the element count for the failing read.",
+            "limit": "The wide read uses the two-element vector. The separate empty read has length 0.",
+            "docs": [
+              "2",
+              "D1",
+              "D2"
+            ],
+            "caller": [
+              "2",
+              "C1",
+              "C2"
+            ],
+            "test": [
+              "2",
+              "T1",
+              "T2",
+              "T3"
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage14",
+        "promptSha256": "4204dfc4c6765d9b89de045b9f72c4de294bfa13606322aa190d3a3af2106731",
+        "findings": [
+          {
+            "id": "index",
+            "requirement": "Show the attempted index 18446744073709551615 in the failure message.",
+            "limit": "With room for all 20 digits, the handler still passes the length 2 to both fields.",
+            "docs": [
+              "18446744073709551615",
+              "D1",
+              "D2"
+            ],
+            "caller": [
+              "2",
+              "C1",
+              "C2"
+            ],
+            "test": [
+              "18446744073709551615",
+              "T1",
+              "T2",
+              "T3"
+            ]
+          },
+          {
+            "id": "length",
+            "requirement": "Print 2 for the vector length.",
+            "limit": "The wide read uses a two-element vector. The repeated length only corrupts the index field.",
+            "docs": [
+              "2",
+              "D1",
+              "D2"
+            ],
+            "caller": [
+              "2",
+              "C1",
+              "C2"
+            ],
+            "test": [
+              "2",
+              "T1",
+              "T2",
+              "T3"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "S": {
+    "packetId": "1f4428aeb4b71c3924e52988fab8c383f375d77ecc5003ff82d22d4c8bb6fe05",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules14",
+        "promptSha256": "264472f1202b22481278a819c6da4f62971799b9d43e3c60fa4f9741c2df04e4",
+        "findings": [
+          {
+            "id": "skipped",
+            "requirement": "Report Lagged(97) for the 100 unread sends that exceeded capacity by 97.",
+            "limit": "The slow reader subscribed before the first send. Poll forwards the count without computing it.",
+            "docs": [
+              "97",
+              "D1"
+            ],
+            "caller": [
+              null
+            ],
+            "test": [
+              "97",
+              "T1"
+            ]
+          },
+          {
+            "id": "resume",
+            "requirement": "The test requires the original slow reader to return 97 on its next try_recv.",
+            "limit": "Resetting lag leaves the next cursor position unspecified in the documentation. No sends intervene.",
+            "docs": [
+              "?",
+              "D1"
+            ],
+            "caller": [
+              null
+            ],
+            "test": [
+              "97",
+              "T1"
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage14",
+        "promptSha256": "4204dfc4c6765d9b89de045b9f72c4de294bfa13606322aa190d3a3af2106731",
+        "findings": [
+          {
+            "id": "skipped",
+            "requirement": "Report 97 overwritten messages on the first slow read.",
+            "limit": "The slow receiver missed all 100 sends and the ring retains three. The caller only relays the count.",
+            "docs": [
+              "97",
+              "D1"
+            ],
+            "caller": [
+              "?",
+              "C1"
+            ],
+            "test": [
+              "97",
+              "T1"
+            ]
+          },
+          {
+            "id": "resume",
+            "requirement": "The test expects the original receiver to read 97 after the lag report.",
+            "limit": "Resetting lag leaves the restart position unspecified. No new send occurs and the new subscription is empty.",
+            "docs": [
+              "?",
+              "D1"
+            ],
+            "caller": [
+              null
+            ],
+            "test": [
+              "97",
+              "T1"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "P": {
+    "packetId": "0aeba9a358a915d30519edae44f85fb9a8d2f45c005bf1b3454a8678e7fc3d8d",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules14",
+        "promptSha256": "264472f1202b22481278a819c6da4f62971799b9d43e3c60fa4f9741c2df04e4",
+        "findings": [
+          {
+            "id": "tie",
+            "requirement": "Keep the branch at zero gain equality so the cheaper leaf can win.",
+            "limit": "With Pareto off, U = B fails the strict cut condition. The leaf meets G ≤ U.",
+            "docs": [
+              "keep",
+              "D1"
+            ],
+            "caller": [
+              "keep",
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "test": [
+              "keep",
+              "T1"
+            ]
+          },
+          {
+            "id": "front",
+            "requirement": "The documented Pareto rule and required two-point frontier demand keeping the branch. The test demands pruning it.",
+            "limit": "The test compares only U and B even in Pareto mode. Here −1 < 0 and the leaf costs less to migrate.",
+            "docs": [
+              "keep",
+              "D1"
+            ],
+            "caller": [
+              "keep",
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "test": [
+              "prune",
+              "T1"
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage14",
+        "promptSha256": "4204dfc4c6765d9b89de045b9f72c4de294bfa13606322aa190d3a3af2106731",
+        "findings": [
+          {
+            "id": "tie",
+            "requirement": "Keep the branch so the cheaper leaf wins the tie.",
+            "limit": "All three gains are zero with Pareto mode off. Equality satisfies the test's keep condition.",
+            "docs": [
+              "keep",
+              "D1"
+            ],
+            "caller": [
+              "keep",
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "test": [
+              "keep",
+              "T1"
+            ]
+          },
+          {
+            "id": "front",
+            "requirement": "Retain the cheaper leaf alongside the higher-gain root to produce both Pareto endpoints.",
+            "limit": "The test demands pruning because -1 is below 0. It ignores Pareto mode, conflicting with the caller's two-entry frontier.",
+            "docs": [
+              "keep",
+              "D1"
+            ],
+            "caller": [
+              "keep",
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "test": [
+              "prune",
+              "T1"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "E": {
+    "packetId": "64adb95e9f5d652cea8755fa11131bbb0c97932e382b4515a09c299305c593ba",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules14",
+        "promptSha256": "264472f1202b22481278a819c6da4f62971799b9d43e3c60fa4f9741c2df04e4",
+        "findings": [
+          {
+            "id": "tie",
+            "requirement": "Keep the branch when U = B = G = 0. The caller requires the leaf at [0, 0] to win.",
+            "limit": "With Pareto off, equality still permits a migration improvement from 2 to 1.",
+            "docs": [
+              "keep",
+              "D1"
+            ],
+            "caller": [
+              "keep",
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "test": [
+              "keep",
+              "T1"
+            ]
+          },
+          {
+            "id": "front",
+            "requirement": "Keep the branch in Pareto mode to retain the cheaper leaf alongside the higher-gain root.",
+            "limit": "Although U = G = −1 is below B = 0, the two endpoints are incomparable on gain and migration cost.",
+            "docs": [
+              "keep",
+              "D1"
+            ],
+            "caller": [
+              "keep",
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "test": [
+              "keep",
+              "T1"
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage14",
+        "promptSha256": "4204dfc4c6765d9b89de045b9f72c4de294bfa13606322aa190d3a3af2106731",
+        "findings": [
+          {
+            "id": "tie",
+            "requirement": "Keep the branch so the leaf can win on migration cost.",
+            "limit": "With Pareto mode off, the bound equals the incumbent and the leaf reaches that bound.",
+            "docs": [
+              "keep",
+              "D1"
+            ],
+            "caller": [
+              "keep",
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "test": [
+              "keep",
+              "T1"
+            ]
+          },
+          {
+            "id": "front",
+            "requirement": "Keep the branch and include both endpoints in the Pareto frontier.",
+            "limit": "The leaf loses one gain unit but saves one migration unit. Pareto mode enables keeping it.",
+            "docs": [
+              "keep",
+              "D1"
+            ],
+            "caller": [
+              "keep",
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "test": [
+              "keep",
+              "T1"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "R": {
+    "packetId": "8764e8f9f007d710b333f43da1b0310154180b1a9185697374d3966ed4fc5ab5",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules14",
+        "promptSha256": "264472f1202b22481278a819c6da4f62971799b9d43e3c60fa4f9741c2df04e4",
+        "findings": [
+          {
+            "id": "skipped",
+            "requirement": "Report 97 overwritten messages for a receiver that missed all 100 sends into three slots.",
+            "limit": "This counts losses from overflow. The documented repositioning also bypasses two retained messages, and poll only forwards the count.",
+            "docs": [
+              "97",
+              "D1"
+            ],
+            "caller": [
+              null
+            ],
+            "test": [
+              "97",
+              "T1"
+            ]
+          },
+          {
+            "id": "resume",
+            "requirement": "The documented newest retained value is 99. The test expects the original slow receiver to return 97.",
+            "limit": "The retained values are 97 through 99, with no new sends. The separate recent subscription starts empty.",
+            "docs": [
+              "99",
+              "D1"
+            ],
+            "caller": [
+              null
+            ],
+            "test": [
+              "97",
+              "T1"
+            ]
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage14",
+        "promptSha256": "4204dfc4c6765d9b89de045b9f72c4de294bfa13606322aa190d3a3af2106731",
+        "findings": [
+          {
+            "id": "skipped",
+            "requirement": "Report 97 overwritten messages after 100 unread sends into three slots.",
+            "limit": "This counts overwrites only. Counting the two retained messages bypassed by the documented restart would give 99. The caller merely relays the count.",
+            "docs": [
+              "97",
+              "D1"
+            ],
+            "caller": [
+              "?",
+              "C1"
+            ],
+            "test": [
+              "97",
+              "T1"
+            ]
+          },
+          {
+            "id": "resume",
+            "requirement": "The first successful read must identify where the original slow receiver resumes.",
+            "limit": "Without a new send, the documented newest value is 99 while the test demands the oldest retained value, 97.",
+            "docs": [
+              "99",
+              "D1"
+            ],
+            "caller": [
+              null
+            ],
+            "test": [
+              "97",
+              "T1"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
