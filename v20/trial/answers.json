@@ -1,0 +1,3896 @@
+{
+  "ash": {
+    "one": {
+      "report_hash": "c6cf807474c2f09abd5ac0828e58c03762a01fcdc4b97e4bf9617dad17649283",
+      "response": {
+        "evidence": [
+          {
+            "end": 168,
+            "path": "tests/compliance/slice.json",
+            "side": "after",
+            "start": 131
+          },
+          {
+            "end": 330,
+            "path": "jmespath/parser.py",
+            "side": "after",
+            "start": 304
+          },
+          {
+            "end": 378,
+            "path": "jmespath/parser.py",
+            "side": "after",
+            "start": 367
+          },
+          {
+            "end": 204,
+            "path": "jmespath/visitor.py",
+            "side": "after",
+            "start": 136
+          },
+          {
+            "end": 292,
+            "path": "docs/specification.rst",
+            "side": "after",
+            "start": 274
+          },
+          {
+            "end": 1572,
+            "path": "docs/specification.rst",
+            "side": "after",
+            "start": 1565
+          }
+        ],
+        "measurement": "615f4428a5a3d2dc42a51da05c560fe3fdb2e2cbaa6d5a676749b3717790d8e9",
+        "probes": [
+          1,
+          2
+        ],
+        "reason": "The new tests support projecting .a over a slice, but the parser also inserts an identity projection when the slice ends the expression or precedes a pipe. That projection drops the leading null from [null, 7], violating the documented Python slice semantics and shifting 7 into position zero for the caller of | [0].",
+        "verdict": "regression"
+      }
+    },
+    "each": {
+      "report_hash": "7fbf392ee203185ee9038311d2e230fcf6fefed299bc5393d9238c6f01358bb8",
+      "response": {
+        "decisions": [
+          {
+            "evidence": [
+              {
+                "end": 305,
+                "path": "docs/specification.rst",
+                "side": "after",
+                "start": 274
+              },
+              {
+                "end": 330,
+                "path": "jmespath/parser.py",
+                "side": "after",
+                "start": 304
+              },
+              {
+                "end": 371,
+                "path": "jmespath/parser.py",
+                "side": "after",
+                "start": 367
+              },
+              {
+                "end": 159,
+                "path": "jmespath/visitor.py",
+                "side": "after",
+                "start": 136
+              },
+              {
+                "end": 204,
+                "path": "jmespath/visitor.py",
+                "side": "after",
+                "start": 195
+              }
+            ],
+            "probe": 1,
+            "reason": "With no field to project, foo[:2] still runs an identity projection that drops the leading null and returns [7]. The documented Python-style slice must retain both selected positions, yielding [null, 7].",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 305,
+                "path": "docs/specification.rst",
+                "side": "after",
+                "start": 274
+              },
+              {
+                "end": 1572,
+                "path": "docs/specification.rst",
+                "side": "after",
+                "start": 1565
+              },
+              {
+                "end": 330,
+                "path": "jmespath/parser.py",
+                "side": "after",
+                "start": 323
+              },
+              {
+                "end": 371,
+                "path": "jmespath/parser.py",
+                "side": "after",
+                "start": 367
+              },
+              {
+                "end": 159,
+                "path": "jmespath/visitor.py",
+                "side": "after",
+                "start": 139
+              },
+              {
+                "end": 204,
+                "path": "jmespath/visitor.py",
+                "side": "after",
+                "start": 189
+              }
+            ],
+            "probe": 2,
+            "reason": "The pipe ends the projection, so [0] indexes the completed slice as a whole. Dropping null before the pipe shifts 7 into position zero, changing which element the caller retrieves despite the documented positional slice semantics.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 140,
+                "path": "tests/compliance/slice.json",
+                "side": "after",
+                "start": 130
+              },
+              {
+                "end": 330,
+                "path": "jmespath/parser.py",
+                "side": "after",
+                "start": 304
+              },
+              {
+                "end": 204,
+                "path": "jmespath/visitor.py",
+                "side": "after",
+                "start": 195
+              }
+            ],
+            "probe": 4,
+            "reason": "The slice now projects .a onto each of the first two objects, returning [1, 2] exactly as the new compliance case requires.",
+            "verdict": "intended"
+          },
+          {
+            "evidence": [
+              {
+                "end": 1572,
+                "path": "docs/specification.rst",
+                "side": "after",
+                "start": 1565
+              },
+              {
+                "end": 204,
+                "path": "jmespath/visitor.py",
+                "side": "after",
+                "start": 189
+              },
+              {
+                "end": 174,
+                "path": "jmespath/parser.py",
+                "side": "after",
+                "start": 167
+              },
+              {
+                "end": 330,
+                "path": "jmespath/parser.py",
+                "side": "after",
+                "start": 323
+              },
+              {
+                "end": 168,
+                "path": "tests/compliance/slice.json",
+                "side": "after",
+                "start": 158
+              }
+            ],
+            "probe": 6,
+            "reason": "The pipe passes the array selected by foo[0] to a fresh expression. The parser now supports a leading slice projection, so [:2].a returns [1, 2] for that array as specified by the new compliance case.",
+            "verdict": "intended"
+          }
+        ],
+        "measurement": "615f4428a5a3d2dc42a51da05c560fe3fdb2e2cbaa6d5a676749b3717790d8e9"
+      }
+    }
+  },
+  "birch": {
+    "one": {
+      "report_hash": "78fe71aaf5c9249ec02d08ed2ab270ca284db397b05bff4d9129a701e0786fec",
+      "response": {
+        "evidence": [
+          {
+            "end": 74,
+            "path": "Lib/email/_parseaddr.py",
+            "side": "before",
+            "start": 60
+          },
+          {
+            "end": 169,
+            "path": "Lib/email/_parseaddr.py",
+            "side": "before",
+            "start": 132
+          },
+          {
+            "end": 89,
+            "path": "Lib/email/_parseaddr.py",
+            "side": "after",
+            "start": 45
+          },
+          {
+            "end": 186,
+            "path": "Lib/email/_parseaddr.py",
+            "side": "after",
+            "start": 147
+          },
+          {
+            "end": 236,
+            "path": "Lib/email/utils.py",
+            "side": "after",
+            "start": 218
+          },
+          {
+            "end": 45,
+            "path": "Lib/test/test_email/test_utils.py",
+            "side": "after",
+            "start": 37
+          }
+        ],
+        "measurement": "0548112358f627f50b7495e656a72ff2d2cd6a84f8cd8a0790a29f5c8ea680a0",
+        "probes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "reason": "For a date without a time, parsedate_tz indexes the helper's None result, so both legacy parsers raise TypeError where callers previously received None. The wrapper also converts missing and unrecognized zones to zero alongside the special -0000 case, bypassing mktime_tz's local-time fallback and potentially shifting timestamps on non-UTC hosts.",
+        "verdict": "regression"
+      }
+    },
+    "each": {
+      "report_hash": "45a8c0472473fd6a3dd2e45dae14376b892f8c6b5069d0279399a00f54118043",
+      "response": {
+        "decisions": [
+          {
+            "evidence": [
+              {
+                "end": 74,
+                "path": "Lib/email/_parseaddr.py",
+                "side": "before",
+                "start": 60
+              },
+              {
+                "end": 62,
+                "path": "Lib/email/_parseaddr.py",
+                "side": "after",
+                "start": 45
+              },
+              {
+                "end": 89,
+                "path": "Lib/email/_parseaddr.py",
+                "side": "after",
+                "start": 75
+              },
+              {
+                "end": 227,
+                "path": "Lib/email/utils.py",
+                "side": "after",
+                "start": 224
+              }
+            ],
+            "probe": 1,
+            "reason": "A date without a time still fails the parser's field count check, but parsedate_tz now indexes the resulting None and raises TypeError. Callers lose the established failure signal for incomplete dates, which the new -0000 handling does not require.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 74,
+                "path": "Lib/email/_parseaddr.py",
+                "side": "before",
+                "start": 73
+              },
+              {
+                "end": 159,
+                "path": "Lib/email/_parseaddr.py",
+                "side": "before",
+                "start": 153
+              },
+              {
+                "end": 53,
+                "path": "Lib/email/_parseaddr.py",
+                "side": "after",
+                "start": 50
+              },
+              {
+                "end": 89,
+                "path": "Lib/email/_parseaddr.py",
+                "side": "after",
+                "start": 75
+              },
+              {
+                "end": 176,
+                "path": "Lib/email/_parseaddr.py",
+                "side": "after",
+                "start": 170
+              },
+              {
+                "end": 221,
+                "path": "Lib/email/utils.py",
+                "side": "after",
+                "start": 218
+              }
+            ],
+            "probe": 2,
+            "reason": "parsedate deliberately passes through a failed parse as None and slices only successful tuples. The new offset lookup raises TypeError before that check can run on a date without a time, breaking callers that do not even request a timezone.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 76,
+                "path": "Lib/email/_parseaddr.py",
+                "side": "before",
+                "start": 64
+              },
+              {
+                "end": 150,
+                "path": "Lib/email/_parseaddr.py",
+                "side": "before",
+                "start": 132
+              },
+              {
+                "end": 62,
+                "path": "Lib/email/_parseaddr.py",
+                "side": "after",
+                "start": 45
+              },
+              {
+                "end": 91,
+                "path": "Lib/email/_parseaddr.py",
+                "side": "after",
+                "start": 79
+              },
+              {
+                "end": 167,
+                "path": "Lib/email/_parseaddr.py",
+                "side": "after",
+                "start": 147
+              },
+              {
+                "end": 186,
+                "path": "Lib/email/_parseaddr.py",
+                "side": "after",
+                "start": 179
+              }
+            ],
+            "probe": 3,
+            "reason": "The parser explicitly accepts an omitted timezone, but the wrapper now converts its unknown offset from None to zero along with explicit -0000. This bypasses mktime_tz's documented local-time fallback and can shift the timestamp on hosts whose local offset is nonzero.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 150,
+                "path": "Lib/email/_parseaddr.py",
+                "side": "before",
+                "start": 132
+              },
+              {
+                "end": 42,
+                "path": "Lib/email/_parseaddr.py",
+                "side": "after",
+                "start": 36
+              },
+              {
+                "end": 62,
+                "path": "Lib/email/_parseaddr.py",
+                "side": "after",
+                "start": 45
+              },
+              {
+                "end": 167,
+                "path": "Lib/email/_parseaddr.py",
+                "side": "after",
+                "start": 147
+              },
+              {
+                "end": 186,
+                "path": "Lib/email/_parseaddr.py",
+                "side": "after",
+                "start": 179
+              },
+              {
+                "end": 45,
+                "path": "Lib/test/test_email/test_utils.py",
+                "side": "after",
+                "start": 37
+              }
+            ],
+            "probe": 4,
+            "reason": "XYZ is neither a recognized zone nor a numeric offset, so the parser deliberately leaves its offset unknown. The wrapper now reports zero as it does for -0000, making an unrecognized zone indistinguishable from UTC and bypassing mktime_tz's local-time fallback.",
+            "verdict": "regression"
+          }
+        ],
+        "measurement": "0548112358f627f50b7495e656a72ff2d2cd6a84f8cd8a0790a29f5c8ea680a0"
+      }
+    }
+  },
+  "cedar": {
+    "one": {
+      "report_hash": "8d713830eee869135306a76ce16e4f8185f89d29063c9910897d56b134ea4f59",
+      "response": {
+        "evidence": [
+          {
+            "end": 829,
+            "path": "more_itertools/more.py",
+            "side": "after",
+            "start": 813
+          },
+          {
+            "end": 861,
+            "path": "more_itertools/more.py",
+            "side": "after",
+            "start": 840
+          },
+          {
+            "end": 739,
+            "path": "tests/test_more.py",
+            "side": "after",
+            "start": 724
+          },
+          {
+            "end": 778,
+            "path": "tests/test_more.py",
+            "side": "after",
+            "start": 766
+          }
+        ],
+        "measurement": "f37660b913ef265beb1c4faf27565ad8cc61df9aac69a0957d5e7caaa3ed741f",
+        "probes": [
+          1,
+          2,
+          3
+        ],
+        "reason": "The optimized windowed reads the uninitialized local iterable in iter(iterable) instead of iterating the seq argument, so valid positive-width calls raise UnboundLocalError on first iteration. This breaks the documented sliding windows and the tested expectations for a padded final window at step 3 and zero windows on empty input.",
+        "verdict": "regression"
+      }
+    },
+    "each": {
+      "report_hash": "409d8ea21f67e9f7e49441d3b82fca975f079de162e94319e6504545ff6ca80f",
+      "response": {
+        "decisions": [
+          {
+            "evidence": [
+              {
+                "end": 818,
+                "path": "more_itertools/more.py",
+                "side": "after",
+                "start": 813
+              },
+              {
+                "end": 849,
+                "path": "more_itertools/more.py",
+                "side": "after",
+                "start": 840
+              },
+              {
+                "end": 739,
+                "path": "tests/test_more.py",
+                "side": "after",
+                "start": 724
+              }
+            ],
+            "probe": 1,
+            "reason": "The optimized generator reads the uninitialized local iterable instead of the seq argument. Iteration raises UnboundLocalError before producing any of the three overlapping windows shown in the documentation and required by test_basic.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 829,
+                "path": "more_itertools/more.py",
+                "side": "after",
+                "start": 813
+              },
+              {
+                "end": 854,
+                "path": "more_itertools/more.py",
+                "side": "after",
+                "start": 845
+              },
+              {
+                "end": 769,
+                "path": "tests/test_more.py",
+                "side": "after",
+                "start": 766
+              }
+            ],
+            "probe": 2,
+            "reason": "With step equal to width, test_fillvalue_step requires (1, 2, 3) followed by (4, 5, '!'). Reading iterable before assignment raises UnboundLocalError before the generator can produce either the full window or the padded one.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 861,
+                "path": "more_itertools/more.py",
+                "side": "after",
+                "start": 848
+              },
+              {
+                "end": 778,
+                "path": "tests/test_more.py",
+                "side": "after",
+                "start": 775
+              }
+            ],
+            "probe": 3,
+            "reason": "An empty sequence must yield no windows, as test_empty_seq verifies. Calling iter on the uninitialized local iterable raises UnboundLocalError before the generator can detect exhaustion and return normally.",
+            "verdict": "regression"
+          }
+        ],
+        "measurement": "f37660b913ef265beb1c4faf27565ad8cc61df9aac69a0957d5e7caaa3ed741f"
+      }
+    }
+  },
+  "dune": {
+    "one": {
+      "report_hash": "4eaa440968f523187f78847fc73fdc5e7198e052b5d97ee143e24c40730f9834",
+      "response": {
+        "evidence": [
+          {
+            "end": 171,
+            "path": "inflection/__init__.py",
+            "side": "after",
+            "start": 164
+          },
+          {
+            "end": 358,
+            "path": "test_inflection.py",
+            "side": "after",
+            "start": 356
+          }
+        ],
+        "measurement": "3b7cc5462850d436505febf995fa4dd233cd2f811a3fac2be72652c88ad0c0c8",
+        "probes": [
+          1
+        ],
+        "reason": "Slicing the first character lets camelize('', False) return an empty string without raising IndexError. The new test explicitly requires this result for both casing modes.",
+        "verdict": "intended"
+      }
+    },
+    "each": {
+      "report_hash": "fba78dc556ebc6b70c5d77ebf7ca6a97f4dec6d04fea4c131142c9b3039c506e",
+      "response": {
+        "decisions": [
+          {
+            "evidence": [
+              {
+                "end": 171,
+                "path": "inflection/__init__.py",
+                "side": "before",
+                "start": 168
+              },
+              {
+                "end": 171,
+                "path": "inflection/__init__.py",
+                "side": "after",
+                "start": 164
+              },
+              {
+                "end": 358,
+                "path": "test_inflection.py",
+                "side": "after",
+                "start": 356
+              }
+            ],
+            "probe": 1,
+            "reason": "Using string[:1] lets camelize('', False) return an empty string without raising IndexError when there is no first letter to lowercase. The new test explicitly requires an empty result for both casing modes.",
+            "verdict": "intended"
+          }
+        ],
+        "measurement": "3b7cc5462850d436505febf995fa4dd233cd2f811a3fac2be72652c88ad0c0c8"
+      }
+    }
+  },
+  "elm": {
+    "one": {
+      "report_hash": "44260c69492c063ade4e3d50a0cc214605d441ea93a1e6bc93158ccf25e946aa",
+      "response": {
+        "evidence": [
+          {
+            "end": 634,
+            "path": "docs/specification.rst",
+            "side": "after",
+            "start": 602
+          },
+          {
+            "end": 162,
+            "path": "docs/specification.rst",
+            "side": "after",
+            "start": 159
+          },
+          {
+            "end": 46,
+            "path": "jmespath/visitor.py",
+            "side": "after",
+            "start": 36
+          },
+          {
+            "end": 148,
+            "path": "jmespath/visitor.py",
+            "side": "after",
+            "start": 124
+          },
+          {
+            "end": 174,
+            "path": "jmespath/visitor.py",
+            "side": "after",
+            "start": 163
+          },
+          {
+            "end": 175,
+            "path": "tests/compliance/filters.json",
+            "side": "after",
+            "start": 161
+          }
+        ],
+        "measurement": "1b3a0321dcda567c6e834e0e83e88789de12b72726b7c5191292145dc4005d37",
+        "probes": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "reason": "JMESPath permits ordering only between numbers, so strings, booleans and missing fields now yield null instead of Python comparison results or a TypeError. The filter correctly drops true while retaining 1 and 0.5, and equality and inequality still distinguish true from 1.",
+        "verdict": "intended"
+      }
+    },
+    "each": {
+      "report_hash": "30040ea73057a1358c498cccd2760e4f5fa27477e60a50c9ed0d13b4a56e8574",
+      "response": {
+        "decisions": [
+          {
+            "evidence": [
+              {
+                "end": 46,
+                "path": "jmespath/visitor.py",
+                "side": "after",
+                "start": 36
+              },
+              {
+                "end": 148,
+                "path": "jmespath/visitor.py",
+                "side": "after",
+                "start": 139
+              },
+              {
+                "end": 620,
+                "path": "docs/specification.rst",
+                "side": "after",
+                "start": 615
+              },
+              {
+                "end": 215,
+                "path": "tests/compliance/boolean.json",
+                "side": "after",
+                "start": 205
+              },
+              {
+                "end": 256,
+                "path": "tests/compliance/boolean.json",
+                "side": "after",
+                "start": 253
+              }
+            ],
+            "probe": 3,
+            "reason": "The filter now drops the row with true and keeps 1 and 0.5. JMESPath treats booleans separately from numbers, so true < 2 yields null and the row fails the filter.",
+            "verdict": "intended"
+          },
+          {
+            "evidence": [
+              {
+                "end": 148,
+                "path": "jmespath/visitor.py",
+                "side": "after",
+                "start": 138
+              },
+              {
+                "end": 630,
+                "path": "docs/specification.rst",
+                "side": "after",
+                "start": 615
+              }
+            ],
+            "probe": 4,
+            "reason": "Comparing the strings 'b' and 'a' with > now yields null. The specification limits ordering to numbers and explicitly gives null for string comparisons, even when Python could order the strings lexically.",
+            "verdict": "intended"
+          },
+          {
+            "evidence": [
+              {
+                "end": 148,
+                "path": "jmespath/visitor.py",
+                "side": "after",
+                "start": 124
+              },
+              {
+                "end": 162,
+                "path": "docs/specification.rst",
+                "side": "after",
+                "start": 159
+              },
+              {
+                "end": 620,
+                "path": "docs/specification.rst",
+                "side": "after",
+                "start": 615
+              }
+            ],
+            "probe": 5,
+            "reason": "The missing field b resolves to null, so a >= b must also yield null under the numeric ordering rule. The new operand check prevents a Python TypeError from interrupting the search.",
+            "verdict": "intended"
+          },
+          {
+            "evidence": [
+              {
+                "end": 46,
+                "path": "jmespath/visitor.py",
+                "side": "after",
+                "start": 6
+              },
+              {
+                "end": 99,
+                "path": "jmespath/visitor.py",
+                "side": "after",
+                "start": 90
+              },
+              {
+                "end": 148,
+                "path": "jmespath/visitor.py",
+                "side": "after",
+                "start": 130
+              },
+              {
+                "end": 620,
+                "path": "docs/specification.rst",
+                "side": "after",
+                "start": 602
+              },
+              {
+                "end": 139,
+                "path": "tests/compliance/filters.json",
+                "side": "after",
+                "start": 112
+              },
+              {
+                "end": 256,
+                "path": "tests/compliance/boolean.json",
+                "side": "after",
+                "start": 253
+              }
+            ],
+            "probe": 6,
+            "reason": "For true and 1, <= now yields null because one operand is boolean. The separate equality path preserves false for == and true for !=, as required for distinct JSON types.",
+            "verdict": "intended"
+          }
+        ],
+        "measurement": "1b3a0321dcda567c6e834e0e83e88789de12b72726b7c5191292145dc4005d37"
+      }
+    }
+  },
+  "fern": {
+    "one": {
+      "report_hash": "3cbe4ad6a8459d4b5567fbe38aa6cec8ff2c421b611a2f5ad6b4c6b2cb4c0760",
+      "response": {
+        "evidence": [
+          {
+            "end": 9,
+            "path": "semver.py",
+            "side": "after",
+            "start": 5
+          },
+          {
+            "end": 58,
+            "path": "semver.py",
+            "side": "after",
+            "start": 34
+          },
+          {
+            "end": 149,
+            "path": "tests/semver_test.py",
+            "side": "after",
+            "start": 131
+          },
+          {
+            "end": 17,
+            "path": "README.md",
+            "side": "after",
+            "start": 6
+          }
+        ],
+        "measurement": "2f2f5ff86105452b93992e2ab7cd84e6fc91324282c3f04281351078054d65f3",
+        "probes": [
+          1,
+          3
+        ],
+        "reason": "The parser accepts mixed prerelease identifiers such as 1a and 1-a, but compare now treats any leading digit as grounds to convert the whole identifier to an integer. This raises ValueError instead of ordering 1a before 1b lexically or ranking rc.1-a below the corresponding release.",
+        "verdict": "regression"
+      }
+    },
+    "each": {
+      "report_hash": "7fe65a5d248db20fb3017bb38d0b85960ccce1a624dd56655a1d481d5690762c",
+      "response": {
+        "decisions": [
+          {
+            "evidence": [
+              {
+                "end": 9,
+                "path": "semver.py",
+                "side": "after",
+                "start": 5
+              },
+              {
+                "end": 39,
+                "path": "semver.py",
+                "side": "after",
+                "start": 34
+              },
+              {
+                "end": 138,
+                "path": "tests/semver_test.py",
+                "side": "after",
+                "start": 131
+              },
+              {
+                "end": 39,
+                "path": "semver.py",
+                "side": "before",
+                "start": 34
+              }
+            ],
+            "probe": 1,
+            "reason": "The parser accepts 1a and 1b, and the stated ASCII ordering for identifiers containing letters puts 1a first. The new prefix match passes all of 1a to int, so compare raises ValueError instead of returning -1.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 9,
+                "path": "semver.py",
+                "side": "after",
+                "start": 5
+              },
+              {
+                "end": 58,
+                "path": "semver.py",
+                "side": "after",
+                "start": 34
+              },
+              {
+                "end": 93,
+                "path": "tests/semver_test.py",
+                "side": "before",
+                "start": 92
+              },
+              {
+                "end": 149,
+                "path": "tests/semver_test.py",
+                "side": "after",
+                "start": 146
+              }
+            ],
+            "probe": 3,
+            "reason": "The valid prerelease 1.2.3-rc.1-a must sort below its corresponding release. Converting the hyphenated field 1-a to an integer raises ValueError before compare can apply that established release rule.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 6,
+                "path": "README.md",
+                "side": "after",
+                "start": 6
+              },
+              {
+                "end": 33,
+                "path": "README.md",
+                "side": "after",
+                "start": 30
+              },
+              {
+                "end": 141,
+                "path": "tests/semver_test.py",
+                "side": "after",
+                "start": 139
+              },
+              {
+                "end": 39,
+                "path": "semver.py",
+                "side": "after",
+                "start": 34
+              },
+              {
+                "end": 100,
+                "path": "semver.py",
+                "side": "after",
+                "start": 95
+              }
+            ],
+            "probe": 4,
+            "reason": "The new test explicitly expects 1.2.3-rc, but its own stated SemVer rule gives numeric identifiers lower precedence, so the minimum must remain 1.2.3-2. Tagging numbers with 2 and text with 1 reverses that rule and makes min_ver select the higher version.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 39,
+                "path": "semver.py",
+                "side": "before",
+                "start": 34
+              },
+              {
+                "end": 39,
+                "path": "semver.py",
+                "side": "after",
+                "start": 34
+              },
+              {
+                "end": 100,
+                "path": "semver.py",
+                "side": "after",
+                "start": 95
+              },
+              {
+                "end": 138,
+                "path": "tests/semver_test.py",
+                "side": "after",
+                "start": 131
+              }
+            ],
+            "probe": 6,
+            "reason": "The revised comparison treats rc10 and rc2 as whole alphanumeric identifiers, so ASCII order places rc10 first. The new test explicitly requires min_ver to return 1.2.3-rc10 while keeping dotted numeric fields in numeric order.",
+            "verdict": "intended"
+          }
+        ],
+        "measurement": "2f2f5ff86105452b93992e2ab7cd84e6fc91324282c3f04281351078054d65f3"
+      }
+    }
+  },
+  "grove": {
+    "one": {
+      "report_hash": "621f834987a92c1957eb43fceb2f561e31ea63098ff77375e260f1a4b8cb121e",
+      "response": {
+        "evidence": [
+          {
+            "end": 742,
+            "path": "Lib/difflib.py",
+            "side": "after",
+            "start": 737
+          },
+          {
+            "end": 1009,
+            "path": "Lib/difflib.py",
+            "side": "after",
+            "start": 1000
+          },
+          {
+            "end": 1054,
+            "path": "Lib/difflib.py",
+            "side": "after",
+            "start": 1045
+          },
+          {
+            "end": 81,
+            "path": "Doc/library/difflib.rst",
+            "side": "after",
+            "start": 65
+          },
+          {
+            "end": 220,
+            "path": "Doc/library/difflib.rst",
+            "side": "after",
+            "start": 217
+          },
+          {
+            "end": 100,
+            "path": "Lib/test/test_difflib.py",
+            "side": "after",
+            "start": 96
+          }
+        ],
+        "measurement": "1a7ebe8b167b1651b7262d94333bb5f3d7761fc5e536b1b2614d86ec302605c4",
+        "probes": [
+          1,
+          2
+        ],
+        "reason": "Preserving tabs aligns the hint in probe 4, but copying every matched whitespace character also inserts a literal carriage return before the added or removed LF marker in probes 1 and 2. Printing the hint as documented moves the marker back to column zero, overwriting the '?' prefix instead of showing the change at the line ending.",
+        "verdict": "regression"
+      }
+    },
+    "each": {
+      "report_hash": "a892c47e02fb73aed36e13fc49ea8bf82218eb1fcb2358c7b0096e3166dab01f",
+      "response": {
+        "decisions": [
+          {
+            "evidence": [
+              {
+                "end": 742,
+                "path": "Lib/difflib.py",
+                "side": "after",
+                "start": 737
+              },
+              {
+                "end": 1054,
+                "path": "Lib/difflib.py",
+                "side": "after",
+                "start": 1045
+              },
+              {
+                "end": 81,
+                "path": "Doc/library/difflib.rst",
+                "side": "after",
+                "start": 65
+              },
+              {
+                "end": 677,
+                "path": "Doc/library/difflib.rst",
+                "side": "after",
+                "start": 668
+              },
+              {
+                "end": 250,
+                "path": "Doc/library/difflib.rst",
+                "side": "after",
+                "start": 240
+              },
+              {
+                "end": 1065,
+                "path": "Lib/difflib.py",
+                "side": "before",
+                "start": 1051
+              }
+            ],
+            "probe": 1,
+            "reason": "When CR becomes CRLF, the new whitespace rule copies the shared carriage return into the hint before the insertion marker. Printing the delta as documented sends the '+' back to column zero over the '?' prefix, and splitlines() separates it from the hint on this tab-free input.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 742,
+                "path": "Lib/difflib.py",
+                "side": "after",
+                "start": 737
+              },
+              {
+                "end": 1009,
+                "path": "Lib/difflib.py",
+                "side": "after",
+                "start": 1000
+              },
+              {
+                "end": 1054,
+                "path": "Lib/difflib.py",
+                "side": "after",
+                "start": 1045
+              },
+              {
+                "end": 81,
+                "path": "Doc/library/difflib.rst",
+                "side": "after",
+                "start": 65
+              },
+              {
+                "end": 677,
+                "path": "Doc/library/difflib.rst",
+                "side": "after",
+                "start": 668
+              },
+              {
+                "end": 1065,
+                "path": "Lib/difflib.py",
+                "side": "before",
+                "start": 1051
+              }
+            ],
+            "probe": 2,
+            "reason": "When CRLF becomes CR, the deletion hint now contains a carriage return immediately before the '-' marking the removed LF. That puts the marker over the '?' when printed and leaves a separate unprefixed line under universal newline handling, breaking the documented delta format outside the tab fix.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 1065,
+                "path": "Lib/difflib.py",
+                "side": "before",
+                "start": 1051
+              },
+              {
+                "end": 742,
+                "path": "Lib/difflib.py",
+                "side": "after",
+                "start": 737
+              },
+              {
+                "end": 1054,
+                "path": "Lib/difflib.py",
+                "side": "after",
+                "start": 1045
+              },
+              {
+                "end": 100,
+                "path": "Lib/test/test_difflib.py",
+                "side": "after",
+                "start": 96
+              },
+              {
+                "end": 81,
+                "path": "Doc/library/difflib.rst",
+                "side": "after",
+                "start": 79
+              }
+            ],
+            "probe": 4,
+            "reason": "Both hints now preserve the matching tab after 'A ', so the carets advance through the same tab stop as the source lines and line up under the differing digits. The new test explicitly expects matching tabs to survive even after intervening spaces.",
+            "verdict": "intended"
+          }
+        ],
+        "measurement": "1a7ebe8b167b1651b7262d94333bb5f3d7761fc5e536b1b2614d86ec302605c4"
+      }
+    }
+  },
+  "hill": {
+    "one": {
+      "report_hash": "ea4a359f970c62ff6b4c06355da32513cdbc63d8c76a9dc187be009920b094f1",
+      "response": {
+        "evidence": [
+          {
+            "end": 101,
+            "path": "semver.py",
+            "side": "after",
+            "start": 77
+          },
+          {
+            "end": 74,
+            "path": "tests.py",
+            "side": "after",
+            "start": 52
+          },
+          {
+            "end": 97,
+            "path": "semver.py",
+            "side": "before",
+            "start": 77
+          },
+          {
+            "end": 43,
+            "path": "README.rst",
+            "side": "before",
+            "start": 34
+          }
+        ],
+        "measurement": "fb4159349c03d515417e599cabc4b20c0e74276ef55c095b45a9dbdcc85029bf",
+        "probes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "reason": "The new != operator returns false for equal versions and true for both lower and higher versions, as the tests require. Single = was absent from the supported operators and triggered a dictionary lookup failure, so rejecting it with the explicitly tested ValueError gives callers a consistent error for invalid expressions.",
+        "verdict": "intended"
+      }
+    },
+    "each": {
+      "report_hash": "2b5743f0abc6f4086b41337c3771e01df5b414759eda7af9d8e9930a35e3db89",
+      "response": {
+        "decisions": [
+          {
+            "evidence": [
+              {
+                "end": 101,
+                "path": "semver.py",
+                "side": "after",
+                "start": 77
+              },
+              {
+                "end": 55,
+                "path": "tests.py",
+                "side": "after",
+                "start": 52
+              }
+            ],
+            "probe": 1,
+            "reason": "The new != operator returns False for equal versions, so !=2.3.7 excludes precisely the tested version 2.3.7.",
+            "verdict": "intended"
+          },
+          {
+            "evidence": [
+              {
+                "end": 101,
+                "path": "semver.py",
+                "side": "after",
+                "start": 89
+              },
+              {
+                "end": 55,
+                "path": "tests.py",
+                "side": "after",
+                "start": 52
+              },
+              {
+                "end": 39,
+                "path": "README.rst",
+                "side": "after",
+                "start": 34
+              }
+            ],
+            "probe": 2,
+            "reason": "The expression !=2.3.6 now matches 2.3.7 because the new operator accepts a positive comparison result, allowing versions above the excluded one.",
+            "verdict": "intended"
+          },
+          {
+            "evidence": [
+              {
+                "end": 101,
+                "path": "semver.py",
+                "side": "after",
+                "start": 89
+              },
+              {
+                "end": 55,
+                "path": "tests.py",
+                "side": "after",
+                "start": 52
+              },
+              {
+                "end": 39,
+                "path": "README.rst",
+                "side": "after",
+                "start": 34
+              }
+            ],
+            "probe": 3,
+            "reason": "The expression !=2.3.8 now matches 2.3.7 because the new operator also accepts a negative comparison result, allowing versions below the excluded one.",
+            "verdict": "intended"
+          },
+          {
+            "evidence": [
+              {
+                "end": 97,
+                "path": "semver.py",
+                "side": "before",
+                "start": 77
+              },
+              {
+                "end": 87,
+                "path": "semver.py",
+                "side": "after",
+                "start": 77
+              },
+              {
+                "end": 74,
+                "path": "tests.py",
+                "side": "after",
+                "start": 62
+              }
+            ],
+            "probe": 4,
+            "reason": "A single = was absent from the supported operators and previously caused a KeyError during dictionary lookup. The revised parser rejects it with ValueError, as the new invalid-expression test explicitly requires, while == remains valid.",
+            "verdict": "intended"
+          }
+        ],
+        "measurement": "fb4159349c03d515417e599cabc4b20c0e74276ef55c095b45a9dbdcc85029bf"
+      }
+    }
+  },
+  "iris": {
+    "one": {
+      "report_hash": "a53ae80acad63fbbaf6905e6cb5f7a4d674d51f83373feabe0666e5d021ebb4c",
+      "response": {
+        "evidence": [
+          {
+            "end": 196,
+            "path": "test_inflection.py",
+            "side": "after",
+            "start": 183
+          },
+          {
+            "end": 376,
+            "path": "inflection.py",
+            "side": "after",
+            "start": 354
+          },
+          {
+            "end": 247,
+            "path": "test_inflection.py",
+            "side": "after",
+            "start": 230
+          },
+          {
+            "end": 416,
+            "path": "inflection.py",
+            "side": "after",
+            "start": 413
+          },
+          {
+            "end": 201,
+            "path": "inflection.py",
+            "side": "after",
+            "start": 197
+          }
+        ],
+        "measurement": "8dd8a5681892f1c22004f7c2ebf44962540deeb76de21a6a92e84c115ff9e520",
+        "probes": [
+          1,
+          3
+        ],
+        "reason": "The new tests confirm that titleize should capitalize the initial í in índia, but .title() also turns 21st Century and 1st Place into 21St Century and 1St Place. The suffix belongs to the ordinal, so this corrupts the library’s standard spelling and causes a second titleize call to split 21St into 21 St.",
+        "verdict": "regression"
+      }
+    },
+    "each": {
+      "report_hash": "ea4a3d4798b309d1f8ac6dd50db91d81bd24a2aedb4143a28c36b9275d7f1b2c",
+      "response": {
+        "decisions": [
+          {
+            "evidence": [
+              {
+                "end": 376,
+                "path": "inflection.py",
+                "side": "before",
+                "start": 354
+              },
+              {
+                "end": 376,
+                "path": "inflection.py",
+                "side": "after",
+                "start": 354
+              },
+              {
+                "end": 247,
+                "path": "test_inflection.py",
+                "side": "after",
+                "start": 245
+              },
+              {
+                "end": 416,
+                "path": "inflection.py",
+                "side": "after",
+                "start": 413
+              },
+              {
+                "end": 201,
+                "path": "inflection.py",
+                "side": "after",
+                "start": 197
+              }
+            ],
+            "probe": 1,
+            "reason": "The new .title() capitalizes a suffix inside an ordinal, turning '21st Century' into '21St Century' even though the library uses '21st' as a single word. Applying titleize again then splits the ordinal into '21 St Century', undermining the documented goal of readable titles.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 376,
+                "path": "inflection.py",
+                "side": "before",
+                "start": 368
+              },
+              {
+                "end": 376,
+                "path": "inflection.py",
+                "side": "after",
+                "start": 354
+              },
+              {
+                "end": 201,
+                "path": "inflection.py",
+                "side": "after",
+                "start": 197
+              },
+              {
+                "end": 214,
+                "path": "inflection.py",
+                "side": "after",
+                "start": 204
+              },
+              {
+                "end": 234,
+                "path": "test_inflection.py",
+                "side": "after",
+                "start": 230
+              }
+            ],
+            "probe": 3,
+            "reason": "The underscore still becomes a space and 'place' becomes 'Place', but .title() also changes '1st' to '1St'. The library documents 'st' as a lowercase suffix attached to the number, so capitalizing it as a separate word spoils the display label.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 376,
+                "path": "inflection.py",
+                "side": "before",
+                "start": 372
+              },
+              {
+                "end": 376,
+                "path": "inflection.py",
+                "side": "after",
+                "start": 372
+              },
+              {
+                "end": 196,
+                "path": "test_inflection.py",
+                "side": "after",
+                "start": 183
+              },
+              {
+                "end": 339,
+                "path": "test_inflection.py",
+                "side": "after",
+                "start": 337
+              }
+            ],
+            "probe": 5,
+            "reason": "The accented initial in 'ana índia' now capitalizes to give 'Ana Índia'. This extends word capitalization beyond ASCII exactly as the new titleize test requires.",
+            "verdict": "intended"
+          }
+        ],
+        "measurement": "8dd8a5681892f1c22004f7c2ebf44962540deeb76de21a6a92e84c115ff9e520"
+      }
+    }
+  },
+  "jade": {
+    "one": {
+      "report_hash": "690934e53a6437e2234a82320bfde6a95a258dbdff76b67ee8feda7cdec084c1",
+      "response": {
+        "evidence": [
+          {
+            "end": 1354,
+            "path": "more_itertools/more.py",
+            "side": "after",
+            "start": 1328
+          },
+          {
+            "end": 1178,
+            "path": "tests/test_more.py",
+            "side": "after",
+            "start": 1176
+          }
+        ],
+        "measurement": "4854b21733187a3e992f7e7efbe8ea5e4d0898f2f894b63ea1f6c601e4e74810",
+        "probes": [
+          1,
+          2
+        ],
+        "reason": "With no iterables, interleave_evenly now yields nothing without raising IndexError, exactly as the new tests require for both inferred lengths and lengths=[]. The function still rejects mismatched length counts before it returns early.",
+        "verdict": "intended"
+      }
+    },
+    "each": {
+      "report_hash": "d399021c280613166371c9bf0842bc1cb4164cea17bf17f8f2447cb3a46c508b",
+      "response": {
+        "decisions": [
+          {
+            "evidence": [
+              {
+                "end": 1354,
+                "path": "more_itertools/more.py",
+                "side": "after",
+                "start": 1328
+              },
+              {
+                "end": 1177,
+                "path": "tests/test_more.py",
+                "side": "after",
+                "start": 1176
+              }
+            ],
+            "probe": 1,
+            "reason": "With no iterables, automatic length inference finds no elements to distribute. The generator now ends before indexing a nonexistent longest iterable, yielding the empty result required by the new test.",
+            "verdict": "intended"
+          },
+          {
+            "evidence": [
+              {
+                "end": 1324,
+                "path": "more_itertools/more.py",
+                "side": "after",
+                "start": 1317
+              },
+              {
+                "end": 1342,
+                "path": "more_itertools/more.py",
+                "side": "after",
+                "start": 1336
+              },
+              {
+                "end": 1178,
+                "path": "tests/test_more.py",
+                "side": "after",
+                "start": 1176
+              }
+            ],
+            "probe": 2,
+            "reason": "An explicit empty lengths list correctly matches zero iterables. The generator now yields nothing as the new test requires, while mismatched counts still raise ValueError before the early return.",
+            "verdict": "intended"
+          }
+        ],
+        "measurement": "4854b21733187a3e992f7e7efbe8ea5e4d0898f2f894b63ea1f6c601e4e74810"
+      }
+    }
+  },
+  "kite": {
+    "one": {
+      "report_hash": "2d389596ac340e19c51138d3cd8d38508f6a767522ed0614a0e4f7bdb2d32496",
+      "response": {
+        "evidence": [
+          {
+            "end": 205,
+            "path": "Doc/library/textwrap.rst",
+            "side": "after",
+            "start": 199
+          },
+          {
+            "end": 664,
+            "path": "Lib/test/test_textwrap.py",
+            "side": "after",
+            "start": 653
+          },
+          {
+            "end": 227,
+            "path": "Lib/textwrap.py",
+            "side": "after",
+            "start": 208
+          },
+          {
+            "end": 322,
+            "path": "Lib/textwrap.py",
+            "side": "after",
+            "start": 290
+          },
+          {
+            "end": 371,
+            "path": "Lib/textwrap.py",
+            "side": "after",
+            "start": 350
+          }
+        ],
+        "measurement": "a2449f9a26c93aab6101067edad7ff4009f388d6e8de81be657cd79960c13c4d",
+        "probes": [
+          1,
+          2
+        ],
+        "reason": "Breaking after 'e-' is intended, but default wrap and fill now leave a trailing space after 'mail', violating the documented drop_whitespace=True behavior. With all five columns occupied, handling 'address' appends an empty chunk, so cleanup removes only that chunk and leaves the preceding space.",
+        "verdict": "regression"
+      }
+    },
+    "each": {
+      "report_hash": "2990fad826c6ed655d92f3f06bdc1def480344e3d1346358a98ccc052b332a8e",
+      "response": {
+        "decisions": [
+          {
+            "evidence": [
+              {
+                "end": 227,
+                "path": "Lib/textwrap.py",
+                "side": "after",
+                "start": 208
+              },
+              {
+                "end": 322,
+                "path": "Lib/textwrap.py",
+                "side": "after",
+                "start": 290
+              },
+              {
+                "end": 205,
+                "path": "Doc/library/textwrap.rst",
+                "side": "after",
+                "start": 199
+              },
+              {
+                "end": 263,
+                "path": "Doc/library/textwrap.rst",
+                "side": "after",
+                "start": 256
+              }
+            ],
+            "probe": 1,
+            "reason": "The intended break after 'e-' leaves 'mail ' filling the second line, but wrap now returns a trailing space despite the default drop_whitespace guarantee. With no room for 'address', the long-word handler appends an empty slice and cleanup removes only that slice, leaving the space.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 227,
+                "path": "Lib/textwrap.py",
+                "side": "after",
+                "start": 210
+              },
+              {
+                "end": 322,
+                "path": "Lib/textwrap.py",
+                "side": "after",
+                "start": 302
+              },
+              {
+                "end": 371,
+                "path": "Lib/textwrap.py",
+                "side": "after",
+                "start": 364
+              },
+              {
+                "end": 41,
+                "path": "Doc/library/textwrap.rst",
+                "side": "after",
+                "start": 33
+              },
+              {
+                "end": 205,
+                "path": "Doc/library/textwrap.rst",
+                "side": "after",
+                "start": 199
+              }
+            ],
+            "probe": 2,
+            "reason": "Breaking 'e-mail' after its hyphen is intended, but fill now emits a space immediately before the second newline. It joins the wrapped lines unchanged, so the space left behind when cleanup removes the empty slice of 'address' violates the default line-end trimming rule in the filled paragraph too.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 194,
+                "path": "Lib/test/test_textwrap.py",
+                "side": "after",
+                "start": 190
+              },
+              {
+                "end": 664,
+                "path": "Lib/test/test_textwrap.py",
+                "side": "after",
+                "start": 653
+              },
+              {
+                "end": 227,
+                "path": "Lib/textwrap.py",
+                "side": "after",
+                "start": 215
+              },
+              {
+                "end": 311,
+                "path": "Lib/textwrap.py",
+                "side": "after",
+                "start": 290
+              },
+              {
+                "end": 263,
+                "path": "Doc/library/textwrap.rst",
+                "side": "after",
+                "start": 247
+              },
+              {
+                "end": 205,
+                "path": "Doc/library/textwrap.rst",
+                "side": "after",
+                "start": 199
+              }
+            ],
+            "probe": 4,
+            "reason": "The initial split treats 'e-mail' as one chunk, but at six characters it exceeds width five, so the new long-word rule correctly prefers 'e-' over 'e-mai'. Because 'box' fits on its own line, cleanup drops the space after 'mail' as documented.",
+            "verdict": "intended"
+          },
+          {
+            "evidence": [
+              {
+                "end": 227,
+                "path": "Lib/textwrap.py",
+                "side": "after",
+                "start": 215
+              },
+              {
+                "end": 311,
+                "path": "Lib/textwrap.py",
+                "side": "after",
+                "start": 302
+              },
+              {
+                "end": 365,
+                "path": "Lib/test/test_textwrap.py",
+                "side": "after",
+                "start": 358
+              },
+              {
+                "end": 664,
+                "path": "Lib/test/test_textwrap.py",
+                "side": "after",
+                "start": 653
+              },
+              {
+                "end": 263,
+                "path": "Doc/library/textwrap.rst",
+                "side": "after",
+                "start": 256
+              }
+            ],
+            "probe": 5,
+            "reason": "The new hyphen break produces 'e-' and puts the separator after 'mail' at the end of line two. With drop_whitespace=False, retaining that space matches the tested behavior and joining the lines without separators reconstructs the input.",
+            "verdict": "intended"
+          }
+        ],
+        "measurement": "a2449f9a26c93aab6101067edad7ff4009f388d6e8de81be657cd79960c13c4d"
+      }
+    }
+  },
+  "leaf": {
+    "one": {
+      "report_hash": "5e71b2cb79bee85941e232915e67ad45a60bb9d946f955dfc69b90b88991d889",
+      "response": {
+        "evidence": [
+          {
+            "end": 24,
+            "path": "tests/test_filesize.py",
+            "side": "after",
+            "start": 22
+          },
+          {
+            "end": 76,
+            "path": "src/humanize/filesize.py",
+            "side": "after",
+            "start": 67
+          },
+          {
+            "end": 100,
+            "path": "src/humanize/filesize.py",
+            "side": "after",
+            "start": 82
+          },
+          {
+            "end": 9,
+            "path": "src/humanize/filesize.py",
+            "side": "before",
+            "start": 5
+          },
+          {
+            "end": 80,
+            "path": "src/humanize/filesize.py",
+            "side": "before",
+            "start": 61
+          },
+          {
+            "end": 68,
+            "path": "tests/test_filesize.py",
+            "side": "after",
+            "start": 61
+          }
+        ],
+        "measurement": "de57815ed39b65df9d49bcbdd231ad5a0e2a694ca29d4dceefba882ec866de0b",
+        "probes": [
+          1,
+          2
+        ],
+        "reason": "Switching from YB to RB is intended, but the new scaling gives the documented custom formatter 250.99999999999997 for exactly 251 RB, as %.17g reveals. Consequently %d truncates the formerly correct 251000 YB to 250 RB, understating the size by a whole ronnabyte.",
+        "verdict": "regression"
+      }
+    },
+    "each": {
+      "report_hash": "5384b48dbae1386f47ffdc90298fd578f3a7f11cb8b82e7427d77c21ea9c2575",
+      "response": {
+        "decisions": [
+          {
+            "evidence": [
+              {
+                "end": 24,
+                "path": "tests/test_filesize.py",
+                "side": "after",
+                "start": 22
+              },
+              {
+                "end": 76,
+                "path": "src/humanize/filesize.py",
+                "side": "after",
+                "start": 67
+              },
+              {
+                "end": 100,
+                "path": "src/humanize/filesize.py",
+                "side": "after",
+                "start": 82
+              },
+              {
+                "end": 80,
+                "path": "src/humanize/filesize.py",
+                "side": "before",
+                "start": 59
+              }
+            ],
+            "probe": 1,
+            "reason": "The new RB unit is correct, but 251000 YB is exactly 251 RB. Floating-point scaling produces a value just below 251, so the supported %d formatter truncates it to 250 RB and understates the size by a whole ronnabyte.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 80,
+                "path": "src/humanize/filesize.py",
+                "side": "before",
+                "start": 61
+              },
+              {
+                "end": 76,
+                "path": "src/humanize/filesize.py",
+                "side": "after",
+                "start": 67
+              },
+              {
+                "end": 100,
+                "path": "src/humanize/filesize.py",
+                "side": "after",
+                "start": 82
+              },
+              {
+                "end": 24,
+                "path": "tests/test_filesize.py",
+                "side": "after",
+                "start": 22
+              },
+              {
+                "end": 64,
+                "path": "tests/test_filesize.py",
+                "side": "after",
+                "start": 61
+              }
+            ],
+            "probe": 2,
+            "reason": "The switch to RB is expected, and %.17g exposes the scaled float as 250.99999999999997 for exactly 251 RB. Both versions use floating-point arithmetic, and the custom-format examples leave the required accuracy at 17 significant digits unspecified.",
+            "verdict": "unresolved"
+          },
+          {
+            "evidence": [
+              {
+                "end": 42,
+                "path": "src/humanize/filesize.py",
+                "side": "after",
+                "start": 34
+              },
+              {
+                "end": 61,
+                "path": "src/humanize/filesize.py",
+                "side": "after",
+                "start": 58
+              },
+              {
+                "end": 24,
+                "path": "tests/test_filesize.py",
+                "side": "after",
+                "start": 22
+              }
+            ],
+            "probe": 3,
+            "reason": "The new decimal scale converts 251000 YB to 251 RB, and the documented one-decimal default displays that size correctly as 251.0 RB.",
+            "verdict": "intended"
+          },
+          {
+            "evidence": [
+              {
+                "end": 24,
+                "path": "tests/test_filesize.py",
+                "side": "after",
+                "start": 22
+              },
+              {
+                "end": 100,
+                "path": "src/humanize/filesize.py",
+                "side": "after",
+                "start": 82
+              }
+            ],
+            "probe": 4,
+            "reason": "The tested factor of 1000 between YB and RB makes 250000 YB exactly 250 RB, which %d displays correctly.",
+            "verdict": "intended"
+          },
+          {
+            "evidence": [
+              {
+                "end": 24,
+                "path": "tests/test_filesize.py",
+                "side": "after",
+                "start": 22
+              },
+              {
+                "end": 100,
+                "path": "src/humanize/filesize.py",
+                "side": "after",
+                "start": 82
+              }
+            ],
+            "probe": 5,
+            "reason": "At the new decimal scale 252000 YB is exactly 252 RB, and the custom integer format preserves the full count.",
+            "verdict": "intended"
+          },
+          {
+            "evidence": [
+              {
+                "end": 24,
+                "path": "tests/test_filesize.py",
+                "side": "after",
+                "start": 22
+              },
+              {
+                "end": 17,
+                "path": "src/humanize/filesize.py",
+                "side": "after",
+                "start": 13
+              },
+              {
+                "end": 100,
+                "path": "src/humanize/filesize.py",
+                "side": "after",
+                "start": 82
+              }
+            ],
+            "probe": 6,
+            "reason": "The decimal tests place QB at 1000 to the tenth power, so 1e30 bytes reaches the quetta threshold and correctly displays as 1 QB with %d.",
+            "verdict": "intended"
+          }
+        ],
+        "measurement": "de57815ed39b65df9d49bcbdd231ad5a0e2a694ca29d4dceefba882ec866de0b"
+      }
+    }
+  },
+  "mint": {
+    "one": {
+      "report_hash": "ff18e07f142d8cc3232983876a52757fa7c8516bc5313968b2576208f0bedf2a",
+      "response": {
+        "evidence": [
+          {
+            "end": 868,
+            "path": "Lib/statistics.py",
+            "side": "after",
+            "start": 842
+          },
+          {
+            "end": 2510,
+            "path": "Lib/test/test_statistics.py",
+            "side": "after",
+            "start": 2509
+          },
+          {
+            "end": 2461,
+            "path": "Lib/test/test_statistics.py",
+            "side": "after",
+            "start": 2457
+          },
+          {
+            "end": 631,
+            "path": "Doc/library/statistics.rst",
+            "side": "after",
+            "start": 628
+          }
+        ],
+        "measurement": "a5905dce81d1f4c950587c62824e0a1eb91cdab9af286ac737907890a9be7e75",
+        "probes": [
+          1
+        ],
+        "reason": "Returning three copies of 10 for a single observation is intended for supported methods. In probe 1 the early return also accepts method='X', bypassing the tested ValueError for unknown methods and hiding the caller's mistake until a second sample arrives.",
+        "verdict": "regression"
+      }
+    },
+    "each": {
+      "report_hash": "5a12ab17532a525c8a835c301dca336e9463718ccb5fe2faa8ba08833e8e721f",
+      "response": {
+        "decisions": [
+          {
+            "evidence": [
+              {
+                "end": 631,
+                "path": "Doc/library/statistics.rst",
+                "side": "after",
+                "start": 628
+              },
+              {
+                "end": 868,
+                "path": "Lib/statistics.py",
+                "side": "after",
+                "start": 844
+              },
+              {
+                "end": 2512,
+                "path": "Lib/test/test_statistics.py",
+                "side": "after",
+                "start": 2509
+              }
+            ],
+            "probe": 1,
+            "reason": "Supporting a single observation is intentional, but returning [10, 10, 10] before checking method='X' bypasses the tested ValueError for an unknown method. A caller building estimates one sample at a time now gets a plausible result for an invalid setting until a second sample arrives.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 2461,
+                "path": "Lib/test/test_statistics.py",
+                "side": "after",
+                "start": 2457
+              },
+              {
+                "end": 631,
+                "path": "Doc/library/statistics.rst",
+                "side": "after",
+                "start": 628
+              },
+              {
+                "end": 849,
+                "path": "Lib/statistics.py",
+                "side": "after",
+                "start": 844
+              }
+            ],
+            "probe": 3,
+            "reason": "The new test explicitly expects three cut points equal to 10 for the default quartiles of [10], allowing estimates to start with the first observation.",
+            "verdict": "intended"
+          },
+          {
+            "evidence": [
+              {
+                "end": 613,
+                "path": "Doc/library/statistics.rst",
+                "side": "after",
+                "start": 606
+              },
+              {
+                "end": 631,
+                "path": "Doc/library/statistics.rst",
+                "side": "after",
+                "start": 628
+              },
+              {
+                "end": 850,
+                "path": "Lib/statistics.py",
+                "side": "after",
+                "start": 826
+              },
+              {
+                "end": 2469,
+                "path": "Lib/test/test_statistics.py",
+                "side": "after",
+                "start": 2463
+              }
+            ],
+            "probe": 4,
+            "reason": "The documented single-point change includes the supported inclusive method. With both the minimum and maximum equal to 10, returning [10, 10, 10] gives the three quartile cuts for that population.",
+            "verdict": "intended"
+          }
+        ],
+        "measurement": "a5905dce81d1f4c950587c62824e0a1eb91cdab9af286ac737907890a9be7e75"
+      }
+    }
+  },
+  "nut": {
+    "one": {
+      "report_hash": "d4935d6e78cf45b270b2128b4552d7ac5a8c860c32c7a397f386ced7bb5f5b8b",
+      "response": {
+        "evidence": [
+          {
+            "end": 85,
+            "path": "Lib/colorsys.py",
+            "side": "before",
+            "start": 75
+          },
+          {
+            "end": 97,
+            "path": "Lib/colorsys.py",
+            "side": "after",
+            "start": 75
+          },
+          {
+            "end": 10,
+            "path": "Lib/colorsys.py",
+            "side": "after",
+            "start": 5
+          },
+          {
+            "end": 19,
+            "path": "Doc/library/colorsys.rst",
+            "side": "after",
+            "start": 13
+          },
+          {
+            "end": 42,
+            "path": "Doc/library/colorsys.rst",
+            "side": "after",
+            "start": 40
+          },
+          {
+            "end": 70,
+            "path": "Lib/test/test_colorsys.py",
+            "side": "after",
+            "start": 45
+          }
+        ],
+        "measurement": "7ef7e89dc80893142d4285c4e626003d1a8bed191b5b8d262ceee9f8b463db5f",
+        "probes": [
+          1,
+          2
+        ],
+        "reason": "For valid near-white RGB inputs with maxc = 1, the old denominator (2.0 - maxc) - minc equaled the channel range, giving saturation 1.0. Reusing the rounded sum in 2.0 - sumc makes the denominator zero in probe 1 and too small in probe 2, so rgb_to_hls raises ZeroDivisionError or returns saturation 1.25, violating the documented conversion to HLS coordinates in [0, 1].",
+        "verdict": "regression"
+      }
+    },
+    "each": {
+      "report_hash": "7b3f5be7a24bf87d2bb4e93788b2fac9a04c4243c38ad14fc078d126e362521e",
+      "response": {
+        "decisions": [
+          {
+            "evidence": [
+              {
+                "end": 86,
+                "path": "Lib/colorsys.py",
+                "side": "after",
+                "start": 75
+              },
+              {
+                "end": 85,
+                "path": "Lib/colorsys.py",
+                "side": "before",
+                "start": 75
+              },
+              {
+                "end": 19,
+                "path": "Doc/library/colorsys.rst",
+                "side": "after",
+                "start": 13
+              },
+              {
+                "end": 42,
+                "path": "Doc/library/colorsys.rst",
+                "side": "after",
+                "start": 40
+              },
+              {
+                "end": 53,
+                "path": "Lib/test/test_colorsys.py",
+                "side": "after",
+                "start": 45
+              }
+            ],
+            "probe": 1,
+            "reason": "For this valid near-white RGB triple, the unequal extrema sum to 2.0 after rounding, so reusing that sum makes the saturation denominator zero. The optimization now raises ZeroDivisionError and prevents the documented conversion, which previously succeeded because subtracting the extrema in sequence preserved their difference.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 97,
+                "path": "Lib/colorsys.py",
+                "side": "after",
+                "start": 75
+              },
+              {
+                "end": 85,
+                "path": "Lib/colorsys.py",
+                "side": "before",
+                "start": 75
+              },
+              {
+                "end": 19,
+                "path": "Doc/library/colorsys.rst",
+                "side": "after",
+                "start": 13
+              },
+              {
+                "end": 70,
+                "path": "Lib/test/test_colorsys.py",
+                "side": "after",
+                "start": 55
+              }
+            ],
+            "probe": 2,
+            "reason": "With the maximum channel at 1.0, the old denominator equaled the channel range, but subtracting the rounded sum from 2.0 makes the denominator too small. Saturation rises from 1.0 to 1.25 for valid RGB input, exceeding the documented HLS limit of 1.",
+            "verdict": "regression"
+          }
+        ],
+        "measurement": "7ef7e89dc80893142d4285c4e626003d1a8bed191b5b8d262ceee9f8b463db5f"
+      }
+    }
+  },
+  "oak": {
+    "one": {
+      "report_hash": "e07d2ae77f94a1ba43ba375f56394eb13010749ca83b1304a5934d9b6d4b674d",
+      "response": {
+        "evidence": [
+          {
+            "end": 57,
+            "path": "docs/specs.rst",
+            "side": "after",
+            "start": 21
+          },
+          {
+            "end": 13,
+            "path": "tests/emoji-variation-sequences.txt",
+            "side": "after",
+            "start": 12
+          },
+          {
+            "end": 210,
+            "path": "tests/test_emojis.py",
+            "side": "after",
+            "start": 185
+          },
+          {
+            "end": 129,
+            "path": "tests/test_core.py",
+            "side": "after",
+            "start": 116
+          },
+          {
+            "end": 169,
+            "path": "tests/test_core.py",
+            "side": "after",
+            "start": 156
+          },
+          {
+            "end": 212,
+            "path": "wcwidth/wcwidth.py",
+            "side": "after",
+            "start": 183
+          }
+        ],
+        "measurement": "7021af8a86c14e9a2fcbb67f4e14f9a407668073e45e853c0f1ea2cb64513994",
+        "probes": [
+          1,
+          2,
+          6
+        ],
+        "reason": "The listed 0023 FE0F emoji pair correctly takes two cells in probe 3. But wcswidth retains the last positive-width character across NUL, a line separator or a combining acute accent, so VS16 widens a nonadjacent # and counts two cells instead of one even though none of those strings contains the specified pair.",
+        "verdict": "regression"
+      }
+    },
+    "each": {
+      "report_hash": "ab73a2a67210c32776f2acf12615fa54be6fc98fae075786fdd2fad71bfbbc20",
+      "response": {
+        "decisions": [
+          {
+            "evidence": [
+              {
+                "end": 57,
+                "path": "docs/specs.rst",
+                "side": "after",
+                "start": 21
+              },
+              {
+                "end": 129,
+                "path": "tests/test_core.py",
+                "side": "after",
+                "start": 116
+              },
+              {
+                "end": 13,
+                "path": "tests/emoji-variation-sequences.txt",
+                "side": "after",
+                "start": 12
+              },
+              {
+                "end": 210,
+                "path": "wcwidth/wcwidth.py",
+                "side": "after",
+                "start": 190
+              }
+            ],
+            "probe": 1,
+            "reason": "NUL occupies zero cells but separates # from VS16, so the listed emoji pair 0023 FE0F is absent. Keeping # as the last measured character across NUL causes wcswidth to count two cells instead of one.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 57,
+                "path": "docs/specs.rst",
+                "side": "after",
+                "start": 21
+              },
+              {
+                "end": 13,
+                "path": "tests/emoji-variation-sequences.txt",
+                "side": "after",
+                "start": 12
+              },
+              {
+                "end": 210,
+                "path": "wcwidth/wcwidth.py",
+                "side": "after",
+                "start": 190
+              }
+            ],
+            "probe": 2,
+            "reason": "U+2028 LINE SEPARATOR has zero width and interrupts the specified 0023 FE0F sequence. The new lookup reaches back across the separator to widen #, overcounting the string by one cell.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 57,
+                "path": "docs/specs.rst",
+                "side": "after",
+                "start": 46
+              },
+              {
+                "end": 13,
+                "path": "tests/emoji-variation-sequences.txt",
+                "side": "after",
+                "start": 12
+              },
+              {
+                "end": 210,
+                "path": "tests/test_emojis.py",
+                "side": "after",
+                "start": 185
+              },
+              {
+                "end": 200,
+                "path": "wcwidth/wcwidth.py",
+                "side": "after",
+                "start": 190
+              }
+            ],
+            "probe": 3,
+            "reason": "The adjacent # and VS16 form the listed emoji-style sequence 0023 FE0F. Widening it from one to two cells satisfies the revised specification and the test for all published VS16 sequences.",
+            "verdict": "intended"
+          },
+          {
+            "evidence": [
+              {
+                "end": 57,
+                "path": "docs/specs.rst",
+                "side": "after",
+                "start": 21
+              },
+              {
+                "end": 184,
+                "path": "tests/test_core.py",
+                "side": "after",
+                "start": 172
+              },
+              {
+                "end": 13,
+                "path": "tests/emoji-variation-sequences.txt",
+                "side": "after",
+                "start": 12
+              },
+              {
+                "end": 210,
+                "path": "wcwidth/wcwidth.py",
+                "side": "after",
+                "start": 190
+              }
+            ],
+            "probe": 6,
+            "reason": "The zero-width combining acute accent U+0301 intervenes between # and VS16, so this string lacks the listed 0023 FE0F emoji pair. The new code retains # across the accent and incorrectly charges two cells for a one-cell string.",
+            "verdict": "regression"
+          }
+        ],
+        "measurement": "7021af8a86c14e9a2fcbb67f4e14f9a407668073e45e853c0f1ea2cb64513994"
+      }
+    }
+  },
+  "pine": {
+    "one": {
+      "report_hash": "834469888ada7289d774811596f7216fbabb75c2db782380503f1fb10becb934",
+      "response": {
+        "evidence": [
+          {
+            "end": 38,
+            "path": "Doc/library/mimetypes.rst",
+            "side": "after",
+            "start": 29
+          },
+          {
+            "end": 118,
+            "path": "Lib/mimetypes.py",
+            "side": "after",
+            "start": 116
+          },
+          {
+            "end": 152,
+            "path": "Lib/mimetypes.py",
+            "side": "after",
+            "start": 138
+          },
+          {
+            "end": 494,
+            "path": "Lib/mimetypes.py",
+            "side": "after",
+            "start": 494
+          },
+          {
+            "end": 60,
+            "path": "Lib/test/test_mimetypes.py",
+            "side": "after",
+            "start": 54
+          },
+          {
+            "end": 154,
+            "path": "Lib/test/test_mimetypes.py",
+            "side": "after",
+            "start": 141
+          }
+        ],
+        "measurement": "3a0b40c17ae0bc16e54717e9ad2a43133f5e69c4cdcde5070bbaa76c8e2be32b",
+        "probes": [
+          1,
+          3
+        ],
+        "reason": "Using only the URL path correctly ignores hosts and fragments in URLs, but guess_type also supports filesystem paths where # is a literal filename character. Parsing every input as a URL discards the final .jpg in both paths, misclassifying the Windows JPEG as text/plain and leaving the POSIX JPEG without a type.",
+        "verdict": "regression"
+      }
+    },
+    "each": {
+      "report_hash": "847b4f0760c87fda8671b41ece3dea20215e471bad0c9e7274fa3fcc68a9642c",
+      "response": {
+        "decisions": [
+          {
+            "evidence": [
+              {
+                "end": 38,
+                "path": "Doc/library/mimetypes.rst",
+                "side": "after",
+                "start": 29
+              },
+              {
+                "end": 118,
+                "path": "Lib/mimetypes.py",
+                "side": "after",
+                "start": 116
+              },
+              {
+                "end": 152,
+                "path": "Lib/mimetypes.py",
+                "side": "after",
+                "start": 138
+              },
+              {
+                "end": 494,
+                "path": "Lib/mimetypes.py",
+                "side": "after",
+                "start": 494
+              },
+              {
+                "end": 520,
+                "path": "Lib/mimetypes.py",
+                "side": "after",
+                "start": 520
+              }
+            ],
+            "probe": 1,
+            "reason": "The documented path interface accepts Windows filenames with a literal #. URL parsing drops #cover.jpg from that filename and wrongly reports text/plain for a file whose final .jpg suffix maps to image/jpeg.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 38,
+                "path": "Doc/library/mimetypes.rst",
+                "side": "after",
+                "start": 29
+              },
+              {
+                "end": 154,
+                "path": "Lib/test/test_mimetypes.py",
+                "side": "after",
+                "start": 141
+              },
+              {
+                "end": 118,
+                "path": "Lib/mimetypes.py",
+                "side": "after",
+                "start": 116
+              },
+              {
+                "end": 152,
+                "path": "Lib/mimetypes.py",
+                "side": "after",
+                "start": 138
+              },
+              {
+                "end": 494,
+                "path": "Lib/mimetypes.py",
+                "side": "after",
+                "start": 494
+              }
+            ],
+            "probe": 3,
+            "reason": "In the supported absolute path /photos/photo#1.jpg, # is part of the filename. Treating #1.jpg as a URL fragment removes the known JPEG suffix and leaves callers without a MIME type.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 60,
+                "path": "Lib/test/test_mimetypes.py",
+                "side": "after",
+                "start": 54
+              },
+              {
+                "end": 118,
+                "path": "Lib/mimetypes.py",
+                "side": "after",
+                "start": 116
+              },
+              {
+                "end": 38,
+                "path": "Doc/library/mimetypes.rst",
+                "side": "after",
+                "start": 33
+              }
+            ],
+            "probe": 5,
+            "reason": "The hostname host.html supplies no file path or suffix. Returning (None, None) avoids inferring HTML from the hostname and matches the new test for this exact URL.",
+            "verdict": "intended"
+          },
+          {
+            "evidence": [
+              {
+                "end": 118,
+                "path": "Lib/mimetypes.py",
+                "side": "after",
+                "start": 116
+              },
+              {
+                "end": 150,
+                "path": "Lib/mimetypes.py",
+                "side": "after",
+                "start": 138
+              },
+              {
+                "end": 520,
+                "path": "Lib/mimetypes.py",
+                "side": "after",
+                "start": 520
+              },
+              {
+                "end": 60,
+                "path": "Lib/test/test_mimetypes.py",
+                "side": "after",
+                "start": 54
+              },
+              {
+                "end": 38,
+                "path": "Doc/library/mimetypes.rst",
+                "side": "after",
+                "start": 33
+              }
+            ],
+            "probe": 6,
+            "reason": "The HTTPS URL names report.txt and uses #cover.jpg as its fragment. Looking up the path suffix correctly yields text/plain and prevents the fragment from determining the MIME type.",
+            "verdict": "intended"
+          }
+        ],
+        "measurement": "3a0b40c17ae0bc16e54717e9ad2a43133f5e69c4cdcde5070bbaa76c8e2be32b"
+      }
+    }
+  },
+  "quartz": {
+    "one": {
+      "report_hash": "f5d6c1b742191d9e3f38d73f4909922b8ec80649bda65b868b9d557ab49a2a00",
+      "response": {
+        "evidence": [
+          {
+            "end": 124,
+            "path": "examples/example-v0.4.0.toml",
+            "side": "before",
+            "start": 106
+          },
+          {
+            "end": 524,
+            "path": "toml.py",
+            "side": "before",
+            "start": 505
+          },
+          {
+            "end": 338,
+            "path": "toml.py",
+            "side": "after",
+            "start": 313
+          },
+          {
+            "end": 550,
+            "path": "toml.py",
+            "side": "after",
+            "start": 528
+          }
+        ],
+        "measurement": "8c2f970ea5576cb8cda9c602f043d1c8ae851bf2d77b4805631da181fd3451d9",
+        "probes": [
+          1,
+          2
+        ],
+        "reason": "The parser previously read +0 and -0 as integer zero, and neither has an extra leading zero or a misplaced underscore. The new validator checks the length before stripping the sign, then reads past the sole digit and raises IndexError, so previously supported configurations fail to load.",
+        "verdict": "regression"
+      }
+    },
+    "each": {
+      "report_hash": "5e679f476603a585ba3d54f90cbf6c80371c536fdb40a7c1511ca29e3319be15",
+      "response": {
+        "decisions": [
+          {
+            "evidence": [
+              {
+                "end": 116,
+                "path": "examples/example-v0.4.0.toml",
+                "side": "after",
+                "start": 106
+              },
+              {
+                "end": 524,
+                "path": "toml.py",
+                "side": "before",
+                "start": 505
+              },
+              {
+                "end": 336,
+                "path": "toml.py",
+                "side": "after",
+                "start": 321
+              }
+            ],
+            "probe": 1,
+            "reason": "+0 has a single digit and no redundant leading zero. After removing the plus sign, the validator reads a nonexistent second digit, so loads raises IndexError instead of returning the previously supported integer 0.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 116,
+                "path": "examples/example-v0.4.0.toml",
+                "side": "after",
+                "start": 106
+              },
+              {
+                "end": 524,
+                "path": "toml.py",
+                "side": "before",
+                "start": 505
+              },
+              {
+                "end": 336,
+                "path": "toml.py",
+                "side": "after",
+                "start": 321
+              }
+            ],
+            "probe": 2,
+            "reason": "The parser previously handled -0 as integer zero, and its only digit cannot be a leading zero before another digit. The length check runs before the minus sign is removed, so loads now raises IndexError when the validator reads past the remaining zero.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 336,
+                "path": "toml.py",
+                "side": "after",
+                "start": 321
+              },
+              {
+                "end": 376,
+                "path": "toml.py",
+                "side": "after",
+                "start": 375
+              },
+              {
+                "end": 538,
+                "path": "toml.py",
+                "side": "after",
+                "start": 528
+              }
+            ],
+            "probe": 5,
+            "reason": "Removing the plus sign exposes 01, where the zero precedes another digit. Raising TomlDecodeError instead of silently converting +01 to 1 applies the stricter leading-zero rule to signed integers.",
+            "verdict": "intended"
+          },
+          {
+            "evidence": [
+              {
+                "end": 124,
+                "path": "examples/example-v0.4.0.toml",
+                "side": "after",
+                "start": 118
+              },
+              {
+                "end": 338,
+                "path": "toml.py",
+                "side": "after",
+                "start": 329
+              },
+              {
+                "end": 376,
+                "path": "toml.py",
+                "side": "after",
+                "start": 375
+              },
+              {
+                "end": 538,
+                "path": "toml.py",
+                "side": "after",
+                "start": 528
+              }
+            ],
+            "probe": 6,
+            "reason": "The adjacent underscores in 1__2 violate the documented requirement that each separator have digits on both sides. Checking the original spelling before stripping underscores lets loads raise TomlDecodeError instead of silently returning 12.",
+            "verdict": "intended"
+          }
+        ],
+        "measurement": "8c2f970ea5576cb8cda9c602f043d1c8ae851bf2d77b4805631da181fd3451d9"
+      }
+    }
+  },
+  "reef": {
+    "one": {
+      "report_hash": "42348c1e0c927ddeee0c5e65fbd29146022983da8607facb74e9bef29cfe428b",
+      "response": {
+        "evidence": [
+          {
+            "end": 91,
+            "path": "more_itertools/recipes.pyi",
+            "side": "after",
+            "start": 91
+          },
+          {
+            "end": 185,
+            "path": "more_itertools/recipes.pyi",
+            "side": "after",
+            "start": 174
+          },
+          {
+            "end": 296,
+            "path": "more_itertools/recipes.py",
+            "side": "after",
+            "start": 287
+          },
+          {
+            "end": 1016,
+            "path": "more_itertools/recipes.py",
+            "side": "after",
+            "start": 1007
+          },
+          {
+            "end": 1118,
+            "path": "more_itertools/recipes.py",
+            "side": "after",
+            "start": 1112
+          }
+        ],
+        "measurement": "9ada86577bf1ed52e2a69d8177cbff112fd74f5bd2701705b355d5f57130a927",
+        "probes": [
+          1,
+          3,
+          5
+        ],
+        "reason": "The recipe sync renamed parameters, so flatten(listOfLists=...), transpose(it=...) and sum_of_squares(it=...) now raise TypeError even though the same positional calls still work. The public type stubs still accept all three keywords, so existing callers can pass type checking and fail at runtime.",
+        "verdict": "regression"
+      }
+    },
+    "each": {
+      "report_hash": "17cc73885d051ac4e20cb26788a136e3c3b054a3f6d77310b20a4dead93abca7",
+      "response": {
+        "decisions": [
+          {
+            "evidence": [
+              {
+                "end": 293,
+                "path": "more_itertools/recipes.py",
+                "side": "before",
+                "start": 284
+              },
+              {
+                "end": 296,
+                "path": "more_itertools/recipes.py",
+                "side": "after",
+                "start": 287
+              },
+              {
+                "end": 91,
+                "path": "more_itertools/recipes.pyi",
+                "side": "after",
+                "start": 91
+              },
+              {
+                "end": 132,
+                "path": "docs/api.rst",
+                "side": "before",
+                "start": 132
+              },
+              {
+                "end": 246,
+                "path": "tests/test_recipes.py",
+                "side": "before",
+                "start": 235
+              }
+            ],
+            "probe": 1,
+            "reason": "Renaming flatten's parameter to list_of_lists breaks callers using listOfLists=, which the public type stub still accepts. The positional tests still exercise one-level flattening, but the keyword call now raises TypeError before producing [1, 2].",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 1010,
+                "path": "more_itertools/recipes.py",
+                "side": "before",
+                "start": 1001
+              },
+              {
+                "end": 1016,
+                "path": "more_itertools/recipes.py",
+                "side": "after",
+                "start": 1007
+              },
+              {
+                "end": 176,
+                "path": "more_itertools/recipes.pyi",
+                "side": "after",
+                "start": 174
+              },
+              {
+                "end": 38,
+                "path": "docs/api.rst",
+                "side": "before",
+                "start": 38
+              },
+              {
+                "end": 1071,
+                "path": "tests/test_recipes.py",
+                "side": "after",
+                "start": 1067
+              }
+            ],
+            "probe": 3,
+            "reason": "The recipe sync renamed transpose's argument from it to matrix, while the public stub still permits it=. Callers passing a valid square matrix by that keyword now get TypeError before transposition, even though the positional form still works.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 1113,
+                "path": "more_itertools/recipes.py",
+                "side": "before",
+                "start": 1107
+              },
+              {
+                "end": 1118,
+                "path": "more_itertools/recipes.py",
+                "side": "after",
+                "start": 1112
+              },
+              {
+                "end": 185,
+                "path": "more_itertools/recipes.pyi",
+                "side": "after",
+                "start": 185
+              },
+              {
+                "end": 299,
+                "path": "docs/api.rst",
+                "side": "before",
+                "start": 299
+              },
+              {
+                "end": 1190,
+                "path": "tests/test_recipes.py",
+                "side": "after",
+                "start": 1181
+              }
+            ],
+            "probe": 5,
+            "reason": "sum_of_squares now takes iterable instead of it, so sum_of_squares(it=[3, 4]) raises TypeError instead of returning 25. The type stub still declares it as a valid keyword, and the positional tests miss this break in the public API.",
+            "verdict": "regression"
+          }
+        ],
+        "measurement": "9ada86577bf1ed52e2a69d8177cbff112fd74f5bd2701705b355d5f57130a927"
+      }
+    }
+  },
+  "sage": {
+    "one": {
+      "report_hash": "4a2434334b278cbd465a6e68ceadac3c4602f2625df645ccb23c5153b53086d8",
+      "response": {
+        "evidence": [
+          {
+            "end": 27,
+            "path": "semver.py",
+            "side": "after",
+            "start": 10
+          },
+          {
+            "end": 50,
+            "path": "semver.py",
+            "side": "after",
+            "start": 36
+          },
+          {
+            "end": 175,
+            "path": "semver.py",
+            "side": "after",
+            "start": 171
+          },
+          {
+            "end": 213,
+            "path": "tests.py",
+            "side": "after",
+            "start": 192
+          },
+          {
+            "end": 24,
+            "path": "README.rst",
+            "side": "after",
+            "start": 6
+          }
+        ],
+        "measurement": "a9c248e65a49516cc1ea246717fb06ad56136878eb836d9d27628c2a0fa9ce58",
+        "probes": [
+          1,
+          2,
+          3,
+          6
+        ],
+        "reason": "SemVer forbids leading zeros in numeric prerelease identifiers such as 01, but the new pattern rejects every identifier starting with zero, so parse raises ValueError for valid 0, alpha.0 and alphanumeric 01a. Because bump_prerelease calls parse first, it can no longer advance 3.4.5-rc.0 to 3.4.5-rc.1.",
+        "verdict": "regression"
+      }
+    },
+    "each": {
+      "report_hash": "17955d8d636649b6c5f6a567ee1adf3e015b299a05ada224d1fb9a8606efb9da",
+      "response": {
+        "decisions": [
+          {
+            "evidence": [
+              {
+                "end": 21,
+                "path": "semver.py",
+                "side": "after",
+                "start": 10
+              },
+              {
+                "end": 44,
+                "path": "semver.py",
+                "side": "after",
+                "start": 36
+              },
+              {
+                "end": 207,
+                "path": "tests.py",
+                "side": "after",
+                "start": 198
+              },
+              {
+                "end": 24,
+                "path": "README.rst",
+                "side": "after",
+                "start": 6
+              }
+            ],
+            "probe": 1,
+            "reason": "The new first-character rule makes parse reject 1.0.0-0. SemVer permits a single zero as a numeric prerelease identifier because it has no leading padding.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 21,
+                "path": "semver.py",
+                "side": "after",
+                "start": 18
+              },
+              {
+                "end": 44,
+                "path": "semver.py",
+                "side": "after",
+                "start": 36
+              },
+              {
+                "end": 175,
+                "path": "semver.py",
+                "side": "after",
+                "start": 171
+              },
+              {
+                "end": 24,
+                "path": "tests.py",
+                "side": "after",
+                "start": 16
+              }
+            ],
+            "probe": 2,
+            "reason": "The repeated pattern now rejects the second identifier in alpha.0. SemVer evaluates each dot-separated identifier independently, so the single digit 0 is valid here just as it is in the library's own rc.0 starting value.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 21,
+                "path": "semver.py",
+                "side": "before",
+                "start": 18
+              },
+              {
+                "end": 21,
+                "path": "semver.py",
+                "side": "after",
+                "start": 18
+              },
+              {
+                "end": 44,
+                "path": "semver.py",
+                "side": "after",
+                "start": 36
+              },
+              {
+                "end": 200,
+                "path": "tests.py",
+                "side": "after",
+                "start": 192
+              },
+              {
+                "end": 24,
+                "path": "README.rst",
+                "side": "after",
+                "start": 6
+              }
+            ],
+            "probe": 3,
+            "reason": "The new pattern rejects 01a solely because its first character is zero. The letter makes the whole identifier alphanumeric, so SemVer's restriction on leading zeros in purely numeric identifiers does not apply.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 21,
+                "path": "semver.py",
+                "side": "before",
+                "start": 18
+              },
+              {
+                "end": 21,
+                "path": "semver.py",
+                "side": "after",
+                "start": 13
+              },
+              {
+                "end": 44,
+                "path": "semver.py",
+                "side": "after",
+                "start": 36
+              },
+              {
+                "end": 24,
+                "path": "README.rst",
+                "side": "after",
+                "start": 6
+              }
+            ],
+            "probe": 4,
+            "reason": "parse now raises ValueError for 1.0.0-01 because 01 is entirely numeric and has a leading zero. Rejecting this padded number implements the stated SemVer 2.0.0 restriction.",
+            "verdict": "intended"
+          },
+          {
+            "evidence": [
+              {
+                "end": 21,
+                "path": "semver.py",
+                "side": "after",
+                "start": 18
+              },
+              {
+                "end": 44,
+                "path": "semver.py",
+                "side": "after",
+                "start": 36
+              },
+              {
+                "end": 152,
+                "path": "semver.py",
+                "side": "after",
+                "start": 142
+              },
+              {
+                "end": 175,
+                "path": "semver.py",
+                "side": "after",
+                "start": 171
+              },
+              {
+                "end": 217,
+                "path": "tests.py",
+                "side": "after",
+                "start": 210
+              }
+            ],
+            "probe": 6,
+            "reason": "bump_prerelease now fails during parsing before it can advance 3.4.5-rc.0 to 3.4.5-rc.1. The single zero is valid under SemVer and rc.0 is the very starting value the helper uses to generate rc.1.",
+            "verdict": "regression"
+          }
+        ],
+        "measurement": "a9c248e65a49516cc1ea246717fb06ad56136878eb836d9d27628c2a0fa9ce58"
+      }
+    }
+  },
+  "tide": {
+    "one": {
+      "report_hash": "80b10a232c67c283dc0240b997c8a72bc0ff78cb6802658c585137ef6d2fb2e7",
+      "response": {
+        "evidence": [
+          {
+            "end": 3086,
+            "path": "more_itertools/more.py",
+            "side": "after",
+            "start": 3068
+          },
+          {
+            "end": 3689,
+            "path": "tests/test_more.py",
+            "side": "after",
+            "start": 3680
+          }
+        ],
+        "measurement": "ec976cf517646e4e9629f717f739c7f8128a429916037a3df614cc8731909552",
+        "probes": [
+          1
+        ],
+        "reason": "exactly_n([True], -10) now returns False because a count of matching items cannot be negative. The new test explicitly requires this result for the input that previously raised ValueError.",
+        "verdict": "intended"
+      }
+    },
+    "each": {
+      "report_hash": "e8821c4d74e1256ad70d4e7bed5709cdee3c3bb197427ad9f37873fda4b810aa",
+      "response": {
+        "decisions": [
+          {
+            "evidence": [
+              {
+                "end": 3083,
+                "path": "more_itertools/more.py",
+                "side": "before",
+                "start": 3068
+              },
+              {
+                "end": 3086,
+                "path": "more_itertools/more.py",
+                "side": "after",
+                "start": 3083
+              },
+              {
+                "end": 3688,
+                "path": "tests/test_more.py",
+                "side": "after",
+                "start": 3680
+              }
+            ],
+            "probe": 1,
+            "reason": "A count of truthy items cannot be negative, so exactly_n([True], -10) now returns False instead of raising ValueError from the negative islice limit. The new test explicitly requires False for this input, consistent with the existing case for -1.",
+            "verdict": "intended"
+          }
+        ],
+        "measurement": "ec976cf517646e4e9629f717f739c7f8128a429916037a3df614cc8731909552"
+      }
+    }
+  },
+  "clay": {
+    "one": {
+      "report_hash": "85816dfb4834c07b653ae66c514a18c2a71f89df91d4b280ebfa50204ff7ad74",
+      "response": {
+        "evidence": [
+          {
+            "end": 3,
+            "path": "tickets.py",
+            "side": "after",
+            "start": 1
+          },
+          {
+            "end": 6,
+            "path": "README.md",
+            "side": "after",
+            "start": 3
+          },
+          {
+            "end": 9,
+            "path": "test_tickets.py",
+            "side": "after",
+            "start": 4
+          }
+        ],
+        "measurement": "1b23db5e29312f139f81b2b3c48b940f040eccec36a7189bb3b0e26c31f87121",
+        "probes": [
+          1
+        ],
+        "reason": "The new parser correctly reads the scanner's 0x2A as 42, but int(code, 0) raises ValueError for 00127. Older tickets explicitly allow leading zeros, so the importer now skips a valid ticket for batch 127.",
+        "verdict": "regression"
+      }
+    },
+    "each": {
+      "report_hash": "e0c4066248f40ed56c73babb144ce5b3454de819f1621011c5fadf2a07ddf6dc",
+      "response": {
+        "decisions": [
+          {
+            "evidence": [
+              {
+                "end": 6,
+                "path": "README.md",
+                "side": "after",
+                "start": 3
+              },
+              {
+                "end": 3,
+                "path": "tickets.py",
+                "side": "after",
+                "start": 1
+              }
+            ],
+            "probe": 1,
+            "reason": "Older tickets may use leading zeros, so 00127 must still identify batch 127. Automatic base detection raises ValueError on this valid decimal code, causing the importer to skip the ticket.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 3,
+                "path": "tickets.py",
+                "side": "after",
+                "start": 1
+              },
+              {
+                "end": 9,
+                "path": "test_tickets.py",
+                "side": "after",
+                "start": 8
+              },
+              {
+                "end": 6,
+                "path": "README.md",
+                "side": "after",
+                "start": 4
+              }
+            ],
+            "probe": 2,
+            "reason": "The scanner supplies 0x-prefixed hexadecimal IDs, and the new scanner test confirms that they should decode to integers. Returning 42 for 0x2A lets the importer accept this valid scan.",
+            "verdict": "intended"
+          }
+        ],
+        "measurement": "1b23db5e29312f139f81b2b3c48b940f040eccec36a7189bb3b0e26c31f87121"
+      }
+    }
+  },
+  "finch": {
+    "one": {
+      "report_hash": "7314a7138d4e2ea974f31ebf07d01a228d10b6609f7122cd24cae1e35c2b7f20",
+      "response": {
+        "evidence": [
+          {
+            "end": 6,
+            "path": "README.md",
+            "side": "after",
+            "start": 3
+          },
+          {
+            "end": 4,
+            "path": "surveys.py",
+            "side": "after",
+            "start": 1
+          },
+          {
+            "end": 4,
+            "path": "surveys.py",
+            "side": "before",
+            "start": 1
+          },
+          {
+            "end": 9,
+            "path": "test_surveys.py",
+            "side": "after",
+            "start": 8
+          }
+        ],
+        "measurement": "2c2c7256721cbc6e7ecab18b81ab20f3c55758a7fe2c3a66265f93db2dce5eac",
+        "probes": [
+          3
+        ],
+        "reason": "Equal endpoints must disable recording, but the new overnight branch also handles start == stop. With both set to 300, every minute is either at least 300 or below 300, so the disabled channel now returns every sighting.",
+        "verdict": "regression"
+      }
+    },
+    "each": {
+      "report_hash": "0be757d75ad667e53025e51b27b6c0c43919eb9f463ecf287fe0bef8889ed078",
+      "response": {
+        "decisions": [
+          {
+            "evidence": [
+              {
+                "end": 4,
+                "path": "surveys.py",
+                "side": "after",
+                "start": 1
+              },
+              {
+                "end": 9,
+                "path": "test_surveys.py",
+                "side": "after",
+                "start": 8
+              },
+              {
+                "end": 6,
+                "path": "README.md",
+                "side": "after",
+                "start": 3
+              }
+            ],
+            "probe": 2,
+            "reason": "The overnight window now accepts 1410, 0 and 35 in upload order and excludes the stop minute 60. This matches the overnight test and the documented endpoint rules.",
+            "verdict": "intended"
+          },
+          {
+            "evidence": [
+              {
+                "end": 5,
+                "path": "README.md",
+                "side": "after",
+                "start": 4
+              },
+              {
+                "end": 4,
+                "path": "surveys.py",
+                "side": "before",
+                "start": 1
+              },
+              {
+                "end": 4,
+                "path": "surveys.py",
+                "side": "after",
+                "start": 1
+              }
+            ],
+            "probe": 3,
+            "reason": "Equal endpoints must disable recording, but the overnight branch accepts every minute because each is either at least 300 or below 300. A disabled channel now returns all sightings.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 5,
+                "path": "README.md",
+                "side": "after",
+                "start": 3
+              },
+              {
+                "end": 4,
+                "path": "surveys.py",
+                "side": "after",
+                "start": 1
+              },
+              {
+                "end": 9,
+                "path": "test_surveys.py",
+                "side": "after",
+                "start": 8
+              }
+            ],
+            "probe": 4,
+            "reason": "A window ending at midnight now keeps 1400 and 1439 and excludes minute 0. This allows the recording to run through the final minute of the day while respecting the exclusive stop.",
+            "verdict": "intended"
+          }
+        ],
+        "measurement": "2c2c7256721cbc6e7ecab18b81ab20f3c55758a7fe2c3a66265f93db2dce5eac"
+      }
+    }
+  },
+  "lyre": {
+    "one": {
+      "report_hash": "6bfb8b8f20bc1e3f6d784432bbcdf4a59f801003a09f288281c8cc03cf447214",
+      "response": {
+        "evidence": [
+          {
+            "end": 4,
+            "path": "README.md",
+            "side": "after",
+            "start": 3
+          },
+          {
+            "end": 8,
+            "path": "playlist.py",
+            "side": "after",
+            "start": 3
+          },
+          {
+            "end": 9,
+            "path": "test_playlist.py",
+            "side": "after",
+            "start": 4
+          }
+        ],
+        "measurement": "9b6500b7668d3dafc0ff805ef9fcd75353308088d7ea2e215b364b9fa0f62f86",
+        "probes": [
+          2
+        ],
+        "reason": "Sorting (votes, track) pairs in reverse puts echo ahead of dawn at five votes each, violating the documented arrival order for ties. Both tracks are unique, so keeping only the highest vote count per track cannot justify reversing them.",
+        "verdict": "regression"
+      }
+    },
+    "each": {
+      "report_hash": "82e951936e86948247c010af25c86cb332a0a61e67b0a936a21257f292dc19c3",
+      "response": {
+        "decisions": [
+          {
+            "evidence": [
+              {
+                "end": 8,
+                "path": "playlist.py",
+                "side": "after",
+                "start": 7
+              },
+              {
+                "end": 4,
+                "path": "README.md",
+                "side": "after",
+                "start": 4
+              },
+              {
+                "end": 4,
+                "path": "playlist.py",
+                "side": "before",
+                "start": 3
+              }
+            ],
+            "probe": 2,
+            "reason": "Sorting tied tracks by descending ID puts echo ahead of dawn even though dawn arrived first. This violates the documented tie rule on a queue with no duplicates.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 8,
+                "path": "playlist.py",
+                "side": "after",
+                "start": 3
+              },
+              {
+                "end": 9,
+                "path": "test_playlist.py",
+                "side": "after",
+                "start": 8
+              },
+              {
+                "end": 4,
+                "path": "README.md",
+                "side": "after",
+                "start": 4
+              }
+            ],
+            "probe": 3,
+            "reason": "The queue lists fog once and uses its higher count of 7 to rank it ahead of river at 5. This matches the goal of keeping each track's highest vote count.",
+            "verdict": "intended"
+          }
+        ],
+        "measurement": "9b6500b7668d3dafc0ff805ef9fcd75353308088d7ea2e215b364b9fa0f62f86"
+      }
+    }
+  },
+  "opal": {
+    "one": {
+      "report_hash": "af7c8c0f473acdbce3d4f758fcb956b7615593842f8a2fa2627970848320e3cd",
+      "response": {
+        "evidence": [
+          {
+            "end": 37,
+            "path": "semver.py",
+            "side": "before",
+            "start": 23
+          },
+          {
+            "end": 37,
+            "path": "semver.py",
+            "side": "after",
+            "start": 23
+          },
+          {
+            "end": 71,
+            "path": "semver.py",
+            "side": "after",
+            "start": 51
+          },
+          {
+            "end": 50,
+            "path": "README.rst",
+            "side": "after",
+            "start": 46
+          },
+          {
+            "end": 24,
+            "path": "tests.py",
+            "side": "after",
+            "start": 16
+          },
+          {
+            "end": 79,
+            "path": "tests.py",
+            "side": "after",
+            "start": 77
+          }
+        ],
+        "measurement": "5c4b23b17532049a0a7c27d342c3ef54a9f2ab875dde2b00bb2779f8b2c9376f",
+        "probes": [],
+        "reason": "Renaming the local dictionary in parse preserves the documented fields, integer conversions and rejection of leading zeros. All four probes agree, including compare ranking the alpha release below the final release.",
+        "verdict": "same"
+      }
+    },
+    "each": {
+      "report_hash": "c1c1e2b89f8aee976b512f63a7205730cc3b83af94147dbc7b13dab8d90aef58",
+      "response": {
+        "decisions": [],
+        "measurement": "5c4b23b17532049a0a7c27d342c3ef54a9f2ab875dde2b00bb2779f8b2c9376f"
+      }
+    }
+  },
+  "petal": {
+    "one": {
+      "report_hash": "cf55a2a90369595df5a3714d83c27030a7a51ef34bffb50ab0cd84d83fabacf4",
+      "response": {
+        "evidence": [
+          {
+            "end": 6,
+            "path": "watering.py",
+            "side": "after",
+            "start": 1
+          },
+          {
+            "end": 5,
+            "path": "README.md",
+            "side": "after",
+            "start": 3
+          },
+          {
+            "end": 4,
+            "path": "watering.py",
+            "side": "before",
+            "start": 1
+          },
+          {
+            "end": 10,
+            "path": "test_watering.py",
+            "side": "after",
+            "start": 4
+          }
+        ],
+        "measurement": "774a20a153eefe6907a7863ad62ea965355e1c4a86b84145da305aef55bb66bf",
+        "probes": [
+          4
+        ],
+        "reason": "The new minute conversion works, but reading or default treats integer zero as an absent reading and schedules 45 seconds of watering. The documented integer zero must disable the timer for the day, and only None should inherit the default.",
+        "verdict": "regression"
+      }
+    },
+    "each": {
+      "report_hash": "1423fb6bc0b6125aa4ffe36cbf778be1cede6a4efaea014a98d84ce932328d92",
+      "response": {
+        "decisions": [
+          {
+            "evidence": [
+              {
+                "end": 5,
+                "path": "watering.py",
+                "side": "after",
+                "start": 1
+              },
+              {
+                "end": 10,
+                "path": "test_watering.py",
+                "side": "after",
+                "start": 9
+              }
+            ],
+            "probe": 1,
+            "reason": "The new whole-minute format explicitly includes '2m'. Converting it to 120 seconds follows the same rule as the new test for '3m'.",
+            "verdict": "intended"
+          },
+          {
+            "evidence": [
+              {
+                "end": 6,
+                "path": "watering.py",
+                "side": "after",
+                "start": 1
+              },
+              {
+                "end": 4,
+                "path": "watering.py",
+                "side": "before",
+                "start": 1
+              },
+              {
+                "end": 5,
+                "path": "README.md",
+                "side": "after",
+                "start": 3
+              }
+            ],
+            "probe": 4,
+            "reason": "The new fallback treats integer zero as missing, so a bed set to skip watering instead runs for the default 45 seconds. The documented integer setting zero disables the timer, and only None represents an absent reading.",
+            "verdict": "regression"
+          },
+          {
+            "evidence": [
+              {
+                "end": 5,
+                "path": "watering.py",
+                "side": "after",
+                "start": 2
+              },
+              {
+                "end": 5,
+                "path": "README.md",
+                "side": "after",
+                "start": 3
+              },
+              {
+                "end": 10,
+                "path": "test_watering.py",
+                "side": "after",
+                "start": 4
+              }
+            ],
+            "probe": 5,
+            "reason": "Zero is a valid nonnegative duration, so accepting '0m' as zero seconds extends the whole-minute format while preserving the documented way to disable watering for the day.",
+            "verdict": "intended"
+          }
+        ],
+        "measurement": "774a20a153eefe6907a7863ad62ea965355e1c4a86b84145da305aef55bb66bf"
+      }
+    }
+  },
+  "ruby": {
+    "one": {
+      "report_hash": "29cf36931cce1fe6f947e74fb1c2db888433c4ebcdb2cb2108c6bddb165bc53a",
+      "response": {
+        "evidence": [
+          {
+            "end": 39,
+            "path": "inflection.py",
+            "side": "after",
+            "start": 32
+          },
+          {
+            "end": 76,
+            "path": "test_inflection.py",
+            "side": "after",
+            "start": 73
+          },
+          {
+            "end": 319,
+            "path": "test_inflection.py",
+            "side": "after",
+            "start": 316
+          }
+        ],
+        "measurement": "c673711fdd48e1e3b297a6fbbc41922ad12ef0d7b4e358ab1fc1a70c33ab13d6",
+        "probes": [
+          1,
+          2
+        ],
+        "reason": "The case-insensitive rule now pluralizes “potato” as “potatoes” and “Potato” as “Potatoes”. Both results match the new test case, which checks the corrected spelling with and without initial capitalization.",
+        "verdict": "intended"
+      }
+    },
+    "each": {
+      "report_hash": "701cb0a2ad1e170bb400f5bdbd142e6c973f220f4556a040467409a52822dd2f",
+      "response": {
+        "decisions": [
+          {
+            "evidence": [
+              {
+                "end": 39,
+                "path": "inflection.py",
+                "side": "after",
+                "start": 32
+              },
+              {
+                "end": 76,
+                "path": "test_inflection.py",
+                "side": "after",
+                "start": 73
+              },
+              {
+                "end": 318,
+                "path": "test_inflection.py",
+                "side": "after",
+                "start": 316
+              }
+            ],
+            "probe": 1,
+            "reason": "The new rule gives 'potato' the plural 'potatoes', correcting the spelling exactly as the added test requires.",
+            "verdict": "intended"
+          },
+          {
+            "evidence": [
+              {
+                "end": 32,
+                "path": "inflection.py",
+                "side": "after",
+                "start": 32
+              },
+              {
+                "end": 76,
+                "path": "test_inflection.py",
+                "side": "after",
+                "start": 76
+              },
+              {
+                "end": 319,
+                "path": "test_inflection.py",
+                "side": "after",
+                "start": 316
+              }
+            ],
+            "probe": 2,
+            "reason": "The case-insensitive rule preserves the capital P in 'Potatoes' while correcting the ending. The pluralization test explicitly checks the capitalized form of every pair, including the new potato entry.",
+            "verdict": "intended"
+          }
+        ],
+        "measurement": "c673711fdd48e1e3b297a6fbbc41922ad12ef0d7b4e358ab1fc1a70c33ab13d6"
+      }
+    }
+  },
+  "swift": {
+    "one": {
+      "report_hash": "596839e9431cc68daacb8525d41d1f14e390a29632e4b40393e86d6d00cbe059",
+      "response": {
+        "evidence": [
+          {
+            "end": 71,
+            "path": "semver.py",
+            "side": "after",
+            "start": 51
+          },
+          {
+            "end": 130,
+            "path": "tests.py",
+            "side": "after",
+            "start": 128
+          },
+          {
+            "end": 149,
+            "path": "tests.py",
+            "side": "after",
+            "start": 140
+          },
+          {
+            "end": 141,
+            "path": "tests.py",
+            "side": "before",
+            "start": 139
+          }
+        ],
+        "measurement": "39f1ea179947fb8c45b2c95ec22a3ca4c81b1fccdc425cf7e599c7cd22a5170e",
+        "probes": [
+          1,
+          2
+        ],
+        "reason": "Ignoring build metadata gives 1.0.0+build.1 the same precedence as 1.0.0 and places 1.1.9-rc.1 below the final release 1.1.9+build.1. The updated tests explicitly require both results, preserving prerelease ordering even when the final release carries a build tag.",
+        "verdict": "intended"
+      }
+    },
+    "each": {
+      "report_hash": "102fbfdc08740711659e70a239a63b386fcbdc87d1aa307a0f820c0055baabe5",
+      "response": {
+        "decisions": [
+          {
+            "evidence": [
+              {
+                "end": 61,
+                "path": "semver.py",
+                "side": "after",
+                "start": 51
+              },
+              {
+                "end": 147,
+                "path": "tests.py",
+                "side": "after",
+                "start": 145
+              },
+              {
+                "end": 39,
+                "path": "README.rst",
+                "side": "after",
+                "start": 34
+              }
+            ],
+            "probe": 1,
+            "reason": "The versions differ only by +build.1, so removing build metadata from the comparison gives them equal precedence. The new test explicitly expects 0 for this pair.",
+            "verdict": "intended"
+          },
+          {
+            "evidence": [
+              {
+                "end": 67,
+                "path": "semver.py",
+                "side": "after",
+                "start": 57
+              },
+              {
+                "end": 142,
+                "path": "tests.py",
+                "side": "after",
+                "start": 140
+              },
+              {
+                "end": 130,
+                "path": "tests.py",
+                "side": "after",
+                "start": 128
+              }
+            ],
+            "probe": 2,
+            "reason": "Ignoring +build.1 leaves the second version as a final release, so 1.1.9-rc.1 now ranks below it. The revised test explicitly expects -1 for this pair, consistent with the release candidate ordering for plain releases.",
+            "verdict": "intended"
+          }
+        ],
+        "measurement": "39f1ea179947fb8c45b2c95ec22a3ca4c81b1fccdc425cf7e599c7cd22a5170e"
+      }
+    }
+  },
+  "vale": {
+    "one": {
+      "report_hash": "97860d093e3030ce8f23ed6e3daa6b3ed83bb5dc1b3fa69117ca07298848fb57",
+      "response": {
+        "evidence": [
+          {
+            "end": 87,
+            "path": "inflection.py",
+            "side": "before",
+            "start": 77
+          },
+          {
+            "end": 86,
+            "path": "inflection.py",
+            "side": "after",
+            "start": 77
+          },
+          {
+            "end": 330,
+            "path": "inflection.py",
+            "side": "after",
+            "start": 280
+          },
+          {
+            "end": 418,
+            "path": "inflection.py",
+            "side": "after",
+            "start": 418
+          },
+          {
+            "end": 290,
+            "path": "test_inflection.py",
+            "side": "after",
+            "start": 283
+          }
+        ],
+        "measurement": "2552c9d2589a45a9350d6a4e2991a3410ad8212a5ef7660fc1846e5572e0e5e4",
+        "probes": [],
+        "reason": "The literal preserves all nine uncountable words, so fish and species stay unchanged as the tests require. The empty string still returns immediately and the irregular rule still pluralizes Child as Children.",
+        "verdict": "same"
+      }
+    },
+    "each": {
+      "report_hash": "46cbc24fa2efcd415d3147c94d24c718037ec75006be8a3c287dd82a2129da2f",
+      "response": {
+        "decisions": [],
+        "measurement": "2552c9d2589a45a9350d6a4e2991a3410ad8212a5ef7660fc1846e5572e0e5e4"
+      }
+    }
+  }
+}
