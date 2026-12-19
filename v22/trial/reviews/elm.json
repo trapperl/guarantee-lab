@@ -1,0 +1,438 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "search",
+        "params": [
+          "ordering"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "comparator"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "comparison"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "specification"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/specification.rst",
+          "1",
+          "60"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/specification.rst",
+          "566",
+          "642"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "jmespath/visitor.py",
+          "34",
+          "48"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "jmespath/visitor.py",
+          "91",
+          "149"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "jmespath/visitor.py",
+          "78",
+          "124"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          " < "
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "a < b"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/compliance/boolean.json",
+          "183",
+          "259"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/compliance/filters.json",
+          "420",
+          "465"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "jmespath/parser.py",
+          "497",
+          "512"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "2016"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "conversion"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/specification.rst",
+          "730",
+          "740"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "def search"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "a<b"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "efcd94f7f8c3a173033d577206b57cbee2efdc23fddca24c9a9d330271ebbfe5",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "current",
+            "reason": "The bundled specification is marked deprecated, but it explicitly limits < to numbers. Its filter example explains that the comparison a < b itself yields null for two strings. Both year values here are strings.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "docs/specification.rst",
+                "start": 5,
+                "end": 12
+              },
+              {
+                "side": "before",
+                "path": "docs/specification.rst",
+                "start": 615,
+                "end": 634
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "The new visitor checks both operands for numeric types before applying <. The quoted years fail that check, so returning None directly implements the intended handling of nonnumeric ordering.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "jmespath/visitor.py",
+                "start": 36,
+                "end": 46
+              },
+              {
+                "side": "after",
+                "path": "jmespath/visitor.py",
+                "start": 91,
+                "end": 99
+              },
+              {
+                "side": "after",
+                "path": "jmespath/visitor.py",
+                "start": 130,
+                "end": 148
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "no_break",
+            "reason": "The earlier True came from passing the strings directly to Python's operator.lt. The documented string comparison yields null, and prior compliance cases also expect null for standalone < with nonnumeric operands. Callers had no supported guarantee of lexicographic ordering here.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "docs/specification.rst",
+                "start": 615,
+                "end": 634
+              },
+              {
+                "side": "before",
+                "path": "tests/compliance/boolean.json",
+                "start": 204,
+                "end": 256
+              },
+              {
+                "side": "before",
+                "path": "jmespath/visitor.py",
+                "start": 78,
+                "end": 86
+              },
+              {
+                "side": "before",
+                "path": "jmespath/visitor.py",
+                "start": 111,
+                "end": 122
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "fa731e37a237747e42d32768d5d0b2aa9a390b3fbfa7d941e2afdca96f02e34a"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "8ce0eacddac3ba4a582850deeade8e8838adf6982518d47f1932e32665e51457"
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/specification.rst",
+          "553",
+          "632"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/specification.rst",
+          "1",
+          "72"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "jmespath/visitor.py",
+          "129",
+          "150"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "jmespath/visitor.py",
+          "34",
+          "49"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          " < "
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/compliance/boolean.json",
+          "185",
+          "257"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "jmespath/visitor.py",
+          "76",
+          "126"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "implicit"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "string <"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/proposals/filter-expressions.rst",
+          "1",
+          "26"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/proposals/filter-expressions.rst",
+          "129",
+          "146"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "to_number"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "boolean.json"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "efcd94f7f8c3a173033d577206b57cbee2efdc23fddca24c9a9d330271ebbfe5",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "current",
+            "reason": "The specification and accepted filter proposal explain that the comparison itself yields null for two strings, before filtering uses the result. Both years are strings and the expression performs no numeric conversion.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "docs/specification.rst",
+                "start": 615,
+                "end": 631
+              },
+              {
+                "side": "before",
+                "path": "docs/proposals/filter-expressions.rst",
+                "start": 5,
+                "end": 8
+              },
+              {
+                "side": "before",
+                "path": "docs/proposals/filter-expressions.rst",
+                "start": 129,
+                "end": 145
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "The revised ordering branch checks both operands for numeric types. The year strings fail that check, so returning None directly implements the stated handling of nonnumeric ordering.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "jmespath/visitor.py",
+                "start": 130,
+                "end": 148
+              },
+              {
+                "side": "after",
+                "path": "jmespath/visitor.py",
+                "start": 36,
+                "end": 46
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "no_break",
+            "reason": "The prior specification already excluded string ordering. Prior compliance cases also expect null for standalone comparisons with nonnumeric operands. The old true came from passing the strings directly to Python's less-than operator, so callers had no JMESPath guarantee of lexicographic ordering.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "docs/specification.rst",
+                "start": 615,
+                "end": 630
+              },
+              {
+                "side": "before",
+                "path": "tests/compliance/boolean.json",
+                "start": 204,
+                "end": 216
+              },
+              {
+                "side": "before",
+                "path": "tests/compliance/boolean.json",
+                "start": 241,
+                "end": 256
+              },
+              {
+                "side": "before",
+                "path": "jmespath/visitor.py",
+                "start": 77,
+                "end": 86
+              },
+              {
+                "side": "before",
+                "path": "jmespath/visitor.py",
+                "start": 111,
+                "end": 122
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "f2a526d8e4aade6ed78175e35f653494f94304b80658f0acda452f7ed2e6d91d"
+  }
+}

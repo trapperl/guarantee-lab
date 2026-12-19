@@ -1,0 +1,327 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "inflection.py",
+          "340",
+          "396"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_inflection.py",
+          "140",
+          "210"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "titleize"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "1st"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/index.rst",
+          "1",
+          "43"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "inflection.py",
+          "236",
+          "258"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_inflection.py",
+          "326",
+          "343"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "test_inflection.py",
+          "183",
+          "196"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "inflection.py",
+          "354",
+          "376"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "7521dcd944dafe0bf0ebbb11477280eee1626a0dc8b1a993a22a34ed827f0088",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "The titleize docstring promises to capitalize words but gives no rule for a letter following a digit. The example spelling '1st' describes ordinalize alone.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "inflection.py",
+                "start": 354,
+                "end": 371
+              },
+              {
+                "side": "before",
+                "path": "inflection.py",
+                "start": 236,
+                "end": 246
+              },
+              {
+                "side": "before",
+                "path": "docs/index.rst",
+                "start": 29,
+                "end": 43
+              }
+            ]
+          },
+          "goal": {
+            "label": "unclear",
+            "reason": "The added cases show accented word initials becoming uppercase. The new title() call also capitalizes the ASCII s inside 1st. It is unclear whether treating an ordinal suffix as a new word serves the stated fix.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "inflection.py",
+                "start": 372,
+                "end": 376
+              },
+              {
+                "side": "after",
+                "path": "test_inflection.py",
+                "start": 191,
+                "end": 196
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "unclear",
+            "reason": "Prior titleize tests check exact casing for identifiers, phrases and possessives. None establishes how an ordinal should appear in a title. The old word boundary explains the lowercase suffix, but there is no evidence of a caller depending on that spelling or accepting both forms.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "test_inflection.py",
+                "start": 183,
+                "end": 194
+              },
+              {
+                "side": "before",
+                "path": "test_inflection.py",
+                "start": 335,
+                "end": 337
+              },
+              {
+                "side": "before",
+                "path": "inflection.py",
+                "start": 354,
+                "end": 376
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "09c6b19d45379924f0d88dccee2a0d5dd26df96fd9a014f3d02614333abeb387"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "53878082e72a137bf6905201870606d2c72ab6d973796ac40c68acd83ba32643"
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "test_inflection.py",
+          "179",
+          "201"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "titleize"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/index.rst",
+          "1",
+          "50"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "titleize"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "1st"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "inflection.py",
+          "354",
+          "376"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "inflection.py",
+          "354",
+          "376"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_inflection.py",
+          "165",
+          "210"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_inflection.py",
+          "309",
+          "343"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "inflection.py",
+          "235",
+          "256"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "7521dcd944dafe0bf0ebbb11477280eee1626a0dc8b1a993a22a34ed827f0088",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "The titleize docstring promises to capitalize words but leaves word boundaries after digits unspecified. The example producing '1st' describes ordinalize alone.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "inflection.py",
+                "start": 354,
+                "end": 371
+              },
+              {
+                "side": "before",
+                "path": "inflection.py",
+                "start": 236,
+                "end": 246
+              }
+            ]
+          },
+          "goal": {
+            "label": "unclear",
+            "reason": "The new tests show the fix targeting accented initials such as í. The added .title() also capitalizes the s after 1, but that letter is inside an ordinal. The edits leave its intended case unresolved.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "test_inflection.py",
+                "start": 183,
+                "end": 196
+              },
+              {
+                "side": "after",
+                "path": "inflection.py",
+                "start": 372,
+                "end": 376
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "unclear",
+            "reason": "The old word-boundary match left 'st' lowercase. The titleize tests cover phrase capitalization and possessive endings, but no prior example or caller establishes whether users could depend on retaining an ordinal suffix in a title.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "inflection.py",
+                "start": 354,
+                "end": 376
+              },
+              {
+                "side": "before",
+                "path": "test_inflection.py",
+                "start": 183,
+                "end": 194
+              },
+              {
+                "side": "before",
+                "path": "test_inflection.py",
+                "start": 335,
+                "end": 337
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "866189c0ed359f5739e761716d622b77403d79d989458f3e254f09507de5245c"
+  }
+}

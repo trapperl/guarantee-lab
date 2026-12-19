@@ -1,0 +1,267 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/statistics.rst",
+          "575",
+          "630"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Doc/library/statistics.rst",
+          "575",
+          "634"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/test/test_statistics.py",
+          "2490",
+          "2512"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/test/test_statistics.py",
+          "2448",
+          "2465"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/statistics.py",
+          "821",
+          "855"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "85d64da3a098322a98a825f9681ae1118732d97d5228c9eab24c3647de7570cc",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "current",
+            "reason": "The 3.13 note explicitly supersedes the two-point minimum. A single observation now qualifies for the documented n−1 cut points, giving three for n=4.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "Doc/library/statistics.rst",
+                "start": 586,
+                "end": 588
+              },
+              {
+                "side": "after",
+                "path": "Doc/library/statistics.rst",
+                "start": 576,
+                "end": 588
+              },
+              {
+                "side": "after",
+                "path": "Doc/library/statistics.rst",
+                "start": 628,
+                "end": 631
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "The singleton branch repeats the sole value three times. The new test uses this exact call and explains that estimates can start with the first sample.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "Lib/statistics.py",
+                "start": 842,
+                "end": 849
+              },
+              {
+                "side": "after",
+                "path": "Lib/test/test_statistics.py",
+                "start": 2457,
+                "end": 2461
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "The old API guaranteed StatisticsError for fewer than two observations and tested this exact input. A caller catching that exception to defer reporting quartiles until a second sample arrives now proceeds with three tens.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "Doc/library/statistics.rst",
+                "start": 576,
+                "end": 588
+              },
+              {
+                "side": "before",
+                "path": "Lib/test/test_statistics.py",
+                "start": 2490,
+                "end": 2507
+              },
+              {
+                "side": "after",
+                "path": "Lib/statistics.py",
+                "start": 844,
+                "end": 849
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "f76928f3529038790097bb9cedbf397f39086474b86c5cb9972e021a72275699"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "c77b5c9162d4b6be2255e35211fb6b08c235a90f4879c8e39975035808dce6ab"
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/statistics.rst",
+          "576",
+          "629"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/statistics.py",
+          "826",
+          "851"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/test/test_statistics.py",
+          "2486",
+          "2514"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/test/test_statistics.py",
+          "2450",
+          "2463"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Doc/library/statistics.rst",
+          "576",
+          "631"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "85d64da3a098322a98a825f9681ae1118732d97d5228c9eab24c3647de7570cc",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "conflict",
+            "reason": "The two revisions prescribe opposite outcomes for a singleton. The original quantiles reference requires StatisticsError below two observations. The 3.13 reference explicitly accepts one observation and specifies n − 1 cut points.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "Doc/library/statistics.rst",
+                "start": 576,
+                "end": 588
+              },
+              {
+                "side": "after",
+                "path": "Doc/library/statistics.rst",
+                "start": 576,
+                "end": 588
+              },
+              {
+                "side": "after",
+                "path": "Doc/library/statistics.rst",
+                "start": 628,
+                "end": 631
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "The new base case repeats the sole observation n − 1 times so estimates can start with the first sample. The added test checks exactly [10] with n=4 and expects three tens.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "Lib/statistics.py",
+                "start": 846,
+                "end": 849
+              },
+              {
+                "side": "after",
+                "path": "Lib/test/test_statistics.py",
+                "start": 2457,
+                "end": 2461
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "A caller could catch StatisticsError to defer reporting quartiles until a second observation arrived. The original documentation promised this signal and the test for statistics.quantiles([10], n=4) required it. Returning three tens bypasses that handler.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "Doc/library/statistics.rst",
+                "start": 576,
+                "end": 588
+              },
+              {
+                "side": "before",
+                "path": "Lib/test/test_statistics.py",
+                "start": 2489,
+                "end": 2507
+              },
+              {
+                "side": "after",
+                "path": "Lib/statistics.py",
+                "start": 846,
+                "end": 849
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "a361cd1c2f4cbadf429f899fdbe6fa6c4f1d621331b27c8a9bec1b4235ccde74"
+  }
+}

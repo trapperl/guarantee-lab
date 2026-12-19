@@ -1,0 +1,249 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "callers",
+        "params": [
+          "parse_palette"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "swatches.py",
+          "1",
+          "11"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "badges.py",
+          "1",
+          "11"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_badges.py",
+          "1",
+          "9"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "swatches.py",
+          "1",
+          "11"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          " "
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "27998e85b36d5cb09a05ae33656995f33b59c31032f33cdfcdf0c98618790f70",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "The parser docstring describes semicolon-separated name=value entries but gives no rule for choosing between two ink values.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "swatches.py",
+                "start": 1,
+                "end": 4
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "Assigning each entry in sequence lets the later ink=black replace ink=navy while leaving paper white, exactly the requested override.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "swatches.py",
+                "start": 6,
+                "end": 11
+              },
+              {
+                "side": "after",
+                "path": "swatches.py",
+                "start": 6,
+                "end": 11
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "unclear",
+            "reason": "Both badge themes specify each color once. The tests cover spacing and the host theme, so neither establishes a dependency on the first ink value or rules out such a dependency for duplicate names.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "badges.py",
+                "start": 1,
+                "end": 11
+              },
+              {
+                "side": "before",
+                "path": "test_badges.py",
+                "start": 3,
+                "end": 12
+              },
+              {
+                "side": "before",
+                "path": "swatches.py",
+                "start": 3,
+                "end": 11
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "08793833fabc41c743119688f4e56fc22e815ea7c3245ce0eeed76644f302528"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "539ff12a96675c68e77c4aaf871a4918a21be7e894007c7b9476c0e600d3faeb"
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "badges.py",
+          "1",
+          "11"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "swatches.py",
+          "1",
+          "11"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "host"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "swatches.py",
+          "1",
+          "11"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_badges.py",
+          "1",
+          "12"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "ink"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "27998e85b36d5cb09a05ae33656995f33b59c31032f33cdfcdf0c98618790f70",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "The docstring describes semicolon-separated name=value entries but gives no precedence rule for the two ink entries.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "swatches.py",
+                "start": 1,
+                "end": 4
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "The loop now assigns each color in order, so the later ink=black overwrites ink=navy while paper stays white. This implements the stated override rule.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "swatches.py",
+                "start": 5,
+                "end": 11
+              },
+              {
+                "side": "after",
+                "path": "swatches.py",
+                "start": 5,
+                "end": 11
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "unclear",
+            "reason": "Both badge themes supply ink only once. The spacing and host tests likewise never depend on duplicate handling. The old setdefault explains navy, but the evidence neither establishes a caller guarantee of first-value precedence nor excludes repeated names from supported input.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "badges.py",
+                "start": 1,
+                "end": 11
+              },
+              {
+                "side": "before",
+                "path": "test_badges.py",
+                "start": 3,
+                "end": 12
+              },
+              {
+                "side": "before",
+                "path": "swatches.py",
+                "start": 3,
+                "end": 11
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "9538fed6996622681970859a8d946092443a2395cf8929f809e56a293afb7a0c"
+  }
+}

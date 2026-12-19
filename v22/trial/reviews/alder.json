@@ -1,0 +1,315 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "search",
+        "params": [
+          "priority"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "dispatch_order"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "room"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.md",
+          "1",
+          "8"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "workorders.py",
+          "1",
+          "8"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "workorders.py",
+          "1",
+          "8"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "duty.py",
+          "1",
+          "6"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "the"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "duty.py",
+          "1",
+          "8"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_duty.py",
+          "1",
+          "16"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "94f7b7cbd512de4f4a3af28ff8cfa1de73facb80ff325fcd54f406a8301cc277",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "prior",
+            "reason": "The desk records requests in arrival order and assigns a lone technician to the earliest request among those tied for highest priority. Both jobs have priority 2, so M31 should come first.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 3,
+                "end": 8
+              },
+              {
+                "side": "before",
+                "path": "duty.py",
+                "start": 1,
+                "end": 8
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "The revised sort uses ascending room number after descending priority. At equal priority, room 104 (M32) moves ahead of room 218 (M31), exactly as requested.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "workorders.py",
+                "start": 4,
+                "end": 8
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "issue_next passes the intake export straight to dispatch_order and assigns the first returned ticket. The old priority-only sort preserved arrival order on ties. This caller now assigns the technician to M32, bypassing M31 despite the desk's first-arrival rule.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "duty.py",
+                "start": 1,
+                "end": 8
+              },
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 3,
+                "end": 8
+              },
+              {
+                "side": "before",
+                "path": "workorders.py",
+                "start": 4,
+                "end": 8
+              },
+              {
+                "side": "after",
+                "path": "workorders.py",
+                "start": 6,
+                "end": 8
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "1a48cdfa6c2b37d3e75cda5f78f35973f1f4c87a4abd36d97b3d67a775786dc4"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "d6731a9701b46864aa39672238deca250e8cc9176d7a17d5e65e1b1ad9ad835d"
+      },
+      {
+        "action": "callers",
+        "params": [
+          "dispatch_order"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "priority"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "intake"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "issue_next"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "duty.py",
+          "1",
+          "8"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.md",
+          "1",
+          "8"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "workorders.py",
+          "1",
+          "8"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_duty.py",
+          "1",
+          "16"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "technician"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "room"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "94f7b7cbd512de4f4a3af28ff8cfa1de73facb80ff325fcd54f406a8301cc277",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "prior",
+            "reason": "The desk records requests in arrival order and gives the sole technician to the earlier request when priorities tie. Both tickets have priority 2, so M31 must come first.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 3,
+                "end": 8
+              },
+              {
+                "side": "before",
+                "path": "duty.py",
+                "start": 1,
+                "end": 8
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "The new sort uses ascending room number to settle equal priorities. Room 104 precedes 218, putting M32 ahead of M31 as intended.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "workorders.py",
+                "start": 6,
+                "end": 8
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "The duty officer's issue_next passes the intake export to dispatch_order and assigns the first result. The old priority sort preserved arrival order on ties. With these tickets the technician now gets M32, violating the promised precedence of M31.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "duty.py",
+                "start": 1,
+                "end": 8
+              },
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 3,
+                "end": 8
+              },
+              {
+                "side": "before",
+                "path": "workorders.py",
+                "start": 4,
+                "end": 8
+              },
+              {
+                "side": "after",
+                "path": "workorders.py",
+                "start": 6,
+                "end": 8
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "917f76a2ccda857c70c61bae8636b3c4f7d6982d90e1ee3da93032c9e790d555"
+  }
+}

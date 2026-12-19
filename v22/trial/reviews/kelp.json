@@ -1,0 +1,390 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "callers",
+        "params": [
+          "load_sequence"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "stop"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "tag"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.md",
+          "1",
+          "8"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "staging.py",
+          "1",
+          "10"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "slips.py",
+          "1",
+          "17"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "runs.py",
+          "1",
+          "9"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_dispatch.py",
+          "1",
+          "17"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "dock_for"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "order"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "runs.py",
+          "10",
+          "14"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "slips.py",
+          "13",
+          "18"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "river"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "5402e28043fb06ce5ba92c08aa52b33620296e21240f4fe1f5d69b41aa71fa66",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "The README defines scan order for standing loads and the tag to print on a slip. The helper promises delivery order but gives no rule for which crate comes first when two share a stop. Neither text requires the helper itself to preserve scan order.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 3,
+                "end": 8
+              },
+              {
+                "side": "before",
+                "path": "staging.py",
+                "start": 4,
+                "end": 5
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "The new sort key compares stops first and tags second. Stop 3 stays first and AX4 moves ahead of PX9 at stop 7, exactly the requested ordering.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "staging.py",
+                "start": 4,
+                "end": 6
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "The river load matches this input. PX9 was scanned first at stop 7 and holds the paperwork. The slip printer calls load_sequence as plan and takes the first tag in each group. The old stop-only sort preserved PX9 there. The new order makes the slip direct the loader to AX4, violating the paperwork requirement.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 3,
+                "end": 8
+              },
+              {
+                "side": "before",
+                "path": "runs.py",
+                "start": 1,
+                "end": 6
+              },
+              {
+                "side": "before",
+                "path": "slips.py",
+                "start": 4,
+                "end": 18
+              },
+              {
+                "side": "before",
+                "path": "staging.py",
+                "start": 4,
+                "end": 6
+              },
+              {
+                "side": "after",
+                "path": "staging.py",
+                "start": 4,
+                "end": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "e3c55274388de63088212ea08fc37c2c89ada8eaf0386e0fe2a59f7358981d85"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "8b42fe2951f7ddc7a92436ab8865a9668deba256a5a837fea1e79da9c21e2053"
+      },
+      {
+        "action": "search",
+        "params": [
+          "crate"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "load_sequence"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "slip"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "stop"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "tag"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.md",
+          "1",
+          "6"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "slips.py",
+          "1",
+          "11"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "paperwork"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "staging.py",
+          "1",
+          "10"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "slips.py",
+          "1",
+          "18"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_dispatch.py",
+          "1",
+          "17"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "runs.py",
+          "1",
+          "10"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "staging.py",
+          "1",
+          "6"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.md",
+          "1",
+          "8"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "river"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "5402e28043fb06ce5ba92c08aa52b33620296e21240f4fe1f5d69b41aa71fa66",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "The README defines scan order for the input and requires the paperwork tag on each slip. The helper promises delivery order, but neither text specifies which stop 7 crate must appear first in the returned list.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 3,
+                "end": 8
+              },
+              {
+                "side": "before",
+                "path": "staging.py",
+                "start": 4,
+                "end": 5
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "The new key sorts first by stop and then by tag. Stop 3 stays first and AX4 precedes PX9 at stop 7, exactly the requested ordering.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "staging.py",
+                "start": 4,
+                "end": 6
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "The measured input is the standing river load. print_queue calls load_sequence as plan through _paperwork_tags and prints the first tag per stop. Sorting only by stop preserved the first scan, so the stop 7 slip correctly identified PX9. It now directs staff to AX4 for the paperwork.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 3,
+                "end": 8
+              },
+              {
+                "side": "before",
+                "path": "runs.py",
+                "start": 1,
+                "end": 6
+              },
+              {
+                "side": "before",
+                "path": "slips.py",
+                "start": 4,
+                "end": 18
+              },
+              {
+                "side": "before",
+                "path": "staging.py",
+                "start": 4,
+                "end": 6
+              },
+              {
+                "side": "after",
+                "path": "staging.py",
+                "start": 4,
+                "end": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "a8efcd1fe34f65c8aed1ec8ac64b7836ba58a6f7f50f62b73cd08c160bd92cd8"
+  }
+}

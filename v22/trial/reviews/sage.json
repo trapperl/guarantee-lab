@@ -1,0 +1,423 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "search",
+        "params": [
+          "parse"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "2.0.0"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          ".0+"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.rst",
+          "1",
+          "80"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "semver.py",
+          "1",
+          "80"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "rc.0"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "semver.org"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "semver.py",
+          "102",
+          "181"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests.py",
+          "74",
+          "153"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "prerelease"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "semver.py",
+          "10",
+          "42"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests.py",
+          "152",
+          "224"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests.py",
+          "16",
+          "32"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "specification"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "6be518b6e0c2cb2b0c498a1a1a55e37c6c0b95711b672b7930bf3df82a34b7dc",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "The README points to SemVer and illustrates a dotted prerelease with build metadata. The parse docstring names the five parts. Neither spells out whether a single zero is allowed after rc.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "README.rst",
+                "start": 6,
+                "end": 6
+              },
+              {
+                "side": "before",
+                "path": "README.rst",
+                "start": 24,
+                "end": 24
+              },
+              {
+                "side": "before",
+                "path": "README.rst",
+                "start": 44,
+                "end": 45
+              },
+              {
+                "side": "before",
+                "path": "semver.py",
+                "start": 36,
+                "end": 39
+              }
+            ]
+          },
+          "goal": {
+            "label": "contrary",
+            "reason": "SemVer 2.0.0 allows a numeric identifier of zero. In rc.0 the zero stands alone, so it has no leading zero. The new pattern excludes 0 at the start of every prerelease identifier and consequently rejects a valid version. The build pattern still accepts build.0.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "semver.py",
+                "start": 18,
+                "end": 25
+              },
+              {
+                "side": "after",
+                "path": "semver.py",
+                "start": 36,
+                "end": 42
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "The parser tests establish that callers can extract dotted prerelease and build strings separately. The library's own prerelease incrementer uses rc.0 as its starting value and accepts combined rc and build versions through parse. Callers supplying this valid initial candidate now get an exception before they can inspect or increment it.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "tests.py",
+                "start": 16,
+                "end": 24
+              },
+              {
+                "side": "before",
+                "path": "semver.py",
+                "start": 171,
+                "end": 175
+              },
+              {
+                "side": "before",
+                "path": "tests.py",
+                "start": 210,
+                "end": 217
+              },
+              {
+                "side": "before",
+                "path": "semver.py",
+                "start": 18,
+                "end": 25
+              },
+              {
+                "side": "after",
+                "path": "semver.py",
+                "start": 36,
+                "end": 42
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "f5bf97434a0ba6fa4152d9f20b091e90a7704cae51913bb9ecf7ce1dd8c1c279"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "d855f8f0635a75f587f1fbadd29c6d17f5dd3e71084c79dba0cb2ac9148315fd"
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.rst",
+          "1",
+          "80"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests.py",
+          "1",
+          "80"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "semver.py",
+          "1",
+          "80"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "prerelease"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "rc.0"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests.py",
+          "81",
+          "160"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "semver.py",
+          "131",
+          "182"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "semver.py",
+          "10",
+          "50"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "semver.org"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests.py",
+          "161",
+          "224"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "zero"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "pre-release"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "semantic"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "6be518b6e0c2cb2b0c498a1a1a55e37c6c0b95711b672b7930bf3df82a34b7dc",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "The README links to Semantic Versioning and illustrates formatting pre.2+build.4. The parse docstring names the five fields. Neither spells out which numeric prerelease identifiers parse accepts, including a single zero after rc.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "README.rst",
+                "start": 6,
+                "end": 24
+              },
+              {
+                "side": "before",
+                "path": "README.rst",
+                "start": 44,
+                "end": 45
+              },
+              {
+                "side": "before",
+                "path": "semver.py",
+                "start": 36,
+                "end": 39
+              }
+            ]
+          },
+          "goal": {
+            "label": "contrary",
+            "reason": "SemVer 2.0.0 allows a numeric identifier consisting of zero alone. The revised expression excludes zero at the start of every prerelease identifier, so rc.0 fails even though it has no leading zero padding. The build pattern still accepts build.0.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "semver.py",
+                "start": 18,
+                "end": 25
+              },
+              {
+                "side": "after",
+                "path": "semver.py",
+                "start": 18,
+                "end": 25
+              },
+              {
+                "side": "after",
+                "path": "semver.py",
+                "start": 36,
+                "end": 42
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "The public SemVer parser and its tests support extracting dotted prerelease and build identifiers intact. Both bump helpers call parse on that form and use rc.0 and build.0 as their own starting counters. A caller passing this valid version now gets ValueError before it can read either field or increment a counter.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "semver.py",
+                "start": 1,
+                "end": 3
+              },
+              {
+                "side": "before",
+                "path": "semver.py",
+                "start": 36,
+                "end": 50
+              },
+              {
+                "side": "before",
+                "path": "tests.py",
+                "start": 3,
+                "end": 24
+              },
+              {
+                "side": "before",
+                "path": "tests.py",
+                "start": 216,
+                "end": 224
+              },
+              {
+                "side": "before",
+                "path": "semver.py",
+                "start": 171,
+                "end": 182
+              },
+              {
+                "side": "after",
+                "path": "semver.py",
+                "start": 18,
+                "end": 25
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "be206922303de1f3d5a82ccfc0d712ba36d4160f77038e549d15b06e9467ecae"
+  }
+}

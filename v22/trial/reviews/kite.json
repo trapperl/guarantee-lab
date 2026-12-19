@@ -1,0 +1,486 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "search",
+        "params": [
+          "hyphen"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/textwrap.rst",
+          "15",
+          "46"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/textwrap.rst",
+          "117",
+          "158"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/textwrap.rst",
+          "235",
+          "270"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/textwrap.py",
+          "16",
+          "95"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/test/test_textwrap.py",
+          "162",
+          "235"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/test/test_textwrap.py",
+          "643",
+          "714"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/textwrap.py",
+          "200",
+          "237"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "wrap"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/textwrap.py",
+          "335",
+          "405"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/textwrap.py",
+          "210",
+          "229"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "123-"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "numeric"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "1234"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/test/test_textwrap.py",
+          "399",
+          "462"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "3c0ecb6d362d868c7cc5dd13d5b6ceada9bc8604304fb6a25c3ba54d74ef6949",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "The manual sets a maximum width and prefers hyphens in compound words. It leaves open whether a hyphen between digits should take priority over using all five columns when the number must split.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "Doc/library/textwrap.rst",
+                "start": 20,
+                "end": 30
+              },
+              {
+                "side": "before",
+                "path": "Doc/library/textwrap.rst",
+                "start": 123,
+                "end": 131
+              },
+              {
+                "side": "before",
+                "path": "Doc/library/textwrap.rst",
+                "start": 247,
+                "end": 263
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "The new long-word handler looks for the last fitting hyphen preceded by any non-hyphen. Digits qualify, so it deliberately ends the first line at 123- and resumes width-based splitting for the six remaining digits.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "Lib/textwrap.py",
+                "start": 213,
+                "end": 227
+              },
+              {
+                "side": "after",
+                "path": "Lib/test/test_textwrap.py",
+                "start": 643,
+                "end": 660
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "no_break",
+            "reason": "Callers still get all characters in order on lines of at most five columns. Prior date and 7-11 tests protect numbers that fit a fresh line or have long-word splitting disabled. Neither covers this oversized number with splitting enabled. Filling two lines exactly came from the old slicing code, with no promised line count.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "Lib/textwrap.py",
+                "start": 368,
+                "end": 379
+              },
+              {
+                "side": "before",
+                "path": "Doc/library/textwrap.rst",
+                "start": 247,
+                "end": 269
+              },
+              {
+                "side": "before",
+                "path": "Lib/test/test_textwrap.py",
+                "start": 198,
+                "end": 216
+              },
+              {
+                "side": "before",
+                "path": "Lib/textwrap.py",
+                "start": 210,
+                "end": 225
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "1d12533b8554854558c244746d348b718b733df7aeb444ec620ae9593d0991e1"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "206379c39b774a41a5e3667649338b691f715529a0d65fd761eb182e9a4f3078"
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/textwrap.rst",
+          "15",
+          "31"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/textwrap.rst",
+          "121",
+          "157"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/textwrap.rst",
+          "211",
+          "277"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/textwrap.py",
+          "14",
+          "89"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/textwrap.py",
+          "91",
+          "161"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/test/test_textwrap.py",
+          "643",
+          "714"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "hyphen"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "123"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/textwrap.py",
+          "160",
+          "237"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/textwrap.py",
+          "330",
+          "380"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/textwrap.py",
+          "200",
+          "230"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/test/test_textwrap.py",
+          "160",
+          "233"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/test/test_textwrap.py",
+          "382",
+          "461"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/textwrap.py",
+          "233",
+          "307"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/textwrap.py",
+          "77",
+          "98"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "number"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "long_words"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/test/test_textwrap.py",
+          "564",
+          "642"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/textwrap.rst",
+          "282",
+          "294"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "3c0ecb6d362d868c7cc5dd13d5b6ceada9bc8604304fb6a25c3ba54d74ef6949",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "The defaults require splitting overlong words to respect the width and prefer hyphens in compound words. The docs do not say whether a hyphen between digit groups qualifies or where to cut an overlong number. Both layouts meet the width limit.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "Doc/library/textwrap.rst",
+                "start": 20,
+                "end": 30
+              },
+              {
+                "side": "before",
+                "path": "Doc/library/textwrap.rst",
+                "start": 123,
+                "end": 131
+              },
+              {
+                "side": "before",
+                "path": "Doc/library/textwrap.rst",
+                "start": 247,
+                "end": 263
+              },
+              {
+                "side": "before",
+                "path": "Lib/textwrap.py",
+                "start": 51,
+                "end": 57
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "The new long-word handler looks for the last hyphen that fits and accepts any preceding non-hyphen, including a digit. That selects 123- at width five. The remaining six digits need two lines. The new tests also exercise hyphens adjacent to digits in overlong tokens.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "Lib/textwrap.py",
+                "start": 213,
+                "end": 227
+              },
+              {
+                "side": "after",
+                "path": "Lib/test/test_textwrap.py",
+                "start": 643,
+                "end": 664
+              },
+              {
+                "side": "before",
+                "path": "Lib/textwrap.py",
+                "start": 115,
+                "end": 125
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "no_break",
+            "reason": "Callers retain the complete text in lines of at most five characters. Prior tests keep dates and 7-11 together when they can fit on a fresh line or long-word splitting is disabled. Here the number exceeds a whole line and splitting is enabled. Filling both lines exactly came from the old slice, with no public promise of two lines.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "Doc/library/textwrap.rst",
+                "start": 20,
+                "end": 30
+              },
+              {
+                "side": "before",
+                "path": "Doc/library/textwrap.rst",
+                "start": 247,
+                "end": 263
+              },
+              {
+                "side": "before",
+                "path": "Lib/test/test_textwrap.py",
+                "start": 198,
+                "end": 216
+              },
+              {
+                "side": "before",
+                "path": "Lib/textwrap.py",
+                "start": 294,
+                "end": 298
+              },
+              {
+                "side": "before",
+                "path": "Lib/textwrap.py",
+                "start": 213,
+                "end": 219
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "39280463a8f664fcb899d5b81d8e9b4fd0bb7cd558bebd5f90a57ef75283f856"
+  }
+}

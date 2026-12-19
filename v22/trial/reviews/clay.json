@@ -1,0 +1,270 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "search",
+        "params": [
+          "period"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "period_start"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "month"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.md",
+          "1",
+          "7"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "periods.py",
+          "1",
+          "9"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "periods.py",
+          "1",
+          "11"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "filing.py",
+          "1",
+          "10"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_filing.py",
+          "1",
+          "11"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "debb328dfba4063920cf5fe0a86a71e1b7fe7534a8d65b44cae55a0656acd4a9",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "current",
+            "reason": "Payroll supports only YYYY-MM keys and directs malformed rows back for correction. The function docstring uses the same format. This supports rejecting 2025-3, though the docs do not specify an exception type.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 3,
+                "end": 5
+              },
+              {
+                "side": "before",
+                "path": "periods.py",
+                "start": 6,
+                "end": 7
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "The new length check raises ValueError for the one-character month 3 before integer conversion can normalize it. That directly implements the stated rejection.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "periods.py",
+                "start": 6,
+                "end": 11
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "no_break",
+            "reason": "The supported format already required two month digits. The existing filing caller returns None before calling period_start on 2025-3, and its tests explicitly expect that result while using 2025-03 for a valid folder. It never depended on the helper accepting this malformed key.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 3,
+                "end": 5
+              },
+              {
+                "side": "before",
+                "path": "filing.py",
+                "start": 3,
+                "end": 10
+              },
+              {
+                "side": "before",
+                "path": "test_filing.py",
+                "start": 6,
+                "end": 11
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "ee22164c0ea0cd61d2a8fdedbd00c130f94ebd7be2b9c89b544795d2763614b4"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "e78e9a57d69b443c6941d94d172983b5d477a46d8bc31827ea2d1266f16bddff"
+      },
+      {
+        "action": "search",
+        "params": [
+          "period"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "period_start"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "filing.py",
+          "1",
+          "10"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "periods.py",
+          "1",
+          "9"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.md",
+          "1",
+          "7"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_filing.py",
+          "1",
+          "11"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "debb328dfba4063920cf5fe0a86a71e1b7fe7534a8d65b44cae55a0656acd4a9",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "current",
+            "reason": "The payroll guide explicitly limits supported keys to a two-digit month and directs malformed rows back for correction. The helper also specifies YYYY-MM. These support rejecting 2025-3 without specifying the exception type.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 3,
+                "end": 5
+              },
+              {
+                "side": "before",
+                "path": "periods.py",
+                "start": 6,
+                "end": 7
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "The new length check sees a single character in the month of 2025-3 and raises ValueError before date conversion. This directly implements the requested rejection.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "periods.py",
+                "start": 8,
+                "end": 11
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "no_break",
+            "reason": "The existing filing caller checks for a two-digit month before calling period_start. Its tests already expect None for 2025-3 and a dated folder for 2025-03. The former automatic conversion of an unsupported key was outside the documented guarantee.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "filing.py",
+                "start": 3,
+                "end": 10
+              },
+              {
+                "side": "before",
+                "path": "test_filing.py",
+                "start": 7,
+                "end": 11
+              },
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 3,
+                "end": 5
+              },
+              {
+                "side": "before",
+                "path": "periods.py",
+                "start": 6,
+                "end": 9
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "45b2657a96a3236f92787facadf9e9235a50d97d47b3037f9fde9ba200be560c"
+  }
+}

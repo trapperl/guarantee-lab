@@ -1,0 +1,369 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests/semver_test.py",
+          "131",
+          "153"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/semver_test.py",
+          "1",
+          "80"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "semver.py",
+          "1",
+          "80"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "compare"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "prerelease"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "semver.py",
+          "34",
+          "58"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/semver_test.py",
+          "80",
+          "133"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.md",
+          "1",
+          "35"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "semver.py",
+          "81",
+          "103"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "semver.org"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.md",
+          "36",
+          "44"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "precedence"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "pre-release"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "SemVer"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "comparison"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "34c2225e029c9fac181cd9e63dd198ed7af3651640c431c8f95e8199bd70b7f0",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "The README points to SemVer and shows comparison signs for plain releases. Its prerelease example concerns formatting. Neither it nor the parse docstring specifies how compare handles a digit followed by letters in a prerelease against a release with build metadata.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 6,
+                "end": 23
+              },
+              {
+                "side": "before",
+                "path": "semver.py",
+                "start": 17,
+                "end": 20
+              }
+            ]
+          },
+          "goal": {
+            "label": "contrary",
+            "reason": "The added tests require a prerelease to sort below the matching release and treat identifiers containing letters as text. The new prefix match sends the whole string 1unms to int, so comparison fails before it can apply the release rule.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "tests/semver_test.py",
+                "start": 131,
+                "end": 149
+              },
+              {
+                "side": "after",
+                "path": "semver.py",
+                "start": 34,
+                "end": 54
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "The parser accepts both suffixes. Existing tests compare mixed alphanumeric identifiers and assert that a prerelease ranks below its release. Callers such as min_ver rely on the resulting -1 to select the prerelease. They now get an exception for this valid pair.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "semver.py",
+                "start": 5,
+                "end": 9
+              },
+              {
+                "side": "before",
+                "path": "tests/semver_test.py",
+                "start": 89,
+                "end": 93
+              },
+              {
+                "side": "before",
+                "path": "tests/semver_test.py",
+                "start": 126,
+                "end": 129
+              },
+              {
+                "side": "before",
+                "path": "semver.py",
+                "start": 41,
+                "end": 58
+              },
+              {
+                "side": "before",
+                "path": "semver.py",
+                "start": 95,
+                "end": 100
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "64d31626ff93ec75f0e647a12046f8a1d7a158950d76abb4fc3d501974a3b8d4"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "d8a9e5986ab9f2ec59db6cb0084f4d4df977af29228d98081aa16c3e9d4903b6"
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "semver.py",
+          "1",
+          "80"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/semver_test.py",
+          "53",
+          "132"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests/semver_test.py",
+          "131",
+          "155"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "semver.py",
+          "34",
+          "64"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "prerelease"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.md",
+          "1",
+          "40"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "semantic"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "semver.py",
+          "81",
+          "102"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "pre-release"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "34c2225e029c9fac181cd9e63dd198ed7af3651640c431c8f95e8199bd70b7f0",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "prior",
+            "reason": "The README refers comparison to SemVer and shows -1 for a lower first version. Under that rule, 1unms is a valid alphanumeric prerelease and +1 is build metadata on a release. The prerelease sorts first at the same core version.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 6,
+                "end": 23
+              }
+            ]
+          },
+          "goal": {
+            "label": "contrary",
+            "reason": "The new tests expect identifiers containing letters to compare as text and prereleases to precede releases. A prefix match on the 1 in 1unms sends the whole identifier to int(), raising before the release check can return -1.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "tests/semver_test.py",
+                "start": 131,
+                "end": 149
+              },
+              {
+                "side": "after",
+                "path": "semver.py",
+                "start": 34,
+                "end": 54
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "The prior parser accepts both forms, and tests require a negative result for a prerelease against its release. min_ver uses that result to select the prerelease. For this valid pair the exception now prevents callers from selecting either version.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "semver.py",
+                "start": 5,
+                "end": 9
+              },
+              {
+                "side": "before",
+                "path": "semver.py",
+                "start": 34,
+                "end": 58
+              },
+              {
+                "side": "before",
+                "path": "tests/semver_test.py",
+                "start": 77,
+                "end": 93
+              },
+              {
+                "side": "before",
+                "path": "semver.py",
+                "start": 95,
+                "end": 100
+              },
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 30,
+                "end": 33
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "4a82e8e8b56256d001870db0f2006bc3e754e1b21259b8747520efd397e74d9f"
+  }
+}

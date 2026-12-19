@@ -1,0 +1,255 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "search",
+        "params": [
+          "camelize"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "camelize"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "empty"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "inflection/__init__.py",
+          "147",
+          "176"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_inflection.py",
+          "314",
+          "391"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/index.rst",
+          "1",
+          "36"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "IndexError"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "a29932392986f0311749e69bfde2f34c36c5f6e1b890006a6dfa6d34c50f63b3",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "The API points to camelize's docstring, which specifies lowerCamelCase for False and illustrates it with a nonempty name. It gives no result or error rule for an empty string.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "docs/index.rst",
+                "start": 29,
+                "end": 34
+              },
+              {
+                "side": "before",
+                "path": "inflection/__init__.py",
+                "start": 147,
+                "end": 167
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "Slicing the first character safely yields an empty prefix when no character exists. The new test explicitly expects an empty result with False as well as True, matching the intended fix.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "inflection/__init__.py",
+                "start": 168,
+                "end": 171
+              },
+              {
+                "side": "after",
+                "path": "test_inflection.py",
+                "start": 356,
+                "end": 358
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "no_break",
+            "reason": "The prior API and test treat False as a casing choice. The default conversion already preserved empty strings, and the lower branch raised only because it indexed a missing character. Returning an empty string preserves the string conversion contract without removing a supported validation signal.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "inflection/__init__.py",
+                "start": 147,
+                "end": 171
+              },
+              {
+                "side": "before",
+                "path": "test_inflection.py",
+                "start": 347,
+                "end": 357
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "b27bdcc536458e8ef87eefd9ac8cdc67a9948034231c721f60742ca7c1262e63"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "93f6b269c15616268524b1079ee26c2a2affd7b9ccea69c6f538caaaab0e6798"
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "inflection/__init__.py",
+          "147",
+          "173"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "camelize"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "empty"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "IndexError"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "camelize"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/index.rst",
+          "22",
+          "38"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_inflection.py",
+          "347",
+          "359"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "a29932392986f0311749e69bfde2f34c36c5f6e1b890006a6dfa6d34c50f63b3",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "The API docstring says False produces lowerCamelCase and illustrates it with device_type. It gives no rule for a string with no first letter and specifies no exception for that case.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "docs/index.rst",
+                "start": 29,
+                "end": 34
+              },
+              {
+                "side": "before",
+                "path": "inflection/__init__.py",
+                "start": 147,
+                "end": 167
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "Slicing the first character lets the lowercase branch process an empty string without indexing past its end. The added test explicitly expects an empty result with False as well as True.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "inflection/__init__.py",
+                "start": 168,
+                "end": 171
+              },
+              {
+                "side": "after",
+                "path": "test_inflection.py",
+                "start": 356,
+                "end": 358
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "no_break",
+            "reason": "The prior test and API describe the flag as changing the first letter’s case. The default conversion already preserved empty strings, and IndexError came from directly indexing the missing letter in the lowercase branch. Returning an empty string preserves that transformation when there is no letter to change. No prior use treats the exception as a validation signal.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "inflection/__init__.py",
+                "start": 164,
+                "end": 171
+              },
+              {
+                "side": "before",
+                "path": "test_inflection.py",
+                "start": 347,
+                "end": 357
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "24b592f73ad10b7d7bc0bb4c14c2cc58a6221c9577fd56ef743f65aa3173f643"
+  }
+}

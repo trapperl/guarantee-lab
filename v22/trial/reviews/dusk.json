@@ -1,0 +1,303 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "search",
+        "params": [
+          "expiry"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "reminder"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "reminder_due"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "."
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.md",
+          "1",
+          "5"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "mailrun.py",
+          "1",
+          "9"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "renewals.py",
+          "1",
+          "7"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "renewals.py",
+          "1",
+          "7"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "mailrun.py",
+          "1",
+          "11"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_mailrun.py",
+          "1",
+          "15"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "c45628f30834220d9321e3e5f7ec3aa3c926e383c5b2070b18f230424e3df609",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "prior",
+            "reason": "Vendors have through the expiry date to renew. The README explicitly calls for a final notice that morning, so matching expiry and run dates require true.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 3,
+                "end": 5
+              }
+            ]
+          },
+          "goal": {
+            "label": "contrary",
+            "reason": "The stated seven-day window includes expiry day. Both dates are May 1, so days_left is zero and the new strict lower bound excludes that day.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "renewals.py",
+                "start": 4,
+                "end": 7
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "The existing notice_batch caller checks reminder_due before choosing the final template when end equals today. Returning false skips the append and drops the promised final notice from the mailing batch.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "mailrun.py",
+                "start": 1,
+                "end": 11
+              },
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 3,
+                "end": 5
+              },
+              {
+                "side": "before",
+                "path": "renewals.py",
+                "start": 4,
+                "end": 7
+              },
+              {
+                "side": "after",
+                "path": "renewals.py",
+                "start": 6,
+                "end": 7
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "dcf692c4de85896528244ea53bf3c2e15f5cb040fb6ead5748af661583ce57e7"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "f8000c835f7e7ae4ed0a375da028b30a958be1264824e428f5c3817f3343dfd0"
+      },
+      {
+        "action": "search",
+        "params": [
+          "reminder"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "reminder_due"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.md",
+          "1",
+          "5"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "mailrun.py",
+          "1",
+          "11"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "renewals.py",
+          "1",
+          "7"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "renewals.py",
+          "1",
+          "7"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "expiry"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "permit"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "c45628f30834220d9321e3e5f7ec3aa3c926e383c5b2070b18f230424e3df609",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "prior",
+            "reason": "The permit desk requires a final notice on the morning of expiry because vendors can renew through that day. With both dates set to May 1, the reminder is due.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 3,
+                "end": 5
+              },
+              {
+                "side": "before",
+                "path": "renewals.py",
+                "start": 4,
+                "end": 5
+              }
+            ]
+          },
+          "goal": {
+            "label": "contrary",
+            "reason": "The seven-day window explicitly includes expiry day. Equal dates give zero days left, so the new strict lower bound excludes the required final day.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "renewals.py",
+                "start": 4,
+                "end": 7
+              },
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 3,
+                "end": 5
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "The existing notice_batch caller imports this function from renewals and depends on a true result when end equals today to enqueue the final template. The false result skips that vendor and drops the promised final notice.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "mailrun.py",
+                "start": 1,
+                "end": 11
+              },
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 3,
+                "end": 5
+              },
+              {
+                "side": "before",
+                "path": "renewals.py",
+                "start": 4,
+                "end": 7
+              },
+              {
+                "side": "after",
+                "path": "renewals.py",
+                "start": 4,
+                "end": 7
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "790bfec5e8214f52a60f480263751164823d896a6c2657dd97b8447bfb874105"
+  }
+}

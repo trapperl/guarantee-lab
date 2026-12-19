@@ -1,0 +1,261 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "callers",
+        "params": [
+          "parse_acts"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          " "
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "billing.py",
+          "1",
+          "7"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "billing.py",
+          "1",
+          "7"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "stages.py",
+          "1",
+          "12"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_billing.py",
+          "1",
+          "9"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "d04fd15292bc166cb71d7be4ce75c3cd08349ca0827283c695f25da8a6e0678e",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "The parser docstring promises to extract names from a pipe-delimited billing without specifying their order. The booking desk comment describes how the input sheet is arranged and gives no rule for parser output.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "billing.py",
+                "start": 1,
+                "end": 5
+              },
+              {
+                "side": "before",
+                "path": "stages.py",
+                "start": 3,
+                "end": 6
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "The revised parser sorts the nonempty names after trimming them. Harbour Trio, Lumen, then The Terns is the requested alphabetical order.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "billing.py",
+                "start": 4,
+                "end": 7
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "The courtyard billing is the exact input. The booking desk lists the headliner first, and headliner reads index zero of the parsed list. Sorting makes it report Harbour Trio instead of The Terns. The cellar test misses this because Amber Days already comes first alphabetically.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "stages.py",
+                "start": 1,
+                "end": 12
+              },
+              {
+                "side": "before",
+                "path": "billing.py",
+                "start": 4,
+                "end": 7
+              },
+              {
+                "side": "before",
+                "path": "test_billing.py",
+                "start": 11,
+                "end": 12
+              },
+              {
+                "side": "after",
+                "path": "billing.py",
+                "start": 4,
+                "end": 7
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "57453e2653e738f19d9567787dfb5cf3991e11af6d78dde2e18a67cedb0cc25f"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "bae00e8edbd1ec90f512bc1066dbac32753e14060bec9366bf6ab5be20d3171b"
+      },
+      {
+        "action": "callers",
+        "params": [
+          "parse_acts"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "stages.py",
+          "1",
+          "12"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "headliner"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "billing.py",
+          "1",
+          "7"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_billing.py",
+          "1",
+          "12"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "billing.py",
+          "1",
+          "7"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "d04fd15292bc166cb71d7be4ce75c3cd08349ca0827283c695f25da8a6e0678e",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "The parser docstring promises to extract names and leaves their order unspecified. The booking desk comment describes how the input sheet is arranged, without prescribing an output order for parse_acts.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "billing.py",
+                "start": 1,
+                "end": 5
+              },
+              {
+                "side": "before",
+                "path": "stages.py",
+                "start": 3,
+                "end": 7
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "Sorting the nonempty names puts Harbour Trio before Lumen and The Terns, exactly the alphabetical order requested.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "billing.py",
+                "start": 4,
+                "end": 7
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "The courtyard sheet contains this exact billing. The booking desk lists the headliner first, and headliner reads index zero from billing.parse_acts. Sorting makes it report Harbour Trio instead of The Terns. The cellar test misses this because Amber Days is already alphabetically first.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "stages.py",
+                "start": 1,
+                "end": 12
+              },
+              {
+                "side": "before",
+                "path": "billing.py",
+                "start": 4,
+                "end": 7
+              },
+              {
+                "side": "before",
+                "path": "test_billing.py",
+                "start": 11,
+                "end": 12
+              },
+              {
+                "side": "after",
+                "path": "billing.py",
+                "start": 6,
+                "end": 7
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "cb1a4dde43696ac0d01e15bd936a150fab19017e5155f402c15f25ae1169c8c3"
+  }
+}

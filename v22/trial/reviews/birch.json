@@ -1,0 +1,369 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "search",
+        "params": [
+          "parsedate"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "parsedate_tz"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/email/_parseaddr.py",
+          "1",
+          "80"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/email/utils.py",
+          "168",
+          "210"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/email/_parseaddr.py",
+          "149",
+          "164"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/test/test_email/test_email.py",
+          "2616",
+          "2688"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/email/utils.py",
+          "9",
+          "41"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/email/_parseaddr.py",
+          "45",
+          "90"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/test/test_email/test_utils.py",
+          "1",
+          "45"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "47705eb9b3464b504e636c8f82b431b0176b26ce534610332020feda5d8c88f0",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "The parser docstring describes converting dates to tuples. The new helper describes None as a timezone field in a valid tuple. Neither specifies how to report a failed parse for a lone '0'.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "Lib/email/_parseaddr.py",
+                "start": 45,
+                "end": 49
+              },
+              {
+                "side": "after",
+                "path": "Lib/email/_parseaddr.py",
+                "start": 45,
+                "end": 64
+              },
+              {
+                "side": "before",
+                "path": "Lib/email/utils.py",
+                "start": 201,
+                "end": 204
+              }
+            ]
+          },
+          "goal": {
+            "label": "unclear",
+            "reason": "The new tests cover round trips with known and unknown offsets. '0' has no date or offset to round-trip. Its TypeError comes from indexing the helper's short-input failure result, a side effect outside the stated goal.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "Lib/test/test_email/test_utils.py",
+                "start": 37,
+                "end": 45
+              },
+              {
+                "side": "after",
+                "path": "Lib/email/_parseaddr.py",
+                "start": 50,
+                "end": 64
+              },
+              {
+                "side": "after",
+                "path": "Lib/email/_parseaddr.py",
+                "start": 88,
+                "end": 89
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "The prior parser deliberately returned None for too few fields. Its existing caller parsedate explicitly passed non-tuple results through, and both exported email.utils functions delegate nonempty strings to these parsers. Callers checking for None on a truncated date like '0' now get TypeError before that check.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "Lib/email/_parseaddr.py",
+                "start": 60,
+                "end": 74
+              },
+              {
+                "side": "before",
+                "path": "Lib/email/_parseaddr.py",
+                "start": 153,
+                "end": 159
+              },
+              {
+                "side": "before",
+                "path": "Lib/email/utils.py",
+                "start": 18,
+                "end": 39
+              },
+              {
+                "side": "before",
+                "path": "Lib/email/utils.py",
+                "start": 195,
+                "end": 204
+              },
+              {
+                "side": "after",
+                "path": "Lib/email/_parseaddr.py",
+                "start": 50,
+                "end": 53
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "c36dc31032201c349af981f9dc522dfcc9d79bad942092acd454605a1e0a53f3"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "8929a3c13285f8616188ee84ee5a8710ef2cdd3af43108bda37d3b3be2b099b7"
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/email/_parseaddr.py",
+          "1",
+          "80"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/email/_parseaddr.py",
+          "45",
+          "97"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "parsedate"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/test/test_email/test_email.py",
+          "2600",
+          "2679"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/email/_parseaddr.py",
+          "150",
+          "165"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/test/test_email/test_utils.py",
+          "1",
+          "45"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/email/utils.py",
+          "175",
+          "211"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/email/utils.py",
+          "1",
+          "45"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "47705eb9b3464b504e636c8f82b431b0176b26ce534610332020feda5d8c88f0",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "The date parser docstring describes a tuple for a date string. The new helper explains a missing offset inside a parsed date. Neither specifies a result for an unparseable token like '0'.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "Lib/email/_parseaddr.py",
+                "start": 45,
+                "end": 49
+              },
+              {
+                "side": "after",
+                "path": "Lib/email/_parseaddr.py",
+                "start": 45,
+                "end": 49
+              },
+              {
+                "side": "after",
+                "path": "Lib/email/_parseaddr.py",
+                "start": 55,
+                "end": 64
+              },
+              {
+                "side": "before",
+                "path": "Lib/email/utils.py",
+                "start": 195,
+                "end": 204
+              }
+            ]
+          },
+          "goal": {
+            "label": "unclear",
+            "reason": "The change preserves timezone information for round trips, including the special -0000 case. '0' has no timestamp to round-trip. The helper returns None for too few fields and the wrapper indexes it, causing a TypeError with no evident role in that goal.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "Lib/email/_parseaddr.py",
+                "start": 45,
+                "end": 65
+              },
+              {
+                "side": "after",
+                "path": "Lib/email/_parseaddr.py",
+                "start": 75,
+                "end": 89
+              },
+              {
+                "side": "after",
+                "path": "Lib/test/test_email/test_utils.py",
+                "start": 37,
+                "end": 45
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "The old parser deliberately returned None for short inputs like '0'. Its existing parsedate caller explicitly propagated non-tuple failures, and the exported email.utils parsers forward nonempty strings to these functions. The exception now bypasses that failure path, breaking callers that check for None.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "Lib/email/_parseaddr.py",
+                "start": 50,
+                "end": 74
+              },
+              {
+                "side": "before",
+                "path": "Lib/email/_parseaddr.py",
+                "start": 153,
+                "end": 159
+              },
+              {
+                "side": "before",
+                "path": "Lib/email/utils.py",
+                "start": 7,
+                "end": 39
+              },
+              {
+                "side": "before",
+                "path": "Lib/email/utils.py",
+                "start": 195,
+                "end": 204
+              },
+              {
+                "side": "after",
+                "path": "Lib/email/_parseaddr.py",
+                "start": 45,
+                "end": 53
+              },
+              {
+                "side": "after",
+                "path": "Lib/email/_parseaddr.py",
+                "start": 88,
+                "end": 89
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "1d214c86b553b5cfbd69ef05b915ee056a99f25e0fa6ee4f870a2e760b652d7a"
+  }
+}

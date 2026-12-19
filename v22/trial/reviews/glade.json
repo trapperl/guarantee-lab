@@ -1,0 +1,261 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "search",
+        "params": [
+          "shelf"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "read_shelf"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          " "
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "shelves.py",
+          "4",
+          "13"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "shelves.py",
+          "4",
+          "13"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "catalog.py",
+          "1",
+          "15"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_shelves.py",
+          "1",
+          "12"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "16cdd6c988cd0291f631420a7eb2635f4eaedfd7ad2d8a1ad37d45976019e729",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "current",
+            "reason": "The docstring gives BX-026 as a complete shelf code and explicitly excludes other formats. The final A in BX-026A falls outside that format, supporting rejection without specifying the exception type.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "shelves.py",
+                "start": 4,
+                "end": 9
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "The old prefix match consumed BX-026 and ignored A. The new fullmatch requires the entire string to match, so that trailing letter triggers the intended rejection through ValueError.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "shelves.py",
+                "start": 10,
+                "end": 13
+              },
+              {
+                "side": "after",
+                "path": "shelves.py",
+                "start": 10,
+                "end": 13
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "no_break",
+            "reason": "The catalog passes complete codes including BX-026. The tests depend on aisle grouping and numeric bay conversion for complete codes. Both uses still work, and the explicit format restriction gives callers no guarantee that a suffix will be ignored.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "shelves.py",
+                "start": 4,
+                "end": 9
+              },
+              {
+                "side": "before",
+                "path": "catalog.py",
+                "start": 1,
+                "end": 15
+              },
+              {
+                "side": "before",
+                "path": "test_shelves.py",
+                "start": 3,
+                "end": 12
+              },
+              {
+                "side": "after",
+                "path": "shelves.py",
+                "start": 10,
+                "end": 13
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "528d096e544cd4c7beb3a597f64c89bdf496b6431b128b18be793d995a11f9a1"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "6d200d06ea9381647483da7e70c5946b53c27f64dfad94d558afc37cbbe41276"
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "shelves.py",
+          "1",
+          "13"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "catalog.py",
+          "1",
+          "15"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_shelves.py",
+          "1",
+          "12"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "shelves.py",
+          "1",
+          "13"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "BX-026A"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "16cdd6c988cd0291f631420a7eb2635f4eaedfd7ad2d8a1ad37d45976019e729",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "current",
+            "reason": "The docstring defines a shelf code as two uppercase ASCII letters, a dash and exactly three digits. It explicitly excludes other formats, so rejecting BX-026A fits the rule, though the exception type is unspecified.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "shelves.py",
+                "start": 4,
+                "end": 9
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "The old prefix match stopped at BX-026. The new full match fails on the trailing A and triggers ValueError, exactly the rejection the change calls for.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "shelves.py",
+                "start": 10,
+                "end": 13
+              },
+              {
+                "side": "after",
+                "path": "shelves.py",
+                "start": 10,
+                "end": 13
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "no_break",
+            "reason": "The existing catalog passes complete codes including BX-026, and the tests rely on numeric bays and aisle counts for that format. These calls still match. The published format excludes suffixes, so callers had no guarantee that the parser would ignore the extra A.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "shelves.py",
+                "start": 4,
+                "end": 9
+              },
+              {
+                "side": "before",
+                "path": "catalog.py",
+                "start": 1,
+                "end": 15
+              },
+              {
+                "side": "before",
+                "path": "test_shelves.py",
+                "start": 7,
+                "end": 12
+              },
+              {
+                "side": "after",
+                "path": "shelves.py",
+                "start": 10,
+                "end": 13
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "66b34b92fc81dae026966d41fc3ad9c02bc3553bd5ae8c07fb529cc089e48ede"
+  }
+}

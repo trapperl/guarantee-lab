@@ -1,0 +1,468 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "wcwidth/wcwidth.py",
+          "118",
+          "196"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "sum"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "0030 FE0F"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/test_core.py",
+          "264",
+          "340"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/intro.rst",
+          "36",
+          "105"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "docs/intro.rst",
+          "72",
+          "101"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "wcwidth/table_vs16.py",
+          "5",
+          "16"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "FE0F"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/test_core.py",
+          "363",
+          "390"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/specs.rst",
+          "1",
+          "54"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "docs/specs.rst",
+          "1",
+          "58"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests/test_emojis.py",
+          "160",
+          "239"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "wcwidth/wcwidth.py",
+          "179",
+          "212"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "c38efd82b4b9f8434926b237913d3c1132bd78f539735de62ce975c42edd22ae",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "conflict",
+            "reason": "The introduction still says to sum single-character widths, giving 1 for zero plus 0 for the selector. The specification assigns two cells to listed emoji-style sequences, and U+0030 U+FE0F is explicitly listed.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "docs/intro.rst",
+                "start": 74,
+                "end": 96
+              },
+              {
+                "side": "after",
+                "path": "docs/specs.rst",
+                "start": 46,
+                "end": 57
+              },
+              {
+                "side": "after",
+                "path": "tests/emoji-variation-sequences.txt",
+                "start": 16,
+                "end": 17
+              },
+              {
+                "side": "before",
+                "path": "docs/specs.rst",
+                "start": 21,
+                "end": 54
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "The new VS16 logic adds one cell for digits on Unicode 9 and later. The new test expects two cells for every listed VS16 pair, including this one.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "wcwidth/wcwidth.py",
+                "start": 190,
+                "end": 200
+              },
+              {
+                "side": "after",
+                "path": "wcwidth/table_vs16.py",
+                "start": 6,
+                "end": 13
+              },
+              {
+                "side": "after",
+                "path": "tests/test_emojis.py",
+                "start": 185,
+                "end": 210
+              },
+              {
+                "side": "after",
+                "path": "tests/emoji-variation-sequences.txt",
+                "start": 16,
+                "end": 17
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "Callers could rely on the documented sum for this pair with no joiner or control. Zero took one cell and VS16 took none. The documented right-justification helper now inserts one fewer padding character than a caller using the individual widths.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "docs/intro.rst",
+                "start": 74,
+                "end": 96
+              },
+              {
+                "side": "before",
+                "path": "docs/intro.rst",
+                "start": 44,
+                "end": 58
+              },
+              {
+                "side": "before",
+                "path": "docs/specs.rst",
+                "start": 21,
+                "end": 54
+              },
+              {
+                "side": "before",
+                "path": "wcwidth/wcwidth.py",
+                "start": 139,
+                "end": 156
+              },
+              {
+                "side": "before",
+                "path": "wcwidth/table_zero.py",
+                "start": 4675,
+                "end": 4675
+              },
+              {
+                "side": "before",
+                "path": "wcwidth/wcwidth.py",
+                "start": 178,
+                "end": 194
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "9c08f8540145ac38561ce5b701787c51f3a6a589b9a902c7b03e9c2293748776"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "c4443717131720356b45397ef43c2cde3df384ff2cf58b4d6a7876bbda4768ed"
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/intro.rst",
+          "49",
+          "128"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "wcwidth/wcwidth.py",
+          "120",
+          "195"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests/emoji-variation-sequences.txt",
+          "12",
+          "18"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests/test_emojis.py",
+          "165",
+          "243"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "wcswidth"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "docs/intro.rst",
+          "74",
+          "98"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/test_core.py",
+          "262",
+          "335"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/intro.rst",
+          "35",
+          "58"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "0x0fe0f"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "wcwidth/table_vs16.py",
+          "6",
+          "15"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/specs.rst",
+          "1",
+          "54"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "docs/specs.rst",
+          "1",
+          "58"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "wcwidth/wcwidth.py",
+          "179",
+          "213"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "c38efd82b4b9f8434926b237913d3c1132bd78f539735de62ce975c42edd22ae",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "conflict",
+            "reason": "The revised introduction still says to sum the individual widths, giving 1 for digit zero plus 0 for the nonspacing selector. The revised specification assigns two cells to listed emoji-style sequences, and the referenced data lists 0030 FE0F explicitly.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "docs/intro.rst",
+                "start": 74,
+                "end": 96
+              },
+              {
+                "side": "after",
+                "path": "docs/specs.rst",
+                "start": 21,
+                "end": 28
+              },
+              {
+                "side": "after",
+                "path": "docs/specs.rst",
+                "start": 40,
+                "end": 57
+              },
+              {
+                "side": "after",
+                "path": "tests/emoji-variation-sequences.txt",
+                "start": 16,
+                "end": 17
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "The fix adds a cell when VS16 follows an eligible narrow character on Unicode 9 or later. The new table includes zero, and the new test expects two cells for every listed VS16 sequence, including this pair.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "wcwidth/wcwidth.py",
+                "start": 190,
+                "end": 210
+              },
+              {
+                "side": "after",
+                "path": "wcwidth/table_vs16.py",
+                "start": 6,
+                "end": 13
+              },
+              {
+                "side": "after",
+                "path": "tests/test_emojis.py",
+                "start": 185,
+                "end": 210
+              },
+              {
+                "side": "after",
+                "path": "tests/emoji-variation-sequences.txt",
+                "start": 16,
+                "end": 17
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "The old width rules and summation promise gave callers one cell for this pair. The selector was zero-width and the digit had no widening rule. A caller using the documented right-justification example will now insert one fewer padding character for the same text and target width.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "docs/intro.rst",
+                "start": 44,
+                "end": 48
+              },
+              {
+                "side": "before",
+                "path": "docs/intro.rst",
+                "start": 74,
+                "end": 96
+              },
+              {
+                "side": "before",
+                "path": "docs/specs.rst",
+                "start": 21,
+                "end": 54
+              },
+              {
+                "side": "before",
+                "path": "wcwidth/wcwidth.py",
+                "start": 139,
+                "end": 156
+              },
+              {
+                "side": "before",
+                "path": "wcwidth/table_zero.py",
+                "start": 4675,
+                "end": 4675
+              },
+              {
+                "side": "before",
+                "path": "wcwidth/wcwidth.py",
+                "start": 159,
+                "end": 194
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "04dce7256d35583e97029512eb248373dd1c57f46e8c7eb3d266ef96d82b4562"
+  }
+}

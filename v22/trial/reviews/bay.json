@@ -1,0 +1,264 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "search",
+        "params": [
+          "Room"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "room_label"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "a"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.md",
+          "1",
+          "5"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "directory.py",
+          "1",
+          "7"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_directory.py",
+          "1",
+          "12"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "signage.py",
+          "1",
+          "3"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "signage.py",
+          "1",
+          "3"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "bcdbb84a76440731f2e2d585ac86ca9e661bc6a491fd4290d53d48523e1cb5d9",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "The README describes printing the workshop directory and the docstring identifies the sign's purpose. Neither specifies whether single-digit room numbers take a leading zero.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 3,
+                "end": 5
+              },
+              {
+                "side": "before",
+                "path": "signage.py",
+                "start": 1,
+                "end": 2
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "The new 02d format pads the integer 7 to two digits, producing exactly the requested leading zero in Room 07.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "signage.py",
+                "start": 1,
+                "end": 3
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "unclear",
+            "reason": "The directory uses signage.room_label only for rooms 12, 14 and 17. Its test fixes the exact text for those two-digit rooms, where both formats agree. That leaves no evidence of what callers could rely on for room 7 beyond the old implementation.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "directory.py",
+                "start": 1,
+                "end": 7
+              },
+              {
+                "side": "before",
+                "path": "test_directory.py",
+                "start": 3,
+                "end": 12
+              },
+              {
+                "side": "before",
+                "path": "signage.py",
+                "start": 1,
+                "end": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "fa61578b26275a010c2d0f2927c53ca8addea70fd1192cd61b8d93e8c4d49ccf"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "1eb4c4497a34f2cb9dcc70f81d1252194ca6f48c94c96d836a53763e0353ecdd"
+      },
+      {
+        "action": "search",
+        "params": [
+          "Room"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "room_label"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "7"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "directory.py",
+          "1",
+          "7"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.md",
+          "1",
+          "5"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_directory.py",
+          "1",
+          "12"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "signage.py",
+          "1",
+          "3"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "bcdbb84a76440731f2e2d585ac86ca9e661bc6a491fd4290d53d48523e1cb5d9",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "The README describes printing a directory and the docstring describes formatting a sign. Neither specifies how many digits to print for room 7.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 1,
+                "end": 5
+              },
+              {
+                "side": "before",
+                "path": "signage.py",
+                "start": 1,
+                "end": 2
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "The new two-digit decimal format adds exactly the requested leading zero to 7, producing Room 07.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "signage.py",
+                "start": 1,
+                "end": 3
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "unclear",
+            "reason": "The directory imports this formatter and its test checks exact strings, but the only rooms are 12, 14 and 17. Both formats agree on those inputs, so the test cannot establish whether callers depend on or tolerate padding for room 7.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "directory.py",
+                "start": 1,
+                "end": 7
+              },
+              {
+                "side": "before",
+                "path": "test_directory.py",
+                "start": 3,
+                "end": 12
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "39efdad12819baa82db00ed6d740131812b2cb2a002733412242049582431e94"
+  }
+}

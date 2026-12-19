@@ -1,0 +1,381 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "search",
+        "params": [
+          "-0"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "zero"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "integer"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "loads"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "toml.py",
+          "313",
+          "342"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "examples/example-v0.4.0.toml",
+          "106",
+          "143"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "toml.py",
+          "484",
+          "540"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "toml.py",
+          "56",
+          "78"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "toml.py",
+          "519",
+          "550"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.rst",
+          "1",
+          "40"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "toml_test.py",
+          "32",
+          "56"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "toml.py",
+          "280",
+          "300"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "TomlDecodeError"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "e1c8afce747f58ee5bf6b640092c8a4e1cbc4a38e84e37ee1ed51f67bf67769b",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "The guide promises a dictionary for TOML input. The integer examples show 0 and -17 separately. The only example starting with -0 is a float, so the text leaves the integer spelling -0 and its handling unspecified.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "README.rst",
+                "start": 16,
+                "end": 26
+              },
+              {
+                "side": "before",
+                "path": "examples/example-v0.4.0.toml",
+                "start": 106,
+                "end": 116
+              },
+              {
+                "side": "before",
+                "path": "examples/example-v0.4.0.toml",
+                "start": 128,
+                "end": 137
+              }
+            ]
+          },
+          "goal": {
+            "label": "contrary",
+            "reason": "The sole digit in -0 cannot precede another digit. The validator checks length before stripping the sign, then reads past the remaining zero. This crashes even before the intended validation error can be raised.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "toml.py",
+                "start": 313,
+                "end": 336
+              },
+              {
+                "side": "after",
+                "path": "toml.py",
+                "start": 525,
+                "end": 531
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "unclear",
+            "reason": "The old parser applied a minus sign to the parsed integer, giving zero here. The test driver consumes integer values from arbitrary input, but it supplies no signed-zero case. Neither that caller nor the examples establish reliance on this spelling or rule it out.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "toml.py",
+                "start": 505,
+                "end": 524
+              },
+              {
+                "side": "before",
+                "path": "toml_test.py",
+                "start": 40,
+                "end": 55
+              },
+              {
+                "side": "before",
+                "path": "examples/example-v0.4.0.toml",
+                "start": 106,
+                "end": 116
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "9ce87cb2b5c926c7431dd2fec4abbc59408a9f8981be8103cb9bf958d143776e"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "db58f1aff170fe8c970a5bb9ba4aaf85db9454c0b8764932bd117326473bcf8e"
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "toml.py",
+          "494",
+          "546"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "-0"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "toml_test.py",
+          "1",
+          "55"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "spec"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "toml.py",
+          "313",
+          "380"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.rst",
+          "1",
+          "40"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "toml.py",
+          "524",
+          "550"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "zero"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "toml.py",
+          "26",
+          "65"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "examples/example-v0.4.0.toml",
+          "95",
+          "160"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "toml.py",
+          "278",
+          "323"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "e1c8afce747f58ee5bf6b640092c8a4e1cbc4a38e84e37ee1ed51f67bf67769b",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "The guide promises a dictionary for TOML. The integer examples show 0 and -17 separately and describe minus signs for negative numbers. They do not settle whether zero itself may carry a minus sign. The nearby -0.01 is a float.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "README.rst",
+                "start": 16,
+                "end": 26
+              },
+              {
+                "side": "before",
+                "path": "examples/example-v0.4.0.toml",
+                "start": 106,
+                "end": 116
+              },
+              {
+                "side": "before",
+                "path": "examples/example-v0.4.0.toml",
+                "start": 128,
+                "end": 137
+              }
+            ]
+          },
+          "goal": {
+            "label": "contrary",
+            "reason": "The sole digit in -0 cannot be a redundant leading zero and there is no underscore. The validator checks length before removing the sign, then reads past the remaining digit. That IndexError bypasses the intended validation result and decode error.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "toml.py",
+                "start": 313,
+                "end": 336
+              },
+              {
+                "side": "after",
+                "path": "toml.py",
+                "start": 528,
+                "end": 530
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "The public file loader passes configuration text directly to loads. The old parser explicitly handled a minus sign separately from the integer magnitude, so the ordinary single digit 0 yielded integer zero after negation. A configuration using that signed spelling now aborts the entire load with IndexError before callers can read the dictionary.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "README.rst",
+                "start": 26,
+                "end": 40
+              },
+              {
+                "side": "before",
+                "path": "toml.py",
+                "start": 36,
+                "end": 50
+              },
+              {
+                "side": "before",
+                "path": "examples/example-v0.4.0.toml",
+                "start": 106,
+                "end": 116
+              },
+              {
+                "side": "before",
+                "path": "toml.py",
+                "start": 505,
+                "end": 524
+              },
+              {
+                "side": "after",
+                "path": "toml.py",
+                "start": 321,
+                "end": 336
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "a19faf5e2cfb9cf7bffe42ec24d1d7d9da4309997d37a78f521775ca2c3aa161"
+  }
+}

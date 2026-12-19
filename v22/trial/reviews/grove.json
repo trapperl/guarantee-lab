@@ -1,0 +1,453 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/difflib.py",
+          "750",
+          "819"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "tab"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "ndiff"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/test/test_difflib.py",
+          "52",
+          "120"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/difflib.rst",
+          "58",
+          "90"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/difflib.py",
+          "1029",
+          "1054"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/difflib.py",
+          "1034",
+          "1066"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/difflib.py",
+          "1344",
+          "1379"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/test/test_difflib.py",
+          "88",
+          "100"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/difflib.py",
+          "1415",
+          "1475"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/difflib.py",
+          "831",
+          "882"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/difflib.rst",
+          "217",
+          "262"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/difflib.py",
+          "2060",
+          "2095"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/difflib.py",
+          "737",
+          "742"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "ndiff"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "0e37a558343f9161873b810b8163bb08fe05db164bbb205bbf26b2da0a6b53b3",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "ndiff promises a Differ-style delta. The docs describe '? ' lines as visual guides and warn about tabs, but leave the padding before '--' unspecified when one side adds a leading tab. The formatter example covers matching indentation only.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "Doc/library/difflib.rst",
+                "start": 217,
+                "end": 220
+              },
+              {
+                "side": "before",
+                "path": "Doc/library/difflib.rst",
+                "start": 58,
+                "end": 81
+              },
+              {
+                "side": "before",
+                "path": "Lib/difflib.py",
+                "start": 1034,
+                "end": 1049
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "Formatting each hint from its own source line preserves the first line's tab, so '--' lines up under the removed 'gy' while '+' still marks the added tab. The edited test expects precisely this result on these strings.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "Lib/difflib.py",
+                "start": 737,
+                "end": 742
+              },
+              {
+                "side": "after",
+                "path": "Lib/difflib.py",
+                "start": 1045,
+                "end": 1054
+              },
+              {
+                "side": "after",
+                "path": "Lib/test/test_difflib.py",
+                "start": 88,
+                "end": 100
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "no_break",
+            "reason": "The old Differ test pinned the spaces, so an exact snapshot changes. The public format treats this padding as a visual aid and already allows tabbed hints. Replacing one space with one tab preserves marker indices for the existing _mdiff consumer, and restore recovers the same inputs because it skips hints entirely.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "Lib/test/test_difflib.py",
+                "start": 88,
+                "end": 94
+              },
+              {
+                "side": "before",
+                "path": "Doc/library/difflib.rst",
+                "start": 65,
+                "end": 81
+              },
+              {
+                "side": "before",
+                "path": "Lib/difflib.py",
+                "start": 1040,
+                "end": 1048
+              },
+              {
+                "side": "before",
+                "path": "Lib/difflib.py",
+                "start": 1417,
+                "end": 1421
+              },
+              {
+                "side": "before",
+                "path": "Lib/difflib.py",
+                "start": 1451,
+                "end": 1464
+              },
+              {
+                "side": "before",
+                "path": "Lib/difflib.py",
+                "start": 2082,
+                "end": 2090
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "e75c79b7cb33e116cccb7faf4f84f42e5d70f1417bc50807959dc20db7f7f67c"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "cf6c3aa5fa32c885a1b2d196e26858e2952a3bbcfae3f3526fdc686cae689e52"
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/difflib.rst",
+          "217",
+          "270"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "leading"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/difflib.py",
+          "1344",
+          "1388"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/difflib.py",
+          "1034",
+          "1066"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/difflib.rst",
+          "58",
+          "87"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/test/test_difflib.py",
+          "58",
+          "101"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/difflib.py",
+          "1418",
+          "1480"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "tab characters"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "tabs"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/difflib.py",
+          "1030",
+          "1054"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/difflib.py",
+          "752",
+          "800"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/test/test_difflib.py",
+          "88",
+          "100"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/difflib.py",
+          "825",
+          "885"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "0e37a558343f9161873b810b8163bb08fe05db164bbb205bbf26b2da0a6b53b3",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "ndiff promises a Differ delta. The guide describes '? ' as a visual aid and warns about tabs. It gives no padding rule when one side adds a tab. The formatter example has matching indentation on both sides.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "Doc/library/difflib.rst",
+                "start": 217,
+                "end": 220
+              },
+              {
+                "side": "before",
+                "path": "Doc/library/difflib.rst",
+                "start": 65,
+                "end": 81
+              },
+              {
+                "side": "before",
+                "path": "Lib/difflib.py",
+                "start": 1034,
+                "end": 1049
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "Each hint now retains its own line's unmarked whitespace. The deletion hint follows the original tab so the two dashes line up under the deleted 'gy'. The revised test expects this exact change and keeps the added-tab marker in place.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "Lib/difflib.py",
+                "start": 737,
+                "end": 742
+              },
+              {
+                "side": "after",
+                "path": "Lib/difflib.py",
+                "start": 1045,
+                "end": 1054
+              },
+              {
+                "side": "after",
+                "path": "Lib/test/test_difflib.py",
+                "start": 88,
+                "end": 100
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "no_break",
+            "reason": "The old regression test checked spaces exactly, but Differ already emitted tabs in hints and describes them as visual aids. The ndiff consumer _mdiff uses marker character offsets. Replacing one space with one tab preserves those offsets, both input lines and all delta prefixes. Only the literal formatting assertion fails.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "Lib/test/test_difflib.py",
+                "start": 88,
+                "end": 94
+              },
+              {
+                "side": "before",
+                "path": "Lib/difflib.py",
+                "start": 1038,
+                "end": 1049
+              },
+              {
+                "side": "before",
+                "path": "Doc/library/difflib.rst",
+                "start": 65,
+                "end": 81
+              },
+              {
+                "side": "before",
+                "path": "Lib/difflib.py",
+                "start": 1418,
+                "end": 1421
+              },
+              {
+                "side": "before",
+                "path": "Lib/difflib.py",
+                "start": 1451,
+                "end": 1464
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "110f468658e88d84a907db5ac65b8948dc0de2907116dc4f130474c2fee06c61"
+  }
+}

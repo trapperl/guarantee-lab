@@ -1,0 +1,270 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/more.py",
+          "790",
+          "862"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/test_more.py",
+          "708",
+          "779"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "windowed"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/__init__.py",
+          "1",
+          "3"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/api.rst",
+          "52",
+          "68"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/more.py",
+          "2310",
+          "2376"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "cf72f95483fbbd5d889764e45640902ebf27c8dee0bfb477e5113731d94b80fe",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "prior",
+            "reason": "The public windowed docstring specifies width n and a default step of one. Sliding a width-two window over these three items gives (1, 2) and (2, 3).",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "docs/api.rst",
+                "start": 56,
+                "end": 65
+              },
+              {
+                "side": "before",
+                "path": "more_itertools/more.py",
+                "start": 813,
+                "end": 829
+              }
+            ]
+          },
+          "goal": {
+            "label": "contrary",
+            "reason": "The generator rewrite aims to optimize window production, but iter(iterable) reads an uninitialized local where iter(seq) used the input. Iteration fails before the first window can be yielded.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "more_itertools/more.py",
+                "start": 840,
+                "end": 850
+              },
+              {
+                "side": "after",
+                "path": "more_itertools/more.py",
+                "start": 840,
+                "end": 866
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "The existing public API test consumes width-two windows at the default step and checks every adjacent pair, including both pairs from this input. Consumers now encounter UnboundLocalError before either pair arrives.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "tests/test_more.py",
+                "start": 724,
+                "end": 739
+              },
+              {
+                "side": "before",
+                "path": "more_itertools/more.py",
+                "start": 813,
+                "end": 818
+              },
+              {
+                "side": "after",
+                "path": "more_itertools/more.py",
+                "start": 840,
+                "end": 849
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "d81073d56380235db489ce2e9e917a64f69c4abc5be6309735fe5ec76ab7c0be"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "52dfc22f66abca0639f11bafc214b4bd481b6180e22f9e1a36f558f34b3fabf8"
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/more.py",
+          "813",
+          "878"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "more_itertools/more.py",
+          "813",
+          "875"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/test_more.py",
+          "702",
+          "766"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/__init__.py",
+          "1",
+          "3"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "windowed"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "cf72f95483fbbd5d889764e45640902ebf27c8dee0bfb477e5113731d94b80fe",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "prior",
+            "reason": "The docstring promises windows of width n advancing by the default step of one. On [1, 2, 3] with width two, those windows are (1, 2) and (2, 3).",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "more_itertools/more.py",
+                "start": 813,
+                "end": 829
+              },
+              {
+                "side": "after",
+                "path": "more_itertools/more.py",
+                "start": 813,
+                "end": 829
+              }
+            ]
+          },
+          "goal": {
+            "label": "contrary",
+            "reason": "The optimization still includes code to yield overlapping windows, but it changed iter(seq) to iter(iterable). Reading that uninitialized local prevents even the first yield when the generator is consumed, defeating the optimization.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "more_itertools/more.py",
+                "start": 847,
+                "end": 858
+              },
+              {
+                "side": "after",
+                "path": "more_itertools/more.py",
+                "start": 813,
+                "end": 814
+              },
+              {
+                "side": "after",
+                "path": "more_itertools/more.py",
+                "start": 840,
+                "end": 874
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "The existing public API test consumes width-two windows from a list at the default step and explicitly expects adjacent pairs starting with (1, 2) and (2, 3). Both pairs fit the measured list. Callers now get UnboundLocalError before either pair arrives.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "tests/test_more.py",
+                "start": 724,
+                "end": 739
+              },
+              {
+                "side": "before",
+                "path": "more_itertools/more.py",
+                "start": 813,
+                "end": 826
+              },
+              {
+                "side": "before",
+                "path": "more_itertools/__init__.py",
+                "start": 1,
+                "end": 3
+              },
+              {
+                "side": "after",
+                "path": "more_itertools/more.py",
+                "start": 840,
+                "end": 865
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "ac9748cef662e7f763d7b69ea6dbe72e66a6ede6ad093058ab698b04d105c127"
+  }
+}

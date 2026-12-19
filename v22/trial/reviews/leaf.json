@@ -1,0 +1,315 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "src/humanize/filesize.py",
+          "1",
+          "80"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/test_filesize.py",
+          "1",
+          "40"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.md",
+          "149",
+          "174"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "naturalsize"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "src/humanize/filesize.py",
+          "34",
+          "101"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests/test_filesize.py",
+          "13",
+          "25"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "src/humanize/__init__.py",
+          "1",
+          "8"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "13ce7e0df680a5bcea942639768cf99444ee35f1c868a9a8ce1b352337a29be6",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "conflict",
+            "reason": "Both docstrings accept numeric strings. Their default examples give incompatible renderings for the same 10**28 bytes, formerly '10000.0 YB' and now '10.0 RB'.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "src/humanize/filesize.py",
+                "start": 36,
+                "end": 46
+              },
+              {
+                "side": "after",
+                "path": "src/humanize/filesize.py",
+                "start": 58,
+                "end": 70
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "The added decimal prefixes put RB at 1000**9 bytes, as the new tests confirm. This input is ten times that unit, so '10.0 RB' directly implements ronna support.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "src/humanize/filesize.py",
+                "start": 5,
+                "end": 17
+              },
+              {
+                "side": "after",
+                "path": "src/humanize/filesize.py",
+                "start": 82,
+                "end": 101
+              },
+              {
+                "side": "after",
+                "path": "tests/test_filesize.py",
+                "start": 22,
+                "end": 24
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "The public API documented this exact byte count in YB and accepted strings as input. The earlier tests asserted an exact YB rendering even above 10**27 bytes. Callers comparing the documented display string now get a different number and suffix.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "src/humanize/__init__.py",
+                "start": 5,
+                "end": 5
+              },
+              {
+                "side": "before",
+                "path": "src/humanize/filesize.py",
+                "start": 36,
+                "end": 46
+              },
+              {
+                "side": "before",
+                "path": "tests/test_filesize.py",
+                "start": 28,
+                "end": 37
+              },
+              {
+                "side": "after",
+                "path": "src/humanize/filesize.py",
+                "start": 58,
+                "end": 59
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "57980ff1f5465738a8a47ce35b703fabbaee23ddecee11a930b5a41fb7c6dd13"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "3a3e0f7ceb597c6a44a6b5bf830b3b7c07ecfa6f92406ced3f4a24de738108c5"
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "src/humanize/filesize.py",
+          "12",
+          "80"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "src/humanize/filesize.py",
+          "35",
+          "101"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/test_filesize.py",
+          "1",
+          "41"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "naturalsize"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "src/humanize/filesize.py",
+          "5",
+          "17"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests/test_filesize.py",
+          "20",
+          "24"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "src/humanize/__init__.py",
+          "1",
+          "6"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "13ce7e0df680a5bcea942639768cf99444ee35f1c868a9a8ce1b352337a29be6",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "conflict",
+            "reason": "Both docstrings accept numeric strings and illustrate the default formatting of exactly 10**28 bytes. The prior example specifies '10000.0 YB' and the revised example specifies '10.0 RB'.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "src/humanize/filesize.py",
+                "start": 36,
+                "end": 46
+              },
+              {
+                "side": "after",
+                "path": "src/humanize/filesize.py",
+                "start": 58,
+                "end": 70
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "The decimal suffix list now includes RB after YB. The revised tests place RB at 1000**9 bytes, so formatting ten times that amount as 10.0 RB directly implements ronna support.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "src/humanize/filesize.py",
+                "start": 6,
+                "end": 17
+              },
+              {
+                "side": "after",
+                "path": "tests/test_filesize.py",
+                "start": 22,
+                "end": 24
+              },
+              {
+                "side": "after",
+                "path": "src/humanize/filesize.py",
+                "start": 95,
+                "end": 101
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "The public formatter documented the exact YB text for this byte count and accepted strings for the value. An earlier test also required an exact YB string above 10**27 bytes. Callers comparing the documented display text will now fail even though the byte quantity is unchanged.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "src/humanize/__init__.py",
+                "start": 5,
+                "end": 5
+              },
+              {
+                "side": "before",
+                "path": "src/humanize/filesize.py",
+                "start": 36,
+                "end": 46
+              },
+              {
+                "side": "before",
+                "path": "src/humanize/filesize.py",
+                "start": 58,
+                "end": 63
+              },
+              {
+                "side": "before",
+                "path": "tests/test_filesize.py",
+                "start": 28,
+                "end": 37
+              },
+              {
+                "side": "after",
+                "path": "src/humanize/filesize.py",
+                "start": 58,
+                "end": 59
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "b489d2de301c9b157c643fc6c0ecfb9d54dba8feed83e2d6e1c23eb7ad9c8957"
+  }
+}

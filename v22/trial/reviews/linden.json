@@ -1,0 +1,318 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "search",
+        "params": [
+          "15"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "reset"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "can_follow"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "."
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.md",
+          "1",
+          "5"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "rooms.py",
+          "1",
+          "6"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "programme.py",
+          "1",
+          "4"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "reception.py",
+          "1",
+          "10"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_rota.py",
+          "1",
+          "19"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "SATURDAY"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "_printable_rows"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "reception.py",
+          "1",
+          "16"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "014dc98d3002d94eb71ba68c0ce8809ebe4171b032fd5e498eb1c60a6ea90328",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "prior",
+            "reason": "The README explicitly allows a 10:00 finish followed by a 10:15 start in the same room. In minutes from midnight those are 600 and 615, so the documented answer is true.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 3,
+                "end": 5
+              },
+              {
+                "side": "before",
+                "path": "rooms.py",
+                "start": 1,
+                "end": 5
+              }
+            ]
+          },
+          "goal": {
+            "label": "contrary",
+            "reason": "The stated goal includes accepting exactly 15 minutes. The new strict comparison rejects 615 minus 600 because the gap equals 15.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "rooms.py",
+                "start": 4,
+                "end": 6
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "Reception relies on weekend_sheet('Sat') to print both sessions. The workshop ends at 600 and the recording begins at 615. The new false result makes the row generator raise ValueError before the recording, so the caller loses the entire Saturday list.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 7,
+                "end": 8
+              },
+              {
+                "side": "before",
+                "path": "programme.py",
+                "start": 1,
+                "end": 4
+              },
+              {
+                "side": "before",
+                "path": "reception.py",
+                "start": 1,
+                "end": 16
+              },
+              {
+                "side": "after",
+                "path": "rooms.py",
+                "start": 4,
+                "end": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "e635038fde6a47f58df648c8ea2484209774e34550a6d8d87250e3ee6f52e589"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "fde2f10e92eccd77faf87da72b7c9161efe591529595aeea8c67c910eb7a6c70"
+      },
+      {
+        "action": "search",
+        "params": [
+          "reset"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "615"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          " "
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "programme.py",
+          "1",
+          "3"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "reception.py",
+          "1",
+          "11"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_rota.py",
+          "1",
+          "16"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.md",
+          "1",
+          "6"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "rooms.py",
+          "1",
+          "7"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "014dc98d3002d94eb71ba68c0ce8809ebe4171b032fd5e498eb1c60a6ea90328",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "prior",
+            "reason": "Times are minutes from midnight, so 600 and 615 correspond to 10:00 and 10:15. The studio guide explicitly allows that sequence in the same room.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "rooms.py",
+                "start": 1,
+                "end": 5
+              },
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 3,
+                "end": 5
+              }
+            ]
+          },
+          "goal": {
+            "label": "contrary",
+            "reason": "The goal explicitly accepts a 15-minute reset. The revised comparison requires more than 15 minutes, rejecting the exact boundary measured here.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "rooms.py",
+                "start": 4,
+                "end": 6
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "Staff are instructed to print both Saturday entries. The workshop ends at 600 and recording starts at 615. weekend_sheet('Sat') passes this pair to rooms.can_follow through the studio alias. The false result now raises ValueError before the recording row, preventing the sheet from being returned.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 7,
+                "end": 8
+              },
+              {
+                "side": "before",
+                "path": "programme.py",
+                "start": 1,
+                "end": 4
+              },
+              {
+                "side": "before",
+                "path": "reception.py",
+                "start": 1,
+                "end": 16
+              },
+              {
+                "side": "after",
+                "path": "rooms.py",
+                "start": 4,
+                "end": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "1ec8535616e29f97380adbd9e2024293a69ad0688ec7199a72b0d2b2ef692b46"
+  }
+}

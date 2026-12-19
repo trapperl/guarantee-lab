@@ -1,0 +1,297 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/colorsys.py",
+          "1",
+          "37"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/colorsys.py",
+          "66",
+          "112"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/colorsys.py",
+          "66",
+          "112"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/test/test_colorsys.py",
+          "1",
+          "80"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "rgb_to_hls"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/colorsys.rst",
+          "1",
+          "45"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "8bad4df17d4e0b9084d8d6b466a51d44653f74ef8fc4111166ac4c7bf910fe27",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "prior",
+            "reason": "The manual promises RGB to HLS conversion, and the module docstring specifies triples in the closed unit interval. Both 1s represent the upper endpoint and red is just below it. This supports returning an HLS triple, without prescribing exact rounding.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "Doc/library/colorsys.rst",
+                "start": 13,
+                "end": 19
+              },
+              {
+                "side": "before",
+                "path": "Doc/library/colorsys.rst",
+                "start": 40,
+                "end": 42
+              },
+              {
+                "side": "before",
+                "path": "Lib/colorsys.py",
+                "start": 1,
+                "end": 16
+              }
+            ]
+          },
+          "goal": {
+            "label": "contrary",
+            "reason": "The old optimization comment and the new cached sum and range indicate an arithmetic simplification. With unequal channels here the sum rounds to 2.0, making the new saturation denominator zero. The old sequential subtraction retained the small difference. Losing the conversion undermines the optimization.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "Lib/colorsys.py",
+                "start": 75,
+                "end": 88
+              },
+              {
+                "side": "after",
+                "path": "Lib/colorsys.py",
+                "start": 75,
+                "end": 89
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "Callers can unpack the HLS triple for an in-range color and pass it directly to hls_to_rgb, as the prior round-trip test does. Its grid misses this near-white shade, but the documented range includes it. ZeroDivisionError prevents that use even for callers tolerant of rounding.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "Lib/colorsys.py",
+                "start": 3,
+                "end": 16
+              },
+              {
+                "side": "before",
+                "path": "Lib/test/test_colorsys.py",
+                "start": 45,
+                "end": 53
+              },
+              {
+                "side": "before",
+                "path": "Lib/colorsys.py",
+                "start": 75,
+                "end": 96
+              },
+              {
+                "side": "after",
+                "path": "Lib/colorsys.py",
+                "start": 75,
+                "end": 86
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "2c4045b257bd048bd847c0385103248f5a48ab42131657538f0d308a6e965313"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "2565148c27639469364ee54b007f4382ad92d0c3f9e3d4b227c50a9d26f37fa2"
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/colorsys.rst",
+          "1",
+          "60"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/colorsys.py",
+          "1",
+          "32"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/colorsys.py",
+          "65",
+          "111"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/test/test_colorsys.py",
+          "1",
+          "73"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "rgb_to_hls"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "sumc"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/colorsys.rst",
+          "59",
+          "64"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "8bad4df17d4e0b9084d8d6b466a51d44653f74ef8fc4111166ac4c7bf910fe27",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "prior",
+            "reason": "The manual specifies RGB to HLS conversion and the module docstring describes a returned triple for coordinates in [0, 1]. Both unit channels represent 1.0 exactly and red is just below it. This supports successful conversion without promising exact rounding.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "Doc/library/colorsys.rst",
+                "start": 13,
+                "end": 19
+              },
+              {
+                "side": "before",
+                "path": "Doc/library/colorsys.rst",
+                "start": 40,
+                "end": 42
+              },
+              {
+                "side": "before",
+                "path": "Lib/colorsys.py",
+                "start": 1,
+                "end": 16
+              }
+            ]
+          },
+          "goal": {
+            "label": "contrary",
+            "reason": "The old optimization comment and the new cached sum and difference point to reusing arithmetic. For this near-white color the extrema differ, yet their sum rounds to 2.0. Subtracting that sum from 2.0 gives zero, whereas successive subtraction kept a positive denominator. Losing the conversion defeats the optimization's purpose.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "Lib/colorsys.py",
+                "start": 75,
+                "end": 88
+              },
+              {
+                "side": "after",
+                "path": "Lib/colorsys.py",
+                "start": 75,
+                "end": 89
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "Callers could unpack the HLS triple for an in-range color and pass it directly to hls_to_rgb. The earlier round-trip tests use exactly that pattern and cover unit endpoints, though their grid misses this particular shade. ZeroDivisionError now stops the round trip before unpacking.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "Lib/colorsys.py",
+                "start": 3,
+                "end": 16
+              },
+              {
+                "side": "before",
+                "path": "Lib/test/test_colorsys.py",
+                "start": 45,
+                "end": 70
+              },
+              {
+                "side": "before",
+                "path": "Lib/colorsys.py",
+                "start": 75,
+                "end": 96
+              },
+              {
+                "side": "after",
+                "path": "Lib/colorsys.py",
+                "start": 75,
+                "end": 86
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "d0e4e51ea663f5ca1af7cc32837ce223f29535b1cf8706d1b9b6123875d67707"
+  }
+}

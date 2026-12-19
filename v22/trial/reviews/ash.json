@@ -1,0 +1,603 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "search",
+        "params": [
+          "slice"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "projection"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.rst",
+          "1",
+          "80"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/specification.rst",
+          "155",
+          "232"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/specification.rst",
+          "238",
+          "317"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/specification.rst",
+          "318",
+          "364"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/specification.rst",
+          "476",
+          "520"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/compliance/slice.json",
+          "53",
+          "129"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests/compliance/slice.json",
+          "130",
+          "175"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "jmespath/parser.py",
+          "302",
+          "330"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "[:2]."
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "foo.bar"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/specification.rst",
+          "1560",
+          "1610"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/compliance/basic.json",
+          "1",
+          "65"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "foo]."
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "\"given\": [{"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/compliance/basic.json",
+          "53",
+          "90"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/proposals/array-slices.rst",
+          "1",
+          "79"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/compliance/slice.json",
+          "1",
+          "38"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "\"expression\": \"foo.a\""
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "\"expression\": \"foo.bar\""
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/specification.rst",
+          "365",
+          "390"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/compliance/indices.json",
+          "1",
+          "65"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "5b2efe72ab57ab110f3d2eed73efcf20a91506600c9d12655fe06c641db5509c",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "prior",
+            "reason": "The specification gives [:2] an array result and evaluates a dotted identifier against the left result as a whole. The array has no key a, so lookup yields null. The per-element rule is stated for wildcards and flattening, with no such exception for slices.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "docs/specification.rst",
+                "start": 267,
+                "end": 323
+              },
+              {
+                "side": "before",
+                "path": "docs/specification.rst",
+                "start": 198,
+                "end": 214
+              },
+              {
+                "side": "before",
+                "path": "docs/specification.rst",
+                "start": 159,
+                "end": 162
+              },
+              {
+                "side": "before",
+                "path": "docs/specification.rst",
+                "start": 341,
+                "end": 344
+              },
+              {
+                "side": "before",
+                "path": "docs/specification.rst",
+                "start": 485,
+                "end": 500
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "The parser now builds a projection for the slice following foo. Applying .a to the first two objects gives [1, 2], exactly the new compliance case.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "jmespath/parser.py",
+                "start": 304,
+                "end": 330
+              },
+              {
+                "side": "after",
+                "path": "tests/compliance/slice.json",
+                "start": 130,
+                "end": 140
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "Existing compliance tests require null for a field lookup on an array even when its objects have that field. Under the documented slice and dot rules callers could therefore rely on null for this lookup and use a fallback. The new nonempty list bypasses that fallback.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "tests/compliance/indices.json",
+                "start": 39,
+                "end": 54
+              },
+              {
+                "side": "before",
+                "path": "docs/specification.rst",
+                "start": 204,
+                "end": 214
+              },
+              {
+                "side": "before",
+                "path": "docs/specification.rst",
+                "start": 274,
+                "end": 287
+              },
+              {
+                "side": "before",
+                "path": "docs/specification.rst",
+                "start": 317,
+                "end": 321
+              },
+              {
+                "side": "before",
+                "path": "docs/specification.rst",
+                "start": 365,
+                "end": 380
+              },
+              {
+                "side": "after",
+                "path": "tests/compliance/slice.json",
+                "start": 130,
+                "end": 140
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "f961b468c66aa933757df7976f7eeda5bcdae23e8b409c86c2b1e17ce8ce5130"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "930829e1b3dcf0bb707633cd725a70c5807300e2d4d7e9b21d41647448ff3eff"
+      },
+      {
+        "action": "search",
+        "params": [
+          "slice"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/specification.rst",
+          "135",
+          "214"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/specification.rst",
+          "215",
+          "294"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/specification.rst",
+          "295",
+          "373"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "projection"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "[:2]."
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "foo.bar"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests/compliance/slice.json",
+          "130",
+          "177"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/specification.rst",
+          "478",
+          "535"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/specification.rst",
+          "1550",
+          "1600"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/compliance/slice.json",
+          "51",
+          "130"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/proposals/array-slices.rst",
+          "1",
+          "76"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "jmespath/parser.py",
+          "304",
+          "331"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/compliance/basic.json",
+          "1",
+          "80"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "\"expression\": \"foo.a\""
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "\"expression\": \"foo.bar\""
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/compliance/slice.json",
+          "1",
+          "50"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/specification.rst",
+          "1",
+          "43"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/specification.rst",
+          "372",
+          "398"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/compliance/indices.json",
+          "1",
+          "61"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.rst",
+          "1",
+          "66"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "specification"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "search"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "5b2efe72ab57ab110f3d2eed73efcf20a91506600c9d12655fe06c641db5509c",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "prior",
+            "reason": "The bundled specification is deprecated, but its rules support null. The slice yields one array, and the dot evaluates a against that array, which has no such key. The specification describes per-element lookup for wildcards and flattening and gives slices no such exception.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "docs/specification.rst",
+                "start": 5,
+                "end": 9
+              },
+              {
+                "side": "before",
+                "path": "docs/specification.rst",
+                "start": 159,
+                "end": 162
+              },
+              {
+                "side": "before",
+                "path": "docs/specification.rst",
+                "start": 193,
+                "end": 214
+              },
+              {
+                "side": "before",
+                "path": "docs/specification.rst",
+                "start": 267,
+                "end": 323
+              },
+              {
+                "side": "before",
+                "path": "docs/specification.rst",
+                "start": 341,
+                "end": 344
+              },
+              {
+                "side": "before",
+                "path": "docs/specification.rst",
+                "start": 485,
+                "end": 500
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "The parser now builds a projection for the slice on foo. That applies .a to each selected object, and the new compliance case expects exactly [1, 2] for this input.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "jmespath/parser.py",
+                "start": 304,
+                "end": 330
+              },
+              {
+                "side": "after",
+                "path": "tests/compliance/slice.json",
+                "start": 130,
+                "end": 140
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "unclear",
+            "reason": "Earlier compliance cases establish that a bare slice yields an array and that looking up a field directly on an array of objects yields null. Neither tests a field following a slice. The bundled specification points elsewhere for current rules, and I found no prior caller depending on null for that combination. A null check would change, but its status as a supported guarantee is uncertain.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "tests/compliance/indices.json",
+                "start": 39,
+                "end": 54
+              },
+              {
+                "side": "before",
+                "path": "tests/compliance/slice.json",
+                "start": 1,
+                "end": 40
+              },
+              {
+                "side": "before",
+                "path": "docs/specification.rst",
+                "start": 5,
+                "end": 9
+              },
+              {
+                "side": "before",
+                "path": "README.rst",
+                "start": 41,
+                "end": 63
+              },
+              {
+                "side": "before",
+                "path": "tests/test_parser.py",
+                "start": 48,
+                "end": 59
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "8e246c1b7be4435c59322f7dd7f934cc91b77b0d0200f2505c549a0f55ba760e"
+  }
+}

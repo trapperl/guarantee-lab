@@ -1,0 +1,372 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "callers",
+        "params": [
+          "guess_type"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/mimetypes.rst",
+          "1",
+          "70"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/mimetypes.py",
+          "97",
+          "161"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/test/test_mimetypes.py",
+          "1",
+          "80"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/mimetypes.py",
+          "272",
+          "292"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          ".tar"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          ".gz"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/mimetypes.rst",
+          "130",
+          "174"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/mimetypes.py",
+          "563",
+          "607"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/test/test_mimetypes.py",
+          "122",
+          "154"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          ";"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "52589673d0b785e50ac60f81f5993d7addf25c7a64f4fd2d489b408325cf3b22",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "prior",
+            "reason": "The public API accepts a filename string and identifies type and encoding by suffix. The manual specifically describes reading .tar.gz as two suffixes and maps .gz to gzip. The leading semicolon in the filename ;1.tar.gz leaves both suffixes intact.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "Doc/library/mimetypes.rst",
+                "start": 29,
+                "end": 45
+              },
+              {
+                "side": "before",
+                "path": "Doc/library/mimetypes.rst",
+                "start": 137,
+                "end": 152
+              },
+              {
+                "side": "before",
+                "path": "Doc/library/mimetypes.rst",
+                "start": 161,
+                "end": 170
+              }
+            ]
+          },
+          "goal": {
+            "label": "unclear",
+            "reason": "The new URL tests distinguish a hostname from a file in the path. Using only urlparse's path also treats everything after the leading semicolon here as parameters, leaving an empty path. The tests give no indication that a bare filename should receive this treatment.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "Lib/mimetypes.py",
+                "start": 116,
+                "end": 119
+              },
+              {
+                "side": "after",
+                "path": "Lib/test/test_mimetypes.py",
+                "start": 54,
+                "end": 60
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "Callers passing ordinary filenames could rely on the default .tar.gz lookup for both application/x-tar and gzip, as the existing archive test demonstrates. The public function delegates to that same lookup. A caller passing ;1.tar.gz now loses both values solely because of a character in the filename stem.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "Doc/library/mimetypes.rst",
+                "start": 29,
+                "end": 45
+              },
+              {
+                "side": "before",
+                "path": "Lib/mimetypes.py",
+                "start": 290,
+                "end": 292
+              },
+              {
+                "side": "before",
+                "path": "Lib/test/test_mimetypes.py",
+                "start": 17,
+                "end": 28
+              },
+              {
+                "side": "before",
+                "path": "Lib/mimetypes.py",
+                "start": 137,
+                "end": 149
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "6844572af55c8a1c88252e8984c709cdb974d244721969d55e377d26785e8fc2"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "1864d7a300c0382d2c587125620f338281cf161c5a27f6dc14894c762cf37cf2"
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/mimetypes.rst",
+          "1",
+          "75"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/test/test_mimetypes.py",
+          "1",
+          "62"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/test/test_mimetypes.py",
+          "108",
+          "152"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/mimetypes.py",
+          "94",
+          "170"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/mimetypes.py",
+          "109",
+          "150"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "Lib/test/test_mimetypes.py",
+          "54",
+          "61"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          ".tar"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          ".gz"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Doc/library/mimetypes.rst",
+          "137",
+          "174"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/mimetypes.py",
+          "272",
+          "292"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "guess_type"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "52589673d0b785e50ac60f81f5993d7addf25c7a64f4fd2d489b408325cf3b22",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "prior",
+            "reason": "The API accepts a filename string. As a filename, ;1.tar.gz has both recognized suffixes. The manual describes separate type and encoding lookup for .tar.gz and explicitly maps .gz to gzip. It gives no exception for a semicolon in the stem.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "Doc/library/mimetypes.rst",
+                "start": 29,
+                "end": 45
+              },
+              {
+                "side": "before",
+                "path": "Doc/library/mimetypes.rst",
+                "start": 137,
+                "end": 152
+              },
+              {
+                "side": "before",
+                "path": "Doc/library/mimetypes.rst",
+                "start": 167,
+                "end": 170
+              }
+            ]
+          },
+          "goal": {
+            "label": "unclear",
+            "reason": "Using only the parsed path discards everything here as URL parameters. That fits a relative URL interpretation, but the new tests distinguish HTTP hosts from file paths. They give no reason to treat this bare filename as a URL or discard its suffixes.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "Lib/mimetypes.py",
+                "start": 116,
+                "end": 119
+              },
+              {
+                "side": "after",
+                "path": "Lib/mimetypes.py",
+                "start": 138,
+                "end": 148
+              },
+              {
+                "side": "after",
+                "path": "Lib/test/test_mimetypes.py",
+                "start": 54,
+                "end": 60
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "A caller passing a local archive name could rely on the documented filename lookup and the tested .tar.gz pair. The public function delegates to that tested method. With ;1 as the stem the caller now loses both application/x-tar and gzip, even though the extensions are unchanged.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "Doc/library/mimetypes.rst",
+                "start": 33,
+                "end": 45
+              },
+              {
+                "side": "before",
+                "path": "Lib/test/test_mimetypes.py",
+                "start": 17,
+                "end": 28
+              },
+              {
+                "side": "before",
+                "path": "Lib/mimetypes.py",
+                "start": 290,
+                "end": 292
+              },
+              {
+                "side": "before",
+                "path": "Lib/mimetypes.py",
+                "start": 137,
+                "end": 149
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "4575419539d650d7334ddbdc7370d31ae6653eeda6a16da45b7572afb35b78ee"
+  }
+}

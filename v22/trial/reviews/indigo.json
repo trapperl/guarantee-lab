@@ -1,0 +1,321 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "search",
+        "params": [
+          "pressure"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "P3"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "parse_sample"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "digit"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "ascii"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.md",
+          "1",
+          "5"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "display.py",
+          "1",
+          "13"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_pressure.py",
+          "1",
+          "14"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "pressure.py",
+          "1",
+          "8"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "984"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.md",
+          "1",
+          "8"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "０"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "row"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_pressure.py",
+          "16",
+          "18"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "_read_line"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "f967db0d0791271e5bd58a9bca18d72a26546e5e3797d5433d40e64aeed87ac4",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "current",
+            "reason": "The parser decodes P3 fields. The protocol requires four ASCII digits and excludes other digit sets, so the fullwidth characters in ０９８４ make it invalid.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "pressure.py",
+                "start": 4,
+                "end": 5
+              },
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 3,
+                "end": 8
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "The four fullwidth digits passed the old decimal check. The added ASCII check sends this input to the existing ValueError branch, exactly the rejection requested.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "pressure.py",
+                "start": 4,
+                "end": 8
+              },
+              {
+                "side": "after",
+                "path": "pressure.py",
+                "start": 4,
+                "end": 8
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "no_break",
+            "reason": "Callers could rely on decoding zero-padded ASCII samples such as 0984. Fullwidth digits were outside the P3 contract, and the display reader already discarded non-ASCII lines before calling parse_sample.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 3,
+                "end": 8
+              },
+              {
+                "side": "before",
+                "path": "display.py",
+                "start": 1,
+                "end": 13
+              },
+              {
+                "side": "before",
+                "path": "test_pressure.py",
+                "start": 9,
+                "end": 14
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "4a04dca335a9830627d8c03293a49a3f0d016f4371ec5b5274a3dd47ca165d83"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "83217718eb8aa740694443758af644b37de22fbea40b1894335535ac831e2fe7"
+      },
+      {
+        "action": "callers",
+        "params": [
+          "parse_sample"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "P3"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "digit"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.md",
+          "1",
+          "6"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "display.py",
+          "1",
+          "13"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "pressure.py",
+          "1",
+          "8"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_pressure.py",
+          "1",
+          "17"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "f967db0d0791271e5bd58a9bca18d72a26546e5e3797d5433d40e64aeed87ac4",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "current",
+            "reason": "The parser decodes a P3 field. P3 requires four ASCII digits and excludes other digit sets, so the fullwidth digits in ０９８４ warrant rejection.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "pressure.py",
+                "start": 4,
+                "end": 5
+              },
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 3,
+                "end": 6
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "The four fullwidth characters pass the old decimal test. The added ASCII check rejects them with ValueError before conversion, exactly the intended effect.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "pressure.py",
+                "start": 4,
+                "end": 8
+              },
+              {
+                "side": "after",
+                "path": "pressure.py",
+                "start": 4,
+                "end": 8
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "no_break",
+            "reason": "P3 excluded these digits already. The display reader checks the whole line for ASCII before calling parse_sample as decode and handles ValueError by dropping the line. It could never rely on getting 984 from this input.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 3,
+                "end": 6
+              },
+              {
+                "side": "before",
+                "path": "display.py",
+                "start": 1,
+                "end": 13
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "5b4d29aea71610bc1f44159be9ce52f27046932255ccb67dd7eda9303357f6f6"
+  }
+}

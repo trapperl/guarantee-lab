@@ -1,0 +1,321 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "search",
+        "params": [
+          "match"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "match"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.rst",
+          "1",
+          "70"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "semver.py",
+          "50",
+          "110"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests.py",
+          "1",
+          "57"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests.py",
+          "48",
+          "75"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "semver.py",
+          "77",
+          "101"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests.py",
+          "70",
+          "76"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests.py",
+          "95",
+          "101"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "!="
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "f0d27a2d32bc39f4b74c97aef03348ae2508a8167807148290cc25f6d9ceca68",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "The README demonstrates > and >= without specifying an exhaustive operator list or how to handle !=. The match function has no docstring. Its runtime diagnostic lists operators, but the usage guide gives no rule for this expression.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "README.rst",
+                "start": 29,
+                "end": 43
+              },
+              {
+                "side": "before",
+                "path": "semver.py",
+                "start": 77,
+                "end": 87
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "The new != branch accepts either nonzero comparison result. Since 2.3.7 is lower than 2.3.8, True implements inequality exactly as the new test asserts.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "semver.py",
+                "start": 77,
+                "end": 101
+              },
+              {
+                "side": "after",
+                "path": "tests.py",
+                "start": 52,
+                "end": 55
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "no_break",
+            "reason": "The old accepted operators excluded !=. Callers could count on ValueError for a bare !, an empty expression or a missing operator, and those tests remain intact. Accepting != followed by a version adds a previously unsupported form without displacing those guarantees.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "semver.py",
+                "start": 77,
+                "end": 95
+              },
+              {
+                "side": "before",
+                "path": "tests.py",
+                "start": 70,
+                "end": 76
+              },
+              {
+                "side": "after",
+                "path": "tests.py",
+                "start": 95,
+                "end": 101
+              },
+              {
+                "side": "after",
+                "path": "semver.py",
+                "start": 77,
+                "end": 87
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "7baab51d21ad1df939a267dda4a64869ea0ab04b99507bcd1c4e5952d5e7d09f"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "315dae1d4bf636bd4ca7b43ca590a4e3cce0de6e7bf61b7df5892a0721ba3a6c"
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.rst",
+          "1",
+          "80"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "semver.py",
+          "25",
+          "103"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests.py",
+          "1",
+          "80"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "!="
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "match"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests.py",
+          "43",
+          "102"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "semver.py",
+          "77",
+          "101"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "match_expr"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "f0d27a2d32bc39f4b74c97aef03348ae2508a8167807148290cc25f6d9ceca68",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "The README illustrates semver.match with >= and >. It gives no exhaustive operator list or rule for !=. The function has no docstring, and the operator list appears only in a runtime diagnostic.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "README.rst",
+                "start": 33,
+                "end": 43
+              },
+              {
+                "side": "before",
+                "path": "semver.py",
+                "start": 77,
+                "end": 87
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "The new parser accepts != and matches either nonzero comparison result. Since 2.3.7 is less than 2.3.8, True implements the requested inequality check. The new test asserts this exact call.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "semver.py",
+                "start": 77,
+                "end": 101
+              },
+              {
+                "side": "after",
+                "path": "tests.py",
+                "start": 52,
+                "end": 55
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "no_break",
+            "reason": "The prior API explicitly excluded != from its supported operators. Existing tests require ValueError for an empty expression, a lone ! and a missing operator. Those checks remain intact. Accepting a complete != expression extends the syntax without losing those guarantees.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "semver.py",
+                "start": 77,
+                "end": 87
+              },
+              {
+                "side": "before",
+                "path": "tests.py",
+                "start": 70,
+                "end": 76
+              },
+              {
+                "side": "after",
+                "path": "tests.py",
+                "start": 95,
+                "end": 101
+              },
+              {
+                "side": "after",
+                "path": "semver.py",
+                "start": 77,
+                "end": 87
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "35370bdbea80baf4c1e97cda4dac51a514355b919d8621924f9ba6966ad03894"
+  }
+}

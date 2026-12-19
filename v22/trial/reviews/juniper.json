@@ -1,0 +1,324 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "search",
+        "params": [
+          "pickup"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "Tuesday"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "pickup_date"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "."
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.md",
+          "1",
+          "7"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "bulletin.py",
+          "1",
+          "13"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_bulletin.py",
+          "1",
+          "18"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "pickups.py",
+          "1",
+          "13"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "pickups.py",
+          "1",
+          "13"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "f208eb25130f8657a3dcc90638a511f0a09b9893141e6cfbd3f2d4a2862d6e52",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "The docstring specifies an ISO date and a Tuesday pickup. The bulletin example starts on Monday April 14. Neither says whether a Tuesday reference counts as its own pickup.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "pickups.py",
+                "start": 4,
+                "end": 5
+              },
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 3,
+                "end": 7
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "April 15 is a Tuesday, so the weekday calculation gives zero. The change replaces that zero with seven days, making April 22 the first Tuesday strictly after the reference.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "pickups.py",
+                "start": 4,
+                "end": 8
+              },
+              {
+                "side": "after",
+                "path": "pickups.py",
+                "start": 4,
+                "end": 8
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "unclear",
+            "reason": "The bulletin always passes Monday. Its April 15 assertion checks the output for that week, and the direct tests pass Wednesday and Sunday. Those uses still work, but they leave unresolved whether direct callers could rely on same-day pickup for a Tuesday input.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "bulletin.py",
+                "start": 3,
+                "end": 12
+              },
+              {
+                "side": "before",
+                "path": "test_bulletin.py",
+                "start": 3,
+                "end": 18
+              },
+              {
+                "side": "before",
+                "path": "pickups.py",
+                "start": 4,
+                "end": 8
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "0124fe4135dd27d93d5f3b24fd07979d13a7ff73291ed5c77630488986549e14"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "6e5a3fb5efb6f979628f880c3e439e971f1024b29a3cccfb8e33a3f7de647f1f"
+      },
+      {
+        "action": "search",
+        "params": [
+          "Tuesday"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "pickup_date"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "pickup"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "date"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          " "
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.md",
+          "1",
+          "5"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_bulletin.py",
+          "1",
+          "15"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "bulletin.py",
+          "1",
+          "12"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "pickups.py",
+          "1",
+          "12"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "pickups.py",
+          "1",
+          "12"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.md",
+          "1",
+          "7"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "assert"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "f208eb25130f8657a3dcc90638a511f0a09b9893141e6cfbd3f2d4a2862d6e52",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "The README gives April 15 as the pickup for the week starting Monday April 14. The docstring says to find a Tuesday. Neither specifies whether a Tuesday reference counts as its own pickup.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "README.md",
+                "start": 3,
+                "end": 7
+              },
+              {
+                "side": "before",
+                "path": "pickups.py",
+                "start": 4,
+                "end": 5
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "April 15 is a Tuesday, so the weekday calculation gives zero. Replacing zero with seven advances the pickup to April 22, the first Tuesday strictly after the reference date.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "pickups.py",
+                "start": 6,
+                "end": 8
+              },
+              {
+                "side": "after",
+                "path": "pickups.py",
+                "start": 6,
+                "end": 8
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "unclear",
+            "reason": "The bulletin always passes Monday, so its April 15 assertion covers a result, not a Tuesday input. The direct tests use Wednesday and Sunday. These uses leave it unclear whether callers could rely on same-day pickup when supplying Tuesday.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "bulletin.py",
+                "start": 3,
+                "end": 12
+              },
+              {
+                "side": "before",
+                "path": "test_bulletin.py",
+                "start": 3,
+                "end": 18
+              },
+              {
+                "side": "before",
+                "path": "pickups.py",
+                "start": 4,
+                "end": 8
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "fec58d549f32d3c64b7cdef90a3a4609cbb7f5f0343085e4819fc3313baaa02a"
+  }
+}

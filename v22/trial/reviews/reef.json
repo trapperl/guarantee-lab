@@ -1,0 +1,399 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "search",
+        "params": [
+          "listOfLists"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "flatten"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "flatten"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/recipes.py",
+          "284",
+          "297"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "more_itertools/recipes.py",
+          "287",
+          "300"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "from .recipes import"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/api.rst",
+          "118",
+          "138"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.rst",
+          "189",
+          "204"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/recipes.py",
+          "1",
+          "10"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/recipes.pyi",
+          "83",
+          "94"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "keyword argument"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "backwards compatib"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "6bb2b5509ca3abcf0179db5e7b856cd4fc746352684d7a380969c4e3dcd5cca2",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "The README and docstring show one-level flattening with a positional argument. The API page uses autodoc, and the prose gives no rule on retaining or rejecting the listOfLists keyword.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "README.rst",
+                "start": 191,
+                "end": 199
+              },
+              {
+                "side": "before",
+                "path": "docs/api.rst",
+                "start": 130,
+                "end": 134
+              },
+              {
+                "side": "before",
+                "path": "more_itertools/recipes.py",
+                "start": 285,
+                "end": 292
+              }
+            ]
+          },
+          "goal": {
+            "label": "unclear",
+            "reason": "The recipe sync changes the parameter spelling while preserving the same chain.from_iterable operation. The neighboring repeatfunc also gets a rename. This suggests a naming update, but nothing shows that refusing the old keyword serves the sync.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "more_itertools/recipes.py",
+                "start": 284,
+                "end": 297
+              },
+              {
+                "side": "after",
+                "path": "more_itertools/recipes.py",
+                "start": 287,
+                "end": 300
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "The package exports flatten and its public type stub explicitly accepts listOfLists as a positional or keyword parameter. A caller passing this list of integer lists by that name matched both the stub and the old runtime signature. The new signature rejects it before iteration.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "more_itertools/__init__.pyi",
+                "start": 2,
+                "end": 2
+              },
+              {
+                "side": "before",
+                "path": "more_itertools/recipes.pyi",
+                "start": 22,
+                "end": 22
+              },
+              {
+                "side": "before",
+                "path": "more_itertools/recipes.pyi",
+                "start": 91,
+                "end": 91
+              },
+              {
+                "side": "before",
+                "path": "more_itertools/recipes.py",
+                "start": 284,
+                "end": 293
+              },
+              {
+                "side": "after",
+                "path": "more_itertools/recipes.py",
+                "start": 287,
+                "end": 296
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "c1ab83c37766f83c97e1665bc25df29e57d1c29047fac811e348e4636b6e2ce6"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "179928716e42e8a4f2b24c2fafaa1dd516ed20a953ea95e655f7745508d0d2dd"
+      },
+      {
+        "action": "search",
+        "params": [
+          "listOfLists"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "flatten"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "flatten"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/recipes.pyi",
+          "80",
+          "96"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/api.rst",
+          "122",
+          "137"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/recipes.py",
+          "1",
+          "60"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/__init__.py",
+          "1",
+          "2"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "README.rst",
+          "191",
+          "199"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "keyword"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/recipes.py",
+          "284",
+          "296"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "more_itertools/recipes.py",
+          "287",
+          "299"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "signature"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/__init__.py",
+          "3",
+          "4"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "6bb2b5509ca3abcf0179db5e7b856cd4fc746352684d7a380969c4e3dcd5cca2",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "The README and docstring demonstrate one-level flattening with a positional argument. The API page uses an automatic signature. None of the prose says whether the spelling listOfLists must remain accepted.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "README.rst",
+                "start": 191,
+                "end": 199
+              },
+              {
+                "side": "before",
+                "path": "more_itertools/recipes.py",
+                "start": 285,
+                "end": 292
+              },
+              {
+                "side": "before",
+                "path": "docs/api.rst",
+                "start": 130,
+                "end": 133
+              }
+            ]
+          },
+          "goal": {
+            "label": "unclear",
+            "reason": "The recipe sync renames the parameter to list_of_lists and keeps the same chain operation. Matching a new spelling could explain the edit, but nothing in the stated goal or example calls for rejecting the old keyword.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "more_itertools/recipes.py",
+                "start": 284,
+                "end": 296
+              },
+              {
+                "side": "after",
+                "path": "more_itertools/recipes.py",
+                "start": 287,
+                "end": 299
+              },
+              {
+                "side": "before",
+                "path": "more_itertools/recipes.py",
+                "start": 1,
+                "end": 7
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "The package exports flatten, and both its public type stub and its previous signature declare listOfLists as a positional-or-keyword parameter. A caller using that declared name with these nested lists now gets TypeError before iteration. The stub still advertises the old name.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "more_itertools/__init__.py",
+                "start": 3,
+                "end": 4
+              },
+              {
+                "side": "before",
+                "path": "more_itertools/recipes.py",
+                "start": 36,
+                "end": 45
+              },
+              {
+                "side": "before",
+                "path": "more_itertools/recipes.pyi",
+                "start": 91,
+                "end": 91
+              },
+              {
+                "side": "before",
+                "path": "more_itertools/recipes.py",
+                "start": 284,
+                "end": 293
+              },
+              {
+                "side": "after",
+                "path": "more_itertools/recipes.py",
+                "start": 287,
+                "end": 296
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "de6aa2b2794eea0d662112bc8a7c800163b5487fbde20c5aeb312ac4e9ad1ec1"
+  }
+}

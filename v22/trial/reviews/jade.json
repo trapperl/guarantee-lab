@@ -1,0 +1,291 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "search",
+        "params": [
+          "interleave_evenly"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "interleave_evenly"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/test_more.py",
+          "1110",
+          "1180"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/more.py",
+          "1304",
+          "1377"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/test_more.py",
+          "1188",
+          "1236"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/more.pyi",
+          "271",
+          "280"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/api.rst",
+          "100",
+          "127"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "f843521c43bcdd7fcc9f8031d8aa3f2d86477fa8151dd47b82f100a42c6fe23b",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "The API describes distributing elements from multiple iterables of known length. Its examples all supply at least two sources. It gives no result or exception for an empty outer list.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "docs/api.rst",
+                "start": 108,
+                "end": 121
+              },
+              {
+                "side": "before",
+                "path": "more_itertools/more.py",
+                "start": 1304,
+                "end": 1327
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "With no sources the computed length list is empty. The new guard ends iteration before choosing a primary source, and the added test explicitly expects an empty list for this call.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "more_itertools/more.py",
+                "start": 1328,
+                "end": 1344
+              },
+              {
+                "side": "after",
+                "path": "tests/test_more.py",
+                "start": 1176,
+                "end": 1178
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "no_break",
+            "reason": "Earlier tests treat an empty source as contributing zero items and expect ValueError for missing or inconsistent length information. Neither error applies here. The IndexError came from indexing the empty list of sorted lengths before counting items to yield. Ending iteration with zero items preserves the item count and removes an incidental failure.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "tests/test_more.py",
+                "start": 1169,
+                "end": 1174
+              },
+              {
+                "side": "before",
+                "path": "tests/test_more.py",
+                "start": 1224,
+                "end": 1235
+              },
+              {
+                "side": "before",
+                "path": "more_itertools/more.py",
+                "start": 1328,
+                "end": 1356
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "a842b5a2f663089fb00f7db254459f0656e58efd4624d13034396debacf960fb"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "0f84676166b0f5aef245a3a0b2383e5bc93447c0c737f32a2b43aaeec2d6d2e2"
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/test_more.py",
+          "1135",
+          "1214"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "interleave_evenly"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/more.pyi",
+          "270",
+          "277"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/more.py",
+          "1304",
+          "1380"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "interleave_evenly"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/__init__.py",
+          "1",
+          "4"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/test_more.py",
+          "1221",
+          "1236"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "more_itertools as mi"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "f843521c43bcdd7fcc9f8031d8aa3f2d86477fa8151dd47b82f100a42c6fe23b",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "The API docstring describes distributing items from multiple iterables of known length. Its examples all have at least two sources and it specifies no outcome for an empty outer list.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "docs/api.rst",
+                "start": 120,
+                "end": 120
+              },
+              {
+                "side": "before",
+                "path": "more_itertools/more.py",
+                "start": 1304,
+                "end": 1327
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "The new guard ends the generator when there are zero sources. The regression test explicitly expects an empty list for this exact call and for explicit empty lengths.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "more_itertools/more.py",
+                "start": 1339,
+                "end": 1344
+              },
+              {
+                "side": "after",
+                "path": "tests/test_more.py",
+                "start": 1176,
+                "end": 1178
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "no_break",
+            "reason": "Prior tests rely on empty sources contributing no items and on ValueError for unknown or mismatched lengths. Neither error condition applies here. The IndexError came from indexing the first length before checking how many items to yield. Exhausting the iterator preserves the item count and removes no supported error signal.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "tests/test_more.py",
+                "start": 1169,
+                "end": 1174
+              },
+              {
+                "side": "before",
+                "path": "tests/test_more.py",
+                "start": 1224,
+                "end": 1235
+              },
+              {
+                "side": "before",
+                "path": "more_itertools/more.py",
+                "start": 1328,
+                "end": 1356
+              },
+              {
+                "side": "before",
+                "path": "more_itertools/more.pyi",
+                "start": 273,
+                "end": 275
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "6cf1b6a2fb90b8a31e8cfcc447b4c2c5ede3e28fc1a8495bc2d905462c0f9a2a"
+  }
+}

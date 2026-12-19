@@ -1,0 +1,336 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "search",
+        "params": [
+          "exactly_n"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "exactly_n"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/more.py",
+          "3050",
+          "3087"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/test_more.py",
+          "3668",
+          "3700"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "more_itertools/more.py",
+          "3063",
+          "3098"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests/test_more.py",
+          "3668",
+          "3695"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/more.pyi",
+          "568",
+          "578"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/__init__.py",
+          "1",
+          "6"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/api.rst",
+          "142",
+          "154"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/test_more.py",
+          "30",
+          "49"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "92b6c2230c078ac89656b051bb808ae3395240af4ebf5228a71fb903c429f525",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "current",
+            "reason": "The public docstring defines an exact count and illustrates False for a mismatch. Both 1 and 2 pass bool, so their count of 2 cannot equal -2. The docs give no lower bound on n or special exception for negative counts.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "docs/api.rst",
+                "start": 152,
+                "end": 152
+              },
+              {
+                "side": "before",
+                "path": "more_itertools/more.py",
+                "start": 3068,
+                "end": 3082
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "The new branch returns False immediately for every negative n, including -2. The added tests require that result for -10 on both empty and nonempty lists, directly addressing the negative-input bug.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "more_itertools/more.py",
+                "start": 3083,
+                "end": 3089
+              },
+              {
+                "side": "after",
+                "path": "tests/test_more.py",
+                "start": 3680,
+                "end": 3689
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "no_break",
+            "reason": "Existing tests already expect False at -1, and the public signature accepts an integer count and returns a boolean. At -2 the old slice stop became -1, causing an incidental ValueError. The prior API supports using the count comparison as a predicate and gives callers no guarantee of an exception below -1.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "tests/test_more.py",
+                "start": 3678,
+                "end": 3684
+              },
+              {
+                "side": "before",
+                "path": "more_itertools/more.pyi",
+                "start": 572,
+                "end": 574
+              },
+              {
+                "side": "before",
+                "path": "more_itertools/more.py",
+                "start": 3068,
+                "end": 3083
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "bd447797e405adbec5603ad929a65ba6b44f2e7e6cd2774ef769eef0b91d02fd"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "1d7b13b45e6ef719949a63a987761c63c4102a8c69f11392e6a928eb0bf32858"
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/more.py",
+          "3068",
+          "3084"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tests/test_more.py",
+          "3668",
+          "3692"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "exactly_n"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "more_itertools/more.py",
+          "3082",
+          "3096"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tests/test_more.py",
+          "3679",
+          "3691"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/more.pyi",
+          "572",
+          "576"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "exactly_n"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "docs/api.rst",
+          "148",
+          "154"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "more_itertools/__init__.py",
+          "1",
+          "3"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "import more_itertools as mi"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "92b6c2230c078ac89656b051bb808ae3395240af4ebf5228a71fb903c429f525",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "current",
+            "reason": "The public docstring defines an exact count of truthy items and illustrates a mismatch returning False. Both 1 and 2 are truthy, so the count of 2 cannot match -2. The rule gives no lower bound or special exception for negative counts.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "docs/api.rst",
+                "start": 152,
+                "end": 152
+              },
+              {
+                "side": "before",
+                "path": "more_itertools/more.py",
+                "start": 3068,
+                "end": 3082
+              }
+            ]
+          },
+          "goal": {
+            "label": "aligned",
+            "reason": "The fix explicitly returns False for every n below zero, including -2. New tests require False for -10 on both empty and nonempty inputs, confirming the intended result below -1.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "more_itertools/more.py",
+                "start": 3083,
+                "end": 3089
+              },
+              {
+                "side": "after",
+                "path": "tests/test_more.py",
+                "start": 3685,
+                "end": 3688
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "no_break",
+            "reason": "The prior public API took an integer and returned a boolean, and a prior test already expected False for -1. The old ValueError at -2 arose because n + 1 became a negative islice stop. Callers had evidence for a boolean mismatch even at negative counts and no promised exception for values below -1.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "more_itertools/more.pyi",
+                "start": 572,
+                "end": 574
+              },
+              {
+                "side": "before",
+                "path": "tests/test_more.py",
+                "start": 38,
+                "end": 38
+              },
+              {
+                "side": "before",
+                "path": "tests/test_more.py",
+                "start": 3678,
+                "end": 3684
+              },
+              {
+                "side": "before",
+                "path": "more_itertools/more.py",
+                "start": 3068,
+                "end": 3083
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "2665d5faa48e8e8608bb827d78c2c1c620cff0a5af05ec50a356d9492965647d"
+  }
+}

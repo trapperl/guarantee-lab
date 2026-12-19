@@ -1,0 +1,225 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tabular.py",
+          "1",
+          "6"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "tabular.py",
+          "1",
+          "6"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "fields"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "fields"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          " "
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "picking.py",
+          "1",
+          "14"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "778031202ba603aa74675c4e175b703e71f0eea6c32eccfce6bfec6c47a53781",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "The docstrings identify unquoted TSV rows but never say whether consecutive tabs produce an empty field.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "tabular.py",
+                "start": 1,
+                "end": 5
+              }
+            ]
+          },
+          "goal": {
+            "label": "contrary",
+            "reason": "The new split() collapses the two tabs between chalk and 12. This removes the middle cell despite the explicit goal of preserving empty cells.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "tabular.py",
+                "start": 4,
+                "end": 6
+              },
+              {
+                "side": "before",
+                "path": "tabular.py",
+                "start": 4,
+                "end": 6
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "The morning pick list passes this exact chalk row to tabular.fields. It unpacks three values and uses the empty override to select the home bin. With two values, unpacking fails before that fallback can run.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "picking.py",
+                "start": 1,
+                "end": 14
+              },
+              {
+                "side": "before",
+                "path": "tabular.py",
+                "start": 4,
+                "end": 6
+              },
+              {
+                "side": "after",
+                "path": "tabular.py",
+                "start": 4,
+                "end": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "bada3e016e2ff3a26243a24eae42f4df17ff03f465f2b55aa5df14301ad0212b"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "leads": "6f075792fff97bb4fb04d7d6b0a4179b30c4e8752d70be04b314282dd4478b85"
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "tabular.py",
+          "1",
+          "6"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "picking.py",
+          "1",
+          "14"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "test_tabular.py",
+          "1",
+          "11"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "response": {
+      "measurement": "778031202ba603aa74675c4e175b703e71f0eea6c32eccfce6bfec6c47a53781",
+      "decisions": [
+        {
+          "probe": 1,
+          "documentation": {
+            "label": "silent",
+            "reason": "The docstrings identify unquoted warehouse TSV rows but do not specify how to represent a cell between adjacent tabs.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "tabular.py",
+                "start": 1,
+                "end": 5
+              }
+            ]
+          },
+          "goal": {
+            "label": "contrary",
+            "reason": "The new split() collapses both tabs into one separator, dropping the empty middle cell that the change explicitly aims to preserve.",
+            "evidence": [
+              {
+                "side": "after",
+                "path": "tabular.py",
+                "start": 4,
+                "end": 6
+              },
+              {
+                "side": "before",
+                "path": "tabular.py",
+                "start": 4,
+                "end": 6
+              }
+            ]
+          },
+          "compatibility": {
+            "label": "break",
+            "reason": "pick_list passes this exact chalk row to tabular.fields. It relies on three values and an empty override to select the home bin. Returning two values makes unpacking fail before that lookup.",
+            "evidence": [
+              {
+                "side": "before",
+                "path": "picking.py",
+                "start": 1,
+                "end": 14
+              },
+              {
+                "side": "before",
+                "path": "tabular.py",
+                "start": 4,
+                "end": 6
+              },
+              {
+                "side": "after",
+                "path": "tabular.py",
+                "start": 4,
+                "end": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "report_hash": "737e88ea3ec1b4b35008c7d90da0d03173f46fa15d9881c3ca5812ede9b68a2d"
+  }
+}
