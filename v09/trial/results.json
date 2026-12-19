@@ -1,0 +1,746 @@
+{
+  "format": "guarantee-lab-project/0.9",
+  "nativeProof": "not-run",
+  "releaseAuthorized": false,
+  "projects": [
+    {
+      "id": "cellindex",
+      "repo": "mikamika06/lanternwold",
+      "project": "cellindex",
+      "rev": "018510f46c5de184e247783c204febba87f51b0e",
+      "publicReport": {
+        "format": "guarantee-lab-project/0.9",
+        "nativeProof": "not-run",
+        "releaseAuthorized": false,
+        "snapshot": "ed4545bf24b53f3f9f6a09756e30c5ffaf62c1caf2a7e9716113e067eaf8f2fa",
+        "scope": {
+          "visibility": "public",
+          "extensions": [
+            ".rt"
+          ]
+        },
+        "coverage": {
+          "files": 1,
+          "bytes": 450,
+          "selected": 1,
+          "outsideVisibility": 0,
+          "ignoredTrees": 0,
+          "exhaustive": 0,
+          "structural": 0,
+          "unresolved": 0,
+          "bodiesChecked": 0,
+          "warningCount": 0
+        },
+        "verdict": "review",
+        "incomplete": true,
+        "findings": [
+          {
+            "id": "3100adc431d2443c72272149",
+            "file": "src/lib.rt",
+            "line": 6,
+            "fn": "block_index",
+            "rule": "multiple-results",
+            "args": [
+              16,
+              0,
+              0
+            ],
+            "allowed": [
+              0,
+              1
+            ],
+            "question": "Should block_index(16, 0, 0) allow both 0 and 1, or should its result be more specific?",
+            "method": "scalar-contract"
+          }
+        ],
+        "functions": [
+          {
+            "id": "3100adc431d2443c72272149",
+            "file": "src/lib.rt",
+            "line": 6,
+            "fn": "block_index",
+            "endLine": 14,
+            "visibility": "pub",
+            "context": "free",
+            "returnType": "usize",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "name": "inside",
+                "line": 7
+              },
+              {
+                "kind": "ensures",
+                "name": "exact",
+                "line": 8
+              }
+            ],
+            "method": "scalar-contract",
+            "bodyChecked": false,
+            "checked": 16,
+            "inputsChecked": 1050,
+            "exhaustive": false,
+            "issues": [
+              "multiple-results"
+            ]
+          }
+        ],
+        "files": [
+          {
+            "file": "src/lib.rt",
+            "sha256": "f48f6cc6f9bd6e1c711cd9b77199b922dd273675c413b33ad1e0ae383c3d8b26",
+            "functions": 1,
+            "selected": 1
+          }
+        ],
+        "warnings": []
+      },
+      "edge": {
+        "format": "guarantee-lab-project/0.9",
+        "nativeProof": "not-run",
+        "releaseAuthorized": false,
+        "snapshot": "ed4545bf24b53f3f9f6a09756e30c5ffaf62c1caf2a7e9716113e067eaf8f2fa",
+        "id": "3100adc431d2443c72272149",
+        "file": "src/lib.rt",
+        "line": 6,
+        "fn": "block_index",
+        "status": "included",
+        "args": [
+          16,
+          0,
+          0
+        ],
+        "results": [
+          {
+            "value": 1440,
+            "allowed": true,
+            "failed": []
+          },
+          {
+            "value": 0,
+            "allowed": true,
+            "failed": []
+          },
+          {
+            "value": 24576,
+            "allowed": false,
+            "failed": [
+              "inside"
+            ]
+          }
+        ],
+        "multipleAllowed": true,
+        "verdict": "included"
+      },
+      "inside": {
+        "format": "guarantee-lab-project/0.9",
+        "nativeProof": "not-run",
+        "releaseAuthorized": false,
+        "snapshot": "ed4545bf24b53f3f9f6a09756e30c5ffaf62c1caf2a7e9716113e067eaf8f2fa",
+        "id": "3100adc431d2443c72272149",
+        "file": "src/lib.rt",
+        "line": 6,
+        "fn": "block_index",
+        "status": "included",
+        "args": [
+          15,
+          0,
+          0
+        ],
+        "results": [
+          {
+            "value": 1440,
+            "allowed": true,
+            "failed": []
+          },
+          {
+            "value": 0,
+            "allowed": false,
+            "failed": [
+              "exact"
+            ]
+          },
+          {
+            "value": 24576,
+            "allowed": false,
+            "failed": [
+              "inside",
+              "exact"
+            ]
+          }
+        ],
+        "multipleAllowed": false,
+        "verdict": "included"
+      },
+      "allFunctions": {
+        "coverage": {
+          "files": 1,
+          "bytes": 450,
+          "selected": 1,
+          "outsideVisibility": 0,
+          "ignoredTrees": 0,
+          "exhaustive": 0,
+          "structural": 0,
+          "unresolved": 0,
+          "bodiesChecked": 0,
+          "warningCount": 0
+        },
+        "findings": [
+          {
+            "id": "3100adc431d2443c72272149",
+            "file": "src/lib.rt",
+            "line": 6,
+            "fn": "block_index",
+            "rule": "multiple-results",
+            "args": [
+              16,
+              0,
+              0
+            ],
+            "allowed": [
+              0,
+              1
+            ],
+            "question": "Should block_index(16, 0, 0) allow both 0 and 1, or should its result be more specific?",
+            "method": "scalar-contract"
+          }
+        ],
+        "exhaustive": []
+      }
+    },
+    {
+      "id": "exprc",
+      "repo": "anthropics/rattle",
+      "project": "rattle/examples/exprc",
+      "rev": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "publicReport": {
+        "format": "guarantee-lab-project/0.9",
+        "nativeProof": "not-run",
+        "releaseAuthorized": false,
+        "snapshot": "95cec5324b8a97586b2ebb57f56c5e099e70a6bdbd4d04481392b66d2b79ed91",
+        "scope": {
+          "visibility": "public",
+          "extensions": [
+            ".rt"
+          ]
+        },
+        "coverage": {
+          "files": 8,
+          "bytes": 24167,
+          "selected": 11,
+          "outsideVisibility": 30,
+          "ignoredTrees": 0,
+          "exhaustive": 0,
+          "structural": 1,
+          "unresolved": 10,
+          "bodiesChecked": 0,
+          "warningCount": 0
+        },
+        "verdict": "review",
+        "incomplete": true,
+        "findings": [
+          {
+            "id": "89d6dc7f330177899dec57f3",
+            "file": "cli/src/parse.rt",
+            "line": 9,
+            "fn": "parse",
+            "rule": "missing-postcondition",
+            "question": "Which Option<Expr> values should callers of parse be able to rely on?",
+            "method": "structural"
+          }
+        ],
+        "functions": [
+          {
+            "id": "89d6dc7f330177899dec57f3",
+            "file": "cli/src/parse.rt",
+            "line": 9,
+            "fn": "parse",
+            "endLine": 31,
+            "visibility": "pub",
+            "context": "free",
+            "returnType": "Option<Expr>",
+            "clauses": [],
+            "method": "structural",
+            "bodyChecked": false,
+            "exhaustive": false,
+            "issues": [
+              "missing-postcondition"
+            ]
+          },
+          {
+            "id": "e52fb94ea7ad74926c26c60c",
+            "file": "src/assembler.rt",
+            "line": 102,
+            "fn": "assemble",
+            "endLine": 111,
+            "visibility": "pub",
+            "context": "free",
+            "returnType": "Vec<u8>",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "name": "ensures#1",
+                "line": 103
+              }
+            ],
+            "method": "unassessed",
+            "bodyChecked": false,
+            "checked": 0,
+            "inputsChecked": 0,
+            "exhaustive": false,
+            "reason": "expected a plain scalar function signature",
+            "issues": []
+          },
+          {
+            "id": "8eecb828e1052e5425155bdf",
+            "file": "src/assembler.rt",
+            "line": 113,
+            "fn": "encode",
+            "endLine": 139,
+            "visibility": "pub",
+            "context": "free",
+            "returnType": "",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "name": "ensures#1",
+                "line": 114
+              }
+            ],
+            "method": "unassessed",
+            "reason": "No ordinary return value. Effects and termination need separate review.",
+            "exhaustive": false,
+            "bodyChecked": false,
+            "issues": []
+          },
+          {
+            "id": "fd1a0ffa1842dc2b8f8c1b50",
+            "file": "src/assembler.rt",
+            "line": 200,
+            "fn": "little_endian",
+            "endLine": 211,
+            "visibility": "pub",
+            "context": "free",
+            "returnType": "",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "name": "ensures#1",
+                "line": 201
+              }
+            ],
+            "method": "unassessed",
+            "reason": "No ordinary return value. Effects and termination need separate review.",
+            "exhaustive": false,
+            "bodyChecked": false,
+            "issues": []
+          },
+          {
+            "id": "c4f84b2c434e8115e6f02949",
+            "file": "src/elf.rt",
+            "line": 29,
+            "fn": "elf",
+            "endLine": 50,
+            "visibility": "pub",
+            "context": "free",
+            "returnType": "Vec<u8>",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "name": "ensures#1",
+                "line": 30
+              }
+            ],
+            "method": "unassessed",
+            "bodyChecked": false,
+            "checked": 0,
+            "inputsChecked": 0,
+            "exhaustive": false,
+            "reason": "expected a plain scalar function signature",
+            "issues": []
+          },
+          {
+            "id": "452df8303220eb3f92766008",
+            "file": "src/evaluate.rt",
+            "line": 16,
+            "fn": "evaluate",
+            "endLine": 29,
+            "visibility": "pub",
+            "context": "free",
+            "returnType": "Vec<u8>",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "name": "ensures#1",
+                "line": 17
+              }
+            ],
+            "method": "unassessed",
+            "bodyChecked": false,
+            "checked": 0,
+            "inputsChecked": 0,
+            "exhaustive": false,
+            "reason": "expected a plain scalar function signature",
+            "issues": []
+          },
+          {
+            "id": "6bf6575f23a0ee89002eaa86",
+            "file": "src/expr.rt",
+            "line": 62,
+            "fn": "eval",
+            "endLine": 70,
+            "visibility": "pub",
+            "context": "impl",
+            "returnType": "u64",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "name": "ensures#1",
+                "line": 63
+              }
+            ],
+            "method": "unassessed",
+            "bodyChecked": false,
+            "checked": 0,
+            "inputsChecked": 0,
+            "exhaustive": false,
+            "reason": "expected named scalar parameters",
+            "issues": []
+          },
+          {
+            "id": "04481d0de02336884aab42e6",
+            "file": "src/expr.rt",
+            "line": 75,
+            "fn": "free",
+            "endLine": 87,
+            "visibility": "pub",
+            "context": "free",
+            "returnType": "",
+            "clauses": [],
+            "method": "unassessed",
+            "reason": "No ordinary return value. Effects and termination need separate review.",
+            "exhaustive": false,
+            "bodyChecked": false,
+            "issues": []
+          },
+          {
+            "id": "487d7e87cabc1faa4288496c",
+            "file": "src/lib.rt",
+            "line": 25,
+            "fn": "interpret",
+            "endLine": 31,
+            "visibility": "pub",
+            "context": "free",
+            "returnType": "String",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "name": "ensures#1",
+                "line": 26
+              }
+            ],
+            "method": "unassessed",
+            "bodyChecked": false,
+            "checked": 0,
+            "inputsChecked": 0,
+            "exhaustive": false,
+            "reason": "expected named scalar parameters",
+            "issues": []
+          },
+          {
+            "id": "7e907c233ae5c027cdd051cc",
+            "file": "src/lib.rt",
+            "line": 33,
+            "fn": "compile",
+            "endLine": 37,
+            "visibility": "pub",
+            "context": "free",
+            "returnType": "Vec<u8>",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "name": "ensures#1",
+                "line": 34
+              }
+            ],
+            "method": "unassessed",
+            "bodyChecked": false,
+            "checked": 0,
+            "inputsChecked": 0,
+            "exhaustive": false,
+            "reason": "expected a plain scalar function signature",
+            "issues": []
+          },
+          {
+            "id": "2d51f2c288a3de0b3c181da7",
+            "file": "src/link.rt",
+            "line": 24,
+            "fn": "link",
+            "endLine": 32,
+            "visibility": "pub",
+            "context": "free",
+            "returnType": "Vec<u8>",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "name": "ensures#1",
+                "line": 25
+              }
+            ],
+            "method": "unassessed",
+            "bodyChecked": false,
+            "checked": 0,
+            "inputsChecked": 0,
+            "exhaustive": false,
+            "reason": "expected a plain scalar function signature",
+            "issues": []
+          }
+        ],
+        "files": [
+          {
+            "file": "cli/src/main.rt",
+            "sha256": "57a57ed641417ee6dd1ee356ac72206e39c88b221b01925ca4345ea277692525",
+            "functions": 3,
+            "selected": 0
+          },
+          {
+            "file": "cli/src/parse.rt",
+            "sha256": "4e42213ff851f253c46820b72d126867cacf70fcdfbd6de6092072fbe3b62ec0",
+            "functions": 7,
+            "selected": 1
+          },
+          {
+            "file": "src/assembler.rt",
+            "sha256": "713234208c25846cff8db6295fc47882b37da54e029a959e8df819c7dc5a1e55",
+            "functions": 8,
+            "selected": 3
+          },
+          {
+            "file": "src/elf.rt",
+            "sha256": "7b10f6b638b589f27ad86c4101ae9dbe9f1a4743f5056432cad508c21fa76653",
+            "functions": 3,
+            "selected": 1
+          },
+          {
+            "file": "src/evaluate.rt",
+            "sha256": "61ff5227d6be64ae8effd59db53292a1ce0bc3c814fb7c1495a508b849995d49",
+            "functions": 4,
+            "selected": 1
+          },
+          {
+            "file": "src/expr.rt",
+            "sha256": "fcfd656a5eebe4b8ac8c73b14244b4c9c459dc8e5af2eb12ee8c4860dd56f249",
+            "functions": 4,
+            "selected": 2
+          },
+          {
+            "file": "src/lib.rt",
+            "sha256": "49e8569268b11e5a06d1383fa1d7c2bb3e0cec6877123dc1b75642c00f8ed851",
+            "functions": 2,
+            "selected": 2
+          },
+          {
+            "file": "src/link.rt",
+            "sha256": "2b760c9f20d41e66bd53ed852f9f0dabd87a3dcdefd601ff0385cd61c21a2dbe",
+            "functions": 10,
+            "selected": 1
+          }
+        ],
+        "warnings": []
+      },
+      "allFunctions": {
+        "coverage": {
+          "files": 8,
+          "bytes": 24167,
+          "selected": 41,
+          "outsideVisibility": 0,
+          "ignoredTrees": 0,
+          "exhaustive": 1,
+          "structural": 7,
+          "unresolved": 33,
+          "bodiesChecked": 0,
+          "warningCount": 0
+        },
+        "findings": [
+          {
+            "id": "483287a10b1dd8090af6d5b0",
+            "file": "cli/src/parse.rt",
+            "line": 9,
+            "fn": "parse",
+            "rule": "missing-postcondition",
+            "question": "Which Option<Expr> values should callers of parse be able to rely on?",
+            "method": "structural"
+          },
+          {
+            "id": "20cea9404c7f71e16bcf4554",
+            "file": "cli/src/parse.rt",
+            "line": 34,
+            "fn": "read_word",
+            "rule": "missing-postcondition",
+            "question": "Which bool values should callers of read_word be able to rely on?",
+            "method": "structural"
+          },
+          {
+            "id": "4a56adb1489df29027e28e51",
+            "file": "cli/src/parse.rt",
+            "line": 56,
+            "fn": "pop",
+            "rule": "missing-postcondition",
+            "question": "Which Box<Expr> values should callers of pop be able to rely on?",
+            "method": "structural"
+          },
+          {
+            "id": "2765f11f771a4fcafdae9c53",
+            "file": "cli/src/parse.rt",
+            "line": 60,
+            "fn": "unary_op",
+            "rule": "missing-postcondition",
+            "question": "Which Option<UnOp> values should callers of unary_op be able to rely on?",
+            "method": "structural"
+          },
+          {
+            "id": "a74ee905aa9308f0f5734112",
+            "file": "cli/src/parse.rt",
+            "line": 68,
+            "fn": "binary_op",
+            "rule": "missing-postcondition",
+            "question": "Which Option<BinOp> values should callers of binary_op be able to rely on?",
+            "method": "structural"
+          },
+          {
+            "id": "4cdf16c378bc6405a5994848",
+            "file": "cli/src/parse.rt",
+            "line": 80,
+            "fn": "number",
+            "rule": "missing-postcondition",
+            "question": "Which Option<i64> values should callers of number be able to rely on?",
+            "method": "structural"
+          },
+          {
+            "id": "25c6f1cbbc9cdb417d6ec69f",
+            "file": "cli/src/parse.rt",
+            "line": 84,
+            "fn": "is_space",
+            "rule": "missing-postcondition",
+            "question": "Which bool values should callers of is_space be able to rely on?",
+            "method": "structural"
+          }
+        ],
+        "exhaustive": [
+          {
+            "id": "dddc46634696e7bbbf2dc512",
+            "file": "src/assembler.rt",
+            "line": 187,
+            "fn": "mod_rm",
+            "endLine": 192,
+            "visibility": "private",
+            "context": "free",
+            "returnType": "u8",
+            "clauses": [
+              {
+                "kind": "requires",
+                "name": "requires#1",
+                "line": 188
+              },
+              {
+                "kind": "ensures",
+                "name": "ensures#1",
+                "line": 189
+              }
+            ],
+            "method": "scalar-contract",
+            "bodyChecked": false,
+            "checked": 16384,
+            "inputsChecked": 65536,
+            "exhaustive": true,
+            "issues": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "automata",
+      "repo": "aarondcarr/rattle-automata",
+      "project": "src",
+      "rev": "d3cb282d864b88e762ec2512700fc74678d445db",
+      "publicReport": {
+        "format": "guarantee-lab-project/0.9",
+        "nativeProof": "not-run",
+        "releaseAuthorized": false,
+        "snapshot": "59559f7d5c81c37f8306f1b36dbadc8f226fedd70ed5dbcd18ea6345d4683d12",
+        "scope": {
+          "visibility": "public",
+          "extensions": [
+            ".rt"
+          ]
+        },
+        "coverage": {
+          "files": 1,
+          "bytes": 1784,
+          "selected": 1,
+          "outsideVisibility": 2,
+          "ignoredTrees": 0,
+          "exhaustive": 0,
+          "structural": 0,
+          "unresolved": 1,
+          "bodiesChecked": 0,
+          "warningCount": 0
+        },
+        "verdict": "unassessed",
+        "incomplete": true,
+        "findings": [],
+        "functions": [
+          {
+            "id": "94c4c175d234d0f9c2833117",
+            "file": "main.rt",
+            "line": 12,
+            "fn": "step",
+            "endLine": 27,
+            "visibility": "pub",
+            "context": "free",
+            "returnType": "Vec<u8>",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "name": "ensures#1",
+                "line": 13
+              }
+            ],
+            "method": "unassessed",
+            "bodyChecked": false,
+            "checked": 0,
+            "inputsChecked": 0,
+            "exhaustive": false,
+            "reason": "expected a plain scalar function signature",
+            "issues": []
+          }
+        ],
+        "files": [
+          {
+            "file": "main.rt",
+            "sha256": "34593a3ab01fdea4deeac4fedc2bd21b5506bde749b9be2876db3b93f234fee7",
+            "functions": 3,
+            "selected": 1
+          }
+        ],
+        "warnings": []
+      },
+      "allFunctions": {
+        "coverage": {
+          "files": 1,
+          "bytes": 1784,
+          "selected": 3,
+          "outsideVisibility": 0,
+          "ignoredTrees": 0,
+          "exhaustive": 0,
+          "structural": 0,
+          "unresolved": 3,
+          "bodiesChecked": 0,
+          "warningCount": 0
+        },
+        "findings": [],
+        "exhaustive": []
+      }
+    }
+  ]
+}

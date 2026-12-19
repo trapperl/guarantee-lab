@@ -1,4 +1,21 @@
-# Guarantee Lab v0.8
+# Guarantee Lab v0.9
+
+**Find a call where a Rattle contract permits two different answers.** Give an AI agent a local project directory. It can scan the public functions, inspect a promise and test competing outputs without building or executing the project.
+
+```sh
+node v09/scan.js /path/to/rattle-project --json
+node v09/mcp.js /path/to/rattle-project
+```
+
+For an offline example, run `node v09/scan.js v07/examples`. The bundled errors intentionally produce exit 1. Unresolved contracts are reported separately. The scanner cannot approve releases.
+
+The first public case comes from [Lanternwold by mikamika06 and the Lanternwold contributors](https://github.com/mikamika06/lanternwold/blob/018510f46c5de184e247783c204febba87f51b0e/cellindex/src/lib.rt#L5-L14). For `block_index(16, 0, 0)`, [native Rattle proofs](https://github.com/trapperl/guarantee-lab/actions/runs/50445229334) confirmed that their clamping implementation returns 1440 and our alternative returns 0. Both satisfy all the original promises. The review question is whether callers should be able to rely on clamping.
+
+[Scanner and agent setup](v09/README.md) · [Public examples and credits](v09/trial/README.md) · [Scan results](v09/trial/results.json) · [Native evidence](v09/trial/proofs.json)
+
+Built with [Rattle and AnTT from Anthropic](https://github.com/anthropics/rattle). Thanks to [aarondcarr](https://github.com/aarondcarr/rattle-automata) for the cellular automaton example and community compiler build, and [Decryptu](https://github.com/Decryptu/rattle-prebuilt) for the independent compiler checksum.
+
+## Native Rattle verification in v0.8
 
 **Rattle proved both specifications generated from requirements.** The three handwritten versions also compiled and proved. The [native trial](v08/README.md) used a hash-checked community build of Rattle on a disposable GitHub runner.
 
