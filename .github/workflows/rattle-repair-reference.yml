@@ -1,0 +1,39 @@
+name: Rust literal comparison
+on:
+  push:
+    branches: [feature/v0.11-repair-loop]
+    paths: [.github/workflows/rattle-repair-reference.yml]
+permissions: {}
+jobs:
+  compare:
+    if: github.repository == 'trapperl/guarantee-lab' && github.ref == 'refs/heads/feature/v0.11-repair-loop'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Compare fixed source examples using the hosted Rust compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustc -Vv
+          cd "$RUNNER_TEMP"
+          cat > comparison.rs <<'RS'
+          fn main() {
+              println!("decimal={}", concat!(0007f64));
+              println!("separators={}", concat!(-00_7__f64));
+              println!("exponent={}", concat!(-01_0E-0_2));
+              println!("hex={}", concat!(0xff32));
+          }
+          RS
+          rustc --edition=2024 comparison.rs && ./comparison || exit 1
+          cat > large.rs <<'RS'
+          fn main() {
+              println!("large={}", concat!(340282366920938463463374607431768211456f64));
+          }
+          RS
+          if rustc --edition=2024 large.rs; then ./large; else echo 'large=rejected'; fi
+          cat > suffix.rs <<'RS'
+          fn main() {
+              println!("suffix={}", concat!(001f_32));
+          }
+          RS
+          if rustc --edition=2024 suffix.rs; then ./suffix; else echo 'suffix=rejected'; fi
