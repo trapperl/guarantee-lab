@@ -1,0 +1,5 @@
+Function strip_count(length, has_bom).
+Require length is at least 3.
+Require has_bom is at most 1.
+When has_bom is equal to 1, return 3.
+Otherwise, return 0.

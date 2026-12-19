@@ -1,0 +1,3 @@
+The indicator function takes reading and threshold.
+It must return 1 when reading is at least threshold.
+Otherwise, it must return 0.

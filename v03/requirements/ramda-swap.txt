@@ -1,0 +1,5 @@
+Function swap_changes(length, index).
+Require length is at least 1.
+Require index is at least 1.
+When index is less than length, return 1.
+Otherwise, return 0.

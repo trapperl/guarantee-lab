@@ -1,0 +1,5 @@
+Function grayscale(white, sample).
+Require white is equal to 1 or white is equal to 255.
+Require sample is at most white.
+When sample is equal to white, return 255.
+Otherwise, return sample.

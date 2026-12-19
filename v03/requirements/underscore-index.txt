@@ -1,0 +1,3 @@
+Function nan_index(absolute, offset).
+Require offset is at most absolute.
+Return absolute.

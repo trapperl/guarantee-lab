@@ -125,3 +125,6 @@ async function main(args) {
   if(!ok) process.exitCode=1;
 }
 if (require.main===module) main(process.argv.slice(2)).catch(e=>{console.error(e.message);process.exitCode=2;});
+
+// v0.3 reuses only the digest-checked source loader and argument adapters.
+module.exports = {readCache, original};
