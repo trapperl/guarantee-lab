@@ -39,6 +39,9 @@ fn check_joining() {
     assert!(control.add_literal(Input::source("007u32")).is_ok());
     assert!(control.text == "7");
     assert!(text_of("007f32", false).is_none());
+    // A non-decimal float suffix fails before the new branch. The same
+    // characters in a hexadecimal token are digits rather than a suffix.
+    assert!(matches!(control.add_literal(Input::source("0b10f32")), Err(Error::CannotConcatenate)));
     assert!(control.add_literal(Input::source("0x00f32")).is_ok());
     assert!(control.text == "73890");
     let mut a = Joining { text: String::new(), pending: Vec::new(), is_in_concat: true };
@@ -66,6 +69,7 @@ EOF
 
 #[test]
 fn check_comments() {
+    assert!(find_forbidden_in_rs("// x\ry\n").is_none());
     assert!(find_forbidden_in_rs("/// x\ry\n") == Some(5));
     assert!(find_forbidden_in_rs("///x\ry") == Some(4));
     let a = find_forbidden_in_rs("//// x\ry\n");
