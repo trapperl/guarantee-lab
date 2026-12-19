@@ -1,4 +1,19 @@
-# Guarantee Lab v0.7
+# Guarantee Lab v0.8
+
+**Rattle proved both specifications generated from requirements.** The three handwritten versions also compiled and proved. The [native trial](v08/README.md) used a hash-checked community build of Rattle on a disposable GitHub runner.
+
+What if a developer changes the promise along with the code? We made two meetings that touch count as a conflict, then rewrote the contract to agree. Rattle proved that version too. Comparing it with the original requirement found **5,657,856 wrong answers**. Removing a promise also passed the native proof and left the same number of inputs underspecified.
+
+Try the two checks from the repository root. The first validates the stored report. The second deliberately fails on the incorrect specification.
+
+```sh
+node v08/check-report.js v08/results.json
+node v07/rattle.js check --against v07/examples/overlap/rules.txt v07/examples/overlap/agreement.rt
+```
+
+[Run native proofs](v08/README.md#run-on-a-fresh-linux-worker) · [Generated Rattle](v08/generated) · [GitHub Actions evidence](https://github.com/trapperl/guarantee-lab/actions/runs/50443076673) · [Machine-readable report](v08/results.json)
+
+## Rattle preview in v0.7
 
 Write a Rattle contract, check what it leaves open and trace an incorrect result to a line of code. Suppose two appointments touch at 11. When touching is allowed, a scheduling app should report no conflict. Here the first implementation incorrectly reports one.
 
@@ -9,7 +24,7 @@ node v07/rattle.js check --against v07/examples/overlap/rules.txt v07/overlap/sr
 
 The first command intentionally exits 1. The second compares the repaired Rattle implementation to a reference generated from the requirement. The local preview supports up to five byte inputs. It found a missing promise for 5,657,856 inputs even when the body returned every intended answer.
 
-Two Rattle models also reproduced known date-fns and Ramda defects on 24,335 public inputs per revision. The original source disagreed 4,544 times and the fixes agreed on every tested input. These results come from the JavaScript preview. Native Rattle proofs remain unrun and the preview cannot authorize a release.
+Two Rattle models also reproduced known date-fns and Ramda defects on 24,335 public inputs per revision. The original source disagreed 4,544 times and the fixes agreed on every tested input. These results come from the JavaScript preview. The native proofs in v0.8 cover the Rattle libraries only. The preview cannot authorize a release.
 
 [Rattle workflow and agent tools](v07/README.md) · [Native build](v07/README.md#native-build) · [Two-agent trial and public regressions](v07/trial/README.md)
 

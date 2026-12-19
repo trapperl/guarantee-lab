@@ -1,0 +1,8 @@
+#[total]
+pub fn swap_changes(length: u8, left: u8, right: u8) -> u8
+    ensures rule_2 { (left < length × right < length × (left < right ⊎ right < left)) → result ≡ 1 }
+    ensures rule_3 { (length ≤ left ⊎ length ≤ right ⊎ left ≡ right) → result ≡ 0 }
+{
+    if (left < length && right < length && left != right) { 1 }
+    else { 0 }
+}

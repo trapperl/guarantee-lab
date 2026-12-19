@@ -1,0 +1,13 @@
+#[total]
+pub fn overlaps(a: u8, b: u8, c: u8, d: u8, inclusive: u8) -> u8
+    requires scope_2 { a ≤ b }
+    requires scope_3 { c ≤ d }
+    requires scope_4 { inclusive ≤ 1 }
+    ensures rule_5 { (inclusive ≡ 0 × a < d × c < b) → result ≡ 1 }
+    ensures rule_6 { (inclusive ≡ 1 × a ≤ d × c ≤ b) → result ≡ 1 }
+    ensures rule_7 { ((inclusive < 0 ⊎ 0 < inclusive) ⊎ d ≤ a ⊎ b ≤ c) × ((inclusive < 1 ⊎ 1 < inclusive) ⊎ d < a ⊎ b < c) → result ≡ 0 }
+{
+    if (inclusive == 0 && a < d && c < b) { 1 }
+    else if (inclusive == 1 && a <= d && c <= b) { 1 }
+    else { 0 }
+}

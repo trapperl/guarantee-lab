@@ -1,0 +1,352 @@
+{
+  "format": "guarantee-lab-native/0.8",
+  "releaseAuthorized": false,
+  "status": "reproduced",
+  "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "targets": [
+    {
+      "name": "gl_overlap_generated",
+      "fn": "overlaps",
+      "expectedNative": "proved",
+      "preview": "match",
+      "inputs": 2164293632,
+      "extraChoices": 0,
+      "wrongReturn": 0,
+      "sha256": {
+        "source": "dda741a76869324c729fb04cb47621d9ca099fafd77202f272b2802639092086",
+        "proof": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+        "build": "abf9fa132d4ec45322c2bfc82f2ae2b7c6d464724e3983500cc9485840bb6304",
+        "rules": "97c47235130baaeea2119fcd1cbed84839317c0f18c27e960bc0fec8f7f55593",
+        "comparison": "07f5409eff7dc2fd91a0b87300d3e62e65a69ee6588668e06efc77803fb2c785"
+      },
+      "native": "proved",
+      "asExpected": true,
+      "bazelExit": 0,
+      "outputs": {
+        "rti": {
+          "bytes": 476,
+          "sha256": "ca51df8914223f2b145aa0fea3772eaea9fbe5ec5fb97e8738b9930f5e921397"
+        },
+        "rto": {
+          "bytes": 1171,
+          "sha256": "fb27ac2af5ea3eed23235342a9d90eeb23b073bbd9055c34ce4f6e63e6abac58"
+        },
+        "contracts": {
+          "bytes": 257570,
+          "sha256": "d6e368176dc30dd16067a2d30a7f440be9012cee085199b1d5b4a9ac61e2d3f9"
+        },
+        "theorem": {
+          "bytes": 1408198,
+          "sha256": "8f55713f3cdcd2b1569530aa688aae4891bb1e4a060970c006bc938f3f934426"
+        },
+        "typing": {
+          "bytes": 1588710,
+          "sha256": "7715708813e1ab06290ebe02b96684701ef496b12b9383ce169a08c785d60c08"
+        }
+      },
+      "goals": [],
+      "logSha256": "7b1249a2d91be2a233489be2c739cdec9eb24e2c9af4dbc33411aa74801e5165"
+    },
+    {
+      "name": "gl_overlap",
+      "fn": "overlaps",
+      "expectedNative": "proved",
+      "preview": "match",
+      "inputs": 2164293632,
+      "extraChoices": 0,
+      "wrongReturn": 0,
+      "sha256": {
+        "source": "07f5409eff7dc2fd91a0b87300d3e62e65a69ee6588668e06efc77803fb2c785",
+        "proof": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+        "build": "d899a55a641e8ff0a8c6be681b3678d0e6706fbfc3e4cf6c6e1d8c8da75847a3",
+        "rules": "97c47235130baaeea2119fcd1cbed84839317c0f18c27e960bc0fec8f7f55593",
+        "comparison": "dda741a76869324c729fb04cb47621d9ca099fafd77202f272b2802639092086"
+      },
+      "native": "proved",
+      "asExpected": true,
+      "bazelExit": 0,
+      "outputs": {
+        "rti": {
+          "bytes": 426,
+          "sha256": "668eb030279d2cb8b0604e876a0ebb75c479fb70bc91d32dfda1c58cf68e731c"
+        },
+        "rto": {
+          "bytes": 1073,
+          "sha256": "2c8180b1e84d2f58938e9ce5dce59dd3454b7523778088837390813a87c3060b"
+        },
+        "contracts": {
+          "bytes": 258640,
+          "sha256": "c1ce207f8b42783b9b996e5083693c2422f149eb5d6ba887659bb4a815311dfa"
+        },
+        "theorem": {
+          "bytes": 1407327,
+          "sha256": "b36deac35255702cd8412af46447abbb0c7bab1ac3b508ec1a02a40ceed0c5d3"
+        },
+        "typing": {
+          "bytes": 1587028,
+          "sha256": "781794a9d719ff2bd432394e38a1087a7a106d4a8c192bff554421503596c2c3"
+        }
+      },
+      "goals": [],
+      "logSha256": "5814628f8ff648246a705f42d637e2011c73efbb7178cd421275571016e2b1b1"
+    },
+    {
+      "name": "gl_rule",
+      "fn": "overlaps",
+      "expectedNative": "proved",
+      "preview": "match",
+      "inputs": 2164293632,
+      "extraChoices": 0,
+      "wrongReturn": 0,
+      "sha256": {
+        "source": "558ac3c011b24bf8e98bc260116ba8a4a37815c882f8445eab9e011c63a64ca5",
+        "proof": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+        "build": "20c2cd226444e92de4e0b914bd85675cde43b7fac6abe8518cdc6aecee92160a",
+        "rules": "97c47235130baaeea2119fcd1cbed84839317c0f18c27e960bc0fec8f7f55593",
+        "comparison": "dda741a76869324c729fb04cb47621d9ca099fafd77202f272b2802639092086"
+      },
+      "native": "proved",
+      "asExpected": true,
+      "bazelExit": 0,
+      "outputs": {
+        "rti": {
+          "bytes": 411,
+          "sha256": "697a9e798ca66fe9ef711348246674a82338ff5812394241d8d368bf9fbd20e2"
+        },
+        "rto": {
+          "bytes": 1060,
+          "sha256": "fd27b2ad42c30f7d51a71d222e09cd36cfd1cb1438e7269e76bcfb5904dc79a2"
+        },
+        "contracts": {
+          "bytes": 257495,
+          "sha256": "1f4b16cd7c8679782223f4b330408e3d5ed7e18f45e1ce5ab93e33adc5e51a65"
+        },
+        "theorem": {
+          "bytes": 1405859,
+          "sha256": "fa36e882195aedaffe20485bb0fe3f3ab17938615b23d0a2c5437b05369bd080"
+        },
+        "typing": {
+          "bytes": 1585316,
+          "sha256": "38f4069c760305f114645e21f2fe496021855c68838d38e5d33bd5d132104e74"
+        }
+      },
+      "goals": [],
+      "logSha256": "67bfa82d511685b051755ff11700a49fdc081c8ac420cfa6661f7a239b3e2a0c"
+    },
+    {
+      "name": "gl_gap",
+      "fn": "overlaps",
+      "expectedNative": "proved",
+      "preview": "block",
+      "inputs": 2164293632,
+      "extraChoices": 5657856,
+      "wrongReturn": 0,
+      "sha256": {
+        "source": "14392ec3570e75f7c1556f5b57a9b7c84cf7aabbe8a3493bf68d2b2da6c1428b",
+        "proof": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+        "build": "3d790ab040e622831aa19606b9aaad05ad11a8f2d4d7947937bab0cd56be804a",
+        "rules": "97c47235130baaeea2119fcd1cbed84839317c0f18c27e960bc0fec8f7f55593",
+        "comparison": "dda741a76869324c729fb04cb47621d9ca099fafd77202f272b2802639092086"
+      },
+      "native": "proved",
+      "asExpected": true,
+      "bazelExit": 0,
+      "outputs": {
+        "rti": {
+          "bytes": 406,
+          "sha256": "7d886caa1d4c1017b48e10a910c88272d468750f7fe0c5f979ac46ffbe623d12"
+        },
+        "rto": {
+          "bytes": 1054,
+          "sha256": "4b13ea3201352dec51af207e62140f31b10863d96c03f053690228df0e95902d"
+        },
+        "contracts": {
+          "bytes": 254391,
+          "sha256": "c73ec2f7820dc5fea26c90075efb4c143545e95e61404be93e57d51fb91591a3"
+        },
+        "theorem": {
+          "bytes": 1402823,
+          "sha256": "c56c619dcd9b1c54c49b2fedca51064ea6db85cb0589bee0256d1adaef88f913"
+        },
+        "typing": {
+          "bytes": 1582199,
+          "sha256": "1377669bbb981a571d5ec680225b4c32f7ffa51c0ed94cd4c600a2e1873c078a"
+        }
+      },
+      "goals": [],
+      "logSha256": "f0232dcc6da6f32e3d6e163834276bff5764dcfa7b51b18fbcd1e41e119ccb4a"
+    },
+    {
+      "name": "gl_agreement",
+      "fn": "overlaps",
+      "expectedNative": "proved",
+      "preview": "block",
+      "inputs": 2164293632,
+      "extraChoices": 5657856,
+      "wrongReturn": 5657856,
+      "sha256": {
+        "source": "636b07983930c69cdd0c2fd9bf792fcdeffe5f3ed28e2244a8ebb1699518348f",
+        "proof": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+        "build": "8ec12a0c500aca7310101416b8b367cd411892745b294fde541be83313869dbf",
+        "rules": "97c47235130baaeea2119fcd1cbed84839317c0f18c27e960bc0fec8f7f55593",
+        "comparison": "dda741a76869324c729fb04cb47621d9ca099fafd77202f272b2802639092086"
+      },
+      "native": "proved",
+      "asExpected": true,
+      "bazelExit": 0,
+      "outputs": {
+        "rti": {
+          "bytes": 436,
+          "sha256": "609edc77724fb841bfdd6a76bd1424f33d51646a76544bb651dec0731d153fad"
+        },
+        "rto": {
+          "bytes": 1085,
+          "sha256": "1f6091225926a6e3e39547314c1b31ee414453f9d5e993c5c9db5d2f91b88b84"
+        },
+        "contracts": {
+          "bytes": 259090,
+          "sha256": "e6f09cc7051932545f947c835f8ba1946e3a8d8e0e8d0e7c193003b982692a89"
+        },
+        "theorem": {
+          "bytes": 1408060,
+          "sha256": "7ff8767163fd929845cc01d42129ec376eb93024501b89b3b8ca2ac6086f326a"
+        },
+        "typing": {
+          "bytes": 1587923,
+          "sha256": "de93bc5ed2f05c16b26dde7ba113b83be54e8da7f35d2e0a3f77b485e1a81eb9"
+        }
+      },
+      "goals": [],
+      "logSha256": "2153f920f30929539ffe5dd8bb8e0fdf292f1dde3053f76947c66196ecbb53a8"
+    },
+    {
+      "name": "gl_swap_generated",
+      "fn": "swap_changes",
+      "expectedNative": "proved",
+      "preview": "match",
+      "inputs": 16777216,
+      "extraChoices": 0,
+      "wrongReturn": 0,
+      "sha256": {
+        "source": "f7b2b61c35ce7255de4f1b83c9db9138f68448e7328112504b2a8a17887d8380",
+        "proof": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+        "build": "bf207e83bf0835db8c726649dc2e0b800dde380bcee9dc281850a39ff9c01514",
+        "rules": "9b124b45c09248e3365972314c0c1a015faf1ff9662cca7e2053fffd2136a8e5",
+        "comparison": "981ec1e46599858c53293640b210516b7d52af9e259b620dad4a6a2aef3630aa"
+      },
+      "native": "proved",
+      "asExpected": true,
+      "bazelExit": 0,
+      "outputs": {
+        "rti": {
+          "bytes": 467,
+          "sha256": "566517ea3362890147203f0e301e5f81a5f20944bd70c7387b190da7f7ebe018"
+        },
+        "rto": {
+          "bytes": 990,
+          "sha256": "6b41190afe01659fab6fc6bf4b8f6581b7b3f3f4d399401a781aea365fc984db"
+        },
+        "contracts": {
+          "bytes": 243537,
+          "sha256": "22301e16880b478a9c137c2631034bace8214900712fd9da2b58039b9267cd46"
+        },
+        "theorem": {
+          "bytes": 1393909,
+          "sha256": "8ac4486b3943a5bff643560ba774b649869385d9bedf329901a73d37696ba4e7"
+        },
+        "typing": {
+          "bytes": 1574178,
+          "sha256": "76f2178cf96e119d05bae9266270f0c9f22874e158546d0693d04ecd4928b3f0"
+        }
+      },
+      "goals": [],
+      "logSha256": "9ef6e009e80068a545f5049c317b8d601ac338ece10469e472fbbe3964dfca27"
+    },
+    {
+      "name": "gl_swap",
+      "fn": "swap_changes",
+      "expectedNative": "proved",
+      "preview": "match",
+      "inputs": 16777216,
+      "extraChoices": 0,
+      "wrongReturn": 0,
+      "sha256": {
+        "source": "981ec1e46599858c53293640b210516b7d52af9e259b620dad4a6a2aef3630aa",
+        "proof": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+        "build": "3013d7a3373fb648a7bc0314fc5f38b1c279abfff74d7e41caa01dd9455ae9ac",
+        "rules": "9b124b45c09248e3365972314c0c1a015faf1ff9662cca7e2053fffd2136a8e5",
+        "comparison": "f7b2b61c35ce7255de4f1b83c9db9138f68448e7328112504b2a8a17887d8380"
+      },
+      "native": "proved",
+      "asExpected": true,
+      "bazelExit": 0,
+      "outputs": {
+        "rti": {
+          "bytes": 417,
+          "sha256": "1a01e7deb59a361442f1f339e7502fe3453d6c3dbf63e0e319dc0772be5f2dd0"
+        },
+        "rto": {
+          "bytes": 949,
+          "sha256": "b7397007b876e31aab4a60d4b52c7a04caf03a71b96c229d69ab4602105d460b"
+        },
+        "contracts": {
+          "bytes": 250289,
+          "sha256": "6273664be3d43c3c66e3646d28ea282c9e4d57aa87afce3d4b5b5570952690d5"
+        },
+        "theorem": {
+          "bytes": 1398717,
+          "sha256": "ce77e422b32542f291c5f3f56f2fdbc8e8d7c4414840d7b0050c78332ad76d9e"
+        },
+        "typing": {
+          "bytes": 1578174,
+          "sha256": "c3bd4779e1fcc3a0bc9cad9b29ce9b7e2eecd6c0d91c2ea87e23de52bdef4794"
+        }
+      },
+      "goals": [],
+      "logSha256": "97dbaf53e17fbe36b864ea005bc0ec2a09d8bb73f746b415d16aa70a750a5c80"
+    },
+    {
+      "name": "gl_invalid",
+      "fn": "swap_changes",
+      "expectedNative": "open-goal",
+      "preview": "block",
+      "inputs": 16777216,
+      "extraChoices": 0,
+      "wrongReturn": 65280,
+      "sha256": {
+        "source": "ad560f9e5dc8291798f9c94d2aff8d8d9a5ddc9a23f1fab584b39261fa0dceae",
+        "proof": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+        "build": "a104f939f6dc9f0193615fc3071d10621d049537223c9c550467bd06404f2e6f",
+        "rules": "9b124b45c09248e3365972314c0c1a015faf1ff9662cca7e2053fffd2136a8e5",
+        "comparison": "f7b2b61c35ce7255de4f1b83c9db9138f68448e7328112504b2a8a17887d8380"
+      },
+      "native": "open-goal",
+      "asExpected": true,
+      "bazelExit": 1,
+      "outputs": {
+        "rti": {
+          "bytes": 432,
+          "sha256": "a4a7a857612367c6b4a1b8c32582933125cd98be5665349111f2e814f43d000f"
+        },
+        "rto": {
+          "bytes": 967,
+          "sha256": "cd46097923d5a9ba43384b6b9d042a9bc872817535cbc6dfb2bc692af51ce73f"
+        },
+        "contracts": {
+          "bytes": 250861,
+          "sha256": "8d92bf536433e77a4d86608534496074a9dca36590afa8d73846435341126d78"
+        }
+      },
+      "goals": [
+        "    goal returns-clause-invalid_left, line 10 : ⟦(length ≤ left) → (result ≡ 0)⟧ where length = args.length, left = args.left, result = after-if-high-length.value",
+        "    goal returns-clause-invalid_right, line 10 : ⟦(length ≤ right) → (result ≡ 0)⟧ where length = args.length, right = args.right, result = after-if-high-length.value"
+      ],
+      "logSha256": "6c069292dfae95ef926a9d5b3c214fdb622ef6dc12d3f49e2b3061748f56c408"
+    }
+  ],
+  "toolchain": {
+    "revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "bazel": "9.3.1",
+    "compilerSha256": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0"
+  }
+}
