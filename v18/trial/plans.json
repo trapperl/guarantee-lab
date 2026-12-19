@@ -1,0 +1,516 @@
+{
+  "river": {
+    "pin": "fcfab749d478481a7500a0c4d90bce3291e686047628db7279f5d202315462fb",
+    "assessment": "concern",
+    "claim": "The rename works, but first_true([0, 1], pred=None), explicitly allowed by the old public type hints, now raises TypeError instead of returning 1. The API docstring still calls the argument pred. Positional calls still work. Was dropping the old keyword immediately intentional?",
+    "evidence": [
+      {
+        "side": "before",
+        "path": "more_itertools/recipes.py",
+        "start": 560,
+        "end": 577
+      },
+      {
+        "side": "before",
+        "path": "more_itertools/recipes.pyi",
+        "start": 134,
+        "end": 143
+      },
+      {
+        "side": "before",
+        "path": "tests/test_recipes.py",
+        "start": 522,
+        "end": 526
+      },
+      {
+        "side": "before",
+        "path": "docs/api.rst",
+        "start": 176,
+        "end": 180
+      },
+      {
+        "side": "after",
+        "path": "more_itertools/recipes.py",
+        "start": 560,
+        "end": 577
+      },
+      {
+        "side": "after",
+        "path": "more_itertools/recipes.pyi",
+        "start": 134,
+        "end": 143
+      }
+    ],
+    "probes": [
+      {
+        "import_root": ".",
+        "module": "more_itertools",
+        "function": "first_true",
+        "args": [
+          [
+            0,
+            1
+          ]
+        ],
+        "kwargs": {
+          "pred": null
+        }
+      },
+      {
+        "import_root": ".",
+        "module": "more_itertools",
+        "function": "first_true",
+        "args": [
+          [
+            0,
+            1
+          ]
+        ],
+        "kwargs": {
+          "predicate": null
+        }
+      },
+      {
+        "import_root": ".",
+        "module": "more_itertools",
+        "function": "first_true",
+        "args": [
+          [
+            0,
+            1
+          ],
+          null,
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "import_root": ".",
+        "module": "more_itertools",
+        "function": "first_true",
+        "args": [
+          [
+            0,
+            1
+          ]
+        ],
+        "kwargs": {}
+      }
+    ]
+  },
+  "cloud": {
+    "pin": "6b033fd29ecdb5d1334ae641fc5ef04744b91867e9a00f827ae82048508a1143",
+    "assessment": "concern",
+    "claim": "The pre-commit update changes naturalsize('300') from '300 Bytes' to '300.0 Bytes' while 300 still gives '300 Bytes'. Numeric strings are supported and converted to floats, which the new f-strings display verbatim below the scaling threshold. Tests cover numeric strings at the threshold but miss this discrepancy below it. No output change is stated.",
+    "evidence": [
+      {
+        "side": "before",
+        "path": "src/humanize/__init__.py",
+        "start": 5,
+        "end": 5
+      },
+      {
+        "side": "after",
+        "path": "src/humanize/filesize.py",
+        "start": 68,
+        "end": 73
+      },
+      {
+        "side": "before",
+        "path": "src/humanize/filesize.py",
+        "start": 85,
+        "end": 97
+      },
+      {
+        "side": "after",
+        "path": "src/humanize/filesize.py",
+        "start": 85,
+        "end": 105
+      },
+      {
+        "side": "before",
+        "path": "tests/test_filesize.py",
+        "start": 14,
+        "end": 16
+      },
+      {
+        "side": "before",
+        "path": "tests/test_filesize.py",
+        "start": 67,
+        "end": 71
+      },
+      {
+        "side": "before",
+        "path": "tests/test_filesize.py",
+        "start": 78,
+        "end": 79
+      }
+    ],
+    "probes": [
+      {
+        "import_root": "src/humanize",
+        "module": "filesize",
+        "function": "naturalsize",
+        "args": [
+          "300"
+        ],
+        "kwargs": {}
+      },
+      {
+        "import_root": "src/humanize",
+        "module": "filesize",
+        "function": "naturalsize",
+        "args": [
+          300
+        ],
+        "kwargs": {}
+      },
+      {
+        "import_root": "src/humanize",
+        "module": "filesize",
+        "function": "naturalsize",
+        "args": [
+          "1"
+        ],
+        "kwargs": {}
+      },
+      {
+        "import_root": "src/humanize",
+        "module": "filesize",
+        "function": "naturalsize",
+        "args": [
+          300.0
+        ],
+        "kwargs": {
+          "gnu": true
+        }
+      },
+      {
+        "import_root": "src/humanize",
+        "module": "filesize",
+        "function": "naturalsize",
+        "args": [
+          "999"
+        ],
+        "kwargs": {}
+      },
+      {
+        "import_root": "src/humanize",
+        "module": "filesize",
+        "function": "naturalsize",
+        "args": [
+          "1000"
+        ],
+        "kwargs": {}
+      }
+    ]
+  },
+  "forest": {
+    "pin": "4b503bbde4afa621a6e97ebdbcca2afb47d95b6479d22f2e2328f35e1d628f3c",
+    "assessment": "concern",
+    "claim": "On the flat compliance fixture, reservations[*].instances[?bar==`1`] silently loses its only match, returning [] where both the old query and the equivalent reservations[] control return [[{\"foo\":2,\"bar\":1}]]. The fix restores .b.c after a filter, but tying filter precedence with * ends the wildcard projection early. The predicate now reads bar on a list. The expected grouping follows from related tests, which do not cover this exact combination.",
+    "evidence": [
+      {
+        "side": "before",
+        "path": "jmespath/__init__.py",
+        "start": 10,
+        "end": 11
+      },
+      {
+        "side": "before",
+        "path": "jmespath/parser.py",
+        "start": 58,
+        "end": 63
+      },
+      {
+        "side": "after",
+        "path": "jmespath/parser.py",
+        "start": 58,
+        "end": 63
+      },
+      {
+        "side": "after",
+        "path": "jmespath/parser.py",
+        "start": 111,
+        "end": 128
+      },
+      {
+        "side": "after",
+        "path": "jmespath/parser.py",
+        "start": 317,
+        "end": 321
+      },
+      {
+        "side": "after",
+        "path": "jmespath/parser.py",
+        "start": 367,
+        "end": 379
+      },
+      {
+        "side": "after",
+        "path": "jmespath/parser.py",
+        "start": 396,
+        "end": 400
+      },
+      {
+        "side": "before",
+        "path": "jmespath/visitor.py",
+        "start": 84,
+        "end": 88
+      },
+      {
+        "side": "before",
+        "path": "jmespath/visitor.py",
+        "start": 110,
+        "end": 121
+      },
+      {
+        "side": "before",
+        "path": "tests/compliance/filters.json",
+        "start": 268,
+        "end": 281
+      },
+      {
+        "side": "before",
+        "path": "tests/compliance/multiselect.json",
+        "start": 206,
+        "end": 224
+      },
+      {
+        "side": "after",
+        "path": "tests/compliance/filters.json",
+        "start": 298,
+        "end": 313
+      }
+    ],
+    "probes": [
+      {
+        "import_root": ".",
+        "module": "jmespath",
+        "function": "search",
+        "args": [
+          "reservations[*].instances[?bar==`1`]",
+          {
+            "reservations": [
+              {
+                "instances": [
+                  {
+                    "foo": 1,
+                    "bar": 2
+                  },
+                  {
+                    "foo": 1,
+                    "bar": 3
+                  },
+                  {
+                    "foo": 1,
+                    "bar": 2
+                  },
+                  {
+                    "foo": 2,
+                    "bar": 1
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "import_root": ".",
+        "module": "jmespath",
+        "function": "search",
+        "args": [
+          "reservations[].instances[?bar==`1`]",
+          {
+            "reservations": [
+              {
+                "instances": [
+                  {
+                    "foo": 1,
+                    "bar": 2
+                  },
+                  {
+                    "foo": 1,
+                    "bar": 3
+                  },
+                  {
+                    "foo": 1,
+                    "bar": 2
+                  },
+                  {
+                    "foo": 2,
+                    "bar": 1
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "import_root": ".",
+        "module": "jmespath",
+        "function": "search",
+        "args": [
+          "reservations[*].instances[*].bar",
+          {
+            "reservations": [
+              {
+                "instances": [
+                  {
+                    "foo": 1,
+                    "bar": 2
+                  },
+                  {
+                    "foo": 1,
+                    "bar": 3
+                  },
+                  {
+                    "foo": 1,
+                    "bar": 2
+                  },
+                  {
+                    "foo": 2,
+                    "bar": 1
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "import_root": ".",
+        "module": "jmespath",
+        "function": "search",
+        "args": [
+          "foo[?a==`1`].b.c",
+          {
+            "foo": [
+              {
+                "a": 1,
+                "b": {
+                  "c": "x"
+                }
+              },
+              {
+                "a": 2,
+                "b": {
+                  "c": "y"
+                }
+              }
+            ]
+          }
+        ],
+        "kwargs": {}
+      }
+    ]
+  },
+  "lake": {
+    "pin": "0b6df4607d8c363e94e4f9f10935b9ffd412d234675787082b7ebda88b003a20",
+    "assessment": "intended",
+    "claim": "At −1000 the display changes from “-1000 Bytes” to “-1.0 kB”, while −999 stays in bytes. Binary and GNU modes scale at −1024. The wording at −1 also changes to “-1 Byte”. The new tests explicitly expect this sign symmetry, and the positive control is unchanged.",
+    "evidence": [
+      {
+        "side": "before",
+        "path": "src/humanize/filesize.py",
+        "start": 26,
+        "end": 41
+      },
+      {
+        "side": "after",
+        "path": "src/humanize/filesize.py",
+        "start": 12,
+        "end": 18
+      },
+      {
+        "side": "after",
+        "path": "src/humanize/filesize.py",
+        "start": 26,
+        "end": 42
+      },
+      {
+        "side": "before",
+        "path": "README.md",
+        "start": 98,
+        "end": 107
+      },
+      {
+        "side": "after",
+        "path": "tests/test_filesize.py",
+        "start": 20,
+        "end": 27
+      },
+      {
+        "side": "after",
+        "path": "tests/test_filesize.py",
+        "start": 34,
+        "end": 39
+      }
+    ],
+    "probes": [
+      {
+        "import_root": "src/humanize",
+        "module": "filesize",
+        "function": "naturalsize",
+        "args": [
+          -999
+        ],
+        "kwargs": {}
+      },
+      {
+        "import_root": "src/humanize",
+        "module": "filesize",
+        "function": "naturalsize",
+        "args": [
+          -1000
+        ],
+        "kwargs": {}
+      },
+      {
+        "import_root": "src/humanize",
+        "module": "filesize",
+        "function": "naturalsize",
+        "args": [
+          1000
+        ],
+        "kwargs": {}
+      },
+      {
+        "import_root": "src/humanize",
+        "module": "filesize",
+        "function": "naturalsize",
+        "args": [
+          -1024
+        ],
+        "kwargs": {
+          "binary": true
+        }
+      },
+      {
+        "import_root": "src/humanize",
+        "module": "filesize",
+        "function": "naturalsize",
+        "args": [
+          -1024
+        ],
+        "kwargs": {
+          "gnu": true
+        }
+      },
+      {
+        "import_root": "src/humanize",
+        "module": "filesize",
+        "function": "naturalsize",
+        "args": [
+          -1
+        ],
+        "kwargs": {}
+      }
+    ]
+  }
+}
