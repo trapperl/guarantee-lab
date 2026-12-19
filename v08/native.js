@@ -48,13 +48,18 @@ function artifacts(stem) {
 
 function judge(record, result, outputs) {
   const complete = ["rti","rto","contracts","theorem","typing"].every(k => outputs[k]);
-  const goals = result.log.split(/\r?\n/).filter(line => /\bgoal \S+, line \d+/.test(line));
-  const namedFailure = result.log.split(/\r?\n/).some(line =>
-    line.includes("`" + record.fn + "`") && /has goals that (?:its tactic|proofs\/)/.test(line));
+  const goals = [];
+  let namedFailure = false;
+  for (const line of result.log.split(/\r?\n/)) {
+    if (/has goals that|^ERROR:|^error:/.test(line))
+      namedFailure = line.includes("`" + record.fn + "`") &&
+        /has goals that (?:its tactic doesn't prove|proofs\/ doesn't answer)/.test(line);
+    if (namedFailure && /\bgoal \S+, line \d+/.test(line)) goals.push(line);
+  }
   let native = "build-failed";
   if (result.code === 0) native = complete ? "proved" : "missing-evidence";
   else if (result.code === 1 && outputs.rti && outputs.rto && outputs.contracts &&
-           !outputs.theorem && !outputs.typing && namedFailure && goals.length)
+           !outputs.theorem && !outputs.typing && goals.length)
     native = "open-goal";
   return {...record, native, asExpected:native === record.expectedNative,
     bazelExit:result.code, outputs, goals:goals.slice(0,10), logSha256:hash(result.log)};
@@ -117,6 +122,12 @@ function main(args) {
       throw Error("The compiler changed during verification");
     report.status = report.targets.every(t => t.asExpected) ? "reproduced" : "incomplete";
   } catch (error) {
+    for (const t of report.targets) {
+      if (t.native !== "not-run") {
+        t.native = "untrusted";
+        t.asExpected = false;
+      }
+    }
     report.status = "unavailable";
     report.reason = error.message;
   }

@@ -20,10 +20,13 @@ revision=$(pin revision)
 git init -q "$root/upstream"
 git -C "$root/upstream" remote add origin "$(pin repository)"
 git -C "$root/upstream" sparse-checkout init --no-cone
-git -C "$root/upstream" sparse-checkout set --no-cone '/rattle/' '/x86-model/' '/antt/' '!/antt/mathlib/' '!/antt/port/'
+git -C "$root/upstream" sparse-checkout set --no-cone '/rattle/' '/x86-model/' '/antt/' '!/antt/mathlib/'
 git -C "$root/upstream" fetch --depth=1 --no-tags --filter=blob:none origin "$revision"
 git -C "$root/upstream" checkout -q --detach FETCH_HEAD
 test "$(git -C "$root/upstream" rev-parse HEAD)" = "$revision"
+for library in collections seplogic; do
+  test -d "$root/upstream/rattle/antt/port/$library/src"
+done
 curl --fail --silent --show-error --location --retry 3 --proto '=https' \
   "$(pin bazeliskUrl)" -o "$root/bin/bazel"
 echo "$(pin bazeliskSha256)  $root/bin/bazel" | sha256sum --check -

@@ -8,6 +8,19 @@ on:
       - v08/cases.js
       - v08/bootstrap.sh
       - v08/upstream.json
+      - v08/summary.js
+      - v07/overlap/**
+      - v07/swap/**
+      - v07/examples/**
+      - v07/trial/rule.rt
+      - v07/analyze.js
+      - v07/orders.js
+      - v07/parse.js
+      - v07/rules.js
+      - v03/spec.js
+      - v03/requirements.js
+      - compare.js
+      - engine.js
   workflow_dispatch:
 
 permissions: {}
