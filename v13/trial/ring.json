@@ -1,0 +1,10 @@
+{
+  "repo": "KiwiPopLLC/rokio",
+  "number": 13,
+  "head": "41de5564675495ec352466afaf9b3974b3719398",
+  "base": "131d3d411fe1d4a739a8f84ebf1f1b749bcef37b",
+  "path": "src/sync/broadcast.rt",
+  "git": "916005612d1032ede76c8b9d774537cba9c07780",
+  "sha256": "73e6d1be542d54e055332657c83ff2063d3b883acf024e2c744b60bf1899c47f",
+  "author": "jasonminsookim"
+}
