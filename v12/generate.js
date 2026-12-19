@@ -27,8 +27,13 @@ function sites(fn) {
   const w=i=>t[i]?.word;
   const start=fn.endOffset-fn.body.length;
   const params=parameters(fn),used=new Set(t.filter(x=>x.id).map(x=>x.word));
+  // Bound the work before enumerating parameter substitutions. The output
+  // budget by itself does not constrain the number of candidate sites.
+  if(params.size>64||t.length>32768) throw Error("Function exceeds the mutation work budget");
   function emit(operator,i,j,after) {
     const from=t[i].start,to=t[j].end;
+    if(out.length>=8192||to-from>4096||after.length>4096)
+      throw Error("Edits exceed the mutation work budget");
     out.push({operator,start:start+from,end:start+to,before:fn.body.slice(from,to),after});
   }
   const adj=(i,j)=>t[i]?.end===t[j]?.start;
@@ -57,6 +62,7 @@ function sites(fn) {
       continue;
     }
     if((a==="<"||a===">")&&simple(prev)&&simple(b)&&w(i-2)!==":"&&
+       !(a==="<"&&w(i+2)===">")&&
        !(w(i+2)==="("&&b[0]===b[0].toUpperCase())) {
       emit("boundary",i,i,a+"=");
       // A common mix-up is to clamp a bound with an unused witness.
@@ -78,7 +84,8 @@ function sites(fn) {
     // contracts. Check for an exact indexed-match idiom before proposing it.
     if(a==="if"&&t[i+1]?.id&&w(i+2)==="["&&t[i+3]?.id&&w(i+4)==="]"&&
         w(i+5)==="="&&w(i+6)==="="&&t[i+7]?.id&&w(i+8)==="{"&&w(i+9)==="return"&&
-        w(i+10)==="Some"&&w(i+11)==="("&&w(i+12)===w(i+3)&&w(i+13)===")"&&w(i+14)===";") {
+        w(i+10)==="Some"&&w(i+11)==="("&&w(i+12)===w(i+3)&&w(i+13)===")"&&w(i+14)===";"&&
+        !fn.body.slice(t[i+9].start,t[i+14].end).includes("/")) {
       const array=w(i+1),index=w(i+3),key=w(i+7);
       emit("adjacent-match",i+9,i+14,
         "if "+index+" + 1 < "+array+".len() && "+array+"["+index+" + 1] == "+key+
