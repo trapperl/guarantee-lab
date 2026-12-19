@@ -1,0 +1,52 @@
+name: Rattle native proof trial
+on:
+  push:
+    branches: [feature/v0.8-native-rattle]
+    paths:
+      - .github/workflows/rattle-native.yml
+      - v08/native.js
+      - v08/cases.js
+      - v08/bootstrap.sh
+      - v08/upstream.json
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  prove:
+    if: github.repository == 'trapperl/guarantee-lab' && github.ref == 'refs/heads/feature/v0.8-native-rattle'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out the public model and runner files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q .
+          git remote add origin "https://github.com/trapperl/guarantee-lab.git"
+          git fetch --depth=1 --filter=blob:none --no-tags origin "$GITHUB_SHA"
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git checkout FETCH_HEAD -- v08 v07/overlap v07/swap v07/examples v07/trial/rule.rt \
+            v07/analyze.js v07/orders.js v07/parse.js v07/rules.js v03/spec.js \
+            v03/requirements.js compare.js engine.js
+          node v08/native.js plan > "$RUNNER_TEMP/plan.json"
+      - name: Verify the pinned community compiler and fetch matching upstream source
+        shell: bash
+        run: bash v08/bootstrap.sh --community "$RUNNER_TEMP/gl"
+      - name: Build Rattle libraries and check AnTT goals
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/gl"
+          mkdir "$root/home"
+          env -i HOME="$root/home" LANG=C.UTF-8 PATH="$root/bin:$PATH" \
+            node v08/native.js verify "$root/upstream/rattle" | tee "$RUNNER_TEMP/native.json"
+      - name: Summarize native evidence
+        if: always()
+        shell: bash
+        run: |
+          if test -s "$RUNNER_TEMP/native.json"; then
+            node v08/summary.js "$RUNNER_TEMP/native.json" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No native evidence. See setup logs." >> "$GITHUB_STEP_SUMMARY"
+          fi
