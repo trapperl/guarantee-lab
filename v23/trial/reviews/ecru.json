@@ -1,0 +1,153 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "748ba3c15b44d0732988245717b7ebb609995e6fab6683e00e489f4cc82ca03d"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "checkout.py",
+          "1",
+          "15"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "van.py",
+          "1",
+          "8"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "order_summary"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "checkout.py",
+          "14",
+          "23"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "independent",
+      "route": [],
+      "reason": "For order_summary(3, 'collect'), _handling returns the collection fee before reaching the van branch that calls route_fee as delivery_cost. The collection fee drops from 125 to 100 cents, lowering the total from 5525 to 5500 cents while produce stays at 5400 cents.",
+      "evidence": [
+        [
+          "before",
+          "checkout.py",
+          3,
+          10
+        ],
+        [
+          "before",
+          "checkout.py",
+          14,
+          20
+        ],
+        [
+          "after",
+          "checkout.py",
+          6,
+          10
+        ],
+        [
+          "before",
+          "van.py",
+          4,
+          8
+        ],
+        [
+          "after",
+          "van.py",
+          4,
+          8
+        ]
+      ]
+    },
+    "evidence_hash": "ccbdcd51358d3f05ed847f2cfb5f2098202efd031283320b9f560d58ea5cf2df",
+    "job": "048fb03bdd016df2ca792b2d5237f8c4f3b8e95cd1c2e3f975e748a4a0e99e35"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "acf9733b0bece68c7ed830770b1a73605e661c007b247985ca1d8f756d948981"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "checkout.py",
+          "1",
+          "20"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "van.py",
+          "1",
+          "8"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "independent",
+      "route": [],
+      "reason": "For three crates with method 'collect', _handling returns the collection fee before reaching the van branch, so neither revision calls route_fee. The collection fee drops from 125 to 100 cents, reducing the total from 5525 to 5500 cents while produce stays at 5400 cents.",
+      "evidence": [
+        [
+          "before",
+          "checkout.py",
+          3,
+          11
+        ],
+        [
+          "after",
+          "checkout.py",
+          6,
+          10
+        ],
+        [
+          "before",
+          "checkout.py",
+          14,
+          20
+        ]
+      ]
+    },
+    "evidence_hash": "8f9ed05693eb0fe639a4fe27605d7f45a3d9f66776cc1b3c381d9b817460083c",
+    "job": "52036aeefdc62994468e180dbba859dfd83631ce8817f7c120d9a852002ae1ed"
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "d04404cc9deac9bb76e863c91cbd19a4a5b56422879c69e5dfb1cad97ca326dd"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "callers",
+        "params": [
+          "load_sequence"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "slips.py",
+          "1",
+          "15"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "river"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "staging.py",
+          "1",
+          "6"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "slips.py",
+          "13",
+          "18"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "runs.py",
+          "1",
+          "14"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "staging.py",
+          "4",
+          "6"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "propagated",
+      "route": [
+        "print_queue",
+        "_paperwork_tags",
+        "load_sequence"
+      ],
+      "reason": "print_queue passes the river load to _paperwork_tags, which calls load_sequence as plan with the exact measured crate list. The helper takes the first tag at each stop, so sorting ties by tag changes the printed stop 7 slip from PX9 to AX4 while stop 3 stays BY8.",
+      "evidence": [
+        [
+          "before",
+          "runs.py",
+          1,
+          6
+        ],
+        [
+          "before",
+          "slips.py",
+          4,
+          18
+        ],
+        [
+          "before",
+          "staging.py",
+          4,
+          6
+        ],
+        [
+          "after",
+          "staging.py",
+          4,
+          6
+        ]
+      ]
+    },
+    "evidence_hash": "2fe05b79c1c01b4f4c7cb61ca891775a066018bf3f634540fdf9d64dade4a8e8",
+    "job": "27621110eb35554a9c94783daaceb0c14a3b23d7ba8e84d15665162091fa3c16"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "f1ba9044993cc21c53b0c841c7b7e028c039f2fc253d0c3cd92d46e800cc8982"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "slips.py",
+          "1",
+          "18"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "staging.py",
+          "1",
+          "9"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "runs.py",
+          "1",
+          "10"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "propagated",
+      "route": [
+        "print_queue",
+        "_paperwork_tags",
+        "load_sequence"
+      ],
+      "reason": "For river, _paperwork_tags passes the exact measured crates to load_sequence via its alias plan and takes the first tag at each stop. Sorting tied crates by tag puts AX4 ahead of PX9, so print_queue changes the stop 7 slip from PX9 to AX4 while the stop 3 slip stays BY8.",
+      "evidence": [
+        [
+          "before",
+          "runs.py",
+          1,
+          6
+        ],
+        [
+          "before",
+          "slips.py",
+          4,
+          18
+        ],
+        [
+          "before",
+          "staging.py",
+          4,
+          6
+        ],
+        [
+          "after",
+          "staging.py",
+          4,
+          6
+        ]
+      ]
+    },
+    "evidence_hash": "2fe05b79c1c01b4f4c7cb61ca891775a066018bf3f634540fdf9d64dade4a8e8",
+    "job": "c03f1a9e0b10ccf1484547eacbf1c7d19b9cfb85578b36be1fc09a4b10a04558"
+  }
+}

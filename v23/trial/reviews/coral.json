@@ -1,0 +1,155 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "ba804d79bffaff60f03056b9e47197c0e114644e1c91ff19b721db344308091b"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "schedule.py",
+          "1",
+          "5"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "blocks.py",
+          "1",
+          "2"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "studio_cost"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "_room_charge"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "schedule.py",
+          "1",
+          "10"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "propagated",
+      "route": [
+        "studio_cost",
+        "_room_charge",
+        "session_count"
+      ],
+      "reason": "studio_cost passes 47 minutes and a rate of 8 to _room_charge, which multiplies session_count(47) by 8. Rounding the partial block up raises the count from 2 to 3 and the quote from 16 to 24 credits.",
+      "evidence": [
+        [
+          "before",
+          "schedule.py",
+          1,
+          10
+        ],
+        [
+          "before",
+          "blocks.py",
+          1,
+          2
+        ],
+        [
+          "after",
+          "blocks.py",
+          1,
+          2
+        ]
+      ]
+    },
+    "evidence_hash": "f6a42f1d892f4a5850a77f898b7b448521f39e4c3375ebc75b387abdc6e1709d",
+    "job": "0005600a0af3787fb81d11ea3f8fc77664b95299beac2abaff6e82c5a5d3f490"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "ea93ec6cda62e45eed04bc1c0c0ff8f9fbf40b71ea80a5217367b613868350c3"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "schedule.py",
+          "1",
+          "10"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "blocks.py",
+          "1",
+          "2"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "propagated",
+      "route": [
+        "studio_cost",
+        "_room_charge",
+        "session_count"
+      ],
+      "reason": "studio_cost passes 47 minutes and a rate of 8 to _room_charge, which calls session_count(47) once on both revisions. Rounding the partial 20-minute block up increases the count from 2 to 3, so multiplying by 8 raises the quote from 16 to 24 credits.",
+      "evidence": [
+        [
+          "before",
+          "schedule.py",
+          1,
+          10
+        ],
+        [
+          "before",
+          "blocks.py",
+          1,
+          2
+        ],
+        [
+          "after",
+          "blocks.py",
+          1,
+          2
+        ]
+      ]
+    },
+    "evidence_hash": "f6a42f1d892f4a5850a77f898b7b448521f39e4c3375ebc75b387abdc6e1709d",
+    "job": "a18c8fcd1bfd02cfcc76eb4557558d48d406edef7f1ee3d479e4f2a0b2e1ca98"
+  }
+}

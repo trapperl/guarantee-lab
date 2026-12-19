@@ -1,0 +1,147 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "aa8d16592c95c8e3fc7549c6f3fd0793458d69bbf18c70dfcd5983c117798014"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "search",
+        "params": [
+          "quote"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "ticket_desk.py",
+          "1",
+          "9"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "pier_fees.py",
+          "1",
+          "6"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "ticket_desk.py",
+          "6",
+          "19"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "independent",
+      "route": [],
+      "reason": "quote passes 'day' and 'tandem' to _fare, which returns the fixed day price before reaching the single-ticket branch that calls cycle_supplement. The day price itself rose from £14 to £16, so the change in the tandem supplement has no effect on this quote.",
+      "evidence": [
+        [
+          "before",
+          "ticket_desk.py",
+          6,
+          19
+        ],
+        [
+          "after",
+          "ticket_desk.py",
+          6,
+          10
+        ],
+        [
+          "before",
+          "pier_fees.py",
+          4,
+          6
+        ],
+        [
+          "after",
+          "pier_fees.py",
+          4,
+          6
+        ]
+      ]
+    },
+    "evidence_hash": "cc54b53e7b4a6c174c1c5f43dfc8d34dddacee81d8ba6bb009325ba34e904c48",
+    "job": "0a8ba7ab4cfa739c922e76f4b69e8da72a9e44352fef984324588bda7e92bfe5"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "8c5b8c2d3ee305b8ea109236327788dca8cfa9bcc8d66e762e67f25405afe6cc"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "ticket_desk.py",
+          "1",
+          "19"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "pier_fees.py",
+          "1",
+          "6"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "independent",
+      "route": [],
+      "reason": "quote forwards \"day\" and \"tandem\" to _fare, whose day branch returns before the single-ticket branch can call cycle_supplement. The fixed day fare itself rises from £14 to £16, so the tandem supplement change has no effect on this quote.",
+      "evidence": [
+        [
+          "before",
+          "ticket_desk.py",
+          14,
+          19
+        ],
+        [
+          "before",
+          "ticket_desk.py",
+          6,
+          10
+        ],
+        [
+          "after",
+          "ticket_desk.py",
+          6,
+          10
+        ]
+      ]
+    },
+    "evidence_hash": "2db687aedd562f3cfd227852aceae302fbc34446c489b0e91385f1b63de160fe",
+    "job": "20329acff1fa81ea097dddc4e508fb0919bb44acda3e55050a320c2ba52e8c61"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "7540523af66e0e8f75f2e1377c78982ea4c6ba2b4b811f2ba77d4a24afc5ba8f"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "search",
+        "params": [
+          "parse_acts"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "courtyard"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "stages.py",
+          "1",
+          "10"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "billing.py",
+          "1",
+          "7"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "stages.py",
+          "10",
+          "12"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "propagated",
+      "route": [
+        "headliner",
+        "parse_acts"
+      ],
+      "reason": "headliner passes the courtyard billing, exactly 'The Terns | Harbour Trio | Lumen', to parse_acts and returns lineup[0]. Sorting the parsed names changes that first act from The Terns to Harbour Trio.",
+      "evidence": [
+        [
+          "before",
+          "stages.py",
+          1,
+          12
+        ],
+        [
+          "before",
+          "billing.py",
+          4,
+          7
+        ],
+        [
+          "after",
+          "billing.py",
+          4,
+          7
+        ]
+      ]
+    },
+    "evidence_hash": "e10e1a99a52545f0fa7232f1c536c9ae6a0ecf101c32e903534bf8d08052610d",
+    "job": "9ab51ff36fec502dc29888926ab52c491bf3a26bf74203171ccc04d8434e7c45"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "4945e671d23901cefff6ecd21ecf55dddcf47aaa7ea963ad5e766e9b001ee4a1"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "stages.py",
+          "1",
+          "12"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "billing.py",
+          "1",
+          "7"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "propagated",
+      "route": [
+        "headliner",
+        "parse_acts"
+      ],
+      "reason": "headliner passes the exact courtyard billing to parse_acts and returns lineup[0]. Sorting the names moves Harbour Trio ahead of The Terns, so the reported headliner changes from The Terns to Harbour Trio.",
+      "evidence": [
+        [
+          "before",
+          "stages.py",
+          3,
+          12
+        ],
+        [
+          "before",
+          "billing.py",
+          4,
+          7
+        ],
+        [
+          "after",
+          "billing.py",
+          7,
+          7
+        ]
+      ]
+    },
+    "evidence_hash": "044bc5dd4467238449ab984a36c274dafea540692bfca47a2f590506f43a4137",
+    "job": "d32ea3a3e7dc1e836d032313ce998d2b5f80b4627d94f87a221225d0860ff274"
+  }
+}

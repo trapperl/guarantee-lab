@@ -1,0 +1,176 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "7fabcdd8bc479bc2b243d3f6195dbfcdb04002f28b6a57bb3b3dfcd18c44970e"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "dispatch.py",
+          "1",
+          "12"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "packing.py",
+          "1",
+          "6"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "dispatch.py",
+          "12",
+          "17"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "packing.py",
+          "4",
+          "6"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "dispatch.py",
+          "17",
+          "19"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "absorbed",
+      "route": [
+        "postage_cents",
+        "_packed_weight",
+        "envelope_grams"
+      ],
+      "reason": "postage_cents passes the explicit padded envelope to _packed_weight, which calls envelope_grams('padded') and adds its weight to 187 grams. The total rises from 211 to 218 grams, but both totals round up to three 100-gram blocks, so postage stays at 165 cents.",
+      "evidence": [
+        [
+          "before",
+          "dispatch.py",
+          3,
+          19
+        ],
+        [
+          "before",
+          "packing.py",
+          4,
+          6
+        ],
+        [
+          "after",
+          "packing.py",
+          4,
+          6
+        ]
+      ]
+    },
+    "evidence_hash": "5c5a6c330cb477260e4819f2312a2a8424b7e724b07d2ee799721eecbd62649a",
+    "job": "d93fe1b3520e027b1fa55d276aa54289d4c63aaaecc7c1bea101884670b46424"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "56965d8336f468e875792dbb2e9e04c824f9bb679fbb44ad8968c4f0fc8739d0"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "dispatch.py",
+          "1",
+          "18"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "packing.py",
+          "1",
+          "6"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "grams"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "dispatch.py",
+          "17",
+          "19"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "absorbed",
+      "route": [
+        "postage_cents",
+        "_packed_weight",
+        "envelope_grams"
+      ],
+      "reason": "_packed_weight calls envelope_grams with the explicit style 'padded' and adds the result to 187 grams, raising the packed weight from 211 to 218 grams. Both weights round up to three 100-gram blocks, so postage_cents still returns 165.",
+      "evidence": [
+        [
+          "before",
+          "dispatch.py",
+          3,
+          19
+        ],
+        [
+          "before",
+          "packing.py",
+          4,
+          6
+        ],
+        [
+          "after",
+          "packing.py",
+          4,
+          6
+        ]
+      ]
+    },
+    "evidence_hash": "5c5a6c330cb477260e4819f2312a2a8424b7e724b07d2ee799721eecbd62649a",
+    "job": "5cc858ca2b7befc87c815bdff6b12ee39a3c806c4d344db4725032722de55ac2"
+  }
+}

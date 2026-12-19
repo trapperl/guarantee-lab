@@ -1,0 +1,147 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "067b9f6f7ca1c9e47773362d1563fb98e5d66b140a6140dbe40924fd5deb1dd0"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "search",
+        "params": [
+          "_slug"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "file_name"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "slugs.py",
+          "1",
+          "2"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "assets.py",
+          "1",
+          "11"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "assets.py",
+          "10",
+          "12"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "bypassed",
+      "route": [],
+      "reason": "file_name passes Cloud Sketch.png to _png_name, which recognizes the .png suffix and returns the title unchanged before calling slugify. Both revisions therefore return Cloud Sketch.png regardless of the separator change.",
+      "evidence": [
+        [
+          "before",
+          "assets.py",
+          1,
+          12
+        ],
+        [
+          "before",
+          "slugs.py",
+          1,
+          2
+        ],
+        [
+          "after",
+          "slugs.py",
+          1,
+          2
+        ]
+      ]
+    },
+    "evidence_hash": "32dad21d66bc124cffdc1fc60a1259483ac2acd0d96ade4f106aebf1bc7f18dc",
+    "job": "a9a312fafedcc2c76276c1c5214d5749d8ec257b0a85928af8eafe2ca43d582f"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "96d8c7ed9c187443b88354f48234d20d125a365d9b78f8310a6efe6c67d45d94"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "assets.py",
+          "1",
+          "12"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "slugs.py",
+          "1",
+          "2"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "bypassed",
+      "route": [],
+      "reason": "file_name passes Cloud Sketch.png to _png_name, which sees the .png suffix and returns the original title before calling slugify. Both revisions therefore return Cloud Sketch.png unchanged.",
+      "evidence": [
+        [
+          "before",
+          "assets.py",
+          1,
+          12
+        ],
+        [
+          "before",
+          "slugs.py",
+          1,
+          2
+        ],
+        [
+          "after",
+          "slugs.py",
+          1,
+          2
+        ]
+      ]
+    },
+    "evidence_hash": "32dad21d66bc124cffdc1fc60a1259483ac2acd0d96ade4f106aebf1bc7f18dc",
+    "job": "4145c5661c894de21652b6660e7eddfefac312f264a3fa9c51aa209a9f88ae40"
+  }
+}

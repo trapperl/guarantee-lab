@@ -1,0 +1,114 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "4b6781e4b23e1053961e48b0dbe84e5fc878fbbe6a036f20e9c4bbf88cab276b"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "shelf.py",
+          "1",
+          "8"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "labels.py",
+          "1",
+          "2"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "independent",
+      "route": [],
+      "reason": "With bagged=False, bin_card skips the only call to labels.bag_tag on both revisions. Its own loose-goods branch changes the prefix and uppercases the code, so the result changes from loose-oats to BULK/OATS.",
+      "evidence": [
+        [
+          "before",
+          "shelf.py",
+          4,
+          8
+        ],
+        [
+          "after",
+          "shelf.py",
+          4,
+          8
+        ]
+      ]
+    },
+    "evidence_hash": "d36c436a0206ad9a35539d75543ed974a3b090f84d70f690baec58a112b034dc",
+    "job": "2d168c385cb49a48cae5ebdb2d69718d890b29a43ae88b56d3118df40c4eb1a4"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "8560cf794f1fe81d15ef75c9d33b9f04d8c78d61fc6c9ed8c17437f82c97206a"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "shelf.py",
+          "1",
+          "8"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "labels.py",
+          "1",
+          "2"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "independent",
+      "route": [],
+      "reason": "With bagged=False, bin_card skips the only call to bag_tag in both revisions. Its own loose-goods branch now uppercases the code and uses the BULK/ prefix, changing loose-oats to BULK/OATS.",
+      "evidence": [
+        [
+          "before",
+          "shelf.py",
+          4,
+          8
+        ],
+        [
+          "after",
+          "shelf.py",
+          4,
+          8
+        ]
+      ]
+    },
+    "evidence_hash": "d36c436a0206ad9a35539d75543ed974a3b090f84d70f690baec58a112b034dc",
+    "job": "fa46e0e0987821ffd693562e805f6bcd95134926913689b6a614e18095ed56de"
+  }
+}

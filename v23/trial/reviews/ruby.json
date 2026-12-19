@@ -1,0 +1,207 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "23b632b641f2d87929ea2a99c68749e1e825fddeda7d55827a3b14f998c99878"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "search",
+        "params": [
+          "def tableize"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "def pluralize"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "def underscore"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "inflection.py",
+          "20",
+          "57"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "inflection.py",
+          "281",
+          "355"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "inflection.py",
+          "394",
+          "415"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "propagated",
+      "route": [
+        "tableize",
+        "pluralize"
+      ],
+      "reason": "tableize uses underscore to lowercase 'Potato' to 'potato', then calls pluralize with that exact argument and returns its result directly. Adding 'potat' to the -oes rule makes it match before the fallback that appends 's', changing the caller's result from 'potatos' to 'potatoes'.",
+      "evidence": [
+        [
+          "before",
+          "inflection.py",
+          334,
+          348
+        ],
+        [
+          "before",
+          "inflection.py",
+          410,
+          413
+        ],
+        [
+          "before",
+          "inflection.py",
+          297,
+          303
+        ],
+        [
+          "before",
+          "inflection.py",
+          32,
+          39
+        ],
+        [
+          "after",
+          "inflection.py",
+          32,
+          32
+        ]
+      ]
+    },
+    "evidence_hash": "8863a9e85f6f210e4b7d8414f807a3fd6f80d8f0e0b16a25e191f00d3ebfe20f",
+    "job": "4138f856d3f694dce1f9877c4d476038e26a1886407545bdfbc456a635876b15"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "af4b521568b87bb5918b37c03c2cf6b42a1dd96227ff9286bb95a2b0ded8f047"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "inflection.py",
+          "260",
+          "308"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "inflection.py",
+          "330",
+          "352"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "def underscore"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "inflection.py",
+          "24",
+          "53"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "inflection.py",
+          "394",
+          "420"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "propagated",
+      "route": [
+        "tableize",
+        "pluralize"
+      ],
+      "reason": "On both revisions, tableize uses underscore to lowercase 'Potato' and directly returns pluralize('potato'). Adding 'potat' to the rule for words ending in 'o' makes it match before the fallback that appends 's', changing the caller's result from 'potatos' to 'potatoes'.",
+      "evidence": [
+        [
+          "before",
+          "inflection.py",
+          334,
+          348
+        ],
+        [
+          "before",
+          "inflection.py",
+          410,
+          413
+        ],
+        [
+          "before",
+          "inflection.py",
+          297,
+          303
+        ],
+        [
+          "before",
+          "inflection.py",
+          32,
+          39
+        ],
+        [
+          "after",
+          "inflection.py",
+          32,
+          32
+        ]
+      ]
+    },
+    "evidence_hash": "8863a9e85f6f210e4b7d8414f807a3fd6f80d8f0e0b16a25e191f00d3ebfe20f",
+    "job": "9f235ca94c112af2e3496994cde24678ab615a5f1ea7fb5eaa556de7a3e213d5"
+  }
+}

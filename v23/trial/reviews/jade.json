@@ -1,0 +1,193 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "bbd6ea4d869581c119fef851717a019a7005b36e17348959085ead9be3b7c23c"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "search",
+        "params": [
+          "def "
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "soak"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "return"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "studio.py",
+          "1",
+          "17"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "kiln.py",
+          "1",
+          "11"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "glazes.py",
+          "1",
+          "11"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "glazes.py",
+          "1",
+          "11"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "propagated",
+      "route": [
+        "unload_at",
+        "_opening_time",
+        "cycle_minutes",
+        "hold_minutes"
+      ],
+      "reason": "The finish 'celadon' passes unchanged through _opening_time and cycle_minutes to hold_minutes, imported as soak. Raising the hold from 15 to 25 minutes adds ten minutes to the full cycle, so the 08:30 load's unloading time moves from 22:45 to 22:55.",
+      "evidence": [
+        [
+          "before",
+          "studio.py",
+          6,
+          17
+        ],
+        [
+          "before",
+          "kiln.py",
+          3,
+          11
+        ],
+        [
+          "before",
+          "glazes.py",
+          4,
+          7
+        ],
+        [
+          "after",
+          "glazes.py",
+          4,
+          7
+        ]
+      ]
+    },
+    "evidence_hash": "507b22b0f66e199f5378753fe6a89374fe4d60176e1e7272541c058a945fbc0f",
+    "job": "46912530059e360da63b0d2b8998d6c61c8766c77adfd55a7b8b6913aebdac52"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "01c1c66429faf27b5a9724e1483fdffa6575178d59905342a744f23acd5faba2"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "studio.py",
+          "1",
+          "17"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "kiln.py",
+          "1",
+          "11"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "glazes.py",
+          "1",
+          "7"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "propagated",
+      "route": [
+        "unload_at",
+        "_opening_time",
+        "cycle_minutes",
+        "hold_minutes"
+      ],
+      "reason": "Both revisions pass celadon unchanged to hold_minutes through its alias soak. Increasing the hold from 15 to 25 minutes adds ten minutes to the cycle, so the 08:30 load's displayed unloading time moves from 22:45 to 22:55.",
+      "evidence": [
+        [
+          "before",
+          "studio.py",
+          6,
+          17
+        ],
+        [
+          "before",
+          "kiln.py",
+          3,
+          11
+        ],
+        [
+          "before",
+          "glazes.py",
+          4,
+          7
+        ],
+        [
+          "after",
+          "glazes.py",
+          4,
+          7
+        ]
+      ]
+    },
+    "evidence_hash": "507b22b0f66e199f5378753fe6a89374fe4d60176e1e7272541c058a945fbc0f",
+    "job": "686270164d0a809323c4df65f002102e41a211440d93b99456e6101f8f9dd723"
+  }
+}

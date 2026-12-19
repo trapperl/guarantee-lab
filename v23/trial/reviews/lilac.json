@@ -1,0 +1,129 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "40e2f1671fa94847d7d854734be615838e81c5555eb82c773c5ab72bd454474d"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "programme.py",
+          "1",
+          "9"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "lettering.py",
+          "1",
+          "6"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "card_title"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "programme.py",
+          "12",
+          "17"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "bypassed",
+      "route": [],
+      "reason": "card_title passes the supplied artwork to _heading, which returns the nonblank stripped text 'RIVER | ROAD' before calling film_title. Both revisions therefore return the same artwork regardless of the change to hyphen capitalization.",
+      "evidence": [
+        [
+          "before",
+          "programme.py",
+          6,
+          17
+        ],
+        [
+          "after",
+          "lettering.py",
+          4,
+          7
+        ]
+      ]
+    },
+    "evidence_hash": "50d23724a788695253609e12757a76d072b9aca9c269ca37120b47e99d448fd7",
+    "job": "7bd424895a287cd3dcc404b7bd8a629c5bffc1448b123f5001e50a5a63ff1807"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "8472a49fb8fdc323fdc02bfdd809e0a6c148c9bec7802741efc5c594161fd4d4"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "programme.py",
+          "1",
+          "20"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "lettering.py",
+          "1",
+          "6"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "bypassed",
+      "route": [],
+      "reason": "card_title passes the nonblank artwork to _heading, which returns artwork.strip() before calling film_title. Both revisions therefore return RIVER | ROAD and record zero calls to the changed formatter.",
+      "evidence": [
+        [
+          "before",
+          "programme.py",
+          6,
+          17
+        ],
+        [
+          "after",
+          "lettering.py",
+          4,
+          7
+        ]
+      ]
+    },
+    "evidence_hash": "50d23724a788695253609e12757a76d072b9aca9c269ca37120b47e99d448fd7",
+    "job": "65ab12bcc1e1e833e2006ca2a21c74bffb4aa6ed057d8f035cb7c33349dcfe35"
+  }
+}

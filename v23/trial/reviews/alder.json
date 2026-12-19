@@ -1,0 +1,153 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "3b35ecc8181240d44c52bf300bc42097f4b982b5a42718624a4ee521da0db43b"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "search",
+        "params": [
+          "dispatch_order"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "duty.py",
+          "1",
+          "8"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "workorders.py",
+          "1",
+          "8"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "propagated",
+      "route": [
+        "issue_next",
+        "dispatch_order"
+      ],
+      "reason": "issue_next passes the measured request list unchanged to dispatch_order and assigns queue[0] to Sam. Both requests have priority 2, so the original stable sort kept M31 first, while the new room tie-breaker puts M32 in room 104 ahead of M31 in room 218.",
+      "evidence": [
+        [
+          "before",
+          "duty.py",
+          1,
+          8
+        ],
+        [
+          "before",
+          "workorders.py",
+          4,
+          8
+        ],
+        [
+          "after",
+          "workorders.py",
+          4,
+          8
+        ]
+      ]
+    },
+    "evidence_hash": "1eea6b187dc9e7f8bf968cd00e79cf5ce20f3a74e5ab7e3c5e19034c1b001416",
+    "job": "c1ebd810f4045e6039e2ecf6ae688161944c32c1c027b6a16e8e428c79abb78b"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "3c3e3fc63bba77e1b41dc10202b606fc060595c48fc43e34cd13af72ef8a6d29"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "duty.py",
+          "1",
+          "6"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "workorders.py",
+          "1",
+          "8"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "return"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "duty.py",
+          "4",
+          "8"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "propagated",
+      "route": [
+        "issue_next",
+        "dispatch_order"
+      ],
+      "reason": "issue_next passes the measured request list unchanged to dispatch_order and assigns the first returned work order to Sam. Both requests have priority 2, so the original sort kept M31 first in input order, while the new room tie-breaker puts M32 in room 104 ahead of M31 in room 218.",
+      "evidence": [
+        [
+          "before",
+          "duty.py",
+          4,
+          8
+        ],
+        [
+          "before",
+          "workorders.py",
+          4,
+          8
+        ],
+        [
+          "after",
+          "workorders.py",
+          4,
+          8
+        ]
+      ]
+    },
+    "evidence_hash": "5755b61235e44fb78f6921186bd324d29cf864598614c8f3de936647a6eda486",
+    "job": "b277f5e7cff8e57874d7d3833815d2184da335430065d2a80be4bfbec0855a7b"
+  }
+}

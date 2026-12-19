@@ -1,0 +1,141 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "b23960dd89854d082b6d3529f9dd1cb3ee2ce166c677e0e556de1fea4be7aab5"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "search",
+        "params": [
+          "def match"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "def compare"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "semver.py",
+          "40",
+          "105"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "semver.py",
+          "40",
+          "102"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "absorbed",
+      "route": [
+        "match",
+        "compare"
+      ],
+      "reason": "match strips the <= prefix and passes the two measured version strings directly to compare. Ignoring build metadata changes the comparison from -1 to 0, but <= accepts both values, so match returns True on both revisions.",
+      "evidence": [
+        [
+          "before",
+          "semver.py",
+          40,
+          74
+        ],
+        [
+          "before",
+          "semver.py",
+          77,
+          102
+        ],
+        [
+          "after",
+          "semver.py",
+          51,
+          71
+        ],
+        [
+          "after",
+          "semver.py",
+          74,
+          99
+        ]
+      ]
+    },
+    "evidence_hash": "141beb5a84ec93bc40182fd8058c7b75890dd4c49b71c0f20322f99e06c47858",
+    "job": "c49c1fe2f65d5c98f9455e1d631a90cc23ea04ffd100e783dc6c0fb581a677a0"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "7afdee7f7e5ee15a748b3eb1881cfcad8e53b20e927ec68e63459f491d38894b"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "semver.py",
+          "40",
+          "109"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "absorbed",
+      "route": [
+        "match",
+        "compare"
+      ],
+      "reason": "match strips the <= prefix and passes the two measured versions directly to compare. Ignoring build metadata changes the comparison from -1 to 0, and match returns True in both revisions because <= accepts both values.",
+      "evidence": [
+        [
+          "before",
+          "semver.py",
+          40,
+          74
+        ],
+        [
+          "after",
+          "semver.py",
+          51,
+          71
+        ],
+        [
+          "before",
+          "semver.py",
+          77,
+          102
+        ]
+      ]
+    },
+    "evidence_hash": "a9d18eccb532f288bfd7f9f0a2cbb305512d3ea1213641189f1710d6e18fbc20",
+    "job": "dca2fb2374954cd6bab3d16bf74aa84412207a6ce8f5cf4f13bf34d7f3c4cc85"
+  }
+}

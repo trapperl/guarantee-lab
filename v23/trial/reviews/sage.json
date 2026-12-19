@@ -1,0 +1,167 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "0a3e8f307eb16557caff29e8b6ed5477a877197519ac2da920f44d6584b45b11"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "search",
+        "params": [
+          "def "
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "semver.py",
+          "1",
+          "52"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "semver.py",
+          "53",
+          "115"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "semver.py",
+          "10",
+          "47"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "propagated",
+      "route": [
+        "match",
+        "compare",
+        "parse"
+      ],
+      "reason": "match passes 1.2.3-rc.0+build.0 unchanged to compare, which parses it first and previously ranked it below 1.2.3, so match returned True. The revised prerelease pattern rejects the 0 in rc.0, so parse raises ValueError and the exception propagates through compare and match.",
+      "evidence": [
+        [
+          "before",
+          "semver.py",
+          18,
+          26
+        ],
+        [
+          "before",
+          "semver.py",
+          64,
+          84
+        ],
+        [
+          "before",
+          "semver.py",
+          87,
+          112
+        ],
+        [
+          "after",
+          "semver.py",
+          18,
+          42
+        ]
+      ]
+    },
+    "evidence_hash": "c340e03462ead882409a53b201004cca90ee7ca6e3263bb8970e80a10cc70d28",
+    "job": "270853cf3832272e2991514357fe248a48dc2cd903538e8663ca931cdd5de19b"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "971d90222cc2a483bc0b4de6fca5494a4d97602991677e96f5c09f13033e551b"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "semver.py",
+          "1",
+          "65"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "semver.py",
+          "66",
+          "118"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "propagated",
+      "route": [
+        "match",
+        "compare",
+        "parse"
+      ],
+      "reason": "match passes 1.2.3-rc.0+build.0 unchanged to compare, which parses it first and previously ranked it below 1.2.3, making the < test True. The revised pattern excludes 0 at the start of each prerelease identifier, so the 0 in rc.0 makes parse raise ValueError, which escapes through compare and match.",
+      "evidence": [
+        [
+          "before",
+          "semver.py",
+          87,
+          112
+        ],
+        [
+          "before",
+          "semver.py",
+          64,
+          84
+        ],
+        [
+          "before",
+          "semver.py",
+          36,
+          50
+        ],
+        [
+          "before",
+          "semver.py",
+          18,
+          25
+        ],
+        [
+          "after",
+          "semver.py",
+          18,
+          25
+        ]
+      ]
+    },
+    "evidence_hash": "9c78bd17b56fdbd0e6d00b36b958d73593ca21f27c664df36717d7addd1373de",
+    "job": "3863e9d8d54ee29278814fdde70e90adb1e7b5acc1fedc73f0ef699c7077557f"
+  }
+}

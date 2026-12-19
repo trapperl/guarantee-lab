@@ -1,0 +1,138 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "ade56113f8209f6ff72d32065aaa039a21af721c3086bdc523a6c3eb67ed3202"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/email/_parseaddr.py",
+          "43",
+          "90"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/email/_parseaddr.py",
+          "147",
+          "171"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "propagated",
+      "route": [
+        "parsedate",
+        "parsedate_tz"
+      ],
+      "reason": "parsedate forwards '0' unchanged to parsedate_tz, which previously returned None because there was only one date field, so parsedate returned None too. The new wrapper indexes res[9] when _parsedate_tz returns None, and the resulting TypeError escapes parsedate.",
+      "evidence": [
+        [
+          "before",
+          "Lib/email/_parseaddr.py",
+          153,
+          159
+        ],
+        [
+          "before",
+          "Lib/email/_parseaddr.py",
+          45,
+          74
+        ],
+        [
+          "after",
+          "Lib/email/_parseaddr.py",
+          45,
+          89
+        ]
+      ]
+    },
+    "evidence_hash": "4db82be3753afe820a3b4eec402435fdccb9223ca16ff8b3b5cf70d0afabefee",
+    "job": "a028bd3119805b0df339d7628e91dc1c3747963aafa7a11b209a42357d946497"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "684e235f4ecbfc32f36fe1b6ef244de56aa53c3a5566b11df67d5bbd1c751b65"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/email/_parseaddr.py",
+          "45",
+          "92"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "Lib/email/_parseaddr.py",
+          "151",
+          "162"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "propagated",
+      "route": [
+        "parsedate",
+        "parsedate_tz"
+      ],
+      "reason": "On both revisions parsedate passes '0' directly to parsedate_tz. The single field previously yielded None, which parsedate returned unchanged, but the new wrapper indexes the helper’s None result at res[9], raising a TypeError that escapes parsedate.",
+      "evidence": [
+        [
+          "before",
+          "Lib/email/_parseaddr.py",
+          153,
+          159
+        ],
+        [
+          "before",
+          "Lib/email/_parseaddr.py",
+          45,
+          74
+        ],
+        [
+          "after",
+          "Lib/email/_parseaddr.py",
+          45,
+          89
+        ],
+        [
+          "after",
+          "Lib/email/_parseaddr.py",
+          170,
+          176
+        ]
+      ]
+    },
+    "evidence_hash": "7847388c9fa2281c405daa8552f4275a92c46a731cde3cafb80bf66e3846e0ec",
+    "job": "db697457b297ab6e1d77c7b754613af553210ede78475c369af7250b6642dbd4"
+  }
+}

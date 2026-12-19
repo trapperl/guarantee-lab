@@ -1,0 +1,144 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "2be7d6ec91e937b9debea1cbf8709c6271094633c2e0312edabca489f559b0e6"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "callers",
+        "params": [
+          "room_label"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "directory.py",
+          "1",
+          "7"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "signage.py",
+          "1",
+          "3"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "EAST_WING"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "other",
+      "route": [
+        "directory_lines",
+        "room_label"
+      ],
+      "reason": "directory_lines calls room_label for rooms 12, 14 and 17, never for room 7. All three numbers already have two digits, so zero-padding leaves the directory lines unchanged.",
+      "evidence": [
+        [
+          "before",
+          "directory.py",
+          1,
+          7
+        ],
+        [
+          "before",
+          "signage.py",
+          1,
+          3
+        ],
+        [
+          "after",
+          "signage.py",
+          1,
+          3
+        ]
+      ]
+    },
+    "evidence_hash": "d0d41a4f15d38f90b76f6e3748edc459633b459bb8acf1d1e0f6bd053ca8dd56",
+    "job": "1c1ec0ac6dcb536fd485d8693ec526885c36fbcbc20e2d1609194c933e98f0c3"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "8f97d06133e48fdb72daf4e7310b9d5061533dd5f464552a6d2300c0e0f83128"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "directory.py",
+          "1",
+          "7"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "signage.py",
+          "1",
+          "3"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "other",
+      "route": [
+        "directory_lines",
+        "room_label"
+      ],
+      "reason": "directory_lines calls room_label for the EAST_WING keys 12, 14 and 17, so none of the three calls on either revision matches room 7. Each key already has two digits, so zero padding leaves all three directory lines unchanged.",
+      "evidence": [
+        [
+          "before",
+          "directory.py",
+          1,
+          7
+        ],
+        [
+          "before",
+          "signage.py",
+          1,
+          3
+        ],
+        [
+          "after",
+          "signage.py",
+          1,
+          3
+        ]
+      ]
+    },
+    "evidence_hash": "d0d41a4f15d38f90b76f6e3748edc459633b459bb8acf1d1e0f6bd053ca8dd56",
+    "job": "6bea7895082c8bc214b3566c61f38440412063a02ab8ca9cac961da259a2597b"
+  }
+}

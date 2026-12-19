@@ -1,0 +1,152 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "20e35653146684b640048d9a5781034fc97a84e69f18f2261bab50799dfa1146"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "search",
+        "params": [
+          " "
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "panel_length"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "fabric.py",
+          "3",
+          "16"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "cutting.py",
+          "4",
+          "10"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "absorbed",
+      "route": [
+        "order_size",
+        "_roll_usage",
+        "panel_length"
+      ],
+      "reason": "For order_size(90, 2), _roll_usage calls panel_length(90) through its alias cut_length and doubles the result. The longer hem raises the total from 208 to 212 cm, but order_size rounds both up to nine 25 cm units, or 225 cm.",
+      "evidence": [
+        [
+          "before",
+          "fabric.py",
+          3,
+          16
+        ],
+        [
+          "before",
+          "cutting.py",
+          4,
+          10
+        ],
+        [
+          "after",
+          "cutting.py",
+          9,
+          9
+        ]
+      ]
+    },
+    "evidence_hash": "a33ec3be546518179376004d1087cf19e04effd00ec8c34f0ea98d71511d6fb0",
+    "job": "5c8da0c9a66be46eff79ed9cc5006a12b6f0b8715852a0f5f278a1498e8d5faa"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "97bbd913d791d2fbb6f0132cc07deb5672fba11c6a219d70f407cc1242eeaa61"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "fabric.py",
+          "1",
+          "16"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "cutting.py",
+          "1",
+          "10"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "return"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "absorbed",
+      "route": [
+        "order_size",
+        "_roll_usage",
+        "panel_length"
+      ],
+      "reason": "_roll_usage calls panel_length(90) through the alias cut_length and doubles its result, so the longer hem raises the required fabric from 208 to 212 cm. order_size rounds both totals up to nine 25 cm units, returning 225 cm in either revision.",
+      "evidence": [
+        [
+          "before",
+          "fabric.py",
+          3,
+          16
+        ],
+        [
+          "before",
+          "cutting.py",
+          4,
+          10
+        ],
+        [
+          "after",
+          "cutting.py",
+          8,
+          10
+        ]
+      ]
+    },
+    "evidence_hash": "dcf7435ca223d7972b058955bff441eaa5682816774bf59257ad5ced3213b7e4",
+    "job": "5e134048071c2a014120880c30e09fc73dfe463e171d0790f2d6ffe155824386"
+  }
+}

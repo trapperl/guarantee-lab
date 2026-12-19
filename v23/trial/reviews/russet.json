@@ -1,0 +1,201 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "8914863cfc4aef437b8af171e64d0aae5aaec38f7c12a1f3a9c82c2c0df1a22b"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "search",
+        "params": [
+          "tableize"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "pluralize"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "inflection.py",
+          "281",
+          "348"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "inflection.py",
+          "30",
+          "50"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "inflection.py",
+          "365",
+          "405"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "inflection.py",
+          "406",
+          "416"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "other",
+      "route": [
+        "tableize",
+        "pluralize"
+      ],
+      "reason": "tableize converts SweetPotato to sweet_potato and passes that whole string to pluralize, so it never calls pluralize with potato alone. The new rule matches the potato suffix and changes the returned table name from sweet_potatos to sweet_potatoes.",
+      "evidence": [
+        [
+          "before",
+          "inflection.py",
+          334,
+          348
+        ],
+        [
+          "before",
+          "inflection.py",
+          410,
+          413
+        ],
+        [
+          "before",
+          "inflection.py",
+          297,
+          303
+        ],
+        [
+          "before",
+          "inflection.py",
+          32,
+          39
+        ],
+        [
+          "after",
+          "inflection.py",
+          32,
+          32
+        ]
+      ]
+    },
+    "evidence_hash": "8863a9e85f6f210e4b7d8414f807a3fd6f80d8f0e0b16a25e191f00d3ebfe20f",
+    "job": "a547511e99e78ae088ed2b23171772b1d074c9922d6b7ea5613efd20832cc043"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "b7b7a0135f5b1f365a534bdd5d5f9dbce8dbbb27353d800f51a883a98094244e"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "inflection.py",
+          "281",
+          "350"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "def underscore"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "inflection.py",
+          "25",
+          "50"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "inflection.py",
+          "394",
+          "419"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "other",
+      "route": [
+        "tableize",
+        "pluralize"
+      ],
+      "reason": "On both revisions, tableize converts SweetPotato to sweet_potato with underscore and calls pluralize once with that full string, so the argument never equals potato. The new rule matches the potato suffix before the fallback can append s, changing the returned table name from sweet_potatos to sweet_potatoes.",
+      "evidence": [
+        [
+          "before",
+          "inflection.py",
+          334,
+          348
+        ],
+        [
+          "before",
+          "inflection.py",
+          410,
+          413
+        ],
+        [
+          "before",
+          "inflection.py",
+          297,
+          303
+        ],
+        [
+          "before",
+          "inflection.py",
+          32,
+          39
+        ],
+        [
+          "after",
+          "inflection.py",
+          32,
+          39
+        ]
+      ]
+    },
+    "evidence_hash": "9d6a5a11516b4c4e54e1b2252eff07bb286c4822d4c9d6f32ee7eb37c1085843",
+    "job": "614f6d753e18c96f47f881fb77113569ba710a4c7efe0f4060aa22be112eb8a4"
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "b7e1e64f60652c3b9de185caf219b8e4004779d8ef6bedfbdcf820bf33dcbf82"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "search",
+        "params": [
+          "period"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "filing.py",
+          "1",
+          "10"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "periods.py",
+          "6",
+          "9"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "periods.py",
+          "6",
+          "11"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "bypassed",
+      "route": [],
+      "reason": "The regular expression in filing_folder requires a two-digit month, so '2025-3' fails the check and the caller returns None on both revisions. It never calls period_start, where the new length check would raise ValueError.",
+      "evidence": [
+        [
+          "before",
+          "filing.py",
+          6,
+          10
+        ],
+        [
+          "before",
+          "periods.py",
+          6,
+          9
+        ],
+        [
+          "after",
+          "periods.py",
+          6,
+          11
+        ]
+      ]
+    },
+    "evidence_hash": "62477453997e1511d03034a73fa2113a105d65777cdbae61d7b5e670c8feb0d4",
+    "job": "0a47c2f8756660c9a04b73cb4273ae364e8df09635b8e145442455ff0c1ce09c"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "7cba0e0c51a4605e8949dc70d19da17ca67f1e5764cbad7768500bb8c80f6a63"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "filing.py",
+          "1",
+          "10"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "periods.py",
+          "1",
+          "9"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "bypassed",
+      "route": [],
+      "reason": "The filing_folder regex requires a two-digit month from 01 through 12, so '2025-3' returns None before period_start is called on either revision. The new ValueError in period_start therefore has no effect on the caller.",
+      "evidence": [
+        [
+          "before",
+          "filing.py",
+          6,
+          10
+        ],
+        [
+          "before",
+          "periods.py",
+          6,
+          9
+        ],
+        [
+          "after",
+          "periods.py",
+          8,
+          10
+        ]
+      ]
+    },
+    "evidence_hash": "890d659c7757d145567be95ebeae3045f72f2d8df93578a8aa36048af763761e",
+    "job": "c1473f1d28c82ac67af771c418b38d20df8b6a1d1156feb8add900d207181419"
+  }
+}

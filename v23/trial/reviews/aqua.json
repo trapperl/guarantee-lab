@@ -1,0 +1,170 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "36d76850d12e134fe5a2560848dd9c559479ac25017b5fb03d600fc7c27afe54"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "search",
+        "params": [
+          "handling"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "checkout.py",
+          "1",
+          "5"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "rates.py",
+          "1",
+          "2"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "_billable_fee"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "quote_postage"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "checkout.py",
+          "1",
+          "10"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "absorbed",
+      "route": [
+        "quote_postage",
+        "_billable_fee",
+        "local_fee"
+      ],
+      "reason": "quote_postage passes 480 unchanged to _billable_fee, which calls local_fee(480) through the alias handling. The fee rises from 38 to 42 cents, but both values fall below the 50-cent minimum, so the quote stays at 50 cents.",
+      "evidence": [
+        [
+          "before",
+          "checkout.py",
+          1,
+          10
+        ],
+        [
+          "before",
+          "rates.py",
+          1,
+          2
+        ],
+        [
+          "after",
+          "rates.py",
+          2,
+          2
+        ]
+      ]
+    },
+    "evidence_hash": "fee867721eea2c28c073910ed1c6911bfb7cfc931d606287c29db78f53174f9a",
+    "job": "3a93ac4448fa3f4e2ae5ba85a02ab0264515070a9629be5ab0e65ccd1bfe3b5f"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "937b95aea75c5a64e15a04166f99a77087e23f79fa3ab13f9f4a706ef67ccc91"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "checkout.py",
+          "1",
+          "10"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "rates.py",
+          "1",
+          "2"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "after",
+          "rates.py",
+          "1",
+          "2"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "absorbed",
+      "route": [
+        "quote_postage",
+        "_billable_fee",
+        "local_fee"
+      ],
+      "reason": "quote_postage passes 480 through _billable_fee to local_fee under its alias handling. The fee increases from 38 to 42 cents, but max(50, handling(weight_g)) keeps the quote at 50 cents in both revisions.",
+      "evidence": [
+        [
+          "before",
+          "checkout.py",
+          1,
+          10
+        ],
+        [
+          "before",
+          "rates.py",
+          1,
+          2
+        ],
+        [
+          "after",
+          "rates.py",
+          1,
+          2
+        ]
+      ]
+    },
+    "evidence_hash": "8d8d969024fbc81509455e04b2c32bccdbd91a7a507b8610ea027b0f7f30f932",
+    "job": "b75a099d970494afe31ce906fe785ce0c378b0f003c9f6c97ed2d0853fc76206"
+  }
+}

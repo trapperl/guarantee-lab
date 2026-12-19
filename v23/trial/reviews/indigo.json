@@ -1,0 +1,168 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "68ca5eb33fc48ff2a5759a68a93aed01b9ca3d19c81106cffdda20ac48717c6b"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "callers",
+        "params": [
+          "parse_sample"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "display.py",
+          "1",
+          "19"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "pressure.py",
+          "1",
+          "10"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "def"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "display.py",
+          "16",
+          "23"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "bypassed",
+      "route": [],
+      "reason": "The fullwidth digits in bar,０９８４ make line.isascii() false, so _read_line returns None before calling parse_sample via decode. Both revisions skip the only row and panel_rows returns [] regardless of the new ASCII check in parse_sample.",
+      "evidence": [
+        [
+          "before",
+          "display.py",
+          1,
+          13
+        ],
+        [
+          "before",
+          "display.py",
+          16,
+          23
+        ],
+        [
+          "before",
+          "pressure.py",
+          4,
+          8
+        ],
+        [
+          "after",
+          "pressure.py",
+          4,
+          8
+        ]
+      ]
+    },
+    "evidence_hash": "904569cd2397aa74f5aeddc63135b1d4f0976768fe4aa14421ffcbcd9f7499ce",
+    "job": "abde9444932e83394028b8a0f5b29b970b105c92e78e939aae630344410fb09f"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "5d3ee3251f3430ccec85b31281924b1f8713d72aa081775462aadd7e82a62c41"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "display.py",
+          "1",
+          "22"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "pressure.py",
+          "1",
+          "8"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "display.py",
+          "16",
+          "23"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "bypassed",
+      "route": [],
+      "reason": "The fullwidth digits make line.isascii() false, so _read_line returns None before calling parse_sample through its decode alias. panel_rows skips that entry and returns [] on both revisions.",
+      "evidence": [
+        [
+          "before",
+          "display.py",
+          1,
+          13
+        ],
+        [
+          "before",
+          "display.py",
+          16,
+          23
+        ],
+        [
+          "before",
+          "pressure.py",
+          4,
+          8
+        ],
+        [
+          "after",
+          "pressure.py",
+          4,
+          8
+        ]
+      ]
+    },
+    "evidence_hash": "904569cd2397aa74f5aeddc63135b1d4f0976768fe4aa14421ffcbcd9f7499ce",
+    "job": "bc5246c8877b53575e9a11857c1fe04098708ffb4956572c3df1b7250a732f38"
+  }
+}

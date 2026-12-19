@@ -1,0 +1,129 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "43bd548bcb079c5ee2fa2a9ccae1423ac46108307defd323bcb7048b2ce483f4"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "semver.py",
+          "1",
+          "70"
+        ]
+      },
+      {
+        "action": "callers",
+        "params": [
+          "compare"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "semver.py",
+          "61",
+          "85"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "propagated",
+      "route": [
+        "match",
+        "compare"
+      ],
+      "reason": "match strips '<' and calls compare('1.9.1-1unms', '1.9.1+1'), whose original result of -1 makes the comparison True. The revised nat_cmp sees the leading digit and calls int('1unms') before checking for a missing second prerelease, so ValueError escapes through match.",
+      "evidence": [
+        [
+          "before",
+          "semver.py",
+          61,
+          84
+        ],
+        [
+          "before",
+          "semver.py",
+          34,
+          58
+        ],
+        [
+          "after",
+          "semver.py",
+          37,
+          39
+        ]
+      ]
+    },
+    "evidence_hash": "6200d5993f325586b74a03f606fe0f4471c2dc9d82f2b6e431ec5621486fdcae",
+    "job": "6141fc38f3629149f6782adda8169bea095b543ee6a47182b05e1e7990359c6f"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "3523f850753d10895949d17847cc2443b8b88d5aad8a5c4b31534936df336b40"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "semver.py",
+          "31",
+          "92"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "propagated",
+      "route": [
+        "match",
+        "compare"
+      ],
+      "reason": "match strips '<' and calls compare('1.9.1-1unms', '1.9.1+1'), whose original result of -1 satisfies '<' and yields True. The new converter matches the leading digit and tries int('1unms') before checking for a missing second prerelease, so ValueError escapes through match.",
+      "evidence": [
+        [
+          "before",
+          "semver.py",
+          61,
+          84
+        ],
+        [
+          "before",
+          "semver.py",
+          34,
+          58
+        ],
+        [
+          "after",
+          "semver.py",
+          34,
+          58
+        ]
+      ]
+    },
+    "evidence_hash": "324f39f9621f522aea9f57eaa7b24879d44ac8e86a5df612b0dce9dbc7807c8c",
+    "job": "ac3256b837766c99ca4a353b7c2be327835e6929731fb3c7585f446e17e0b50b"
+  }
+}

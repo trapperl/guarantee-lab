@@ -1,0 +1,149 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "f5e51b804447f4b2b78f8b7e736a844406db688cda608598db77a7190c802996"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "exports.py",
+          "1",
+          "12"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "accession.py",
+          "1",
+          "7"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "image_pair"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "exports.py",
+          "12",
+          "16"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "propagated",
+      "route": [
+        "image_pair",
+        "_image_stem",
+        "shelf_mark"
+      ],
+      "reason": "image_pair passes bx/37 unchanged to _image_stem, which calls shelf_mark through its alias mark with that exact code. Five-digit padding changes the shared stem from BX-0037_front to BX-00037_front, so both the master and preview filenames change.",
+      "evidence": [
+        [
+          "before",
+          "exports.py",
+          3,
+          13
+        ],
+        [
+          "before",
+          "accession.py",
+          4,
+          7
+        ],
+        [
+          "after",
+          "accession.py",
+          7,
+          7
+        ]
+      ]
+    },
+    "evidence_hash": "3425b9c915d54b9e77c83e6457c61703e5fff13e1ef99409f63087bd21045d35",
+    "job": "bb7f9db37caca42bf7ee92184d403987f12ca562a29bf3ea9aa69bd551b447b3"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "569aa52d9b122b05e3a23c4b4c6c89f9e964464567a354057d5fbcb12288ca56"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "exports.py",
+          "1",
+          "16"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "accession.py",
+          "1",
+          "12"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "propagated",
+      "route": [
+        "image_pair",
+        "_image_stem",
+        "shelf_mark"
+      ],
+      "reason": "_image_stem passes bx/37 unchanged to shelf_mark through its alias mark. Padding the number to five digits changes the shared stem from BX-0037_front to BX-00037_front, so image_pair returns new filenames for both the .tif master and the .jpg preview.",
+      "evidence": [
+        [
+          "before",
+          "exports.py",
+          3,
+          13
+        ],
+        [
+          "before",
+          "accession.py",
+          4,
+          7
+        ],
+        [
+          "after",
+          "accession.py",
+          7,
+          7
+        ]
+      ]
+    },
+    "evidence_hash": "3425b9c915d54b9e77c83e6457c61703e5fff13e1ef99409f63087bd21045d35",
+    "job": "f600d4901401bb94ecbdb5b62e55888d962c51dbb9c22d8fddb587b9d2f558c1"
+  }
+}

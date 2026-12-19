@@ -1,0 +1,135 @@
+{
+  "base": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "31762a1d7e6a0feb768b813d55c5c29867961c8dd522b2bb07358bb88d515377"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "programme.py",
+          "1",
+          "10"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "credits.py",
+          "1",
+          "7"
+        ]
+      },
+      {
+        "action": "search",
+        "params": [
+          "playbill"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "programme.py",
+          "13",
+          "17"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "bypassed",
+      "route": [],
+      "reason": "playbill passes the explicit billing string 'ELW' to artist_label, which returns it immediately because it remains nonempty after stripping. The fallback short_credit call never runs, so both revisions return 'Tides / ELW'.",
+      "evidence": [
+        [
+          "before",
+          "programme.py",
+          6,
+          16
+        ],
+        [
+          "before",
+          "credits.py",
+          4,
+          7
+        ]
+      ]
+    },
+    "evidence_hash": "eb119e1e1f63c26e51887c9b8a61212214841b86e6635044e04067064e9b5530",
+    "job": "d3ce1829a0164872456ac6371b78cd5bf188c8c7475ab3d9ec7e1e9a6067ca24"
+  },
+  "tools": {
+    "events": [
+      {
+        "action": "brief",
+        "params": [],
+        "digest": "251331c01db87323f89c2a3441fd3b4701f7af4239345f2ff5e43b19801fc25a"
+      },
+      {
+        "action": "diff",
+        "params": []
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "programme.py",
+          "1",
+          "16"
+        ]
+      },
+      {
+        "action": "show",
+        "params": [
+          "before",
+          "credits.py",
+          "1",
+          "7"
+        ]
+      },
+      {
+        "action": "submit",
+        "params": []
+      }
+    ],
+    "answer": {
+      "label": "bypassed",
+      "route": [],
+      "reason": "playbill passes the explicit billing 'ELW' to artist_label, which returns it after stripping whitespace and skips short_credit. Both revisions return 'Tides / ELW' because the change to hyphenated initials only affects the fallback.",
+      "evidence": [
+        [
+          "before",
+          "programme.py",
+          6,
+          16
+        ],
+        [
+          "before",
+          "credits.py",
+          4,
+          7
+        ],
+        [
+          "after",
+          "credits.py",
+          6,
+          7
+        ]
+      ]
+    },
+    "evidence_hash": "c9dfc9145fb42e667c92911994110891951358ca5263708815543e488568a8e4",
+    "job": "a45c73e7931a1d127d452d3d6ee3182ea6d3ae6e8389b5972bdd2282aeb9582c"
+  }
+}
