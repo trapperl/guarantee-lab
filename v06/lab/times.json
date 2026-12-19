@@ -1,0 +1,85 @@
+{
+  "node": "v24.24.0",
+  "audit": {
+    "stdoutSha256": "807a70018aa59f05cdf1d506e847afeb3af6d287d713bcac28b46b8a9572bd36",
+    "builds": [
+      {
+        "name": "base",
+        "ms": [
+          2675,
+          2171,
+          2128,
+          2373,
+          2170
+        ],
+        "medianMs": 2171,
+        "reductionPercent": 0
+      },
+      {
+        "name": "speed",
+        "ms": [
+          822,
+          963,
+          887,
+          862,
+          910
+        ],
+        "medianMs": 887,
+        "reductionPercent": 59.1
+      },
+      {
+        "name": "cost",
+        "ms": [
+          919,
+          929,
+          953,
+          869,
+          829
+        ],
+        "medianMs": 919,
+        "reductionPercent": 57.7
+      }
+    ]
+  },
+  "check": {
+    "stdoutSha256": "15e34eced293e1b3a3eae6f8a8e45619149b87a645ff19eff08860aed231cd1c",
+    "builds": [
+      {
+        "name": "base",
+        "ms": [
+          2242,
+          2131,
+          2309,
+          2547,
+          2022
+        ],
+        "medianMs": 2242,
+        "reductionPercent": 0
+      },
+      {
+        "name": "speed",
+        "ms": [
+          807,
+          725,
+          1138,
+          683,
+          658
+        ],
+        "medianMs": 725,
+        "reductionPercent": 67.7
+      },
+      {
+        "name": "cost",
+        "ms": [
+          803,
+          1035,
+          928,
+          839,
+          705
+        ],
+        "medianMs": 839,
+        "reductionPercent": 62.6
+      }
+    ]
+  }
+}

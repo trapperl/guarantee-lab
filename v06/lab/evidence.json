@@ -1,0 +1,146 @@
+[
+  {
+    "name": "review-probes",
+    "interpretations": 20,
+    "steps": [
+      {
+        "args": [
+          89,
+          91
+        ],
+        "expected": 1,
+        "remaining": 10
+      },
+      {
+        "args": [
+          41,
+          41
+        ],
+        "expected": 2,
+        "remaining": 5
+      },
+      {
+        "args": [
+          137,
+          136
+        ],
+        "expected": 0,
+        "remaining": 1
+      }
+    ],
+    "remaining": 1,
+    "survivors": [
+      [
+        "draft 1",
+        "draft 2"
+      ]
+    ],
+    "releaseAuthorized": false
+  },
+  {
+    "name": "partial-answers",
+    "interpretations": 20,
+    "steps": [
+      {
+        "args": [
+          3,
+          4
+        ],
+        "expected": 1,
+        "remaining": 10
+      },
+      {
+        "args": [
+          41,
+          41
+        ],
+        "expected": 2,
+        "remaining": 5
+      },
+      {
+        "args": [
+          137,
+          136
+        ],
+        "expected": 0,
+        "remaining": 1
+      }
+    ],
+    "remaining": 1,
+    "survivors": [
+      [
+        "draft 1",
+        "draft 2"
+      ]
+    ],
+    "releaseAuthorized": false
+  },
+  {
+    "name": "insufficient-evidence",
+    "interpretations": 20,
+    "steps": [
+      {
+        "args": [
+          137,
+          136
+        ],
+        "expected": 0,
+        "remaining": 10
+      }
+    ],
+    "remaining": 10,
+    "survivors": [
+      [
+        "draft 1",
+        "draft 2"
+      ],
+      [
+        "draft 1: line 2 equality (size == space) uses line 2",
+        "draft 1: line 4 returns 0",
+        "draft 1: line 4 equality (size == space) uses line 2",
+        "draft 2: line 2 equality (size == space) uses line 2",
+        "draft 2: line 4 returns 0",
+        "draft 2: line 4 equality (size == space) uses line 2"
+      ],
+      [
+        "draft 1: line 3 returns size",
+        "draft 2: line 3 returns size"
+      ],
+      [
+        "draft 1: line 3 returns space",
+        "draft 2: line 3 returns space"
+      ],
+      [
+        "draft 1: line 3 returns 0",
+        "draft 2: line 3 returns 0"
+      ],
+      [
+        "draft 1: line 3 returns 255",
+        "draft 2: line 3 returns 255"
+      ],
+      [
+        "draft 1: line 3 equality (size == space) uses line 3",
+        "draft 1: line 4 returns 1",
+        "draft 1: line 4 equality (size == space) uses line 3",
+        "draft 2: line 3 equality (size == space) uses line 3",
+        "draft 2: line 4 returns 1",
+        "draft 2: line 4 equality (size == space) uses line 3"
+      ],
+      [
+        "draft 1: line 4 returns size",
+        "draft 1: line 4 returns space",
+        "draft 2: line 4 returns size",
+        "draft 2: line 4 returns space"
+      ],
+      [
+        "draft 1: line 4 returns 255",
+        "draft 2: line 4 returns 255"
+      ],
+      [
+        "draft 1: exclude equality (size == space) from scope",
+        "draft 2: exclude equality (size == space) from scope"
+      ]
+    ],
+    "releaseAuthorized": false
+  }
+]

@@ -1,0 +1,12 @@
+--- a/engine.js
++++ b/engine.js
+@@ -138,6 +138,9 @@
+     const mask=maskAt(p,a,b);
+     if(mask===null) return {args:[a,b],excluded:true};
+     const returned=p.run(a,b);
++    // The mask intersects every clause. If the body returns its only member,
++    // no clause failed and the sole range is known without scanning 256 bits.
++    if (mask===bit[returned]) return {args:[a,b],returned,permitted:[[returned,returned]],failed:[]};
+     const failed=p.clauses.filter(c=>!(bit[returned]&c.mask(a,b))).map(c=>c.label);
+     return {args:[a,b],returned,permitted:ranges(mask),failed};
+   }

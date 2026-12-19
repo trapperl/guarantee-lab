@@ -1,0 +1,97 @@
+--- a/v04/gate.js
++++ b/v04/gate.js
+@@ -8,11 +8,11 @@
+
+ const readJSON = file => JSON.parse(read(file));
+
+-function prepare(bundle) {
++function prepare(bundle,knownInputs=undefined) {
+   const {report:base,author,challenger} = audit(bundle);
+   // The v0.3 ID is never accepted as release authority here. Bind the entire
+   // bundle including both sets of examples and the host probes, even on failure.
+-  const session=sessionFor([author,challenger],digest(JSON.stringify(bundle)));
++  const session=sessionFor([author,challenger],digest(JSON.stringify(bundle)),knownInputs);
+   function inspect(transcript) {
+     const replay=session.replay(transcript);
+     const {reviewId:oldId,...previous}=base;
+--- a/v04/intent.js
++++ b/v04/intent.js
+@@ -17,7 +17,7 @@
+   return digest(bytes);
+ }
+
+-function sessionFor(proposals,context) {
++function sessionFor(proposals,context,knownInputs=undefined) {
+   if (proposals.length<1 || proposals.length>2) throw Error("Expected one or two drafts");
+   const [left] = proposals;
+   const {function:fn,parameters} = left.s.policy;
+@@ -42,7 +42,7 @@
+   // selected index, never an answer or a status. Resume still validates each step.
+   const chosen = new Map();
+   function ask(remaining,chain,k) {
+-    const i = chosen.get(chain) ?? select(remaining);
++    const i = chosen.get(chain) ?? select(remaining,knownInputs);
+     if (i===null) throw Error("No distinguishing question for competing interpretations");
+     chosen.set(chain,i);
+     const args = [i>>8,i&255];
+--- a/v04/select.js
++++ b/v04/select.js
+@@ -5,10 +5,11 @@
+
+ /**
+  * Choose a question for a set of distinct candidate behaviors.
++ * Prefer distinguishing inputs with standing evidence, when supplied.
+  * Each row gets one vote, regardless of how many labels it represents.
+  * Returns the packed input 256*a+b, or null when no question separates rows.
+  */
+-function select(candidates) {
++function select(candidates, knownInputs = undefined) {
+   if (!Array.isArray(candidates)) throw new TypeError("Expected an array of candidates.");
+   if (candidates.length < 2) return null;
+   const rows = candidates.map(candidate => {
+@@ -22,7 +23,7 @@
+   // A stamp makes a count local to this input without clearing all 257 buckets.
+   const counts = new Uint32Array(OUTCOMES);
+   const stamp = new Int32Array(OUTCOMES).fill(-1);
+-  let best = null, bestScore = 0, bestWorst = Infinity;
++  let best = null, bestScore = 0, bestWorst = Infinity, bestKnown = false;
+   let bestMax = Infinity, bestSum = Infinity;
+
+   for (let i = 0; i < SIZE; i++) {
+@@ -41,16 +42,20 @@
+       score += j - counts[k];
+       worst = Math.max(worst, ++counts[k]);
+     }
+-    if (!score || score < bestScore) continue;
++    if (!score) continue;
++    const known = knownInputs?.has(i) ?? false;
++    if (!known && bestKnown) continue;
++    if (known === bestKnown && score < bestScore) continue;
+     const a = i >>> 8, b = i & 255;
+     const max = Math.max(a, b), sum = a + b;
+-    if (score === bestScore) {
++    if (known === bestKnown && score === bestScore) {
+       if (worst > bestWorst) continue;
+       if (worst === bestWorst && max > bestMax) continue;
+       // Ascending traversal already gives the smallest index on an exact tie.
+       if (worst === bestWorst && max === bestMax && sum >= bestSum) continue;
+     }
+     best = i;
++    bestKnown = known;
+     bestScore = score;
+     bestWorst = worst;
+     bestMax = max;
+--- a/v05/gate.js
++++ b/v05/gate.js
+@@ -80,7 +80,10 @@
+     throw Error("Run and authority must match separate trusted host pins");
+   const bundle=replay(run), {plan}=run;
+   const facts=resolve(plan,authority), delegation=authority.delegation;
+-  const base=previous.prepare(bundle);
++  // Ask about known inputs first. Only exact facts can supply the answers
++  // below, and the standing comparison still checks every fact against both drafts.
++  const knownInputs=facts.size===65536 ? undefined : new Set(facts.keys());
++  const base=previous.prepare(bundle,knownInputs);
+   // Repeat the old mutation test in the other direction. Each side must
+   // supply useful independent examples, even if the rules read identically.
+   const reverse=audit({...bundle,author:bundle.challenger,challenger:bundle.author});

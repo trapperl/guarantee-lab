@@ -1,0 +1,23 @@
+--- a/engine.js
++++ b/engine.js
+@@ -3,6 +3,7 @@
+ "use strict";
+ const Guarantee = (() => {
+   const bit = Array.from({length:256}, (_,i) => 1n << BigInt(i));
++  const singletons = new Map(bit.map((mask, value) => [mask, value]));
+   const all = (1n << 256n) - 1n;
+   const lt = bit.map(b => b-1n), le = bit.map(b => (b << 1n)-1n);
+   const yesNo = (l, op, r) => {
+@@ -119,6 +120,12 @@
+     return {fn,params:[x,y],run,domain,clauses,pre};
+   }
+   function ranges(m) {
++    // Generated references normally allow exactly one byte. Decode its mask
++    // in one lookup, returning fresh ranges so callers can edit their results.
++    const value = singletons.get(m);
++    if (value !== undefined) return [[value,value]];
++    if (m === 0n) return [];
++    if (m === all) return [[0,255]];
+     const out=[];
+     for(let i=0;i<256;i++) if(m & bit[i]) {
+       let j=i;

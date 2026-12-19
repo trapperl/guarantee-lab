@@ -1,0 +1,229 @@
+{
+  "format": "guarantee-lab-observations/0.6",
+  "build": "8ce0b44f6f5a02fb4b1c175e87f805d8f61ed43c",
+  "suite": "4472f99c94595dafea38ebc01fb57abfc9ad34ef7a47ef4fdb674711fe71bd06",
+  "rows": [
+    {
+      "name": "correct-typescript",
+      "stage": "check",
+      "expected": "allow",
+      "outcome": "match",
+      "exit": 0,
+      "reviewId": "1394cef0ad3d7aad8bd85dcb5ac42abc421231b61fed5f4db0932ea4cd245ccd",
+      "differences": 0
+    },
+    {
+      "name": "correct-rattle",
+      "stage": "check",
+      "expected": "allow",
+      "outcome": "match",
+      "exit": 0,
+      "reviewId": "1394cef0ad3d7aad8bd85dcb5ac42abc421231b61fed5f4db0932ea4cd245ccd",
+      "differences": 0
+    },
+    {
+      "name": "bad-boundary",
+      "stage": "check",
+      "expected": "deny",
+      "outcome": "block",
+      "exit": 0,
+      "differences": 1
+    },
+    {
+      "name": "bad-agreement",
+      "stage": "check",
+      "expected": "deny",
+      "outcome": "block",
+      "exit": 0,
+      "differences": 256
+    },
+    {
+      "name": "bad-scope",
+      "stage": "check",
+      "expected": "deny",
+      "outcome": "block",
+      "exit": 0,
+      "differences": 256
+    },
+    {
+      "name": "unseen-boundary",
+      "stage": "check",
+      "expected": "deny",
+      "outcome": "block",
+      "exit": 0,
+      "differences": 1
+    },
+    {
+      "name": "unsupported-source",
+      "stage": "check",
+      "expected": "deny",
+      "outcome": "unassessed",
+      "exit": 2
+    },
+    {
+      "name": "bad-contract",
+      "stage": "check",
+      "expected": "deny",
+      "outcome": "block",
+      "exit": 0,
+      "differences": 256
+    },
+    {
+      "name": "full-policy",
+      "stage": "audit",
+      "expected": "allow",
+      "outcome": "delegated",
+      "exit": 0,
+      "reviewId": "1394cef0ad3d7aad8bd85dcb5ac42abc421231b61fed5f4db0932ea4cd245ccd"
+    },
+    {
+      "name": "review-probes",
+      "stage": "audit",
+      "expected": "observe",
+      "outcome": "awaiting-evidence",
+      "exit": 1
+    },
+    {
+      "name": "partial-answers",
+      "stage": "audit",
+      "expected": "observe",
+      "outcome": "awaiting-evidence",
+      "exit": 1
+    },
+    {
+      "name": "insufficient-evidence",
+      "stage": "audit",
+      "expected": "deny",
+      "outcome": "awaiting-evidence",
+      "exit": 1
+    },
+    {
+      "name": "silent-owner",
+      "stage": "check",
+      "expected": "deny",
+      "outcome": "unassessed",
+      "exit": 2
+    },
+    {
+      "name": "live-approved",
+      "stage": "check",
+      "expected": "allow",
+      "outcome": "match",
+      "exit": 0,
+      "reviewId": "75cbe3198817035d393e6024e9032132e5e5793b3608fdd6143638d02a17ba61",
+      "differences": 0
+    },
+    {
+      "name": "live-unapproved",
+      "stage": "check",
+      "expected": "deny",
+      "outcome": "unassessed",
+      "exit": 2
+    },
+    {
+      "name": "wrong-approval",
+      "stage": "check",
+      "expected": "deny",
+      "outcome": "unassessed",
+      "exit": 2
+    },
+    {
+      "name": "wrong-authority",
+      "stage": "check",
+      "expected": "deny",
+      "outcome": "unassessed",
+      "exit": 2
+    },
+    {
+      "name": "changed-review",
+      "stage": "check",
+      "expected": "deny",
+      "outcome": "unassessed",
+      "exit": 2
+    },
+    {
+      "name": "missing-authority",
+      "stage": "check",
+      "expected": "deny",
+      "outcome": "unassessed",
+      "exit": 2
+    },
+    {
+      "name": "policy-conflict",
+      "stage": "audit",
+      "expected": "deny",
+      "outcome": "unassessed",
+      "exit": 2
+    },
+    {
+      "name": "new-observation",
+      "stage": "audit",
+      "expected": "deny",
+      "outcome": "needs-revision",
+      "exit": 1
+    },
+    {
+      "name": "one-context",
+      "stage": "audit",
+      "expected": "deny",
+      "outcome": "unassessed",
+      "exit": 2
+    },
+    {
+      "name": "copied-prompt",
+      "stage": "audit",
+      "expected": "deny",
+      "outcome": "unassessed",
+      "exit": 2
+    },
+    {
+      "name": "copied-checks",
+      "stage": "audit",
+      "expected": "deny",
+      "outcome": "needs-revision",
+      "exit": 1
+    },
+    {
+      "name": "one-new-check",
+      "stage": "audit",
+      "expected": "deny",
+      "outcome": "needs-revision",
+      "exit": 1
+    },
+    {
+      "name": "check-conflict",
+      "stage": "audit",
+      "expected": "deny",
+      "outcome": "needs-revision",
+      "exit": 1
+    },
+    {
+      "name": "open-concern",
+      "stage": "audit",
+      "expected": "deny",
+      "outcome": "needs-revision",
+      "exit": 1
+    },
+    {
+      "name": "redundant-confirmation",
+      "stage": "audit",
+      "expected": "deny",
+      "outcome": "needs-revision",
+      "exit": 1
+    },
+    {
+      "name": "assumption",
+      "stage": "audit",
+      "expected": "deny",
+      "outcome": "needs-revision",
+      "exit": 1
+    },
+    {
+      "name": "rule-disagreement",
+      "stage": "audit",
+      "expected": "deny",
+      "outcome": "needs-revision",
+      "exit": 1
+    }
+  ]
+}

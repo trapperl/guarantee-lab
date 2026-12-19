@@ -1,0 +1,11 @@
+{
+  "kind":"policy",
+  "function":"reorder",
+  "parameters":["stock","threshold"],
+  "examples":[
+    {"args":[0,0],"expected":1},
+    {"args":[6,7],"expected":1},
+    {"args":[8,7],"expected":0},
+    {"args":[255,255],"expected":1}
+  ]
+}

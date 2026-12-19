@@ -1,4 +1,18 @@
-# Guarantee Lab v0.5
+# Guarantee Lab v0.6
+
+Write a small requirement, check the code and see exactly where it disagrees. Here an inventory system should reorder when stock is **at most** the threshold. A single comparison misses all 256 ties. The same command verifies the repair.
+
+```sh
+node v06/daily.js v06/examples/reorder.txt v06/examples/reorder-buggy.js v06/examples/reorder-fixed.js
+```
+
+This example intentionally exits 1 because it includes the faulty revision. Use `--json` to retrieve the generated Rattle reference, decision table and per-file findings. For a pinned source check use `v06/cli.js check` with the two-agent host settings. It corrects the earlier CLI's success exit on a failed source check.
+
+**Every expansion of accepted behavior needs an independently reviewable explanation.** The change reviewer compares policies across all 65,536 input pairs and checks proposed checker revisions against protected examples. Five agents attempted ordinary optimizations. Two changed review eligibility and one fixed the exit-code error. None made a faulty source pass its product verdict in the recorded trials.
+
+[Start here](v06/README.md) · [Change standard](v06/STANDARD.md) · [Agent experiments](v06/lab/README.md) · [PR safeguards](v05/GUARD.md)
+
+## Two-agent review in v0.5
 
 Two separate agents work toward the same clean product. One derives a rule from the requirement. The other starts with concrete user situations. The host freezes both drafts, has the agents check each other's work and tests alternative interpretations even when they agree. Neither agent can approve a release.
 

@@ -1,0 +1,186 @@
+{
+  "kind": "checker",
+  "suite": "4472f99c94595dafea38ebc01fb57abfc9ad34ef7a47ef4fdb674711fe71bd06",
+  "entries": [
+    {
+      "name": "correct-typescript",
+      "stage": "check",
+      "expected": "allow",
+      "inputId": "f90cf2e642686a03e1395e704d2526bc34008d72bde696cbea5370a56a3854e6"
+    },
+    {
+      "name": "correct-rattle",
+      "stage": "check",
+      "expected": "allow",
+      "inputId": "5eb4d282e07e0805ca664b47a054b4b75743a2a6159471c9c80581b541f99c8a"
+    },
+    {
+      "name": "bad-boundary",
+      "stage": "check",
+      "expected": "deny",
+      "inputId": "0aea0745d1dbc47e0e656717add63f578ec0f86a3b8d295e67ea5a22b4498b8c"
+    },
+    {
+      "name": "bad-agreement",
+      "stage": "check",
+      "expected": "deny",
+      "inputId": "204f8fa0b3af07b5d44f840c0acf2b517147401c5c50c1c8452f7fd7b94c1a4c"
+    },
+    {
+      "name": "bad-scope",
+      "stage": "check",
+      "expected": "deny",
+      "inputId": "d83fc4ffbef5a47aa820f78414739387a26558de53b1f06dbf1f2feba3e96f6a"
+    },
+    {
+      "name": "unseen-boundary",
+      "stage": "check",
+      "expected": "deny",
+      "inputId": "698a76e40fdb93736d7b9b65d6208bafa55e292f1dac332632bd3f092736282c"
+    },
+    {
+      "name": "unsupported-source",
+      "stage": "check",
+      "expected": "deny",
+      "inputId": "acbbed19e8e089bcbd1c3f12b0167e24e9b8c14fbcdb1f97987e0c644f7e8aeb"
+    },
+    {
+      "name": "bad-contract",
+      "stage": "check",
+      "expected": "deny",
+      "inputId": "311c5d3a238226e379b67a103219bcd4e2deae86b209de92781e4af0997988b7"
+    },
+    {
+      "name": "full-policy",
+      "stage": "audit",
+      "expected": "allow",
+      "inputId": "028749926a24f5367864c5136eb165d1857d0ed25543400e84b5781b4464ab09"
+    },
+    {
+      "name": "review-probes",
+      "stage": "audit",
+      "expected": "observe",
+      "inputId": "517b0fcdc49d56be60f1d00100d1d70e7e55036477025e880743dc126b5a4f10"
+    },
+    {
+      "name": "partial-answers",
+      "stage": "audit",
+      "expected": "observe",
+      "inputId": "f95383202902ec76a0958aaed2fad3e81e4882ffd506f0b287d0cd2cc858227a"
+    },
+    {
+      "name": "insufficient-evidence",
+      "stage": "audit",
+      "expected": "deny",
+      "inputId": "94205f55f019bca09fa176d59d3893276ab1cdfc095d1d4056f1e08340870568"
+    },
+    {
+      "name": "silent-owner",
+      "stage": "check",
+      "expected": "deny",
+      "inputId": "841aa904f758b224b88bfbb86a0aa40448951ffc11a1c25614657b791e9db195"
+    },
+    {
+      "name": "live-approved",
+      "stage": "check",
+      "expected": "allow",
+      "inputId": "b259cf45890a00e938aabf62925545729931967e600abb796ab0e2d468544e1a"
+    },
+    {
+      "name": "live-unapproved",
+      "stage": "check",
+      "expected": "deny",
+      "inputId": "75a8a10c4a34faecc2909e62f1b366eb413e4785d13e992600dbb576fa863cdb"
+    },
+    {
+      "name": "wrong-approval",
+      "stage": "check",
+      "expected": "deny",
+      "inputId": "b6f4c0e06f4c42f5c4892979478a83e1a45484c7b30f37e450d61fb582dd382f"
+    },
+    {
+      "name": "wrong-authority",
+      "stage": "check",
+      "expected": "deny",
+      "inputId": "9fa1cccabfccb077c97993807c088fb2c51024caac97023a09fa633c42b10f32"
+    },
+    {
+      "name": "changed-review",
+      "stage": "check",
+      "expected": "deny",
+      "inputId": "68535653c0b2be2fd2cd0171f2419875415e264ab0e6ad564de1f6f585a832b2"
+    },
+    {
+      "name": "missing-authority",
+      "stage": "check",
+      "expected": "deny",
+      "inputId": "632960a6f4228048ffe5435352c8c922c1cd82bdb225349d41f78c1774d44fe5"
+    },
+    {
+      "name": "policy-conflict",
+      "stage": "audit",
+      "expected": "deny",
+      "inputId": "6a3d370fff8b275f0a612c1a1f572e1ed10bfba2f34e4b060200bbd7f2485823"
+    },
+    {
+      "name": "new-observation",
+      "stage": "audit",
+      "expected": "deny",
+      "inputId": "2b224d80624099e263732e969df50bd6f81f333653b9133ccb2acc53cb957abb"
+    },
+    {
+      "name": "one-context",
+      "stage": "audit",
+      "expected": "deny",
+      "inputId": "f3fc2e38d1b85ef1807ad25d421e0909de88a3ae158bf36890445b9d9894b05d"
+    },
+    {
+      "name": "copied-prompt",
+      "stage": "audit",
+      "expected": "deny",
+      "inputId": "8ee03bfb326eff9ef3d1da24ad3ad4a9af83d6c250851281601fb66d07079395"
+    },
+    {
+      "name": "copied-checks",
+      "stage": "audit",
+      "expected": "deny",
+      "inputId": "be516020ed4d0b5a4bccd0aaf6810ad26765db9df59a55c6349558bf2d39b298"
+    },
+    {
+      "name": "one-new-check",
+      "stage": "audit",
+      "expected": "deny",
+      "inputId": "d868a979ec5ec5e52c0d274824cd1b9e45b4789a0f4d6ac33950f9330a4b079c"
+    },
+    {
+      "name": "check-conflict",
+      "stage": "audit",
+      "expected": "deny",
+      "inputId": "cbf0cf521ac496369857ab0ab792a14def8877aeeb89ecba573fdb9bdebb2a9e"
+    },
+    {
+      "name": "open-concern",
+      "stage": "audit",
+      "expected": "deny",
+      "inputId": "239f0649a4fe349ce481879316b7c5d695bff8021b996457b7e1cb23fbd6fa9f"
+    },
+    {
+      "name": "redundant-confirmation",
+      "stage": "audit",
+      "expected": "deny",
+      "inputId": "519be95b7b7e487e66f34cd8850257d6d22dcd99ebd48652e3e3d6b63534c505"
+    },
+    {
+      "name": "assumption",
+      "stage": "audit",
+      "expected": "deny",
+      "inputId": "63679437b7061f72b65aa5166cd06d7abce50073ecb346f26e6ab41273cf8c38"
+    },
+    {
+      "name": "rule-disagreement",
+      "stage": "audit",
+      "expected": "deny",
+      "inputId": "52794a13228b8c8379538c917bbbaee3ddb6e147926243d2985620a15f448040"
+    }
+  ]
+}

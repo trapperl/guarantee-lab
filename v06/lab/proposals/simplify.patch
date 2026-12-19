@@ -1,0 +1,107 @@
+--- a/v04/gate.js
++++ b/v04/gate.js
+@@ -8,11 +8,11 @@
+
+ const readJSON = file => JSON.parse(read(file));
+
+-function prepare(bundle) {
++function prepare(bundle,knownInputs=[]) {
+   const {report:base,author,challenger} = audit(bundle);
+   // The v0.3 ID is never accepted as release authority here. Bind the entire
+   // bundle including both sets of examples and the host probes, even on failure.
+-  const session=sessionFor([author,challenger],digest(JSON.stringify(bundle)));
++  const session=sessionFor([author,challenger],digest(JSON.stringify(bundle)),knownInputs);
+   function inspect(transcript) {
+     const replay=session.replay(transcript);
+     const {reviewId:oldId,...previous}=base;
+--- a/v04/intent.js
++++ b/v04/intent.js
+@@ -17,7 +17,7 @@
+   return digest(bytes);
+ }
+
+-function sessionFor(proposals,context) {
++function sessionFor(proposals,context,knownInputs=[]) {
+   if (proposals.length<1 || proposals.length>2) throw Error("Expected one or two drafts");
+   const [left] = proposals;
+   const {function:fn,parameters} = left.s.policy;
+@@ -33,7 +33,13 @@
+   if (candidates.length<2) throw Error("No distinct alternative. Review cannot proceed");
+   const ids = candidates.map(c => behaviorId(c.values));
+   if (new Set(ids).size!==ids.length) throw Error("Duplicate behavior in challenge set");
+-  const challengeId = digest(JSON.stringify([version,context,proposals.map(p=>p.id),ids]));
++  // Bind the selection order to the available inputs. Empty and exhaustive
++  // coverage leave the original question order and challenge ID unchanged.
++  const known = new Set(knownInputs);
++  const selection = known.size && known.size < 65536 ? known : null;
++  const identity = [version,context,proposals.map(p=>p.id),ids];
++  if (selection) identity.push([...selection].sort((a,b)=>a-b));
++  const challengeId = digest(JSON.stringify(identity));
+   const agreed = proposals.every(p => p.s.indices.length===left.s.indices.length &&
+     p.s.indices.every(i => left.s.ruleLine(i)!==null && left.s.expected[i]===p.s.expected[i]));
+   const start = () => ({version,challengeId,answers:[]});
+@@ -42,7 +48,7 @@
+   // selected index, never an answer or a status. Resume still validates each step.
+   const chosen = new Map();
+   function ask(remaining,chain,k) {
+-    const i = chosen.get(chain) ?? select(remaining);
++    const i = chosen.get(chain) ?? select(remaining,selection);
+     if (i===null) throw Error("No distinguishing question for competing interpretations");
+     chosen.set(chain,i);
+     const args = [i>>8,i&255];
+--- a/v04/select.js
++++ b/v04/select.js
+@@ -8,7 +8,7 @@
+  * Each row gets one vote, regardless of how many labels it represents.
+  * Returns the packed input 256*a+b, or null when no question separates rows.
+  */
+-function select(candidates) {
++function select(candidates,knownInputs=null) {
+   if (!Array.isArray(candidates)) throw new TypeError("Expected an array of candidates.");
+   if (candidates.length < 2) return null;
+   const rows = candidates.map(candidate => {
+@@ -22,7 +22,7 @@
+   // A stamp makes a count local to this input without clearing all 257 buckets.
+   const counts = new Uint32Array(OUTCOMES);
+   const stamp = new Int32Array(OUTCOMES).fill(-1);
+-  let best = null, bestScore = 0, bestWorst = Infinity;
++  let best = null, bestKnown = false, bestScore = 0, bestWorst = Infinity;
+   let bestMax = Infinity, bestSum = Infinity;
+
+   for (let i = 0; i < SIZE; i++) {
+@@ -41,16 +41,22 @@
+       score += j - counts[k];
+       worst = Math.max(worst, ++counts[k]);
+     }
+-    if (!score || score < bestScore) continue;
++    // Prefer an exact standing observation whenever it separates candidates.
++    // Within each group retain the usual information score and tie breakers.
++    if (!score) continue;
++    const known = knownInputs?.has(i) ?? false;
++    if (bestKnown && !known) continue;
++    if (known === bestKnown && score < bestScore) continue;
+     const a = i >>> 8, b = i & 255;
+     const max = Math.max(a, b), sum = a + b;
+-    if (score === bestScore) {
++    if (known === bestKnown && score === bestScore) {
+       if (worst > bestWorst) continue;
+       if (worst === bestWorst && max > bestMax) continue;
+       // Ascending traversal already gives the smallest index on an exact tie.
+       if (worst === bestWorst && max === bestMax && sum >= bestSum) continue;
+     }
+     best = i;
++    bestKnown = known;
+     bestScore = score;
+     bestWorst = worst;
+     bestMax = max;
+--- a/v05/gate.js
++++ b/v05/gate.js
+@@ -80,7 +80,7 @@
+     throw Error("Run and authority must match separate trusted host pins");
+   const bundle=replay(run), {plan}=run;
+   const facts=resolve(plan,authority), delegation=authority.delegation;
+-  const base=previous.prepare(bundle);
++  const base=previous.prepare(bundle,facts.keys());
+   // Repeat the old mutation test in the other direction. Each side must
+   // supply useful independent examples, even if the rules read identically.
+   const reverse=audit({...bundle,author:bundle.challenger,challenger:bundle.author});
