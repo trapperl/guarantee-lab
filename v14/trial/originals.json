@@ -1,0 +1,152 @@
+{
+  "ring": {
+    "subject": "Broadcast overflow and recovery",
+    "revision": "KiwiPopLLC/rokio#13@41de5564675495ec352466afaf9b3974b3719398",
+    "questions": [
+      {
+        "id": "skipped",
+        "question": "Capacity 3. Two receivers start before sends 0 through 99 inclusive. The fast receiver consumes each message, the slow one consumes none. What skip count should the first slow recv report?",
+        "format": "decimal"
+      },
+      {
+        "id": "resume",
+        "question": "After this lag report, with no new sends, what numeric value should the slow receiver obtain on its first successful try_recv?",
+        "format": "decimal"
+      }
+    ],
+    "sources": [
+      {
+        "id": "D1",
+        "kind": "docs",
+        "origin": "README.md#L277-L286",
+        "text": "- [Broadcast](tests/channels/broadcast.rt) uses\n  `broadcast::Storage::<T, N>::new()` and\n  `broadcast::channel(&mut storage)`. `send` reports the receiver count.\n  Each receiver reads in order with `recv().await` or `try_recv()`.\n  Use `blocking_recv` outside the runtime. A late `subscribe` or\n  `resubscribe` starts at the next send. The ring holds exactly N values.\n  If a receiver falls behind, the next read reports `Lagged(skipped)`\n  and positions it at the oldest retained value. Its `len()` includes\n  skipped values until then. The sender's `len()` counts retained values\n  owed to any reader. The unread count saturates at the maximum `usize`."
+      },
+      {
+        "id": "C1",
+        "kind": "caller",
+        "origin": "src/sync/broadcast.rt#L167-L181",
+        "text": "impl<'b, 'a, T: Copy + Drop, const N: usize> Future for Recv<'b, 'a, T, N> {\n    type Output = Result<T, RecvError>;\n\n    fn poll(&pin mut self, cx: &mut Context<'_>) -> Poll<Self::Output> {\n        match self.receiver.try_recv() {\n            Ok(value) => Poll::Ready(Ok(value)),\n            Err(TryRecvError::Lagged(n)) => Poll::Ready(Err(RecvError::Lagged(n))),\n            Err(TryRecvError::Closed) => Poll::Ready(Err(RecvError::Closed)),\n            Err(TryRecvError::Empty) => {\n                match self.receiver.channel.subscribers.wait(self.receiver.index, cx) {\n                    Ok(()) => Poll::Pending, Err(e) => Poll::Ready(Err(RecvError::Io(e))),\n                }\n            }\n        }\n    }"
+      },
+      {
+        "id": "T1",
+        "kind": "test",
+        "origin": "tests/channels/broadcast.rt#L7-L23",
+        "text": "async fn lag() -> u8 {\n    let mut storage = Storage::<u32, 3>::new();\n    let (tx, mut slow) = match channel(&mut storage) { Ok(c) => c, _ => return 101 };\n    let mut fast = match tx.subscribe() { Ok(r) => r, _ => return 102 };\n    if !fast.same_channel(&slow) { return 103; }\n    if let Ok(_) = timeout(1, slow.recv()).await { return 104; }\n    let mut i = 0u32;\n    while i < 100 {\n        match tx.send(i) { Ok(2) => {}, _ => return 105 }\n        match fast.try_recv() { Ok(n) => if n != i { return 106; }, _ => return 107 }\n        i += 1;\n    }\n    if !fast.is_empty() || slow.len() != 100 || tx.len() != 3 { return 108; }\n    match slow.recv().await { Err(RecvError::Lagged(97)) => {}, _ => return 109 }\n    let mut recent = match slow.resubscribe() { Ok(r) => r, _ => return 110 };\n    match recent.try_recv() { Err(TryRecvError::Empty) => {}, _ => return 111 }\n    match slow.try_recv() { Ok(97) => {}, _ => return 112 }"
+      }
+    ]
+  },
+  "prune": {
+    "subject": "Finite branch pruning in the Rattle experiment",
+    "revision": "hoklims/archtuner#2@977dfad85334a677205f4850f6e22faa51cad025",
+    "questions": [
+      {
+        "id": "tie",
+        "question": "With U = B = G = 0 and Pareto mode off, must the branch be pruned or kept? U is the finite upper bound, B incumbent gain, G cheaper leaf gain.",
+        "format": [
+          "prune",
+          "keep"
+        ]
+      },
+      {
+        "id": "front",
+        "question": "For the same two endpoints but U = G = -1, B = 0 and Pareto mode on, must the branch be pruned or kept?",
+        "format": [
+          "prune",
+          "keep"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "D1",
+        "kind": "docs",
+        "origin": "experiments/rattle/README.md#L3-L12",
+        "text": "Can ArchTuner skip a branch without losing a better plan? For a finite upper\nbound `U`, an incumbent gain `B` and a descendant gain `G`, the\n[model](src/main.rt) asks Rattle to check two statements.\n\n- Prune exactly when Pareto mode is off and `U < B`.\n- If the branch is pruned and `G ≤ U`, then `G < B`.\n\nThe second statement depends on the caller supplying a valid bound. At equality\nthe descendant could win on migration. In Pareto mode even a lower gain can\nbe worth keeping if it costs less to migrate."
+      },
+      {
+        "id": "C1",
+        "kind": "caller",
+        "origin": "tests/rattle_pruning.rs#L30-L36",
+        "text": "    fn assess(&self, _: &(), path: &[usize]) -> Result<Assessment, String> {\n        let (gain, migration, upper) = match path {\n            [] => (self.incumbent, 2, None),\n            [0] => (None, 0, self.upper),\n            [0, 0] => (Some(self.leaf), 1, None),\n            _ => unreachable!(),\n        };"
+      },
+      {
+        "id": "C2",
+        "kind": "caller",
+        "origin": "tests/rattle_pruning.rs#L55-L80",
+        "text": "fn observed_cut(branch: Branch, pareto: bool) -> bool {\n    let limits = Limits {\n        max_depth: 2,\n        max_nodes: 3,\n        pareto,\n    };\n    let report = search(&branch, limits, || false).unwrap();\n    // Enumerate the two possible endpoints independently of the bound.\n    let root_wins = branch.incumbent.is_some_and(|gain| gain > branch.leaf);\n    let winner = if root_wins { vec![] } else { vec![0, 0] };\n    assert_eq!(report.status, Status::Optimal, \"{branch:?}\");\n    assert_eq!(report.best.unwrap().path, winner, \"{branch:?}\");\n    if pareto {\n        // A winning root and the cheaper leaf are incomparable.\n        assert_eq!(\n            report.frontier.len(),\n            if root_wins { 2 } else { 1 },\n            \"{branch:?}\"\n        );\n    }\n    match (report.nodes, report.pruned) {\n        (2, 1) => true,\n        (3, 0) => false,\n        counts => panic!(\"unexpected (nodes, pruned) {counts:?} for {branch:?}\"),\n    }\n}"
+      },
+      {
+        "id": "C3",
+        "kind": "caller",
+        "origin": "tests/rattle_pruning.rs#L82-L91",
+        "text": "fn prune(upper: i128, incumbent: i128, pareto: bool, descendant: i128) -> bool {\n    observed_cut(\n        Branch {\n            upper: Some(upper),\n            incumbent: Some(incumbent),\n            leaf: descendant,\n        },\n        pareto,\n    )\n}"
+      },
+      {
+        "id": "T1",
+        "kind": "test",
+        "origin": "experiments/rattle/src/cases.rs#L1-L16",
+        "text": "// Both compilers run these cases. The parent provides either the contracted\n// Rattle function or the decision observed through arch_search::search.\npub fn check() {\n    let gains = [i128::MIN, -1, 0, 1, i128::MAX];\n    for upper in gains {\n        for incumbent in gains {\n            for pareto in [false, true] {\n                for descendant in gains {\n                    if descendant <= upper {\n                        let cut = super::prune(upper, incumbent, pareto, descendant);\n                        // A branch that can tie may still win on migration.\n                        let keep = pareto || upper >= incumbent;\n                        assert_eq!(cut, !keep);\n                        if cut {\n                            assert!(descendant < incumbent);\n                        }"
+      }
+    ]
+  },
+  "panic": {
+    "subject": "Rust-dialect index diagnostic on a 64-bit target",
+    "revision": "anthropics/rattle#91@6e4c936369114b0222ce0664e1e1d9d68eb8d883",
+    "questions": [
+      {
+        "id": "index",
+        "question": "A read of bytes[usize::MAX] fails for a vector of length 2. What decimal digits belong in the reported index field, with sufficient buffer space?",
+        "format": "decimal"
+      },
+      {
+        "id": "length",
+        "question": "For that same failing read, what decimal digits belong in the length field?",
+        "format": "decimal"
+      }
+    ],
+    "sources": [
+      {
+        "id": "D1",
+        "kind": "docs",
+        "origin": "PR description#L3-L3",
+        "text": "Rust-dialect integer indexing checks know the index and length when they fail. Pass both values to the shared cold panic handler and format them in the existing fixed-size buffer. The decimal formatter covers the full width of `usize`. Caller locations and panic termination continue to use the common panic path."
+      },
+      {
+        "id": "D2",
+        "kind": "docs",
+        "origin": "rattle/library/third_party/rust/core/src/panicking.rt#L178-L179",
+        "text": "/// Appends the decimal representation of a number.\nconst fn append_number(buffer: &mut [u8], end: usize, mut number: u64) -> usize {"
+      },
+      {
+        "id": "C1",
+        "kind": "caller",
+        "origin": "rattle/library/core/src/slice.rt#L242-L253",
+        "text": "/// `&slice[index]`\n#[inline]\npub const fn checked_index<'a, T>(slice: &'a [T], index: usize) -> &'a T\n    ensures { specs.slice.HasAt slice.now index result.now }\n    panics_only_if { length slice.now ≤ index }\n{\n    let len = slice.len();\n    if index >= len {\n        crate::panicking::out_of_bounds(index, len);\n    }\n    &slice[index]\n}"
+      },
+      {
+        "id": "C2",
+        "kind": "caller",
+        "origin": "rattle/library/third_party/rust/core/src/panicking.rt#L98-L110",
+        "text": "pub(crate) const fn out_of_bounds(index: usize, len: usize) -> !\n    ensures { ⊥ }\n    panics_only_if { ⊤ }\n{\n    let mut buffer = [0; 1024];\n    let location = aborting_caller().text();\n    let end = start_message(&mut buffer, location.as_bytes());\n    let end = append(&mut buffer, end, b\"index out of bounds: the len is \");\n    let end = append_number(&mut buffer, end, len as u64);\n    let end = append(&mut buffer, end, b\" but the index is \");\n    let end = append_number(&mut buffer, end, index as u64);\n    finish_message(&mut buffer, end)\n}"
+      },
+      {
+        "id": "T1",
+        "kind": "test",
+        "origin": "rattle/tests/dialect/messages/src/main.rs#L10-L11",
+        "text": "    let way = std::env::args().nth(1).unwrap();\n    let mut bytes = vec![1u8, 0];"
+      },
+      {
+        "id": "T2",
+        "kind": "test",
+        "origin": "rattle/tests/dialect/messages/src/main.rs#L31-L35",
+        "text": "        \"index_empty\" => Vec::<u8>::new()[0],\n        \"index_wide\" => bytes[usize::MAX],\n        \"index_write\" => {\n            bytes[2] = 7;\n            0"
+      },
+      {
+        "id": "T3",
+        "kind": "test",
+        "origin": "rattle/tests/dialect/messages/messages.txt#L22-L27",
+        "text": "panicked at tests/dialect/messages/src/main.rs:31:26:\nindex out of bounds: the len is 0 but the index is 0\npanicked at tests/dialect/messages/src/main.rs:32:25:\nindex out of bounds: the len is 2 but the index is 18446744073709551615\npanicked at tests/dialect/messages/src/main.rs:34:13:\nindex out of bounds: the len is 2 but the index is 2"
+      }
+    ]
+  }
+}

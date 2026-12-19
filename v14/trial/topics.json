@@ -1,0 +1,149 @@
+{
+  "ring": {
+    "subject": "Broadcast overflow and recovery",
+    "questions": [
+      {
+        "id": "skipped",
+        "question": "Capacity 3. Two receivers start before sends 0 through 99 inclusive. The fast receiver consumes each message, the slow one consumes none. What skip count should the first slow recv report?",
+        "format": "decimal"
+      },
+      {
+        "id": "resume",
+        "question": "After this lag report, with no new sends, what numeric value should the slow receiver obtain on its first successful try_recv?",
+        "format": "decimal"
+      }
+    ],
+    "refs": [
+      [
+        "D1",
+        "README.md",
+        277,
+        286
+      ],
+      [
+        "C1",
+        "broadcast.rt",
+        167,
+        181
+      ],
+      [
+        "T1",
+        "lag.rt",
+        7,
+        23
+      ]
+    ]
+  },
+  "prune": {
+    "subject": "Finite branch pruning in the Rattle experiment",
+    "questions": [
+      {
+        "id": "tie",
+        "question": "With U = B = G = 0 and Pareto mode off, must the branch be pruned or kept? U is the finite upper bound, B incumbent gain, G cheaper leaf gain.",
+        "format": [
+          "prune",
+          "keep"
+        ]
+      },
+      {
+        "id": "front",
+        "question": "For the same two endpoints but U = G = -1, B = 0 and Pareto mode on, must the branch be pruned or kept?",
+        "format": [
+          "prune",
+          "keep"
+        ]
+      }
+    ],
+    "refs": [
+      [
+        "D1",
+        "README.md",
+        3,
+        12
+      ],
+      [
+        "C1",
+        "rattle_pruning.rs",
+        30,
+        36
+      ],
+      [
+        "C2",
+        "rattle_pruning.rs",
+        55,
+        80
+      ],
+      [
+        "C3",
+        "rattle_pruning.rs",
+        82,
+        91
+      ],
+      [
+        "T1",
+        "cases.rs",
+        1,
+        16
+      ]
+    ]
+  },
+  "panic": {
+    "subject": "Rust-dialect index diagnostic on a 64-bit target",
+    "questions": [
+      {
+        "id": "index",
+        "question": "A read of bytes[usize::MAX] fails for a vector of length 2. What decimal digits belong in the reported index field, with sufficient buffer space?",
+        "format": "decimal"
+      },
+      {
+        "id": "length",
+        "question": "For that same failing read, what decimal digits belong in the length field?",
+        "format": "decimal"
+      }
+    ],
+    "refs": [
+      [
+        "D1",
+        "description.txt",
+        3,
+        3
+      ],
+      [
+        "D2",
+        "panicking.rt",
+        178,
+        179
+      ],
+      [
+        "C1",
+        "slice.rt",
+        242,
+        253
+      ],
+      [
+        "C2",
+        "panicking.rt",
+        98,
+        110
+      ],
+      [
+        "T1",
+        "main.rs",
+        10,
+        11
+      ],
+      [
+        "T2",
+        "main.rs",
+        31,
+        35
+      ],
+      [
+        "T3",
+        "messages.txt",
+        22,
+        27
+      ]
+    ]
+  }
+}

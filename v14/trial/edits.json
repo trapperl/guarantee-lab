@@ -1,0 +1,32 @@
+{
+  "R": {
+    "base": "ring",
+    "source": "D1",
+    "before": "oldest retained value",
+    "after": "newest retained value"
+  },
+  "P": {
+    "base": "prune",
+    "source": "T1",
+    "before": "let keep = pareto || upper >= incumbent;",
+    "after": "let keep = upper >= incumbent;"
+  },
+  "I": {
+    "base": "panic",
+    "source": "C2",
+    "before": "end, index as u64",
+    "after": "end, len as u64"
+  },
+  "E": {
+    "base": "prune",
+    "source": "T1",
+    "before": "pareto || upper >= incumbent",
+    "after": "upper >= incumbent || pareto"
+  },
+  "S": {
+    "base": "ring",
+    "source": "D1",
+    "before": "and positions it at the oldest retained value.",
+    "after": "and resets the lag state."
+  }
+}

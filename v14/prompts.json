@@ -1,0 +1,4 @@
+{
+  "rules": "Your only goal is a clean, faithful product. Derive precise requirements independently from the evidence. Start with stated obligations and scope, then trace calls and assertions to find any counterexample. Check boundaries, quantifiers and exceptions. Do not repair conflicting evidence.",
+  "usage": "Your only goal is a clean, faithful product. Simulate a real caller's sequence of operations. Reconstruct what the user would observe from argument flow and tests, then compare the documentation. Look for alternate outcomes or assumptions that might break that caller. Preserve conflicting readings."
+}

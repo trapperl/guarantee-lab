@@ -1,0 +1,86 @@
+{
+  "ring": {
+    "repo": "KiwiPopLLC/rokio",
+    "number": 13,
+    "head": "41de5564675495ec352466afaf9b3974b3719398",
+    "base": "131d3d411fe1d4a739a8f84ebf1f1b749bcef37b",
+    "files": {
+      "README.md": {
+        "path": "README.md",
+        "git": "aa3ce8878f106ebef52a12fda08965e4b1d600ac",
+        "sha256": "2ee6dd3d2eb46cd95577d3d3af126105475500d3ef0222f5d4b751832f3e259e"
+      },
+      "broadcast.rt": {
+        "path": "src/sync/broadcast.rt",
+        "git": "916005612d1032ede76c8b9d774537cba9c07780",
+        "sha256": "73e6d1be542d54e055332657c83ff2063d3b883acf024e2c744b60bf1899c47f"
+      },
+      "lag.rt": {
+        "path": "tests/channels/broadcast.rt",
+        "git": "745ff75458537a99fff80fb4edf5f67288ad9374",
+        "sha256": "07a7f431b64c9f4eca07a7649b57ddb664680ec3cabef1ad90c0d6c0a7f9d06f"
+      }
+    }
+  },
+  "prune": {
+    "repo": "hoklims/archtuner",
+    "number": 2,
+    "head": "977dfad85334a677205f4850f6e22faa51cad025",
+    "base": "5edab6c0a3c0676a6d42001fb9e36ac9137062c5",
+    "files": {
+      "README.md": {
+        "path": "experiments/rattle/README.md",
+        "git": "3bdfe2708425482ded9a90de4a94dea257206478",
+        "sha256": "b16bd8729923e8a1409fb447eca28548751584f7e7e8e70a8e4c9dfbb5985546"
+      },
+      "rattle_pruning.rs": {
+        "path": "tests/rattle_pruning.rs",
+        "git": "5f8406f6a8a1dc503d6617c3c11d5f6224c41f93",
+        "sha256": "c78670fc39633d25dd626bba5746ecdb7e09bd8cdf9870609795f38a60e2d94c"
+      },
+      "cases.rs": {
+        "path": "experiments/rattle/src/cases.rs",
+        "git": "06095e297508da8a31f2c981a025d55fe21645dd",
+        "sha256": "ac64df8c889e5dbc698bfbd88498aa4b1ee1a48ffe27bcf00e96af364a70e095"
+      },
+      "main.rt": {
+        "path": "experiments/rattle/src/main.rt",
+        "git": "aa5b59a3c4aafa62323a0b6958056eab37af18b3",
+        "sha256": "6e76d941efae9db5ac276e54f5d2e35ab96cc1c210ca17a826fa1245e19a2de4"
+      }
+    }
+  },
+  "panic": {
+    "repo": "anthropics/rattle",
+    "number": 91,
+    "head": "6e4c936369114b0222ce0664e1e1d9d68eb8d883",
+    "base": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "files": {
+      "description.txt": {
+        "path": "PR description",
+        "git": null,
+        "sha256": "a1cbeefb1e97eb684cbe4e4fdfc114dd3c3502f4ed3d8416602fe23c0beeeec8"
+      },
+      "panicking.rt": {
+        "path": "rattle/library/third_party/rust/core/src/panicking.rt",
+        "git": "1d820786285b852ed594f675ee2d86bb9cb390c4",
+        "sha256": "ce8340c432d004cd5cab01c8527571e106d6555c05288b90d87218225adbc5de"
+      },
+      "slice.rt": {
+        "path": "rattle/library/core/src/slice.rt",
+        "git": "f0dc2f62d47734493a77ec0089a147d648127c9b",
+        "sha256": "57563af5c0f400ba04334b42aa7c022fe7bdc770a24e8a3f4024901f6a4a2fa0"
+      },
+      "main.rs": {
+        "path": "rattle/tests/dialect/messages/src/main.rs",
+        "git": "51a0871605796bd1fc32450f18e9d2eafb97016b",
+        "sha256": "b2be7fbf65133ee5a04d0acfafb4c2bcb360d8fc84cefe21d81ce65a1c992191"
+      },
+      "messages.txt": {
+        "path": "rattle/tests/dialect/messages/messages.txt",
+        "git": "91168fdb8414ff3c811fef146e00ee30ecbb6e97",
+        "sha256": "68b62205b0e5e09d8204dfaa321bc44ab8099a87082621a17caf765a0c13386e"
+      }
+    }
+  }
+}

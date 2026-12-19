@@ -1,0 +1,43 @@
+name: Rattle inference controls
+on:
+  push:
+    branches: [feature/v0.14-requirement-inference]
+    paths:
+      - .github/workflows/rattle-inference.yml
+      - v08/bootstrap.sh
+      - v08/upstream.json
+      - v14/brief.js
+      - v14/prompts.json
+      - v14/trial/edits.json
+      - v14/trial/originals.json
+      - v14/trial/manifest.json
+      - v14/trial/topics.json
+      - v14/trial/inputs.js
+      - v14/trial/native.js
+permissions: {}
+jobs:
+  replay:
+    if: github.repository == 'trapperl/guarantee-lab' && github.ref == 'refs/heads/feature/v0.14-requirement-inference'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Load the pinned public examples
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q .
+          git remote add origin https://github.com/trapperl/guarantee-lab.git
+          git fetch --depth=1 --filter=blob:none --no-tags origin "$GITHUB_SHA"
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git checkout FETCH_HEAD -- v08/bootstrap.sh v08/upstream.json v14/brief.js v14/prompts.json v14/trial/{edits,originals,manifest,topics}.json v14/trial/{inputs,native}.js
+          node v14/trial/inputs.js "$RUNNER_TEMP/packets"
+      - name: Verify the pinned community compiler
+        shell: bash
+        run: bash v08/bootstrap.sh --community "$RUNNER_TEMP/gl"
+      - name: Compare Rattle and Rust on extracted examples
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/gl"
+          mkdir "$root/home"
+          env -i RUSTC="$(rustup which rustc)" HOME="$root/home" LANG=C.UTF-8 PATH="$root/bin:$PATH" node v14/trial/native.js "$RUNNER_TEMP/packets" "$root/upstream/rattle"
