@@ -1,0 +1,25 @@
+{
+  "sha": "8dd227179ac39c2fba4869e9f99e7cd5c2c36e87",
+  "job": 155702271100,
+  "run": 50461618389,
+  "conclusion": "success",
+  "record": {
+    "program": "af5ec3aff7591914798f5bf7ee6207683d0aa4efeb05b7bbab7677126736897e",
+    "bodies": [
+      {
+        "id": "original",
+        "sha256": "7d9bf3de0164007b66aca05b084bbde5ff371fcdffde8c3160597eecfffaa438"
+      },
+      {
+        "id": "equivalent",
+        "sha256": "b257851a15ac9c63b9d3e90a55adfe39b2e96e748522756498506382cdf580bb"
+      },
+      {
+        "id": "cursor",
+        "sha256": "9069aeea7688d738b66791089ff9e627249565d7826a477f92738a5a99099dd4"
+      }
+    ],
+    "observations": "991696f7da8f0254002ebfd72f9520d45283d345c596ab118aaea8551fa76bcd",
+    "count": 204
+  }
+}

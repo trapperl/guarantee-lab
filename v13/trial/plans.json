@@ -1,0 +1,222 @@
+[
+  {
+    "version": "0.13.0",
+    "subject": {
+      "kind": "search",
+      "name": "find",
+      "params": [
+        "items",
+        "key"
+      ],
+      "sourceSha256": "360505a2eb590257ea775d5a01983f46499e9a2fa838bd113c8e5ccde3d4fe5c",
+      "requirement": "Return any position containing the key, or None if absent. Unsorted slices and repeated keys are legal. The public documentation promises a position.",
+      "intent": "any"
+    },
+    "evidenceSha256": "07973687410d0b7bcefbea3a290afa6e2625b5cefbb35efc43ed1240900598e2",
+    "inputs": 366,
+    "status": "review-required",
+    "invalidAlternatives": [
+      {
+        "id": "inverted",
+        "invalidRows": 362
+      }
+    ],
+    "proposals": [
+      {
+        "key": "first",
+        "description": "Return the first matching index.",
+        "ensures": "ensures gl_first { (i j : ℕ) → result ≡ Some i → j < i → item_at items.now j ≢ Some key }",
+        "excludes": [
+          {
+            "id": "adjacent",
+            "count": 75,
+            "args": [
+              [
+                0,
+                0
+              ],
+              0
+            ],
+            "output": 1,
+            "original": 0
+          }
+        ]
+      },
+      {
+        "key": "runStart",
+        "description": "A matching index must be the start of a contiguous run of matches.",
+        "ensures": "ensures gl_runStart { (i j : ℕ) → result ≡ Some i → j < i → i ≤ j + 1 → item_at items.now j ≢ Some key }",
+        "excludes": [
+          {
+            "id": "adjacent",
+            "count": 75,
+            "args": [
+              [
+                0,
+                0
+              ],
+              0
+            ],
+            "output": 1,
+            "original": 0
+          }
+        ]
+      }
+    ],
+    "discarded": [],
+    "releaseAuthorized": false,
+    "autoApply": false,
+    "planId": "40093155edc11b0cf033433c6355573b51f530ebdbcee570a80cfe660c33f905"
+  },
+  {
+    "version": "0.13.0",
+    "subject": {
+      "kind": "ring",
+      "name": "position",
+      "params": [
+        "next",
+        "unread",
+        "capacity"
+      ],
+      "sourceSha256": "73e6d1be542d54e055332657c83ff2063d3b883acf024e2c744b60bf1899c47f",
+      "requirement": "Given next < capacity and 0 < unread ≤ capacity, return an index below capacity. The consumer reads the oldest unread slot and decrements unread. The slots immediately precede the next write position, wrapping at capacity.",
+      "intent": "fifo"
+    },
+    "evidenceSha256": "3782aa9442d2f4d49121abe49e905d183afe2e58c24cd4dfe2687f3f3527b81c",
+    "inputs": 204,
+    "status": "review-required",
+    "invalidAlternatives": [],
+    "proposals": [
+      {
+        "key": "cyclic",
+        "description": "The result advanced by unread slots must reach next, wrapping at capacity.",
+        "ensures": "ensures gl_cyclic { (unread ≤ next → result + unread ≡ next) × (next < unread → result + unread ≡ next + capacity) }",
+        "excludes": [
+          {
+            "id": "cursor",
+            "count": 168,
+            "args": [
+              0,
+              1,
+              2
+            ],
+            "output": 0,
+            "original": 1
+          }
+        ]
+      },
+      {
+        "key": "nonwrap",
+        "description": "When unread is at most next, the result plus unread must equal next.",
+        "ensures": "ensures gl_nonwrap { unread ≤ next → result + unread ≡ next }",
+        "excludes": [
+          {
+            "id": "cursor",
+            "count": 84,
+            "args": [
+              1,
+              1,
+              2
+            ],
+            "output": 1,
+            "original": 0
+          }
+        ]
+      }
+    ],
+    "discarded": [],
+    "releaseAuthorized": false,
+    "autoApply": false,
+    "planId": "9fdbba62ba854fb717761803d56bd3dd1c10ce34a5643250801ac03f3630ad3b"
+  },
+  {
+    "version": "0.13.0",
+    "subject": {
+      "kind": "json",
+      "name": "json_build_error",
+      "params": [
+        "text"
+      ],
+      "sourceSha256": "049b712c10f0b62c3e344e65ce1749a8f3120dc0d5a1937677412b7fa0df59d9",
+      "requirement": "Return a single valid version 1 JSON document for a build error. Preserve all decoded fields of the reference document and exact message text. The PR documents no field ordering or escaping style. This is our semantic interpretation of the public diagnostic format.",
+      "intent": "any"
+    },
+    "evidenceSha256": "8ef2654c231010264cd2a40b586126d5dc01b016e502d3d5f2c6071852da5eb6",
+    "inputs": 16,
+    "status": "review-required",
+    "invalidAlternatives": [
+      {
+        "id": "drop",
+        "invalidRows": 3
+      }
+    ],
+    "proposals": [
+      {
+        "key": "ordered",
+        "description": "Keep the reference order of fields within every object.",
+        "ensures": null,
+        "excludes": [
+          {
+            "id": "reorder",
+            "count": 16,
+            "args": [
+              ""
+            ],
+            "output": "{\"error_count\":1,\"version\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"\",\"location\":null,\"macro_expansion\":[]}]}",
+            "original": "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"\",\"location\":null,\"macro_expansion\":[]}]}"
+          }
+        ]
+      },
+      {
+        "key": "literalSlash",
+        "description": "Write each slash as a literal / in the JSON text.",
+        "ensures": null,
+        "excludes": [
+          {
+            "id": "solidus",
+            "count": 3,
+            "args": [
+              "/"
+            ],
+            "output": "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"\\/\",\"location\":null,\"macro_expansion\":[]}]}",
+            "original": "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"/\",\"location\":null,\"macro_expansion\":[]}]}"
+          }
+        ]
+      },
+      {
+        "key": "longControl",
+        "description": "Encode backspace and form feed with Unicode escapes.",
+        "ensures": null,
+        "excludes": [
+          {
+            "id": "short",
+            "count": 3,
+            "args": [
+              "\b\f\u000b"
+            ],
+            "output": "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"\\b\\f\\u000b\",\"location\":null,\"macro_expansion\":[]}]}",
+            "original": "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"\\u0008\\u000c\\u000b\",\"location\":null,\"macro_expansion\":[]}]}"
+          }
+        ]
+      }
+    ],
+    "discarded": [
+      {
+        "key": "compact",
+        "reason": "no-discriminating-evidence"
+      },
+      {
+        "key": "shortEscapes",
+        "reason": "no-discriminating-evidence"
+      },
+      {
+        "key": "canonical",
+        "reason": "baseline-conflict",
+        "row": 7
+      }
+    ],
+    "releaseAuthorized": false,
+    "autoApply": false,
+    "planId": "1c62e17c58621fc6ac60ad15293803537c78707a290214d902c837faabacd7ce"
+  }
+]

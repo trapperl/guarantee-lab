@@ -1,0 +1,270 @@
+{
+  "sha": "c60e5c74e3b86523fce43bb83b069d3ff31c0f58",
+  "job": 155700695518,
+  "run": 50461116436,
+  "conclusion": "success",
+  "records": [
+    {
+      "kind": "ring",
+      "variant": "original",
+      "key": "original",
+      "sourceSha256": "73e6d1be542d54e055332657c83ff2063d3b883acf024e2c744b60bf1899c47f",
+      "amended": "73e6d1be542d54e055332657c83ff2063d3b883acf024e2c744b60bf1899c47f",
+      "compiled": "be30b14c13ab1653d9991eb73aa81853925a9cd2c89adfd7d3c4ade0623f613f",
+      "artifacts": {
+        "rti": "5fcf5771fc3c8d66a5ad1a96f34367e057861a3aa34fa9c40ea3fe999522d8e2",
+        "rto": "79fc6c76bb9c4c77d5145963bd5387db2c840e424b4155a95b060153f0906a09",
+        "contracts": "c593b6708f1f1dcae9cb247d51fa6fe625f6d13657eed2513d2c80b753872dd5",
+        "theorem": "066a5807ea24c66a33e36dc472d3e5d9120711aed11f42d5eb8d15c6df118aa9",
+        "typing": "f960493a1eedbd2686add5bf27bf3d561d848d634188070f4a410545330507c4"
+      },
+      "status": "proved",
+      "exit": 0,
+      "diagnostic": null
+    },
+    {
+      "kind": "ring",
+      "variant": "original",
+      "key": "cyclic",
+      "sourceSha256": "73e6d1be542d54e055332657c83ff2063d3b883acf024e2c744b60bf1899c47f",
+      "amended": "0bad6c41593c53f512f155a496711bec48bc98382a6d746cc1816ac344457430",
+      "compiled": "d06a7002f58d7069d01b731955fd20fbdc7d71f2201e5c7993edc67e62fdd507",
+      "artifacts": {
+        "rti": "5fcf5771fc3c8d66a5ad1a96f34367e057861a3aa34fa9c40ea3fe999522d8e2",
+        "rto": "79fc6c76bb9c4c77d5145963bd5387db2c840e424b4155a95b060153f0906a09",
+        "contracts": "c593b6708f1f1dcae9cb247d51fa6fe625f6d13657eed2513d2c80b753872dd5",
+        "theorem": "066a5807ea24c66a33e36dc472d3e5d9120711aed11f42d5eb8d15c6df118aa9",
+        "typing": "f960493a1eedbd2686add5bf27bf3d561d848d634188070f4a410545330507c4"
+      },
+      "status": "proved",
+      "exit": 0,
+      "diagnostic": null
+    },
+    {
+      "kind": "ring",
+      "variant": "original",
+      "key": "nonwrap",
+      "sourceSha256": "73e6d1be542d54e055332657c83ff2063d3b883acf024e2c744b60bf1899c47f",
+      "amended": "f319fc18ad1c29df2f70c75c355373ca7aaf056dc5d9ab35aea540d50bac970c",
+      "compiled": "bf13e7c909e0dfda08b4a8a808436570edcf602ca9f1738f88ea9f91735d737b",
+      "artifacts": {
+        "rti": "5fcf5771fc3c8d66a5ad1a96f34367e057861a3aa34fa9c40ea3fe999522d8e2",
+        "rto": "79fc6c76bb9c4c77d5145963bd5387db2c840e424b4155a95b060153f0906a09",
+        "contracts": "c593b6708f1f1dcae9cb247d51fa6fe625f6d13657eed2513d2c80b753872dd5",
+        "theorem": "066a5807ea24c66a33e36dc472d3e5d9120711aed11f42d5eb8d15c6df118aa9",
+        "typing": "f960493a1eedbd2686add5bf27bf3d561d848d634188070f4a410545330507c4"
+      },
+      "status": "proved",
+      "exit": 0,
+      "diagnostic": null
+    },
+    {
+      "kind": "ring",
+      "variant": "equivalent",
+      "key": "original",
+      "sourceSha256": "5560ceefffba5e0fa499de126adc6e5d92975173d914e664c7ce59b482b8885b",
+      "amended": "5560ceefffba5e0fa499de126adc6e5d92975173d914e664c7ce59b482b8885b",
+      "compiled": "fd97bf9cbead93ffc3d947cc44691eebce6e9cd9e82d62f215210f6684bd5abb",
+      "artifacts": {
+        "rti": "5fcf5771fc3c8d66a5ad1a96f34367e057861a3aa34fa9c40ea3fe999522d8e2",
+        "rto": "a9164b1d08dd20134744f7172babb87630de9749e5c78f4b8d82ddede2c8d024",
+        "contracts": "c593b6708f1f1dcae9cb247d51fa6fe625f6d13657eed2513d2c80b753872dd5",
+        "theorem": "9edd01ba842e70ca7fc835d7473f17b8c5dd5d76aaeed529c20b83730dcfa985",
+        "typing": "07066a9b23262bd8f565a3e82b816f9a8a15067592173ef2f9f338381ce2e031"
+      },
+      "status": "proved",
+      "exit": 0,
+      "diagnostic": null
+    },
+    {
+      "kind": "ring",
+      "variant": "equivalent",
+      "key": "cyclic",
+      "sourceSha256": "5560ceefffba5e0fa499de126adc6e5d92975173d914e664c7ce59b482b8885b",
+      "amended": "91b8686c8e6d2c7eb08c94e11850b3e14dd86f85601f34b763d710e8def49aaf",
+      "compiled": "76494b4888728e0ef1755ac1d993de0eaa10ae095b16989820fcfed3965f1067",
+      "artifacts": {
+        "rti": "5fcf5771fc3c8d66a5ad1a96f34367e057861a3aa34fa9c40ea3fe999522d8e2",
+        "rto": "a9164b1d08dd20134744f7172babb87630de9749e5c78f4b8d82ddede2c8d024",
+        "contracts": "c593b6708f1f1dcae9cb247d51fa6fe625f6d13657eed2513d2c80b753872dd5",
+        "theorem": "9edd01ba842e70ca7fc835d7473f17b8c5dd5d76aaeed529c20b83730dcfa985",
+        "typing": "07066a9b23262bd8f565a3e82b816f9a8a15067592173ef2f9f338381ce2e031"
+      },
+      "status": "proved",
+      "exit": 0,
+      "diagnostic": null
+    },
+    {
+      "kind": "ring",
+      "variant": "equivalent",
+      "key": "nonwrap",
+      "sourceSha256": "5560ceefffba5e0fa499de126adc6e5d92975173d914e664c7ce59b482b8885b",
+      "amended": "8eaa6274cacf83fe6263b968af6f1b473fe00dd6fc78a87d0a5264e102722a3b",
+      "compiled": "e109354c2b3e5f45473a357335bfe82318d6c10efd3d2c49b79fe300110b780f",
+      "artifacts": {
+        "rti": "5fcf5771fc3c8d66a5ad1a96f34367e057861a3aa34fa9c40ea3fe999522d8e2",
+        "rto": "a9164b1d08dd20134744f7172babb87630de9749e5c78f4b8d82ddede2c8d024",
+        "contracts": "c593b6708f1f1dcae9cb247d51fa6fe625f6d13657eed2513d2c80b753872dd5",
+        "theorem": "9edd01ba842e70ca7fc835d7473f17b8c5dd5d76aaeed529c20b83730dcfa985",
+        "typing": "07066a9b23262bd8f565a3e82b816f9a8a15067592173ef2f9f338381ce2e031"
+      },
+      "status": "proved",
+      "exit": 0,
+      "diagnostic": null
+    },
+    {
+      "kind": "ring",
+      "variant": "cursor",
+      "key": "original",
+      "sourceSha256": "ab6721fe31bd4bcebaa41c00a11106cbe9884d358ffd87397270dc9b375ec384",
+      "amended": "ab6721fe31bd4bcebaa41c00a11106cbe9884d358ffd87397270dc9b375ec384",
+      "compiled": "163e72de0d9424cde076a2ee3162ecc4be50ee0d7abd6662fdf45fe483e31690",
+      "artifacts": {
+        "rti": "5fcf5771fc3c8d66a5ad1a96f34367e057861a3aa34fa9c40ea3fe999522d8e2",
+        "rto": "6eb299e427baa9a33f6a0846b7c492633b011b585a60e48d785aa716bbd18c22",
+        "contracts": "c593b6708f1f1dcae9cb247d51fa6fe625f6d13657eed2513d2c80b753872dd5",
+        "theorem": "85b073c002b58d40d8bb84868873c9c7e2e5ef7f7091d21c45860310f8b0becf",
+        "typing": "915ff59b08c7f224ec12d7c996f625d6e30278dacb4e0ed679baee53277ffd32"
+      },
+      "status": "proved",
+      "exit": 0,
+      "diagnostic": null
+    },
+    {
+      "kind": "ring",
+      "variant": "cursor",
+      "key": "cyclic",
+      "sourceSha256": "ab6721fe31bd4bcebaa41c00a11106cbe9884d358ffd87397270dc9b375ec384",
+      "amended": "360d9afbd55fac99caeb043c27202a44311ff5ad30c440f0a2870fdcffaafb66",
+      "compiled": "2209322cd9c712c8d87f483207fffedf98d1715d1eb4033c8cbf5a11700b1b0e",
+      "artifacts": {
+        "rti": "5fcf5771fc3c8d66a5ad1a96f34367e057861a3aa34fa9c40ea3fe999522d8e2",
+        "rto": "6eb299e427baa9a33f6a0846b7c492633b011b585a60e48d785aa716bbd18c22",
+        "contracts": "c593b6708f1f1dcae9cb247d51fa6fe625f6d13657eed2513d2c80b753872dd5"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `position` has goals that its tactic doesn't prove"
+    },
+    {
+      "kind": "ring",
+      "variant": "cursor",
+      "key": "nonwrap",
+      "sourceSha256": "ab6721fe31bd4bcebaa41c00a11106cbe9884d358ffd87397270dc9b375ec384",
+      "amended": "264bdf87aca4a4c72ee7bc32bfab32f0d03089b9846955bd3a0eeacf5cf8b4b4",
+      "compiled": "c74e9967668f17cd7eb7ca3dd34b41eb59be8a1d1b1b94a903a3db53cf2ecec7",
+      "artifacts": {
+        "rti": "5fcf5771fc3c8d66a5ad1a96f34367e057861a3aa34fa9c40ea3fe999522d8e2",
+        "rto": "6eb299e427baa9a33f6a0846b7c492633b011b585a60e48d785aa716bbd18c22",
+        "contracts": "c593b6708f1f1dcae9cb247d51fa6fe625f6d13657eed2513d2c80b753872dd5"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `position` has goals that its tactic doesn't prove"
+    },
+    {
+      "kind": "search",
+      "variant": "original",
+      "key": "original",
+      "sourceSha256": "360505a2eb590257ea775d5a01983f46499e9a2fa838bd113c8e5ccde3d4fe5c",
+      "amended": "360505a2eb590257ea775d5a01983f46499e9a2fa838bd113c8e5ccde3d4fe5c",
+      "compiled": "360505a2eb590257ea775d5a01983f46499e9a2fa838bd113c8e5ccde3d4fe5c",
+      "artifacts": {
+        "rti": "47be1c5d894c7ed3c114ee090ff727cd7fb08d0368d6f4e58a572a96664ccc80",
+        "rto": "7d9a3202d9571c0849aa207ca8b3945430a31d31f4a685a86a21216abdeaaded",
+        "contracts": "9fb2db273b4c20de902efc64be976598608e0449057906783b8441c7f25bf0e1",
+        "theorem": "f615b7c3afe886faad466efe4098fa8247b2fa19e3e5dd878ea9bd0aeb50cce8",
+        "typing": "1857c2ac41cfe8ef05669173d4d6398914734a8a697d2f1895838c6989ec3084"
+      },
+      "status": "proved",
+      "exit": 0,
+      "diagnostic": null
+    },
+    {
+      "kind": "search",
+      "variant": "original",
+      "key": "first",
+      "sourceSha256": "360505a2eb590257ea775d5a01983f46499e9a2fa838bd113c8e5ccde3d4fe5c",
+      "amended": "5e798ce3f5ef55fbfdf3571fa147dabb2abbdb2521aea72462e0111ed99254fc",
+      "compiled": "5e798ce3f5ef55fbfdf3571fa147dabb2abbdb2521aea72462e0111ed99254fc",
+      "artifacts": {
+        "rti": "47be1c5d894c7ed3c114ee090ff727cd7fb08d0368d6f4e58a572a96664ccc80",
+        "rto": "7d9a3202d9571c0849aa207ca8b3945430a31d31f4a685a86a21216abdeaaded",
+        "contracts": "464123079b4f958ffff1c233bce77f6084721866dcf143e82b234f15bf32b35e",
+        "theorem": "5f9b85e8323611ec9e130d2889e602e58404ee04aea4acf72d6db0d6d1a8ea42",
+        "typing": "4b715c01b4ca1842a3726ae315fffdd0cf565abd4fae4ba8e01e65aa87fb18ab"
+      },
+      "status": "proved",
+      "exit": 0,
+      "diagnostic": null
+    },
+    {
+      "kind": "search",
+      "variant": "original",
+      "key": "runStart",
+      "sourceSha256": "360505a2eb590257ea775d5a01983f46499e9a2fa838bd113c8e5ccde3d4fe5c",
+      "amended": "bd61d9836c38806a22f9eec403845009ec106e696a2e97830c302a984697740d",
+      "compiled": "bd61d9836c38806a22f9eec403845009ec106e696a2e97830c302a984697740d",
+      "artifacts": {
+        "rti": "47be1c5d894c7ed3c114ee090ff727cd7fb08d0368d6f4e58a572a96664ccc80",
+        "rto": "7d9a3202d9571c0849aa207ca8b3945430a31d31f4a685a86a21216abdeaaded",
+        "contracts": "6aa05a7b35c4b6c7ae880af3a4f194eafcec59fd4e6d85a80d20496b4b085541",
+        "theorem": "c9ccffbb0febf6a09a8731ce1e9f3a52689116d38db36e0b335bcfedb003db67",
+        "typing": "65a3e9ac2e58500ad805a9fd27da849a647ef0e5f0dc2e3d1c1271ca928b9473"
+      },
+      "status": "proved",
+      "exit": 0,
+      "diagnostic": null
+    },
+    {
+      "kind": "search",
+      "variant": "adjacent",
+      "key": "original",
+      "sourceSha256": "7df355cceb57d86741969b99ad64336b9c6a73df6244477b62784a53e8394778",
+      "amended": "7df355cceb57d86741969b99ad64336b9c6a73df6244477b62784a53e8394778",
+      "compiled": "7df355cceb57d86741969b99ad64336b9c6a73df6244477b62784a53e8394778",
+      "artifacts": {
+        "rti": "47be1c5d894c7ed3c114ee090ff727cd7fb08d0368d6f4e58a572a96664ccc80",
+        "rto": "c27b7a3beaad6852244104778deda18bfaf0e68c5c9d8f47ab875da5b836e89f",
+        "contracts": "9fb2db273b4c20de902efc64be976598608e0449057906783b8441c7f25bf0e1",
+        "theorem": "2a5576c0c6f67d9c928c3a4aa4cc31425c911a02c29d4cfc441acb29d49044b0",
+        "typing": "a6e25bd925866f6ef16dd3dde39207b4d1ee080c1f86f44ecf33a3b71f2189c1"
+      },
+      "status": "proved",
+      "exit": 0,
+      "diagnostic": null
+    },
+    {
+      "kind": "search",
+      "variant": "adjacent",
+      "key": "first",
+      "sourceSha256": "7df355cceb57d86741969b99ad64336b9c6a73df6244477b62784a53e8394778",
+      "amended": "5363d29659fca3213635afd62aa275b7b0ac1eb99b0b21fffa3695168638a5f4",
+      "compiled": "5363d29659fca3213635afd62aa275b7b0ac1eb99b0b21fffa3695168638a5f4",
+      "artifacts": {
+        "rti": "47be1c5d894c7ed3c114ee090ff727cd7fb08d0368d6f4e58a572a96664ccc80",
+        "rto": "c27b7a3beaad6852244104778deda18bfaf0e68c5c9d8f47ab875da5b836e89f",
+        "contracts": "464123079b4f958ffff1c233bce77f6084721866dcf143e82b234f15bf32b35e"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `find` has goals that its tactic doesn't prove"
+    },
+    {
+      "kind": "search",
+      "variant": "adjacent",
+      "key": "runStart",
+      "sourceSha256": "7df355cceb57d86741969b99ad64336b9c6a73df6244477b62784a53e8394778",
+      "amended": "300b55e9b8a76ebc844db00357cb6eabb4c0d12756426395fe1a72b5e533cda2",
+      "compiled": "300b55e9b8a76ebc844db00357cb6eabb4c0d12756426395fe1a72b5e533cda2",
+      "artifacts": {
+        "rti": "47be1c5d894c7ed3c114ee090ff727cd7fb08d0368d6f4e58a572a96664ccc80",
+        "rto": "c27b7a3beaad6852244104778deda18bfaf0e68c5c9d8f47ab875da5b836e89f",
+        "contracts": "6aa05a7b35c4b6c7ae880af3a4f194eafcec59fd4e6d85a80d20496b4b085541"
+      },
+      "status": "open-goal",
+      "exit": 1,
+      "diagnostic": "error: `find` has goals that its tactic doesn't prove"
+    }
+  ]
+}

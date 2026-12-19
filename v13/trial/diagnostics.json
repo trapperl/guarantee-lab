@@ -1,0 +1,118 @@
+{
+  "sha": "b3be7d025d90dde7014c265cbc19ab146590857e",
+  "job": 155700726656,
+  "run": 50461126787,
+  "conclusion": "success",
+  "records": [
+    {
+      "id": "original",
+      "sha256": "086ce417f0a58bc54486a5220704f664055bf7d8a750e4285ee56d97b3fe45cf",
+      "outputs": [
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"build failed\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"say \\\"hello\\\"\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"end\\\\\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"one\\ntwo\\r\\n\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"col\\t1\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"a\\u0000b\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"\\u0008\\u000c\\u000b\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"/\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"src/lib.rt\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"café 雪\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"é\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"🚀𝄞\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\u0008\\t\\n\\u000b\\u000c\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"߿ࠀ퟿￿𐀀􏿿\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"α/🦀 \\\"\\\\\\n\\u0000\\u0008\\u000c\",\"location\":null,\"macro_expansion\":[]}]}"
+      ]
+    },
+    {
+      "id": "solidus",
+      "sha256": "e713eeebc2a170b4e0ab939304d834be6e727e9489931df1c938cd3ab818df31",
+      "outputs": [
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"build failed\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"say \\\"hello\\\"\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"end\\\\\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"one\\ntwo\\r\\n\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"col\\t1\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"a\\u0000b\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"\\u0008\\u000c\\u000b\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"\\/\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"src\\/lib.rt\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"café 雪\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"é\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"🚀𝄞\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\u0008\\t\\n\\u000b\\u000c\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"߿ࠀ퟿￿𐀀􏿿\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"α\\/🦀 \\\"\\\\\\n\\u0000\\u0008\\u000c\",\"location\":null,\"macro_expansion\":[]}]}"
+      ]
+    },
+    {
+      "id": "short",
+      "sha256": "02a528dda4d61de8ae301f44dba7ea020f7954e3703afe02aedfe01d020088fb",
+      "outputs": [
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"build failed\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"say \\\"hello\\\"\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"end\\\\\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"one\\ntwo\\r\\n\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"col\\t1\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"a\\u0000b\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"\\b\\f\\u000b\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"/\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"src/lib.rt\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"café 雪\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"é\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"🚀𝄞\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"߿ࠀ퟿￿𐀀􏿿\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"α/🦀 \\\"\\\\\\n\\u0000\\b\\f\",\"location\":null,\"macro_expansion\":[]}]}"
+      ]
+    },
+    {
+      "id": "reorder",
+      "sha256": "0a10add4b2c45bef8afdc7ebac0a4419d769cfb755b1ea498bdd20a07d894b37",
+      "outputs": [
+        "{\"error_count\":1,\"version\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"error_count\":1,\"version\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"build failed\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"error_count\":1,\"version\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"say \\\"hello\\\"\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"error_count\":1,\"version\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"end\\\\\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"error_count\":1,\"version\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"one\\ntwo\\r\\n\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"error_count\":1,\"version\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"col\\t1\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"error_count\":1,\"version\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"a\\u0000b\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"error_count\":1,\"version\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"\\u0008\\u000c\\u000b\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"error_count\":1,\"version\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"/\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"error_count\":1,\"version\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"src/lib.rt\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"error_count\":1,\"version\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"café 雪\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"error_count\":1,\"version\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"é\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"error_count\":1,\"version\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"🚀𝄞\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"error_count\":1,\"version\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\u0008\\t\\n\\u000b\\u000c\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"error_count\":1,\"version\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"߿ࠀ퟿￿𐀀􏿿\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"error_count\":1,\"version\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"α/🦀 \\\"\\\\\\n\\u0000\\u0008\\u000c\",\"location\":null,\"macro_expansion\":[]}]}"
+      ]
+    },
+    {
+      "id": "drop",
+      "sha256": "ce07fbf4c6cf19575ed37f60a0c1a57c84ab15189a53de55f157891b50703050",
+      "outputs": [
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"build failed\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"say \\\"hello\\\"\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"end\\\\\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"one\\ntwo\\r\\n\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"col\\t1\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"a\\u0000b\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"\\u0008\\u000c\\u000b\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"srclib.rt\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"café 雪\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"é\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"🚀𝄞\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\u0008\\t\\n\\u000b\\u000c\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"߿ࠀ퟿￿𐀀􏿿\",\"location\":null,\"macro_expansion\":[]}]}",
+        "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"α🦀 \\\"\\\\\\n\\u0000\\u0008\\u000c\",\"location\":null,\"macro_expansion\":[]}]}"
+      ]
+    }
+  ]
+}

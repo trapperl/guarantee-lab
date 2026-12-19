@@ -1,0 +1,10 @@
+--- a/src/sync/broadcast.rt
++++ b/src/sync/broadcast.rt
+@@ -43,6 +43,7 @@
+     requires { 0 < unread }
+     requires { unread ≤ capacity }
+     ensures { result < capacity }
++    ensures gl_cyclic { (unread ≤ next → result + unread ≡ next) × (next < unread → result + unread ≡ next + capacity) }
+ {
+     if next >= unread { next - unread } else { capacity - (unread - next) }
+ }

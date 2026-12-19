@@ -1,0 +1,214 @@
+{
+  "search": {
+    "planId": "40093155edc11b0cf033433c6355573b51f530ebdbcee570a80cfe660c33f905",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules13",
+        "promptSha256": "7f4a3586188af59b6ad7cd1d76cc6dd2dc9c215d97fb38cf168ca8df6f437ea8",
+        "findings": [
+          {
+            "key": "first",
+            "implementation": "Scan indices from right to left. Return the first match encountered, or None after exhausting the slice.",
+            "args": [
+              [
+                47,
+                47
+              ],
+              47
+            ],
+            "output": 1,
+            "reason": "The scan visits every index unless it finds the key, including on unsorted slices, and returns None on empty slices. Two matches suffice for the returned index to have an earlier match."
+          },
+          {
+            "key": "runStart",
+            "implementation": "Scan left to right, remembering the latest matching index. Return the remembered index, initially None.",
+            "args": [
+              [
+                29,
+                29
+              ],
+              29
+            ],
+            "output": 1,
+            "reason": "The remembered index always matches and stays absent exactly when no match occurs. Two adjacent matches suffice for the returned index to have a matching predecessor."
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage13",
+        "promptSha256": "b95c15e9d5a2bf468b5676646e403b8a3d161ea94f66fe3d9116fe834df1b188",
+        "findings": [
+          {
+            "key": "first",
+            "implementation": "Scan backward and return the first match encountered, or null if absent.",
+            "args": [
+              [
+                4294967295,
+                0,
+                7,
+                4294967295
+              ],
+              4294967295
+            ],
+            "output": 3,
+            "reason": "Index 3 contains the key despite the earlier match at 0. The caller still gets a valid position."
+          },
+          {
+            "key": "runStart",
+            "implementation": "Probe the middle index first, then scan the remaining indices for a match, returning null if absent.",
+            "args": [
+              [
+                4,
+                0,
+                0,
+                8,
+                2
+              ],
+              0
+            ],
+            "output": 2,
+            "reason": "Index 1 also matches, so 2 lies inside the run. The caller still finds the requested key."
+          }
+        ]
+      }
+    ]
+  },
+  "ring": {
+    "planId": "9fdbba62ba854fb717761803d56bd3dd1c10ce34a5643250801ac03f3630ad3b",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules13",
+        "promptSha256": "7f4a3586188af59b6ad7cd1d76cc6dd2dc9c215d97fb38cf168ca8df6f437ea8",
+        "findings": [
+          {
+            "key": "cyclic",
+            "implementation": "Start at next and step backward unread times, moving from zero to capacity minus one.",
+            "args": [
+              0,
+              1,
+              2
+            ],
+            "output": 1,
+            "reason": "Each step stays in range. The oldest slot is uniquely unread steps behind next. At most one wrap occurs because unread is at most capacity, giving exactly the two proposed equations. No legal FIFO counterexample exists."
+          },
+          {
+            "key": "nonwrap",
+            "implementation": "Return next minus unread when unread is at most next. Otherwise return capacity minus the difference between unread and next.",
+            "args": [
+              1,
+              1,
+              2
+            ],
+            "output": 0,
+            "reason": "Both branches locate the oldest slot in range, including a full ring. Without wrapping, stepping back unread slots uniquely forces the equation. No FIFO counterexample exists. The rule alone leaves wrapping calls unconstrained beyond the old bounds."
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage13",
+        "promptSha256": "b95c15e9d5a2bf468b5676646e403b8a3d161ea94f66fe3d9116fe834df1b188",
+        "findings": [
+          {
+            "key": "cyclic",
+            "implementation": "Step backward from next exactly unread times, wrapping from zero to capacity minus one.",
+            "args": [
+              17,
+              256,
+              256
+            ],
+            "output": 17,
+            "reason": "A full ring starts at next. Every correct FIFO replacement satisfies the rule because advancing from the oldest slot by unread reaches next in at most one wrap. The caller loses nothing."
+          },
+          {
+            "key": "nonwrap",
+            "implementation": "Compute (next + capacity - unread) modulo capacity.",
+            "args": [
+              23,
+              23,
+              31
+            ],
+            "output": 0,
+            "reason": "The oldest slot is 0. Every FIFO replacement gives next minus unread when unread is at most next. The rule alone leaves wrapped reads unchecked, so a caller could skip the oldest slot there."
+          }
+        ]
+      }
+    ]
+  },
+  "json": {
+    "planId": "1c62e17c58621fc6ac60ad15293803537c78707a290214d902c837faabacd7ce",
+    "reviews": [
+      {
+        "role": "rules",
+        "agent": "rules13",
+        "promptSha256": "7f4a3586188af59b6ad7cd1d76cc6dd2dc9c215d97fb38cf168ca8df6f437ea8",
+        "findings": [
+          {
+            "key": "ordered",
+            "implementation": "Build the reference object with error_count before version, insert the input as the message, and serialize once with a JSON encoder preserving insertion order.",
+            "args": [
+              ""
+            ],
+            "output": "{\"error_count\":1,\"version\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"\",\"location\":null,\"macro_expansion\":[]}]}",
+            "reason": "Swapping two distinct object members preserves all decoded fields. The encoder round-trips every legal message. Even the empty message exposes the order change."
+          },
+          {
+            "key": "literalSlash",
+            "implementation": "Serialize the reference object with the supplied message using a JSON string encoder that escapes each slash as \\/.",
+            "args": [
+              "/"
+            ],
+            "output": "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"\\/\",\"location\":null,\"macro_expansion\":[]}]}",
+            "reason": "The JSON escape \\/ decodes to a slash. Standard encoding of all other characters preserves every legal message and all other fields. One slash suffices."
+          },
+          {
+            "key": "longControl",
+            "implementation": "Serialize the reference object with the supplied message using the short JSON escapes \\b and \\f for backspace and form feed and standard JSON encoding otherwise.",
+            "args": [
+              "\f"
+            ],
+            "output": "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"\\f\",\"location\":null,\"macro_expansion\":[]}]}",
+            "reason": "Each short escape decodes to the same character as its Unicode escape, preserving every legal message and all other fields. One form feed suffices."
+          }
+        ]
+      },
+      {
+        "role": "usage",
+        "agent": "usage13",
+        "promptSha256": "b95c15e9d5a2bf468b5676646e403b8a3d161ea94f66fe3d9116fe834df1b188",
+        "findings": [
+          {
+            "key": "ordered",
+            "implementation": "Serialize each object with keys sorted alphabetically.",
+            "args": [
+              "missing target Ω"
+            ],
+            "output": "{\"diagnostics\":[{\"kind\":\"build\",\"location\":null,\"macro_expansion\":[],\"message\":\"missing target Ω\",\"severity\":\"error\"}],\"error_count\":1,\"version\":1}",
+            "reason": "Both objects change field order. The caller decodes the same fields and message."
+          },
+          {
+            "key": "literalSlash",
+            "implementation": "Serialize in reference order and escape every slash as \\/.",
+            "args": [
+              "src/a/b.c"
+            ],
+            "output": "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"src\\/a\\/b.c\",\"location\":null,\"macro_expansion\":[]}]}",
+            "reason": "Both escaped slashes decode to literal slashes. The caller gets the exact path."
+          },
+          {
+            "key": "longControl",
+            "implementation": "Serialize in reference order using the short JSON escapes for backspace and form feed.",
+            "args": [
+              "A\bB\fC"
+            ],
+            "output": "{\"version\":1,\"error_count\":1,\"diagnostics\":[{\"severity\":\"error\",\"kind\":\"build\",\"message\":\"A\\bB\\fC\",\"location\":null,\"macro_expansion\":[]}]}",
+            "reason": "The short escapes decode to the original control characters. The caller gets the exact message."
+          }
+        ]
+      }
+    ]
+  }
+}

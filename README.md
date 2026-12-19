@@ -1,4 +1,21 @@
-# Guarantee Lab v0.12
+# Guarantee Lab v0.13
+
+**A stronger specification can rule out a perfectly good implementation.** Guarantee Lab proposes additional rules from observed behavior, then gives two independent agents different ways to challenge them. A separate check looks for valid answers each rule excludes and wrong answers it still permits.
+
+We tried seven proposals on [Rattle #108](https://github.com/anthropics/rattle/pull/108), [rokio #13](https://github.com/KiwiPopLLC/rokio/pull/13) and [a Rattle fork's search demo](https://github.com/gabrielmanhaes/rattle/pull/1). Both agents independently found valid replacements excluded by **five** rules. One more rule missed wrapped reads. The remaining [one-line ring-buffer proposal](v13/trial/position.patch) [proved on two different implementations](https://github.com/trapperl/guarantee-lab/actions/runs/50461116436).
+
+Replay the experiment offline with Node 24.
+
+```sh
+node v13/trial/replay.js --summary
+node v13/trial/replay.js
+```
+
+The host supplies the intended behavior. These checks cover a bounded set of policy families. No agent vote applies a change or authorizes release.
+
+[Agent workflow and MCP](v13/README.md) · [Trial, evidence and credits](v13/trial/README.md) · [Proposals](v13/trial/plans.json) · [Independent challenges](v13/trial/reviews.json)
+
+## Automatic mutation testing in v0.12
 
 **When two agents agree, try changing the implementation anyway.** Guarantee Lab generates alternative Rattle function bodies while preserving the written contract. It checks measured results against what the rule permits and suggests regression tests for demonstrated violations.
 
