@@ -1,0 +1,8 @@
+#[total]
+pub fn maximum(x: u8, y: u8) -> u8
+    ensures lower_x { x ≤ result }
+    ensures lower_y { y ≤ result }
+    ensures operand { (result ≡ x) ⊎ (result ≡ y) }
+{
+    if x < y { y } else { x }
+}

@@ -1,0 +1,7 @@
+#[total]
+pub fn allocate(available: u8, requested: u8) -> u8
+    ensures capacity { result ≤ available }
+    ensures demand { result ≤ requested }
+{
+    if requested <= available { requested } else { 0 }
+}

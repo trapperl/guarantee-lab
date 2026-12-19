@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Guarantee Lab · Rattle contract review</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--ink:#182238;--muted:#5b697e;--border:#dbe1ea;--blue:#284ed9;--green:#05715f;--amber:#965009;--red:#b13339;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+body{margin:0;background:#f5f7fa;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+header{background:white;border-bottom:1px solid var(--border)}
+.wrap{max-width:1140px;width:92%;margin:auto}
+.flex,.between,.nav,.actions{display:flex;align-items:center;gap:11px}
+.between,.nav{justify-content:space-between}
+.nav{min-height:74px}
+.brand{font-size:20px;letter-spacing:-.7px;font-weight:750;white-space:nowrap}
+.logo{background:var(--blue);border-radius:9px;display:block;width:34px;height:34px}
+.tag{border-left:1px solid var(--border);padding-left:14px;margin-left:5px;font-size:14px;color:var(--muted);letter-spacing:0;font-weight:500}
+button,select,input{font:inherit;color:inherit;border:1px solid #ced6e2;border-radius:8px;background:white;padding:10px 14px}
+button,select{cursor:pointer;font-size:14px;font-weight:600}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.4}
+button:hover,select:hover{border-color:#879bb6;background:#f5f8fe}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #75a8fc;outline-offset:2px}
+.primary{background:var(--blue);color:white;border-color:var(--blue)}
+.primary:hover{background:#1837ae;color:white}
+.small{padding:7px 12px;font-size:13px}
+h1,h2,h3,p{margin:0}
+h1{font-size:36px;letter-spacing:-1.45px;line-height:1.2}
+h2{font-size:25px;letter-spacing:-.8px;line-height:1.22;margin-bottom:9px}
+h3{font-size:17px;letter-spacing:-.35px}
+.intro{padding:33px 0 23px;align-items:flex-end;flex-wrap:wrap}
+.intro p{margin-top:7px;color:var(--muted)}
+#presets{max-width:100%;min-width:225px}
+.cards{display:grid;grid-template-columns:1.23fr 1fr;gap:18px}
+.card{border:1px solid var(--border);border-radius:16px;background:white;box-shadow:0 2px 4px #14244704;min-width:0}
+#story,#evidence{padding:25px 27px}
+#story{display:flex;flex-direction:column;gap:17px}
+#story p{color:#45536b}
+#story strong{color:var(--ink)}
+#story .actions{margin-top:auto;flex-wrap:wrap}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.1px;font-weight:700;color:var(--blue)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:20px;font-size:12px;font-weight:650;padding:5px 10px;color:var(--amber);background:#fff1dc}
+.pill:before{content:"";background:currentColor;border-radius:50%;width:7px;height:7px}
+.ok{color:var(--green);background:#e5f6ed}.bad{color:var(--red);background:#fceceb}
+#outcomes{display:flex;gap:10px;flex-wrap:wrap}
+.choice{flex:1;background:#f2f5ff;border:1px solid #d9e3ff;border-radius:10px;display:grid;justify-items:center;gap:9px;padding:15px 4px 10px;font-size:13px;font-weight:600;color:#2649aa}
+.choice svg{width:76px;max-width:100%;height:24px}
+#evidence{display:flex;flex-direction:column;gap:18px}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.metric{display:flex;flex-direction:column;align-items:flex-start}
+.big{font-size:28px;line-height:1.25;letter-spacing:-1.1px;font-weight:650;font-variant-numeric:tabular-nums}
+.subtle,small{font-size:13px;color:var(--muted)}
+#bar{height:10px;display:flex;overflow:hidden;border-radius:8px;background:#eff1f6;margin-top:13px}
+#bar span{transition:width .16s}
+#chartText{font-size:13px;color:var(--muted);margin-top:7px}
+.dot{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:5px}
+.green{background:#209580}.orange{background:#eba636}.red{background:#df5564}
+.inspect{border-top:1px solid var(--border);padding-top:15px;margin-top:auto}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:9px 0 10px}
+label{display:grid;font-size:13px;color:var(--muted);gap:4px}
+input{width:100%;min-width:0;padding:6px 10px;font-size:16px;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+#result{line-height:1.65;overflow-wrap:anywhere}
+#result b{font-size:15px;font-family:var(--mono)}
+.detail{margin-top:18px;overflow:hidden}
+.toolbar{padding:14px 22px;flex-wrap:wrap}
+.toolbar .flex{min-width:0;flex-wrap:wrap}
+.toolbar .actions{flex-wrap:wrap;gap:8px}
+#filename{font:13px var(--mono);color:var(--muted)}
+code{font-family:var(--mono);font-size:.92em}
+pre,textarea{font:14px/1.72 var(--mono);margin:0;width:100%;color:#e7f0ff;background:#142039;padding:19px 23px;overflow:auto;white-space:pre;tab-size:4;display:block}
+textarea{border:none;min-height:300px;resize:vertical}
+.kw{color:#c2adff}.ty{color:#83e0d1}.op{color:#ffca81}
+#sourceError{font:14px/1.4 var(--mono);background:#fff0ea;color:var(--red);padding:10px 22px;overflow-wrap:anywhere}
+details{margin:18px 0 30px;padding:17px 23px}
+summary{font-size:14px;cursor:pointer;font-weight:650}
+details p{font-size:14px;color:#43516a;max-width:860px;margin-top:10px}
+.note{margin:17px 0;font-size:13px;color:var(--muted)}
+#story .insight{padding:13px 15px;background:#f2f5ff;border-radius:8px;font-size:14px}
+#story .danger{color:var(--red);background:#fff0ec}
+#editNotice{background:#e8edff;padding:17px 22px;border-radius:10px;color:#2b48ac}
+#story .subtle{font-size:13px;color:var(--muted)}
+#story h2{max-width:490px}
+select:disabled,button:disabled{opacity:.55;cursor:default}
+button.link{padding:2px 0;border:none;color:var(--blue);background:none;font-size:13px}
+@media(max-width:910px){.cards{grid-template-columns:1fr}.tag{display:none}.wrap{max-width:710px}.intro{padding:24px 0 16px}#story,#evidence{padding:21px}.nav{min-height:65px}}
+@media(max-width:550px){.wrap{width:94%}.brand{font-size:17px;gap:7px}.logo{width:28px;height:28px}.nav .actions{gap:6px}.nav button{font-size:12px;padding:8px}.nav button svg{display:none}h1{font-size:30px}h2{font-size:22px}#story,#evidence{padding:18px}.intro p{font-size:14px}.big{font-size:23px}.metric .subtle{font-size:12px}#outcomes{gap:6px}.choice{padding:12px 2px;font-size:12px}.choice svg{width:56px}.toolbar{padding:12px 15px}pre,textarea{font-size:13px;padding:15px}.flex{gap:8px}#presets{width:100%}.actions button{font-size:13px}.nav .actions{white-space:nowrap}}
+@media(max-width:355px){.nav{flex-wrap:wrap;padding:10px 0}.choice svg{width:46px}.metrics{gap:3px}.metric .subtle{font-size:11px}}
+</style></head><body>
+<header><div class="wrap nav">
+<div class="flex brand"><svg class="logo" viewBox="0 0 34 34" aria-hidden="true"><path d="M12 8H7v18h5m10-18h5v18h-5" stroke="white" fill="none" stroke-width="2.2"/><path d="m11.5 17 4 4 7.5-8" fill="none" stroke="white" stroke-linecap="round" stroke-width="2.5"/></svg>Guarantee Lab<span class="tag">Rattle contract review</span></div>
+<div class="actions"><button id="reset">Reset</button><button id="export"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Export report</button></div>
+</div></header>
+<main class="wrap">
+<div class="intro between">
+<div><h1 id="heading">Seat allocation</h1><p id="deck">Can the code follow every rule and still turn everyone away?</p></div>
+<select id="presets" aria-label="Choose an example">
+<optgroup label="Guided review">
+<option value="weak">01 · Capacity limits only</option>
+<option value="fill">02 · Honor requests that fit</option>
+<option value="group">03 · Keep groups together</option>
+<option value="split">03 · Allow partial bookings</option>
+</optgroup>
+<optgroup label="Challenge the guarantee">
+<option value="weak_reject">Reject all · Weak contract</option>
+<option value="reject">Reject all · Strong contract</option>
+<option value="mismatch">Partial bookings · Old code</option>
+<option value="conflict">Contradictory rules</option>
+<option value="empty">Impossible precondition</option>
+<option value="max">Another function · Maximum</option>
+</optgroup>
+<option value="custom" id="custom" disabled hidden>Edited source</option>
+</select>
+</div>
+<noscript>Enable JavaScript to run the local checker. No network connection is required.</noscript>
+<div class="cards" id="cards">
+<section id="story" class="card" aria-live="polite"></section>
+<section class="card" id="evidence">
+<div class="between"><h3>Check results</h3><span id="status" class="pill">Review needed</span></div>
+<div>
+<div class="metrics">
+<div class="metric"><span class="big" id="unique"></span><span class="subtle"><i class="dot green"></i>One answer</span></div>
+<div class="metric"><span class="big" id="ambiguous"></span><span class="subtle"><i class="dot orange"></i>Multiple</span></div>
+<div class="metric"><span class="big" id="impossible"></span><span class="subtle"><i class="dot red"></i>Impossible</span></div>
+</div>
+<div id="bar" aria-hidden="true"></div>
+<div id="chartText"></div>
+</div>
+<div class="inspect">
+<div class="between"><h3>Try an input</h3><button class="link" id="witness">First example ↗</button></div>
+<div class="inputs">
+<label><span id="arg1">Available seats</span><input id="a" type="number" min="0" max="255" value="4" step="1"></label>
+<label><span id="arg2">Requested seats</span><input id="b" type="number" min="0" max="255" value="3" step="1"></label>
+</div>
+<div id="result" aria-live="polite"></div>
+</div>
+</section>
+</div>
+<p id="editNotice" hidden>Editing source. Run the check to refresh the results, or cancel to keep the previous version.</p>
+<section class="card detail" id="source">
+<div class="between toolbar">
+<div class="flex"><h3>Rattle source</h3><span id="filename">allocate.rt</span></div>
+<div class="actions"><button class="small" id="save">Save .rt</button><button class="small" id="edit">Edit source</button><button class="small" id="cancel" hidden>Cancel</button><button class="small primary" id="run" hidden>Check changes</button></div>
+</div>
+<pre id="code"></pre>
+<textarea id="editor" aria-label="Rattle source code" maxlength="16384" spellcheck="false" wrap="off" hidden></textarea>
+<div id="sourceError" role="alert" hidden></div>
+</section>
+<div class="note"><b>Local model check only.</b> The native Rattle compiler and AnTT proof checker have not run. This report covers a single function, with no database or concurrent requests.</div>
+<details class="card"><summary>Scope, assumptions and supported syntax</summary>
+<p>This offline checker interprets a small fragment of Rattle. It considers every pair of two unsigned 8-bit arguments, each from 0 to 255. For each pair meeting the preconditions, it computes the set of all permitted 8-bit returns. A separate check compares the function body with those rules. A zero return in the booking example means no seats are granted.</p>
+<p>The review assumes the owner wants exactly one answer for each in-scope input. Multiple answers can be deliberate. A unique answer can still reflect the wrong business policy. A pass requires a nonempty input domain, one permitted answer per included pair and agreement with the body.</p>
+<p>Try editing a single <code>#[total] pub fn</code> with two <code>u8</code> parameters and a <code>u8</code> return. Use <code>requires</code> before <code>ensures</code>. Each clause supports one comparison (<code>≡</code>, <code>≤</code>, <code>&lt;</code>) or two joined by <code>→</code>, <code>×</code> or <code>⊎</code>. Use parameters, 0–255 literals or <code>result</code> in postconditions. For the body, return a parameter, a literal or an <code>if / else</code> expression with a simple comparison. Comments and arithmetic are outside this fragment.</p>
+<p>Export report saves the source, counts, evidence and first examples in JSON. Save .rt downloads only the function. Edits stay in this tab and are lost on reload. No source leaves your browser.</p>
+</details>
+</main>
+<script>
+/* Guarantee Lab 0.1. A finite interpreter for the published fragment in README.md.
+   Source text is parsed as data. There is no eval, shell execution or Rattle runtime. */
+"use strict";
+const Guarantee = (() => {
+  const bit = Array.from({length:256}, (_,i) => 1n << BigInt(i));
+  const all = (1n << 256n) - 1n;
+  const lt = bit.map(b => b-1n), le = bit.map(b => (b << 1n)-1n);
+  const yesNo = (l, op, r) => {
+    switch (op) {
+      case "≡": case "==": return l === r;
+      case "!=": return l !== r;
+      case "<": return l < r;
+      case "≤": case "<=": return l <= r;
+      case ">": return l > r;
+      case ">=": return l >= r;
+      default: throw Error("Unknown comparison");
+    }
+  };
+  // For each input, represent every legal return as a 256-bit set.
+  // Position i is set iff returning i satisfies the expression.
+  function relation(left, op, right) {
+    if (left === "result" && right === "result") return () => op === "<" ? 0n : all;
+    if (left === "result") {
+      const mask = {"<":lt,"≤":le,"≡":bit}[op];
+      return (a,b) => mask[right(a,b)];
+    }
+    if (right === "result") {
+      if (op === "≡") return (a,b) => bit[left(a,b)];
+      const excluded = op === "<" ? le : lt;
+      return (a,b) => all ^ excluded[left(a,b)];
+    }
+    return (a,b) => yesNo(left(a,b),op,right(a,b)) ? all : 0n;
+  }
+  const reserved = new Set(("fn pub impl static unsafe struct trait as use mut ref self enum true false "+
+    "if else while loop for match return let continue break in where const mod move crate type async await "+
+    "dyn super result requires ensures total u8 specs types ghost").split(" "));
+  function parse(src) {
+    if (typeof src !== "string" || src.length > 16384) throw Error("Expected source of at most 16,384 characters.");
+    const parts = [], re = /[ \t\n\r]+|[a-zA-Z_][a-zA-Z_0-9]*|[0-9]+|->|<=|>=|==|!=|[#!\[\]():,{}<>≡≤→×⊎]/gy;
+    const fail = (i, msg) => {throw new Error("Line " + src.slice(0,i).split("\n").length + " · " + msg);};
+    for (let i=0; i<src.length;) {
+      re.lastIndex=i;
+      const m=re.exec(src);
+      if (!m) fail(i,"Unsupported character "+JSON.stringify(src[i])+".");
+      if (!/^\s/.test(m[0])) parts.push({s:m[0],i});
+      i=re.lastIndex;
+    }
+    let at=0;
+    const peek=()=>parts[at]?.s, err=msg=>fail(parts[at]?.i ?? src.length,msg);
+    const take=()=>parts[at++]?.s;
+    function expect(s) {
+      if (peek()!==s) err("Expected "+s+", found "+(peek()??"end of file")+".");
+      return take();
+    }
+    function name() {
+      if (!/^[a-z][a-z0-9_]*$/.test(peek()||"") || reserved.has(peek())) err("Expected a simple, non-reserved lowercase identifier.");
+      return take();
+    }
+    for (const s of ["#","[","total","]","pub","fn"]) expect(s);
+    const fn=name(); expect("(");
+    const x=name(); expect(":"); expect("u8"); expect(",");
+    const y=name(); if(x===y) err("Parameters must be distinct.");
+    expect(":"); expect("u8"); expect(")"); expect("->"); expect("u8");
+    function operand(resultOK) {
+      const s=peek();
+      if(s===x) {take(); return (a,b)=>a;}
+      if(s===y) {take(); return (a,b)=>b;}
+      if(resultOK && s==="result") return take();
+      if(/^(0|[1-9][0-9]{0,2})$/.test(s||"") && Number(s)<256) {take();return ()=>Number(s);}
+      err("Expected "+x+", "+y+(resultOK?", result":"")+" or a literal from 0 to 255.");
+    }
+    function atom(resultOK) {
+      const wrap=peek()==="("; if(wrap) take();
+      const l=operand(resultOK);
+      if (!["<","≤","≡"].includes(peek())) err("Use <, ≤ or ≡ in a contract.");
+      const op=take(), r=operand(resultOK);
+      if(wrap) expect(")");
+      return relation(l,op,r);
+    }
+    const clauses=[], pre=[], names=new Set();
+    while (peek()==="requires"||peek()==="ensures") {
+      if (names.size>=16) err("At most 16 clauses are supported.");
+      const kind=take(), post=kind==="ensures";
+      if(!post && clauses.length) err("Place requires before ensures.");
+      const label=peek()==="{" ? "value" : name();
+      const id=kind+" "+label;
+      if(names.has(id)) err("Duplicate clause "+id+". Give each clause a distinct name.");
+      names.add(id); expect("{");
+      const left=atom(post);
+      let mask=left, guard=null;
+      if(["→","×","⊎"].includes(peek())) {
+        const op=take(), right=atom(post);
+        if(op==="→") { guard=left; mask=(a,b)=>(all ^ left(a,b)) | right(a,b); }
+        if(op==="×") mask=(a,b)=>left(a,b) & right(a,b);
+        if(op==="⊎") mask=(a,b)=>left(a,b) | right(a,b);
+      }
+      expect("}");
+      (post?clauses:pre).push({label,mask,guard});
+    }
+    if (!clauses.length) err("Add at least one ensures clause.");
+    function body(depth) {
+      if(depth>8) err("Branches may nest at most eight levels deep.");
+      expect("{");
+      let get;
+      if(peek()==="if"){
+        take();
+        const l=operand(false);
+        if(!["==","!=","<","<=",">",">="].includes(peek())) err("Expected a code comparison, such as <=.");
+        const op=take(), r=operand(false), yes=body(depth+1);
+        expect("else"); const no=body(depth+1);
+        get=(a,b)=>yesNo(l(a,b),op,r(a,b))?yes(a,b):no(a,b);
+      } else get=operand(false);
+      expect("}");
+      return get;
+    }
+    const run=body(0);
+    if(peek()!==undefined) err("Unexpected trailing text. Supply exactly one function.");
+    const domain=(a,b)=>pre.every(c=>c.mask(a,b)===all);
+    return {fn,params:[x,y],run,domain,clauses,pre};
+  }
+  function ranges(m) {
+    const out=[];
+    for(let i=0;i<256;i++) if(m & bit[i]) {
+      let j=i;
+      while(j<255 && (m & bit[j+1])) j++;
+      out.push([i,j]); i=j;
+    }
+    return out;
+  }
+  function maskAt(p,a,b) {
+    if (!p.domain(a,b)) return null;
+    let mask=all;
+    for(const c of p.clauses) mask &= c.mask(a,b);
+    return mask;
+  }
+  function inspect(p,a,b) {
+    if(![a,b].every(i=>Number.isInteger(i)&&i>=0&&i<=255)) throw Error("Inputs must be integers from 0 to 255.");
+    const mask=maskAt(p,a,b);
+    if(mask===null) return {args:[a,b],excluded:true};
+    const returned=p.run(a,b);
+    const failed=p.clauses.filter(c=>!(bit[returned]&c.mask(a,b))).map(c=>c.label);
+    return {args:[a,b],returned,permitted:ranges(mask),failed};
+  }
+  function sweep(p,base) {
+    if(base && (p.fn!==base.fn || p.params.join()!==base.params.join())) throw Error("Baseline function and parameter names must match in order.");
+    const grid=new Uint8Array(65536), witnesses={};
+    const rows=p.clauses.map(c=>({name:c.label,violations:0,active:0}));
+    let inputs=0, ambiguous=0, impossible=0, violations=0, changed=0;
+    for(let a=0;a<256;a++) for(let b=0;b<256;b++) {
+      const i=(a<<8)+b, included=p.domain(a,b);
+      let m=included?all:null;
+      if(included) {
+        inputs++;
+        const actual=bit[p.run(a,b)];
+        for(let j=0;j<p.clauses.length;j++){
+          const c=p.clauses[j], clause=c.mask(a,b);
+          m &= clause;
+          if(!c.guard || c.guard(a,b)!==0n) rows[j].active++;
+          if(!(clause&actual)) rows[j].violations++;
+        }
+        if(m===0n) {impossible++; grid[i]=3; witnesses.impossible??=inspect(p,a,b);}
+        else if((m & (m-1n))!==0n) {ambiguous++;grid[i]=2;witnesses.ambiguous??=inspect(p,a,b);}
+        else grid[i]=1;
+        if(!(m & actual)) {violations++;if(m!==0n)grid[i]=4;witnesses.violation??=inspect(p,a,b);}
+      } else witnesses.excluded??=inspect(p,a,b);
+      if(base && maskAt(base,a,b)!==m){
+        changed++;
+        witnesses.changed??={before:inspect(base,a,b),after:inspect(p,a,b)};
+      }
+    }
+    const issues=[];
+    if(!inputs) issues.push("empty-domain");
+    if(impossible) issues.push("contradiction");
+    if(violations) issues.push("code-violation");
+    if(ambiguous) issues.push("multiple-outputs");
+    if(changed) issues.push("policy-change");
+    const summary={engine:"Guarantee Lab 0.1",scope:"local two-u8 model",nativeProof:"not-run",
+      function:p.fn,parameters:p.params,inputs,excluded:65536-inputs,triples:inputs*256,
+      unique:inputs-ambiguous-impossible,ambiguous,impossible,violations,changed:base?changed:null,
+      clauses:rows,witnesses,issues,pass:issues.length===0};
+    return {summary,grid,inspect:(a,b)=>inspect(p,a,b)};
+  }
+  function analyze(source,baseline=null) {
+    const p=parse(source), base=baseline===null?null:parse(baseline);
+    if(base && !sweep(base,null).summary.pass) throw Error("A baseline must pass the deterministic policy check by itself.");
+    return sweep(p,base);
+  }
+  return {analyze,parse,inspect};
+})();
+if (typeof module!=="undefined" && module.exports) module.exports=Guarantee;
+
+</script>
+<script>
+"use strict";
+const cases={"conflict":"#[total]\npub fn allocate(available: u8, requested: u8) -> u8\n    ensures capacity { result ≤ available }\n    ensures demand { result ≤ requested }\n    ensures fill { requested ≤ available → result ≡ requested }\n    ensures shortage { available \u003c requested → result ≡ 0 }\n    ensures closed { result ≡ 0 }\n{\n    if requested \u003c= available { requested } else { 0 }\n}\n","empty":"#[total]\npub fn allocate(available: u8, requested: u8) -> u8\n    requires stock { available \u003c 0 }\n    ensures capacity { result ≤ available }\n    ensures demand { result ≤ requested }\n    ensures fill { requested ≤ available → result ≡ requested }\n    ensures shortage { available \u003c requested → result ≡ 0 }\n{\n    if requested \u003c= available { requested } else { 0 }\n}\n","fill":"#[total]\npub fn allocate(available: u8, requested: u8) -> u8\n    ensures capacity { result ≤ available }\n    ensures demand { result ≤ requested }\n    ensures fill { requested ≤ available → result ≡ requested }\n{\n    if requested \u003c= available { requested } else { 0 }\n}\n","group":"#[total]\npub fn allocate(available: u8, requested: u8) -> u8\n    ensures capacity { result ≤ available }\n    ensures demand { result ≤ requested }\n    ensures fill { requested ≤ available → result ≡ requested }\n    ensures shortage { available \u003c requested → result ≡ 0 }\n{\n    if requested \u003c= available { requested } else { 0 }\n}\n","max":"#[total]\npub fn maximum(x: u8, y: u8) -> u8\n    ensures lower_x { x ≤ result }\n    ensures lower_y { y ≤ result }\n    ensures operand { (result ≡ x) ⊎ (result ≡ y) }\n{\n    if x \u003c y { y } else { x }\n}\n","reject":"#[total]\npub fn allocate(available: u8, requested: u8) -> u8\n    ensures capacity { result ≤ available }\n    ensures demand { result ≤ requested }\n    ensures fill { requested ≤ available → result ≡ requested }\n    ensures shortage { available \u003c requested → result ≡ 0 }\n{\n    0\n}\n","split":"#[total]\npub fn allocate(available: u8, requested: u8) -> u8\n    ensures capacity { result ≤ available }\n    ensures demand { result ≤ requested }\n    ensures fill { requested ≤ available → result ≡ requested }\n    ensures shortage { available \u003c requested → result ≡ available }\n{\n    if requested \u003c= available { requested } else { available }\n}\n","weak":"#[total]\npub fn allocate(available: u8, requested: u8) -> u8\n    ensures capacity { result ≤ available }\n    ensures demand { result ≤ requested }\n{\n    if requested \u003c= available { requested } else { 0 }\n}\n","weak_reject":"#[total]\npub fn allocate(available: u8, requested: u8) -> u8\n    ensures capacity { result ≤ available }\n    ensures demand { result ≤ requested }\n{\n    0\n}\n","mismatch":"#[total]\npub fn allocate(available: u8, requested: u8) -> u8\n    ensures capacity { result ≤ available }\n    ensures demand { result ≤ requested }\n    ensures fill { requested ≤ available → result ≡ requested }\n    ensures shortage { available \u003c requested → result ≡ available }\n{\n    if requested \u003c= available { requested } else { 0 }\n}\n"};
+const $=id=>document.getElementById(id);
+const n=x=>x.toLocaleString("en-US");
+const tx=(id,s)=>$(id).textContent=s;
+let key,source,check,first,comparison;
+function download(name,text,mime){
+ const url=URL.createObjectURL(new Blob([text],{type:mime}));
+ const a=document.createElement("a"); a.href=url; a.download=name; document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function setProbe(a,b){$("a").value=a;$("b").value=b;probe();}
+function probe(){
+ const a=$("a").valueAsNumber,b=$("b").valueAsNumber;
+ if(![a,b].every(v=>Number.isInteger(v)&&v>=0&&v<=255)) return tx("result","Use whole numbers from 0 to 255.");
+ const x=check.inspect(a,b);
+ if(x.excluded) return tx("result","Excluded by the preconditions.");
+ const legal=x.permitted.map(([l,h])=>l===h?String(l):l+"–"+h).join(", ")||"None";
+ $("result").innerHTML='<div class="between"><span>Rules allow</span><b>'+legal+'</b></div><div class="between"><span>Code returns</span><b style="color:'+(x.failed.length?"var(--red)":"var(--green)")+'">'+x.returned+(x.failed.length?" · Fails":" · Fits")+'</b></div>';
+ if(x.failed.length) addText($("result"),"small","Failed clauses · "+x.failed.join(", "));
+}
+function addText(root,tag,text,cls=""){
+ const el=document.createElement(tag);el.textContent=text;el.className=cls;root.append(el);return el;
+}
+function drawStory(s){
+ const root=$("story");root.replaceChildren();
+ const intro=(label,title,desc)=>{
+  addText(root,"div",label,"eyebrow");
+  const box=document.createElement("div");root.append(box);
+  addText(box,"h2",title);addText(box,"p",desc);
+ };
+ const note=(t,style="")=>addText(root,"p",t,"insight "+style);
+ const actions=(...items)=>{
+  const row=document.createElement("div");row.className="actions";root.append(row);
+  for(const [i,[label,target]] of items.entries()){
+   const btn=addText(row,"button",label,i?"":"primary");
+   btn.onclick=()=>{if(target==="edit") startEdit();else show(target);};
+  }
+ };
+ function choices(a,b){
+  const row=document.createElement("div");row.id="outcomes";root.append(row);
+  for(const [lo,hi] of check.inspect(a,b).permitted) for(let i=lo;i<=hi;i++){
+   let shapes="";
+   for(let j=0;j<b;j++) shapes+='<g transform="translate('+(25*j+2)+' 0)" fill="'+(j<i?"#3258da":"#cdd7ea")+'"><rect x="3" width="16" height="14" rx="4"/><path d="M0 10h3v5h16v-5h3v8l-2 2v3h-3v-3H5v3H2v-3l-2-2Z"/></g>';
+   const v=document.createElement("div");v.className="choice";
+   v.innerHTML='<svg aria-hidden="true" viewBox="0 0 76 24">'+shapes+'</svg>'+i+(i===1?" seat":" seats");
+   row.append(v);
+  }
+ }
+ switch(key) {
+  case "weak":
+   intro("Decision 1 of 2","Four seats left. A group asks for three.","The rules cap bookings at the seats available and the number requested. All four outcomes below are allowed.");
+   choices(4,3);
+   addText(root,"p","This code gives them three seats. A replacement that refuses everyone would pass the same rules.");
+   actions(["Require full bookings when they fit →","fill"],["Try refusing everyone","weak_reject"]);break;
+  case "weak_reject":
+   intro("A gap in the promise","Every customer is turned away.","The code returns zero for every input. It still meets both limits, even if all 255 seats are free.");
+   choices(4,3);note("A limit on how many seats to grant says nothing about when to grant them.");
+   actions(["Test stricter rules","reject"],["Back to the start","weak"]);break;
+  case "fill":
+   intro("Decision 2 of 2","Two seats left. A group asks for three.","Requests that fit now get every seat they asked for. For groups that are too large, the rules still allow these answers.");
+   choices(2,3);
+   addText(root,"p","Choose one rule for every shortage. Both choices update the contract first and leave the code alone.");
+   actions(["Keep groups together","group"],["Offer the seats left","mismatch"]);break;
+  case "mismatch":
+   intro("Implementation gap","The old code still turns the group away.","Your new rule grants as many seats as remain. With two seats left and three requested, the code grants zero.");
+   note(n(s.violations)+" input pairs break the new shortage rule. Change the last branch to return available.","danger");
+   actions(["Apply that code change","split"],["Revisit the policy","fill"]);break;
+  case "group": case "split":{
+   const group=key==="group";
+   intro("Two decisions resolved",group?"Keep each group together.":"Offer the remaining seats.",group?"When the full group fits, grant its request. Otherwise grant zero.":"When the full group fits, grant its request. Otherwise grant every remaining seat.");
+   note("Both policies pass their own rules. They disagree on "+n(comparison.changed)+" inputs. With one seat left and two requested, one policy grants zero and the other grants one.");
+   addText(root,"p","The local model has exactly one permitted result per input, and this code matches it every time.");
+   actions(["Revisit the policy","fill"],[group?"Test a broken version":"Compare with group policy",group?"reject":"group"]);break;
+  }
+  case "reject":
+   intro("Implementation gap","The stronger rules catch the refusal.","The function always returns zero. The contract now requires filling requests whenever the group fits.");
+   note(n(s.violations)+" input pairs fail. The first is one available seat and a request for one.","danger");
+   actions(["Restore the booking logic","group"],["See the weak contract","weak_reject"]);break;
+  case "conflict":
+   intro("Contradictory rules","No code could honor both promises.","One rule requires seating groups that fit. Another rule insists that nobody ever gets a seat.");
+   note("For "+n(s.impossible)+" inputs there is no possible answer. The contract must change before any code can satisfy it.","danger");
+   actions(["Remove the closure rule","group"],["Edit the source","edit"]);break;
+  case "empty":
+   intro("Empty domain","No request can reach the function.","An unsigned seat count can never be less than zero. The precondition excludes every input.");
+   note("Zero violations here would be misleading. The review stops when there is nothing to check.","danger");
+   actions(["Remove the precondition","group"],["Edit the source","edit"]);break;
+  case "max":
+   intro("Second example","Return the larger number.","The result must be at least as large as both inputs. It must also equal one of them.");
+   note("Try removing the operand clause below. For inputs 1 and 2, the remaining rules would allow every answer from 2 through 255.");
+   actions(["Edit the source","edit"],["Back to bookings","weak"]);break;
+  default:
+   intro("Edited source",s.pass?"The body matches a unique answer.":"The review found a gap.",s.inputs?n(s.inputs)+" input pairs meet the preconditions. "+n(s.excluded)+" are excluded.":"The preconditions exclude all 65,536 input pairs.");
+   note(n(s.violations)+" code violations. "+n(s.ambiguous)+" inputs allow multiple results and "+n(s.impossible)+" allow none.",s.violations?"danger":"");
+   if(first) addText(root,"p","Inspect the first example with inputs "+first.args.join(" and ")+".");
+   actions(["Edit again","edit"],["Start over","weak"]);break;
+ }
+}
+function syntax(src){
+ const out=$("code");out.replaceChildren();
+ const words=src.split(/(\b(?:pub|fn|requires|ensures|if|else|u8|total)\b|[≡≤→×⊎])/g);
+ for(const [i,w] of words.entries()){
+   if(i%2===0)out.append(document.createTextNode(w));
+   else addText(out,"span",w,w==="u8"?"ty":w.length===1?"op":"kw");
+ }
+}
+function show(next,custom){
+ const text=next==="custom"?custom:cases[next];
+ const evaluated=Guarantee.analyze(text);
+ check=evaluated;key=next;source=text;
+ comparison=null;
+ if(key==="group"||key==="split"){
+  const other=key==="group"?"split":"group";
+  const diff=Guarantee.analyze(text,cases[other]).summary;
+  comparison={otherSource:cases[other],changed:diff.changed,example:diff.witnesses.changed};
+ }
+ toggleEdit(false);
+ const s=check.summary,booking=s.function==="allocate"&&s.parameters.join()==="available,requested";
+ $("presets").value=key;
+ tx("heading",booking?"Seat allocation":s.function==="maximum"?"Maximum of two numbers":"Function review");
+ tx("deck",key==="weak"?"Can the code follow every rule and still turn everyone away?":booking?"One request at a time. The return value is the number of seats granted.":"Check all input pairs and all possible return values.");
+ tx("filename",s.function+".rt");syntax(text);
+ tx("arg1",booking?"Available seats":s.parameters[0]);tx("arg2",booking?"Requested seats":s.parameters[1]);
+ first=s.witnesses.impossible||s.witnesses.violation||s.witnesses.ambiguous;
+ $("witness").hidden=!first;
+ const bad=!s.inputs||s.violations>0;
+ tx("status",s.pass?"Local pass":bad?"Blocked":"Review needed");
+ $("status").className="pill "+(s.pass?"ok":bad?"bad":"");
+ const bar=$("bar");bar.replaceChildren();
+ for(const [prop,cl] of [["unique","green"],["ambiguous","orange"],["impossible","red"]]){
+  tx(prop,n(s[prop]));const span=addText(bar,"span","",cl);span.style.width=(s[prop]/65536*100)+"%";
+ }
+ tx("chartText",n(s.inputs)+" input pairs · "+n(s.violations)+" code violations"+(s.excluded?" · "+n(s.excluded)+" excluded":""));
+ drawStory(s);
+ const args=key==="custom"&&first?first.args:key==="max"?[1,2]:["fill","group","split","mismatch"].includes(key)?[2,3]:["reject","conflict","empty"].includes(key)?[1,1]:[4,3];
+ setProbe(...args);
+}
+function toggleEdit(on){
+ for (const id of ["editor","run","cancel","editNotice"]) $(id).hidden=!on;
+ for (const id of ["code","cards","save","edit"]) $(id).hidden=on;
+ for (const id of ["export","presets","reset"]) $(id).disabled=on;
+ $("sourceError").hidden=true;
+}
+function startEdit(){toggleEdit(true);$("editor").value=source;$("editor").focus();}
+$("edit").onclick=startEdit;
+$("cancel").onclick=()=>toggleEdit(false);
+$("run").onclick=()=>{
+ try {show("custom",$("editor").value);window.scrollTo(0,0);}
+ catch(e){tx("sourceError",e.message);$("sourceError").hidden=false;}
+};
+$("save").onclick=()=>download(check.summary.function+".rt",source,"text/plain;charset=utf-8");
+$("export").onclick=()=>download(check.summary.function+"-report.json",JSON.stringify({...check.summary,source,comparison},null,2),"application/json");
+$("reset").onclick=()=>show("weak");
+$("presets").onchange=e=>show(e.target.value);
+$("witness").onclick=()=>{if(first)setProbe(...first.args);};
+$("a").oninput=probe;$("b").oninput=probe;
+show("weak");
+</script></body></html>
