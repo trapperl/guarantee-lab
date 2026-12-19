@@ -1,4 +1,25 @@
-# Guarantee Lab v0.21
+# Guarantee Lab v0.22
+
+**A change can do exactly what the author asked and still break a caller.** Guarantee Lab is an importable Python library and CLI that helps an agent or a developer investigate two revisions, measure concrete effects and explain which obligations are at risk.
+
+[Use the library](v22/LIBRARY.md) · [Read the paired study](v22/README.md) · [Run the example](v22/examples/consumer.py)
+
+Consider a festival lineup. The new parser alphabetizes the acts as requested. The stage manager's code still treats the first name as the headliner. The change quietly puts a different band on the poster.
+
+The new `contracts()` tool finds evidence in documentation, tests, callers, definitions and edits. `assess_contracts()` records three independent judgments per changed call. What do the written rules require? Does the result meet the goal? What does an existing caller lose? Each judgment carries its own explanation and source citations.
+
+Inspect this example offline from the repository root using Python 3.12 or later.
+
+```sh
+python3 -B v22/study.py --case frost
+python3 -B v22/study.py
+```
+
+To integrate the tools, install with `python3 -m pip install .` in a development environment. The [worked example](v22/examples/consumer.py) shows how to supply the reviewer's judgments and check the report. The host approves any project execution. No report authorizes a release.
+
+Across 64 reviews of 32 measured changes, both groups matched all 12 new examples. Reviewers given the extra evidence search flagged 8 of 10 historical regressions. The baseline flagged 7. Both groups received the structured questions. The one additional catch is too little evidence to establish a reliable advantage.
+
+## Autonomous test discovery in v0.21
 
 **Can an agent find the test the author missed?** Guarantee Lab is an importable Python library and CLI for comparing two versions of a project. An agent can look up callers, propose concrete inputs, run approved checks and challenge its first explanation. A human or host application controls execution.
 

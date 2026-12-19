@@ -84,3 +84,31 @@ class Study(unittest.TestCase):
             self.assertEqual(scores["fixture_both"][arm], 12)
             self.assertEqual(scores["aligned_breaks"][arm], 3)
             self.assertEqual(scores["historical_goals"][arm], 10)
+
+
+class CallerIntegration(unittest.TestCase):
+    """Follow each aligned break into the actual downstream function after scoring."""
+    def check_caller(self, case, module, function, args, before, after):
+        data = study.inputs()
+        r = study.source(study.HERE / "fixtures" / case, data, case)
+        call = dict(import_root=".", module=module, function=function, args=args, kwargs={})
+        packet = study.measure(r, dict(pin=r.pin, probes=[call]), trusted=True)
+        row = packet["rows"][0]
+        self.assertEqual(row["comparison"], "changed")
+        for side, value in (("before", before), ("after", after)):
+            self.assertEqual(row[side], dict(kind="return", value=value))
+
+    def test_duty_allocation(self):
+        tickets = study.inputs()["targets"]["alder"]["probe"]["args"][0]
+        self.check_caller("alder", "duty", "issue_next", [tickets, "Sam"],
+                          {"assigned_to":"Sam", "work_order":"M31"},
+                          {"assigned_to":"Sam", "work_order":"M32"})
+
+    def test_headline_act(self):
+        self.check_caller("frost", "stages", "headliner", ["courtyard"], "The Terns", "Harbour Trio")
+
+    def test_crate_paperwork(self):
+        first = "south / stop 3 / papers in BY8"
+        self.check_caller("kelp", "slips", "print_queue", ["river"],
+                          [first, "south / stop 7 / papers in PX9"],
+                          [first, "south / stop 7 / papers in AX4"])
