@@ -1,0 +1,36 @@
+{
+  "intent": "Preserve compound station names when removing platform numbers",
+  "target": ["registry","station_id"],
+  "checks": [
+    {
+      "args": ["park-west-01"],
+      "caller": ["transfers","walk_minutes",["L1","city",6]],
+      "effect": true,
+      "why": "The west platform requires a longer walk over the footbridge."
+    },
+    {
+      "args": ["port-high-01"],
+      "caller": ["transfers","lift_required",["F4","city",4]],
+      "effect": true,
+      "why": "The upper ferry hall changes the accessible route."
+    },
+    {
+      "args": ["market-hall-02"],
+      "caller": ["tickets","day_extension",["L2","city",4]],
+      "effect": true,
+      "why": "The arcade supplement applies before the evening fare starts."
+    },
+    {
+      "args": ["quay-south-02"],
+      "caller": ["messages","pickup_message",["L1","outer",5,"radio"]],
+      "effect": true,
+      "why": "Radio dispatch now names the south pier instead of the main rank."
+    },
+    {
+      "args": ["quay-south-01"],
+      "caller": ["tickets","transfer_zone",["L1","outer",4]],
+      "effect": false,
+      "why": "The south pier shares the main quay fare zone."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "intent": "Put the spare millimetre above the artwork on uneven vertical borders",
+  "target": ["bevel", "opening"],
+  "checks": [
+    {
+      "args": [250, 200, 148, 105, 2],
+      "caller": ["press", "card_stop", ["return", 3]],
+      "effect": true,
+      "why": "The landscape card moves down a millimetre relative to the carrier."
+    },
+    {
+      "args": [300, 400, 210, 297, 2],
+      "caller": ["press", "print_slot", ["front"]],
+      "effect": true,
+      "why": "A 53 mm margin becomes 54 mm, reaching the ninth notch."
+    },
+    {
+      "args": [500, 400, 420, 297, 3],
+      "caller": ["hanging", "hanger_point", ["short", "right"]],
+      "effect": true,
+      "why": "The rag folio's right tab follows the top of the cut."
+    },
+    {
+      "args": [250, 200, 148, 105, 2],
+      "caller": ["proof", "overlay", ["S-HS", "board"]],
+      "effect": true,
+      "why": "The card's top moves from 49 to 50, crossing a half-scale pixel boundary."
+    },
+    {
+      "args": [500, 400, 420, 297, 3],
+      "caller": ["hanging", "rail_length", ["short"]],
+      "effect": false,
+      "why": "Only the horizontal separation of the two tabs enters the rail measurement."
+    }
+  ]
+}

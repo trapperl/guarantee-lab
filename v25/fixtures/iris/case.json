@@ -1,0 +1,36 @@
+{
+  "intent": "Retain both initials of a hyphenated forename in abbreviated credits",
+  "target": ["house_style", "short_name"],
+  "checks": [
+    {
+      "args": ["Anne-Marie", "North"],
+      "caller": ["margins", "running_head", ["spring", 9, "pocket"]],
+      "effect": true,
+      "why": "The longer writer credit crosses the pocket limit and leaves only the surname."
+    },
+    {
+      "args": ["Anne-Marie", "North"],
+      "caller": ["margins", "needs_condensing", ["summer", 17]],
+      "effect": true,
+      "why": "The odd-page credit now exceeds the regular face's nine spaces."
+    },
+    {
+      "args": ["Jean-Paul", "Sorel"],
+      "caller": ["archive", "acknowledgement", ["2.c", true]],
+      "effect": true,
+      "why": "The signed translation credit names the translator of the third spring feature."
+    },
+    {
+      "args": ["Mei-Lin", "Tan"],
+      "caller": ["prints", "colophon", [6, "recto"]],
+      "effect": true,
+      "why": "The front of the sixth sheet carries plate 11, the second half of the summer spread."
+    },
+    {
+      "args": ["Mei-Lin", "Tan"],
+      "caller": ["prints", "joint_credit", [5]],
+      "effect": false,
+      "why": "The illustrators on plates 9 and 10 remain distinct with either abbreviation."
+    }
+  ]
+}

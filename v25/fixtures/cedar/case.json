@@ -1,0 +1,36 @@
+{
+  "intent": "Restart the alternating seat strips at the cross aisle",
+  "target": ["auditorium", "chair"],
+  "checks": [
+    {
+      "args": ["pit", 4, 3],
+      "caller": ["counter", "coupon", [20, "guest"]],
+      "effect": true,
+      "why": "The guest gets inventory position 39, whose plate switches from 09 to 04."
+    },
+    {
+      "args": ["circle", 4, 6],
+      "caller": ["members", "entrance", ["ash", 4]],
+      "effect": true,
+      "why": "The fourth centre-out selection moves from chair 4 to chair 7 across the aisle split."
+    },
+    {
+      "args": ["loft", 6, 1],
+      "caller": ["broadcast", "camera_hold", ["floor", "house"]],
+      "effect": true,
+      "why": "The floor camera allocator reserves the second strip position in the last loft row."
+    },
+    {
+      "args": ["circle", 5, 1],
+      "caller": ["stewards", "reprint", ["blue/042", true]],
+      "effect": true,
+      "why": "The replacement label includes the changed plate number from row E."
+    },
+    {
+      "args": ["circle", 4, 0],
+      "caller": ["members", "at_aisle", ["ash", 9]],
+      "effect": false,
+      "why": "Seats 10 and 1 are both at the end of the row."
+    }
+  ]
+}

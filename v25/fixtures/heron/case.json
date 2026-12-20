@@ -1,0 +1,42 @@
+{
+  "intent": "Accrue hotel points on the entire stay before rounding down",
+  "target": ["rewards","stay_points"],
+  "checks": [
+    {
+      "args": [5754,7,false],
+      "caller": ["account","member_level",["lake",3,3,"club"]],
+      "effect": true,
+      "why": "A week at the discounted club rate now clears the silver threshold."
+    },
+    {
+      "args": [8352,3,false],
+      "caller": ["activities","market_tokens",["park",2,5,"club"]],
+      "effect": true,
+      "why": "The Saturday checkout can redeem a second market token."
+    },
+    {
+      "args": [11160,7,true],
+      "caller": ["activities","bike_hours",["dune",0,0,"direct"]],
+      "effect": true,
+      "why": "The promotion now buys thirteen hours instead of twelve."
+    },
+    {
+      "args": [12371,7,true],
+      "caller": ["dining","meal_credits",["hill",5,5,"club"]],
+      "effect": true,
+      "why": "The full-week promotion crosses the threshold for a twenty-third meal credit."
+    },
+    {
+      "args": [5754,7,false],
+      "caller": ["mailers","upgrade_offer",["lake",1,1,"club"]],
+      "effect": true,
+      "why": "A club booking that reaches silver qualifies for a view upgrade."
+    },
+    {
+      "args": [12371,7,true],
+      "caller": ["dining","chef_table",["hill",0,0,"club"]],
+      "effect": false,
+      "why": "Both meal allowances cover twelve credits for dinner."
+    }
+  ]
+}

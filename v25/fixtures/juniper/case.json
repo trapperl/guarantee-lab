@@ -1,0 +1,24 @@
+{
+  "intent": "Round disc timestamps to the nearest millisecond",
+  "target": ["transport", "milliseconds"],
+  "checks": [
+    {
+      "args": [23888],
+      "caller": ["booklet", "duration", [3, false]],
+      "effect": false,
+      "why": "The music start advances from 318506 to 318507 ms. Both round to the same hundredth before subtraction."
+    },
+    {
+      "args": [44600],
+      "caller": ["player", "sector_address", [5, 3]],
+      "effect": false,
+      "why": "The one-millisecond shift leaves the padded position closest to sector 44375."
+    },
+    {
+      "args": [72710],
+      "caller": ["contact_sheet", "coordinates", ["B", 3, true]],
+      "effect": false,
+      "why": "Both lead-out readings select the same final preview frame and thumbnail."
+    }
+  ]
+}

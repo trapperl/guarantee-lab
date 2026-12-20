@@ -1,0 +1,24 @@
+{
+  "intent": "Allow more boarding time on the waterfront stopping service",
+  "target": ["planner","journey_minutes"],
+  "checks": [
+    {
+      "args": ["pier",false,true],
+      "caller": ["boards","lobby_clock",["marina",4,1]],
+      "effect": false,
+      "why": "Rush estimates of 47 and 49 minutes round up to the same time on the board."
+    },
+    {
+      "args": ["pier",false,false],
+      "caller": ["reservations","evening_flight",["harbor",14,6]],
+      "effect": false,
+      "why": "The Sunday service misses the 18:30 cutoff in both timetables."
+    },
+    {
+      "args": ["pier",false,true],
+      "caller": ["staffing","hall_team",["marina",13,3]],
+      "effect": false,
+      "why": "The revised arrival stays in the same quarter-hour bay rotation."
+    }
+  ]
+}

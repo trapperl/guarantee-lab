@@ -1,0 +1,11 @@
+{
+  "intent": "Estimate nondetects at half the reporting limit",
+  "target": ["analytes", "interpret"],
+  "checks": [
+    {"args": ["<0.015", "mg/L"], "caller": ["runoff", "sampled_load", [[null, -15, 7], [200, 25, 0]]], "effect": true, "why": "The only sampled flowing day adds 270 milligrams."},
+    {"args": ["<2.50", "ug/L"], "caller": ["trends", "upward_crossings", [["R00062", "-", "L00250"], 1250]], "effect": true, "why": "After the gap the estimate is exactly at the threshold."},
+    {"args": ["<91", "ng/L"], "caller": ["bottles", "blank_corrected", [[[9, 13, 7], [95, 10, 1]], 25]], "effect": true, "why": "The first replicate now exceeds the blank after accounting for dilution."},
+    {"args": ["<0.011", "mg/L"], "caller": ["bulletin", "headline", ["field", [9, -11, null]]], "effect": true, "why": "The last reported reading contributes five whole micrograms per litre to the headline."},
+    {"args": ["<2.50", "ug/L"], "caller": ["trends", "confirmed_peak", [["R00062", "-", "L00250"]]], "effect": false, "why": "The qualifying flag keeps estimated readings out of confirmed peaks."}
+  ]
+}

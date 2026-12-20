@@ -1,0 +1,42 @@
+{
+  "intent": "Include partial hours when charging for terminal storage",
+  "target": ["depot","storage_blocks"],
+  "checks": [
+    {
+      "args": [1250,"dry"],
+      "caller": ["clearance","priority_gate",["rail",1,"lunch",true]],
+      "effect": true,
+      "why": "The prefiled release exceeds the two-block bypass limit."
+    },
+    {
+      "args": [4225,"bonded"],
+      "caller": ["clearance","seal_review",["quay",3,"dawn",false]],
+      "effect": true,
+      "why": "Block twelve triggers a physical seal inspection."
+    },
+    {
+      "args": [1940,"chilled"],
+      "caller": ["invoices","power_deposit",["barge",2,"dawn",true]],
+      "effect": true,
+      "why": "A sixth block puts this unbilled customer in the higher deposit band."
+    },
+    {
+      "args": [3350,"chilled"],
+      "caller": ["operations","reefer_work",["rail",2,"night",false]],
+      "effect": true,
+      "why": "The tenth block requires service before the night release."
+    },
+    {
+      "args": [6620,"dry"],
+      "caller": ["operations","move_order",["quay",4,"night",false]],
+      "effect": true,
+      "why": "Eighteen blocks require relocation out of the unloading area."
+    },
+    {
+      "args": [2785,"bonded"],
+      "caller": ["invoices","bonded_rent",["quay",2,"dawn",false]],
+      "effect": false,
+      "why": "Seven and eight blocks both occupy two tariff days."
+    }
+  ]
+}

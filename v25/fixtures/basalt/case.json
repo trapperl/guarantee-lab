@@ -1,0 +1,11 @@
+{
+  "intent": "Use ties-to-even for official sprint times",
+  "target": ["clockbook", "hundredths"],
+  "checks": [
+    {"args": [2453, 200], "caller": ["gates", "race_card", [64900, 1821, -4]], "effect": true, "why": "After rollover and calibration the last printed hundredth drops from 7 to 6."},
+    {"args": [3618, 400], "caller": ["review", "breaks_record", ["56+399", "06+017", 905]], "effect": true, "why": "The clip goes from tying the record to beating it by a hundredth."},
+    {"args": [18625, 1000], "caller": ["relay", "split_rank", [[120, 10000, 29125], 2, 500, [1800, 1862, 1900]]], "effect": true, "why": "Deducting the hold puts this runner level with the second rival under the new rule."},
+    {"args": [28890, 2000], "caller": ["finish", "result_line", [[14, 880], [14, 890]]], "effect": true, "why": "The rider draws level with the leader at official precision."},
+    {"args": [3618, 400], "caller": ["review", "ticker", ["56+399", "06+017"]], "effect": false, "why": "Both official results truncate to 9.0 seconds."}
+  ]
+}

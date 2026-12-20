@@ -1,0 +1,11 @@
+{
+  "intent": "Recognize typographic apostrophes in elided filing articles",
+  "target": ["filing", "entry_key"],
+  "checks": [
+    {"args": ["L’Oiseau bleu", "fr"], "caller": ["directory", "drawer_label", ["Oiseau bleu, L"]], "effect": true, "why": "The inverted card moves from the K-L drawer to O-P."},
+    {"args": ["L’Albero", "it"], "caller": ["shelves", "run_sheet", [[[82, "L", ["Albero"]], [41, "IL", ["Bosco"]]]]], "effect": true, "why": "Albero moves ahead of Bosco when the article stops contributing a letter."},
+    {"args": ["L’Aigua dolca", "ca"], "caller": ["exchange", "already_filed", [[5, "Aigua dolca"], ["aigua dolca"]]], "effect": true, "why": "The encoded article now leads to the same key as the cached title."},
+    {"args": ["L’Estiu", "ca"], "caller": ["crossref", "index_mark", [[5, "Estiu"]]], "effect": true, "why": "On the index label the first three letters are EST instead of LES."},
+    {"args": ["L’Aigua dolca", "ca"], "caller": ["crossref", "continuation_text", [[5, "Aigua dolca"]]], "effect": false, "why": "Only the first word changes and the continuation excludes it."}
+  ]
+}

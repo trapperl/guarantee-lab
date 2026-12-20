@@ -1,0 +1,10 @@
+{
+  "intent": "Standardize blank dimensions with the long edge first",
+  "target": ["blanks", "dimensions"],
+  "checks": [
+    {"args": [450, 600, [22, 16]], "caller": ["racks", "first_bay", [[[450, 600], [10, 15, 18, 7], 3], [[470, 650], [480, 620]]]], "effect": false, "why": "The second bay still accepts the panel, this time on the rotated branch."},
+    {"args": [450, 600, [22, 16]], "caller": ["sheets", "sheet_count", [[[450, 600], [10, 15, 18, 7], 3], [1250, 960], 4]], "effect": false, "why": "Swapping the grid counts does not affect the larger yield."},
+    {"args": [450, 600, [22, 16]], "caller": ["dispatch", "sleeve_code", [[[450, 600], [10, 15, 18, 7], 3], 10]], "effect": false, "why": "The parcel routine sorts both padded lengths before sizing the sleeve."},
+    {"args": [450, 600, [22, 16]], "caller": ["sundries", "wire_length", [[[450, 600], [10, 15, 18, 7], 3]]], "effect": false, "why": "The explicit comparison chooses the same shorter edge."}
+  ]
+}
