@@ -1,0 +1,10 @@
+{
+  "centered": {
+    "changed": ["text-symbol", "lone-regional", "vowel", "sleepy", "distorted"],
+    "reason": "VS15 narrows the watch from two cells to one. The lone regional indicator, Devanagari vowel sequence and two newer emoji widen from one to two. Each change alters the dot count after NFC measurement."
+  },
+  "minimum": {
+    "changed": [],
+    "reason": "Every input measures at least one cell in both versions, so left justification adds no dots and returns the original text."
+  }
+}

@@ -1,0 +1,227 @@
+[
+  {
+    "id": "ftfy-width-japanese",
+    "source": "https://github.com/rspeer/python-ftfy/blob/5340af6746ff655a9cd7cb2b50c2fd0b35bb91d3/ftfy/formatting.py#L48-L49",
+    "call": {
+      "module": "ftfy.formatting",
+      "function": "monospaced_width",
+      "args": [
+        "ちゃぶ台返し"
+      ],
+      "kwargs": {}
+    },
+    "expected": 12
+  },
+  {
+    "id": "ftfy-width-soft-hyphen",
+    "source": "https://github.com/rspeer/python-ftfy/blob/5340af6746ff655a9cd7cb2b50c2fd0b35bb91d3/ftfy/formatting.py#L52-L53",
+    "call": {
+      "module": "ftfy.formatting",
+      "function": "monospaced_width",
+      "args": [
+        "owl\u00adflavored"
+      ],
+      "kwargs": {}
+    },
+    "expected": 11
+  },
+  {
+    "id": "ftfy-width-control",
+    "source": "https://github.com/rspeer/python-ftfy/blob/5340af6746ff655a9cd7cb2b50c2fd0b35bb91d3/ftfy/formatting.py#L54-L55",
+    "call": {
+      "module": "ftfy.formatting",
+      "function": "monospaced_width",
+      "args": [
+        "example\u0080"
+      ],
+      "kwargs": {}
+    },
+    "expected": -1
+  },
+  {
+    "id": "ftfy-width-korean",
+    "source": "https://github.com/rspeer/python-ftfy/blob/5340af6746ff655a9cd7cb2b50c2fd0b35bb91d3/ftfy/formatting.py#L61-L62",
+    "call": {
+      "module": "ftfy.formatting",
+      "function": "monospaced_width",
+      "args": [
+        "입니다"
+      ],
+      "kwargs": {}
+    },
+    "expected": 6
+  },
+  {
+    "id": "ftfy-width-jamo",
+    "source": "https://github.com/rspeer/python-ftfy/blob/5340af6746ff655a9cd7cb2b50c2fd0b35bb91d3/ftfy/formatting.py#L63-L64",
+    "call": {
+      "module": "ftfy.formatting",
+      "function": "monospaced_width",
+      "args": [
+        "\u110b\u1175\u11b8\u1102\u1175\u1103\u1161"
+      ],
+      "kwargs": {}
+    },
+    "expected": 6
+  },
+  {
+    "id": "ftfy-width-ansi",
+    "source": "https://github.com/rspeer/python-ftfy/blob/5340af6746ff655a9cd7cb2b50c2fd0b35bb91d3/ftfy/formatting.py#L68-L69",
+    "call": {
+      "module": "ftfy.formatting",
+      "function": "monospaced_width",
+      "args": [
+        "\u001b[34mblue\u001b[m"
+      ],
+      "kwargs": {}
+    },
+    "expected": 4
+  },
+  {
+    "id": "ftfy-left-ascii",
+    "source": "https://github.com/rspeer/python-ftfy/blob/5340af6746ff655a9cd7cb2b50c2fd0b35bb91d3/ftfy/formatting.py#L90-L95",
+    "call": {
+      "module": "ftfy.formatting",
+      "function": "display_ljust",
+      "args": [
+        "Table flip",
+        20,
+        "▒"
+      ],
+      "kwargs": {}
+    },
+    "expected": "Table flip▒▒▒▒▒▒▒▒▒▒"
+  },
+  {
+    "id": "ftfy-left-symbols",
+    "source": "https://github.com/rspeer/python-ftfy/blob/5340af6746ff655a9cd7cb2b50c2fd0b35bb91d3/ftfy/formatting.py#L90-L95",
+    "call": {
+      "module": "ftfy.formatting",
+      "function": "display_ljust",
+      "args": [
+        "(╯°□°)╯︵ ┻━┻",
+        20,
+        "▒"
+      ],
+      "kwargs": {}
+    },
+    "expected": "(╯°□°)╯︵ ┻━┻▒▒▒▒▒▒▒"
+  },
+  {
+    "id": "ftfy-left-japanese",
+    "source": "https://github.com/rspeer/python-ftfy/blob/5340af6746ff655a9cd7cb2b50c2fd0b35bb91d3/ftfy/formatting.py#L90-L95",
+    "call": {
+      "module": "ftfy.formatting",
+      "function": "display_ljust",
+      "args": [
+        "ちゃぶ台返し",
+        20,
+        "▒"
+      ],
+      "kwargs": {}
+    },
+    "expected": "ちゃぶ台返し▒▒▒▒▒▒▒▒"
+  },
+  {
+    "id": "tabulate-grid",
+    "source": "https://github.com/astanin/python-tabulate/blob/bf58e37e6b35e3cc9a0bd740f752abfd32b6e6f8/test/test_regression.py#L300-L319",
+    "call": {
+      "module": "tabulate",
+      "function": "tabulate",
+      "args": [
+        [
+          [
+            "привет"
+          ],
+          [
+            "你好"
+          ]
+        ]
+      ],
+      "kwargs": {
+        "tablefmt": "grid"
+      }
+    },
+    "expected": "+--------+\n| привет |\n+--------+\n| 你好   |\n+--------+"
+  },
+  {
+    "id": "tabulate-multiline",
+    "source": "https://github.com/astanin/python-tabulate/blob/bf58e37e6b35e3cc9a0bd740f752abfd32b6e6f8/test/test_regression.py#L322-L339",
+    "call": {
+      "module": "tabulate",
+      "function": "tabulate",
+      "args": [
+        [
+          [
+            "가나\n가ab",
+            "가나",
+            "가나"
+          ]
+        ]
+      ],
+      "kwargs": {
+        "tablefmt": "fancy_grid"
+      }
+    },
+    "expected": "╒══════╤══════╤══════╕\n│ 가나 │ 가나 │ 가나 │\n│ 가ab │      │      │\n╘══════╧══════╧══════╛"
+  },
+  {
+    "id": "prettytable-japanese",
+    "source": "https://github.com/prettytable/prettytable/blob/6498a578ba81ccb45d741905d6ef675b1b53a709/tests/test_prettytable.py#L1611-L1712",
+    "call": {
+      "module": "history_adapter",
+      "function": "table_digest",
+      "args": [
+        [
+          "Kanji",
+          "Hiragana",
+          "English"
+        ],
+        [
+          [
+            "神戸",
+            "こうべ",
+            "Kobe"
+          ],
+          [
+            "京都",
+            "きょうと",
+            "Kyoto"
+          ],
+          [
+            "長崎",
+            "ながさき",
+            "Nagasaki"
+          ],
+          [
+            "名古屋",
+            "なごや",
+            "Nagoya"
+          ],
+          [
+            "大阪",
+            "おおさか",
+            "Osaka"
+          ],
+          [
+            "札幌",
+            "さっぽろ",
+            "Sapporo"
+          ],
+          [
+            "東京",
+            "とうきょう",
+            "Tokyo"
+          ],
+          [
+            "横浜",
+            "よこはま",
+            "Yokohama"
+          ]
+        ]
+      ],
+      "kwargs": {}
+    },
+    "expected": "799b7e38d112ef418135796ed2eefe2f3d535a6db487a1464c35d6cb32e19468"
+  }
+]

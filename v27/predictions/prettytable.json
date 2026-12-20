@@ -1,0 +1,10 @@
+{
+  "grid": {
+    "changed": ["text-symbol", "lone-regional", "vowel", "sleepy", "distorted"],
+    "reason": "PrettyTable sizes the border to the widest cell. The watch with VS15 shrinks from two cells to one, while the lone regional indicator, Devanagari vowel sequence and two newer emoji grow from one cell to two."
+  },
+  "csv_text": {
+    "changed": [],
+    "reason": "PrettyTable sends the header and raw row directly to the CSV writer without measuring or padding the text."
+  }
+}

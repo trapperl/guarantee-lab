@@ -1,0 +1,18 @@
+{
+  "plain": "hello",
+  "kanji": "東京",
+  "accent": "cafe\u0301",
+  "jamo": "\u110b\u1175\u11b8\u1102\u1175\u1103\u1161",
+  "accented-symbol": "☀\ufe0f",
+  "text-symbol": "⌚\ufe0e",
+  "flag": "🇨🇦",
+  "lone-regional": "🇨",
+  "keycap": "3\ufe0f\u20e3",
+  "family": "👩\u200d👩\u200d👧",
+  "thumb": "👍🏽",
+  "indic": "\u0915\u094d\u0937",
+  "vowel": "\u0915\u093e",
+  "joiner": "a\u200db",
+  "sleepy": "\ud83e\udee9",
+  "distorted": "\ud83e\udeea"
+}

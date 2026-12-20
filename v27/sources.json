@@ -1,0 +1,146 @@
+{
+  "0.2.13": {
+    "repo": "jquast/wcwidth",
+    "commit": "36a625179ed2675287fe6b61c2ad319406449e60",
+    "ref": "0.2.13",
+    "files": {
+      "wcwidth/__init__.py": "d686b30e1b6c1932f7ba3427e88f0c69dec44541",
+      "wcwidth/table_vs16.py": "3249262d981b5ab2bc21dd87f110cd1e73d9c67b",
+      "wcwidth/table_wide.py": "bd6dfdd82a032d60ede24530b3d83108f76a6c90",
+      "wcwidth/table_zero.py": "dd422915605df8a364d74893f0e0465b326f3d0a",
+      "wcwidth/unicode_versions.py": "4e9ccbf7a71aeb8b6df0f5b3e721233c361c5f21",
+      "wcwidth/wcwidth.py": "e924020630c96f9df09629090dd898de7b2dc643"
+    },
+    "root": "."
+  },
+  "0.2.14": {
+    "repo": "jquast/wcwidth",
+    "commit": "ed5fb46d9c6fd0ad9977468f84640c4df8369c3b",
+    "ref": "0.2.14",
+    "files": {
+      "wcwidth/__init__.py": "e4e81380913dd6033d00523ff992962188dc4376",
+      "wcwidth/table_vs16.py": "1ca25c663681bb480dde5524212b101b7ae1d4a4",
+      "wcwidth/table_wide.py": "5139b1f0d3be374a35aa688b7f581d8f855eac51",
+      "wcwidth/table_zero.py": "ef99d09e9f4f70217d7056d7f5c4b5fbac8ebac0",
+      "wcwidth/unicode_versions.py": "4d140c181a77024f8309ec2d5457b6943d0ce719",
+      "wcwidth/wcwidth.py": "92ca14afba1ba81526d40a3c4b78a5d6c749b7ae"
+    },
+    "root": "."
+  },
+  "0.3.0": {
+    "repo": "jquast/wcwidth",
+    "commit": "1d3ec89bf08bc872428f3f46bd9a898be367090d",
+    "ref": "0.3.0",
+    "files": {
+      "wcwidth/__init__.py": "106816aa6d219781739ec8f6760abe5c59d86a5e",
+      "wcwidth/bisearch.py": "bd0b4c13c02da2afcbbdc8bb8b41234bce21c5fc",
+      "wcwidth/control_codes.py": "3a6fff76386241c07f760391aa320fd4dddb068b",
+      "wcwidth/escape_sequences.py": "ec51bd3b5bb70fbf6cea8bb65ba890177a618856",
+      "wcwidth/grapheme.py": "fed1b0184e622e357f252a84c6df1d31fa018155",
+      "wcwidth/table_ambiguous.py": "e3dc0b1c3de9f2160190cfe71b2e717b7dcd2a1c",
+      "wcwidth/table_grapheme.py": "7fe0d157309395c6ebdcf643911ea01f46618ba3",
+      "wcwidth/table_vs16.py": "70e4a7373ff6bbc8bdcaa002b3d2f0bf855dd0f6",
+      "wcwidth/table_wide.py": "3f422d48d33ea42cbd2982332e7331f265935b7c",
+      "wcwidth/table_zero.py": "50ac7fbfd09d94bd04b0964ffa390f367d73f46b",
+      "wcwidth/textwrap.py": "1b45213b5e174f9b3ba1c4b4ebf92f77e573075a",
+      "wcwidth/unicode_versions.py": "4d140c181a77024f8309ec2d5457b6943d0ce719",
+      "wcwidth/wcwidth.py": "09938dbea2cddb300fd508425bca1c5835f289ae"
+    },
+    "root": "."
+  },
+  "0.9.6": {
+    "repo": "jquast/wcwidth",
+    "commit": "e7bee81ff11c35fd1bf03de8dbd048a24f7b7f63",
+    "ref": "0.9.6",
+    "files": {
+      "wcwidth/__init__.py": "6e75e1525f0423c4ebb4feb451c7555ac9cef612",
+      "wcwidth/_clip.py": "ad5c0f9e411d29ad7ce4fdad91c50dce76a8d0cd",
+      "wcwidth/_constants.py": "35c1d69b79dba9331d90e48f4ec0b063c469bea4",
+      "wcwidth/_wcswidth.py": "95064d4daae75d8ded4afcb40942a04c72862e27",
+      "wcwidth/_wcwidth.py": "12e8e82f7ac8146e2e18198cf3787c6c29a1b0e0",
+      "wcwidth/_width.py": "78f379a2859b5073b36977a136e2df3b82067a20",
+      "wcwidth/align.py": "0582ba71fbaf91dcf8168f81bd0ebf1713765ad6",
+      "wcwidth/bisearch.py": "e95c51b8dc9362f65ee9bec03070e2362f5958c3",
+      "wcwidth/control_codes.py": "3a6fff76386241c07f760391aa320fd4dddb068b",
+      "wcwidth/escape_sequences.py": "b6fc1f639e680f54c7e1fefa9b91de0c93caaf47",
+      "wcwidth/grapheme.py": "db6d9b914b7ccec6c2bf04d9d3716d3233e30145",
+      "wcwidth/hyperlink.py": "cf84c1bafd16e526fc7415efa60e64aafc919c57",
+      "wcwidth/linebreak.py": "cc909fcb3dfd9392f557f13b0347e3cf30565648",
+      "wcwidth/sgr_state.py": "026abdb7cc8aad6be152556742d90e5b157542bd",
+      "wcwidth/table_ambiguous.py": "366ac3ba83768b5e9273eed55b44ca65888f2f21",
+      "wcwidth/table_grapheme.py": "093d3a965b6068d81ba3a95a6704abbc2398158a",
+      "wcwidth/table_grapheme_overrides/__init__.py": "59391478877d8405f684ff499ca2ef1d232f39ab",
+      "wcwidth/table_grapheme_overrides/_known_0460e7c9.py": "318c93e22d45717adbdb2742aabf89f57a69dc9c",
+      "wcwidth/table_grapheme_overrides/_known_244dc88b.py": "1a454f686d36faa5dc68b13b48b97f952753421c",
+      "wcwidth/table_grapheme_overrides/_known_2d39712a.py": "323487bc82311e12de3b9a39b9c0102e6492f88d",
+      "wcwidth/table_grapheme_overrides/_known_307dff55.py": "336e07eb425c988b66458e2a7a8c008660a0c07c",
+      "wcwidth/table_grapheme_overrides/_known_42203bb5.py": "e559bc18162743978d3d0d07b587aba3d36f2506",
+      "wcwidth/table_grapheme_overrides/_known_5a296381.py": "f8ac2ff69f8c9351a1569b818a0e91f808935ce9",
+      "wcwidth/table_grapheme_overrides/_known_78f828e8.py": "6e15a7b081491d6eae22e39ef7f91c6b80d7f0bf",
+      "wcwidth/table_grapheme_overrides/_known_88d642c4.py": "055d2a180b3f679076037b28621e7f2d7eb2d0ef",
+      "wcwidth/table_grapheme_overrides/_known_900356bf.py": "1d3f1d601fcd480eff78bbb0585479851c9253cf",
+      "wcwidth/table_grapheme_overrides/_known_963e665b.py": "e5ac67a268ce4ed3b897e2477dd6fb3cf0fdfe81",
+      "wcwidth/table_grapheme_overrides/_known_9e152b0f.py": "ac3cfa9e1f2cb8f23f2e1cec23861ec3f2ee242c",
+      "wcwidth/table_grapheme_overrides/_known_a6ed02ec.py": "ee8378db2585fb62f4bbec90bbab65058872d6ce",
+      "wcwidth/table_grapheme_overrides/_known_c298be52.py": "d4d489ae4922186f26d4257a4fc2b4e4972c0317",
+      "wcwidth/table_grapheme_overrides/_known_d9127156.py": "1118e637c750982aaf7c698fb91642ff10aa5cf3",
+      "wcwidth/table_grapheme_overrides/_known_dc5c5d4b.py": "80c9a83fbae6b1ebdae5a54acf86fdfd3a7bf5a3",
+      "wcwidth/table_grapheme_overrides/_known_df39fd07.py": "6dd29eb59bbf833e01a5ef95f413bc54522e572c",
+      "wcwidth/table_grapheme_overrides/_known_dfff5112.py": "7135f7dcb03f740ef44c9bd4c0e64e64b51b8971",
+      "wcwidth/table_grapheme_overrides/_known_e2b75ee3.py": "17a8bd2d0e3c94bf4e82e3de0be7705e5c45079f",
+      "wcwidth/table_grapheme_overrides/_known_e49e5a83.py": "6c87680ff8707aa5027ac6659f7156d072c5677a",
+      "wcwidth/table_grapheme_overrides/_known_e6aa9aa1.py": "e8657782a9f1c45f0e089c035a9eb030c3f4a08d",
+      "wcwidth/table_grapheme_overrides/_known_f2715990.py": "e0719daa38e1f6c2210d1e46ed17302bc2b041d6",
+      "wcwidth/table_grapheme_overrides/_known_f3849ab9.py": "05bcbf73a548e73afe4120d6514a70a77bfb5b27",
+      "wcwidth/table_grapheme_overrides/_registry.py": "c6dff4df27cc82999e13bfb2b01546c07dd2928c",
+      "wcwidth/table_linebreak.py": "b3e29ffca2d21fbc89847205373dae371497a594",
+      "wcwidth/table_mc.py": "4c5d21c8fb1d086a962c3d4eef454134e4cd5487",
+      "wcwidth/table_overrides.py": "91c9c891d6c7e57920ab4dfd713a700e0b68974e",
+      "wcwidth/table_term_programs.py": "fba9bd6a76fc835a8c2b40e4733791aeb9f35d81",
+      "wcwidth/table_vs15.py": "4d3f4ebc3f92729832703a3b18ed22cadaa4a9fb",
+      "wcwidth/table_vs16.py": "065a4aaeed21f22b48806d5895ac95e4fe1a8197",
+      "wcwidth/table_wide.py": "af9f86f1910b629aa75d0f5c111c6e36f0b1435e",
+      "wcwidth/table_zero.py": "be763e6fe1e3bf4fce2f74d87677af8246909143",
+      "wcwidth/text_sizing.py": "e9348f743f2c297e3426c4a26d89728c9c4e26f9",
+      "wcwidth/textwrap.py": "12544704807748d2335fdcd9a7c2f6e742dca7c2",
+      "wcwidth/unicode_versions.py": "0df7aa2cd704d0342cf49d3b912d24fdb049186e",
+      "wcwidth/wcwidth.py": "523c34f9df59d796e0f5f735838c0b4e11c4ca9a"
+    },
+    "root": "."
+  },
+  "tabulate": {
+    "repo": "astanin/python-tabulate",
+    "ref": "v0.9.0",
+    "commit": "bf58e37e6b35e3cc9a0bd740f752abfd32b6e6f8",
+    "files": {
+      "tabulate/__init__.py": "503df34848d710b62099e514dee3202de29c3f2a"
+    },
+    "root": "."
+  },
+  "prettytable": {
+    "repo": "prettytable/prettytable",
+    "ref": "3.10.0",
+    "commit": "6498a578ba81ccb45d741905d6ef675b1b53a709",
+    "files": {
+      "src/prettytable/__init__.py": "7f9bbe27eb59ef912c989a9d98349b874ed7373c",
+      "src/prettytable/prettytable.py": "df1cb86ab3bbe25146c259f457aa8937f4990547"
+    },
+    "root": "src"
+  },
+  "ftfy": {
+    "repo": "rspeer/python-ftfy",
+    "ref": "v6.3.1",
+    "commit": "5340af6746ff655a9cd7cb2b50c2fd0b35bb91d3",
+    "files": {
+      "ftfy/__init__.py": "cc0a12049eb1a3093fd921b18bb9dbcef5a7584e",
+      "ftfy/bad_codecs/__init__.py": "a449a38ed1ca3e787ba3b97cf48ecf8c3f15ec06",
+      "ftfy/bad_codecs/sloppy.py": "656f01cf260feda58a15492bce82758c1b594d86",
+      "ftfy/bad_codecs/utf8_variants.py": "c15a3cf18431668c3817f9d9ff7a5478b4ccc5f8",
+      "ftfy/badness.py": "38ec1f44c44cdd3eba35eaa0aaf823ea37fbe0d8",
+      "ftfy/chardata.py": "afcc76715707694d4fdf25ca3d33247731e21c00",
+      "ftfy/fixes.py": "41d3c2f817f0dedfb6887a64a97bb6e5dc0a118f",
+      "ftfy/formatting.py": "18df64b082ddfe26f079578de57a6bb6f5d2df03"
+    },
+    "root": "."
+  }
+}

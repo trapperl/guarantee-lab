@@ -1,0 +1,10 @@
+{
+  "rows": {
+    "changed": ["text-symbol", "lone-regional", "vowel", "sleepy", "distorted"],
+    "reason": "The six-cell reference fixes the first column width. The watch with VS15 loses one cell and the lone regional indicator, vowel sequence and two newer emoji each gain one, changing the spaces before end."
+  },
+  "single": {
+    "changed": [],
+    "reason": "The only cell sets its own column width, so the display width cancels out of the padding calculation and the plain row returns the original text."
+  }
+}
