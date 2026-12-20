@@ -25,7 +25,8 @@ def known(obs):
     if set(obs) != {"kind", "value"} or obs["kind"] != "return":
         return False
     try:
-        ordinary._encode(ordinary._json_value(obs))
+        ordinary._json_value(obs["value"])
+        ordinary._encode(obs)
     except (ValueError, TypeError, RecursionError):
         return False
     return True

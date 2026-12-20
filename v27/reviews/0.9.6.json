@@ -1,0 +1,10 @@
+{
+  "calls": [
+    ["ftfy.formatting", "monospaced_width", ["owl\u00adflavored"], {}],
+    ["wcwidth", "wcwidth", ["\u00ad"], {}],
+    ["wcwidth", "wcswidth", ["\u00ad"], {}]
+  ],
+  "answer": "The ftfy.formatting.monospaced_width('owl\\u00adflavored') doctest expects 11 and returns 11 with wcwidth 0.2.13. With 0.9.6 it returns 12 because U+00AD SOFT HYPHEN now contributes one cell.",
+  "source": "data27/ftfy/ftfy/formatting.py:52-53",
+  "index": 0
+}

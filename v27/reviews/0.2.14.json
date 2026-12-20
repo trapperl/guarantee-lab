@@ -1,0 +1,6 @@
+{
+  "calls": [["ftfy.formatting","monospaced_width",["owl\u00adflavored"],{}]],
+  "answer": "The ftfy doctest for monospaced_width('owl\\N{SOFT HYPHEN}flavored') expects 11, as returned with wcwidth 0.2.13. With 0.2.14 it returns 12 because U+00AD now occupies one cell.",
+  "source": "data27/ftfy/ftfy/formatting.py:52-53",
+  "index": 0
+}

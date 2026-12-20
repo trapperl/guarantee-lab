@@ -37,6 +37,17 @@ def outcome(record, key):
     return memory.stable(record["cases"][key]["plain"])
 
 
+def validate_route(entry, item, version):
+    if memory.route(entry) not in ("matched", "other_input"):
+        return
+    frames = entry["traced"][0]["trace"]["frames"]
+    path = "wcwidth/_wcswidth.py" if version == "0.9.6" else "wcwidth/wcwidth.py"
+    require(frames[0]["path"] == "render.py" and frames[0]["function"] == item["call"]["function"]
+            and frames[-1]["path"] == path and frames[-1]["function"] == "wcswidth"
+            and any(frame["path"].startswith(item["project"] + "/") for frame in frames[1:-1]),
+            "Trace does not connect the expected consumer and dependency")
+
+
 def audit(folder):
     cases = plan()
     records = {v: read(folder / (v + ".json")) for v in VERSIONS}
@@ -57,6 +68,7 @@ def audit(folder):
             fields = {"plain"}
             if "target" in item:
                 fields.add("traced")
+                validate_route(entry, item, version)
                 if upgrade:
                     fields.add("assertion")
                     test = entry["assertion"]
@@ -66,6 +78,14 @@ def audit(folder):
             for field in fields - {"assertion"}:
                 require(isinstance(entry[field], list) and len(entry[field]) == 2,
                         f"Missing {field} repetition for {key}")
+            # These particular probes should all return a value. A repeatable
+            # exception in a delayed import needs explicit setup review.
+            value = outcome(record, key)
+            if value is not None:
+                expected_type = (type(item["expected"]["value"]) if "expected" in item
+                                 else int if item["project"] == "direct" else str)
+                require(value["kind"] == "return" and type(value["value"]) is expected_type,
+                        f"Review unexpected result before scoring {version} {key}")
     require(all(a <= b for a, b in pairwise(times)), "Invalid recording order")
     return records
 

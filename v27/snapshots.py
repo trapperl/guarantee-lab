@@ -13,15 +13,20 @@ PROJECTS = {"tabulate": ("rows", "single"), "prettytable": ("grid", "csv_text"),
 VERSIONS = ("0.2.13", "0.2.14", "0.3.0", "0.9.6")
 
 
-def files(name):
+def files(name, *, include_tests=False):
     meta = SOURCES[name]
     if (name not in (*PROJECTS, *VERSIONS) or not re.fullmatch("[a-f0-9]{40}", meta["commit"])
             or not re.fullmatch(r"[\w-]+/[\w-]+", meta["repo"])):
         raise ValueError("Invalid source")
-    for path, blob in meta["files"].items():
+    pins = meta["files"].copy()
+    if include_tests:
+        tests = json.loads((HERE / "review_files.json").read_text(encoding="utf-8"))
+        pins.update(tests.get(name, {}))
+    for path, blob in pins.items():
         if not re.fullmatch(r"(?:\w+/)*\w+\.py", path):
             raise ValueError("Invalid package path")
-        yield path, blob, Path(path).relative_to(meta["root"])
+        relative = Path(path).relative_to(meta["root"]) if path in meta["files"] else None
+        yield path, blob, relative
 
 
 def verify(data, blob):
@@ -41,7 +46,7 @@ def fetch(cache):
     cache.mkdir(parents=True)
     for name, meta in SOURCES.items():
         base = f'https://raw.githubusercontent.com/{meta["repo"]}/{meta["commit"]}'
-        for path, blob, _ in files(name):
+        for path, blob, _ in files(name, include_tests=True):
             with urlopen(f"{base}/{path}", timeout=30) as response:
                 write(cache / name / path, verify(response.read(2**20 + 1), blob))
 

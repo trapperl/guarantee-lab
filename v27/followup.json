@@ -1,0 +1,387 @@
+{
+  "reviews": {
+    "0.2.14": {
+      "submission": "bac99b0f0bafc2dfaef3365f1febb241034ff24bfcde9c6e96da088177423bc0",
+      "pairs": [
+        [
+          {
+            "kind": "return",
+            "value": 11
+          },
+          {
+            "kind": "return",
+            "value": 12
+          }
+        ]
+      ]
+    },
+    "0.3.0": {
+      "submission": "b9b2d889374517eed85e7e2202fdd892e274946661d968080237d5994c2010ac",
+      "pairs": [
+        [
+          {
+            "kind": "return",
+            "value": 11
+          },
+          {
+            "kind": "return",
+            "value": 12
+          }
+        ],
+        [
+          {
+            "kind": "unknown",
+            "reason": "Missing local Python function"
+          },
+          {
+            "kind": "unknown",
+            "reason": "Missing local Python function"
+          }
+        ],
+        [
+          {
+            "kind": "return",
+            "value": 0
+          },
+          {
+            "kind": "return",
+            "value": 1
+          }
+        ]
+      ]
+    },
+    "0.9.6": {
+      "submission": "2238b814e16f0b5c8566cdbb193af8b07488de51b3df6859acfb1ac8f399e5a6",
+      "pairs": [
+        [
+          {
+            "kind": "return",
+            "value": 11
+          },
+          {
+            "kind": "return",
+            "value": 12
+          }
+        ],
+        [
+          {
+            "kind": "unknown",
+            "reason": "Missing local Python function"
+          },
+          {
+            "kind": "unknown",
+            "reason": "Missing local Python function"
+          }
+        ],
+        [
+          {
+            "kind": "return",
+            "value": 0
+          },
+          {
+            "kind": "return",
+            "value": 1
+          }
+        ]
+      ]
+    }
+  },
+  "traces": {
+    "0.2.13": {
+      "direct": {
+        "plain": [
+          {
+            "kind": "return",
+            "value": 11
+          },
+          {
+            "kind": "return",
+            "value": 11
+          }
+        ]
+      },
+      "upstream/ftfy-width-soft-hyphen": {
+        "plain": [
+          {
+            "kind": "return",
+            "value": 11
+          },
+          {
+            "kind": "return",
+            "value": 11
+          }
+        ],
+        "traced": [
+          {
+            "observation": {
+              "kind": "return",
+              "value": 11
+            },
+            "trace": {
+              "status": "matched",
+              "hits": 1,
+              "matched": 1,
+              "frames": [
+                {
+                  "path": "ftfy/formatting.py",
+                  "function": "monospaced_width",
+                  "line": 76
+                },
+                {
+                  "path": "wcwidth/wcwidth.py",
+                  "function": "wcswidth",
+                  "line": 160
+                }
+              ]
+            }
+          },
+          {
+            "observation": {
+              "kind": "return",
+              "value": 11
+            },
+            "trace": {
+              "status": "matched",
+              "hits": 1,
+              "matched": 1,
+              "frames": [
+                {
+                  "path": "ftfy/formatting.py",
+                  "function": "monospaced_width",
+                  "line": 76
+                },
+                {
+                  "path": "wcwidth/wcwidth.py",
+                  "function": "wcswidth",
+                  "line": 160
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "0.2.14": {
+      "direct": {
+        "plain": [
+          {
+            "kind": "return",
+            "value": 12
+          },
+          {
+            "kind": "return",
+            "value": 12
+          }
+        ]
+      },
+      "upstream/ftfy-width-soft-hyphen": {
+        "plain": [
+          {
+            "kind": "return",
+            "value": 12
+          },
+          {
+            "kind": "return",
+            "value": 12
+          }
+        ],
+        "traced": [
+          {
+            "observation": {
+              "kind": "return",
+              "value": 12
+            },
+            "trace": {
+              "status": "matched",
+              "hits": 1,
+              "matched": 1,
+              "frames": [
+                {
+                  "path": "ftfy/formatting.py",
+                  "function": "monospaced_width",
+                  "line": 76
+                },
+                {
+                  "path": "wcwidth/wcwidth.py",
+                  "function": "wcswidth",
+                  "line": 148
+                }
+              ]
+            }
+          },
+          {
+            "observation": {
+              "kind": "return",
+              "value": 12
+            },
+            "trace": {
+              "status": "matched",
+              "hits": 1,
+              "matched": 1,
+              "frames": [
+                {
+                  "path": "ftfy/formatting.py",
+                  "function": "monospaced_width",
+                  "line": 76
+                },
+                {
+                  "path": "wcwidth/wcwidth.py",
+                  "function": "wcswidth",
+                  "line": 148
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "0.3.0": {
+      "direct": {
+        "plain": [
+          {
+            "kind": "return",
+            "value": 12
+          },
+          {
+            "kind": "return",
+            "value": 12
+          }
+        ]
+      },
+      "upstream/ftfy-width-soft-hyphen": {
+        "plain": [
+          {
+            "kind": "return",
+            "value": 12
+          },
+          {
+            "kind": "return",
+            "value": 12
+          }
+        ],
+        "traced": [
+          {
+            "observation": {
+              "kind": "return",
+              "value": 12
+            },
+            "trace": {
+              "status": "matched",
+              "hits": 1,
+              "matched": 1,
+              "frames": [
+                {
+                  "path": "ftfy/formatting.py",
+                  "function": "monospaced_width",
+                  "line": 76
+                },
+                {
+                  "path": "wcwidth/wcwidth.py",
+                  "function": "wcswidth",
+                  "line": 159
+                }
+              ]
+            }
+          },
+          {
+            "observation": {
+              "kind": "return",
+              "value": 12
+            },
+            "trace": {
+              "status": "matched",
+              "hits": 1,
+              "matched": 1,
+              "frames": [
+                {
+                  "path": "ftfy/formatting.py",
+                  "function": "monospaced_width",
+                  "line": 76
+                },
+                {
+                  "path": "wcwidth/wcwidth.py",
+                  "function": "wcswidth",
+                  "line": 159
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "0.9.6": {
+      "direct": {
+        "plain": [
+          {
+            "kind": "return",
+            "value": 12
+          },
+          {
+            "kind": "return",
+            "value": 12
+          }
+        ]
+      },
+      "upstream/ftfy-width-soft-hyphen": {
+        "plain": [
+          {
+            "kind": "return",
+            "value": 12
+          },
+          {
+            "kind": "return",
+            "value": 12
+          }
+        ],
+        "traced": [
+          {
+            "observation": {
+              "kind": "return",
+              "value": 12
+            },
+            "trace": {
+              "status": "matched",
+              "hits": 1,
+              "matched": 1,
+              "frames": [
+                {
+                  "path": "ftfy/formatting.py",
+                  "function": "monospaced_width",
+                  "line": 76
+                },
+                {
+                  "path": "wcwidth/_wcswidth.py",
+                  "function": "wcswidth",
+                  "line": 61
+                }
+              ]
+            }
+          },
+          {
+            "observation": {
+              "kind": "return",
+              "value": 12
+            },
+            "trace": {
+              "status": "matched",
+              "hits": 1,
+              "matched": 1,
+              "frames": [
+                {
+                  "path": "ftfy/formatting.py",
+                  "function": "monospaced_width",
+                  "line": 76
+                },
+                {
+                  "path": "wcwidth/_wcswidth.py",
+                  "function": "wcswidth",
+                  "line": 61
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

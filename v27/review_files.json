@@ -1,0 +1,8 @@
+{
+  "prettytable": {
+    "tests/test_prettytable.py": "214c5c084eabe9d530ff5e267ef2fafc17977f70"
+  },
+  "tabulate": {
+    "test/test_regression.py": "22e544acc141d3542ee5b15aae53a42491049572"
+  }
+}
