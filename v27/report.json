@@ -132,6 +132,7 @@
       "historical": {
         "same": 12
       },
+      "historical_exceptions": {},
       "repeatable": 124,
       "routes": {
         "matched": 76,
@@ -178,6 +179,19 @@
       "historical": {
         "changed": 1,
         "same": 11
+      },
+      "historical_exceptions": {
+        "upstream/ftfy-width-soft-hyphen": {
+          "actual": {
+            "kind": "return",
+            "value": 12
+          },
+          "expected": {
+            "kind": "return",
+            "value": 11
+          },
+          "status": "changed"
+        }
       },
       "repeatable": 124,
       "routes": {
@@ -229,6 +243,19 @@
       "historical": {
         "changed": 1,
         "same": 11
+      },
+      "historical_exceptions": {
+        "upstream/ftfy-width-soft-hyphen": {
+          "actual": {
+            "kind": "return",
+            "value": 12
+          },
+          "expected": {
+            "kind": "return",
+            "value": 11
+          },
+          "status": "changed"
+        }
       },
       "repeatable": 124,
       "routes": {
@@ -295,6 +322,19 @@
       "historical": {
         "changed": 1,
         "same": 11
+      },
+      "historical_exceptions": {
+        "upstream/ftfy-width-soft-hyphen": {
+          "actual": {
+            "kind": "return",
+            "value": 12
+          },
+          "expected": {
+            "kind": "return",
+            "value": 11
+          },
+          "status": "changed"
+        }
       },
       "repeatable": 124,
       "routes": {

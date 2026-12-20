@@ -113,13 +113,18 @@ def summarize(records):
     out = dict(versions={}, forecasts=claims(original, latest, reviews),
                constructed=claims(original, latest, challenges))
     for version, record in records.items():
-        history, paths = Counter(), Counter()
+        history, paths, exceptions = Counter(), Counter(), {}
         for key, item in cases.items():
             if "expected" in item:
-                history[memory.compare(item["expected"], outcome(record, key))] += 1
+                actual = outcome(record, key)
+                status = memory.compare(item["expected"], actual)
+                history[status] += 1
+                if status != "same":
+                    exceptions[key] = dict(expected=item["expected"], actual=actual, status=status)
             if "target" in item:
                 paths[memory.route(record["cases"][key])] += 1
         row = dict(digest=memory.digest(record), historical=history, routes=paths,
+                   historical_exceptions=exceptions,
                    repeatable=sum(outcome(record, key) is not None for key in cases))
         out["versions"][version] = row
         if version == VERSIONS[0]:
@@ -198,6 +203,8 @@ def main():
         print("Verified recorded evidence and published counts offline.")
     for version, row in report["versions"].items():
         print(version, "upstream examples", dict(row["historical"]))
+        for key, diff in row["historical_exceptions"].items():
+            print(" ", key, diff["status"], "expected", diff["expected"], "observed", diff["actual"])
         if "consumers" in row:
             print("  Widths", dict(row["widths"]), "Consumer calls", dict(row["consumers"]))
             print("  Changed inputs", ", ".join(row["changed_inputs"]) or "none")

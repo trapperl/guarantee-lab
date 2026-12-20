@@ -2,7 +2,15 @@
 
 Guarantee Lab helps a reviewer compare two Python revisions, run approved inputs and trace a changed result into the functions that use it.
 
-[Use the library and CLI](v24/LIBRARY.md) · [Run an example](v24/examples/consumer.py) · [Read the v0.26 pilot](v26/README.md)
+[Use the library and CLI](v24/LIBRARY.md) · [Run an example](v24/examples/consumer.py) · [Read the cross-repository study](v27/README.md)
+
+## One dependency upgrade, three consumers
+
+An intentional correction in wcwidth changed how ftfy measured a word containing a soft hyphen. An existing example expected 11 cells and got 12. We reproduced the failure on three later versions. Three fresh AI reviewers found it too.
+
+We also saved 96 calls across tabulate, PrettyTable and ftfy. Across three upgrades, plain regression assertions agreed with Guarantee Lab on all 288 comparisons. On the last upgrade, traces showed ten calls that reached a changed width calculation yet returned identical text. Five CSV exports skipped the measured function altogether.
+
+[Read the study and inspect a claim offline](v27/README.md) · [See the saved evidence](v27/evidence)
 
 ## A paired pilot on 25 recently merged Python pull requests
 
