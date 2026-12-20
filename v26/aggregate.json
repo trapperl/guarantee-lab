@@ -1,0 +1,102 @@
+{
+  "arms": {
+    "lab": {
+      "attempts": 144,
+      "changed": 47,
+      "comparable": 140,
+      "elapsed_seconds": {
+        "median": 27.892,
+        "n": 25,
+        "total": 759.732
+      },
+      "inconsistent": 0,
+      "inputs": 195,
+      "n": 25,
+      "observed_changed": 47,
+      "observed_same": 93,
+      "observed_unknown": 55,
+      "primary": 2,
+      "rejected": 0,
+      "rejected_tools": {},
+      "reviews_with_change": 16,
+      "reviews_with_comparable": 22,
+      "run_attempts": 38,
+      "run_rejected": 0,
+      "same": 93,
+      "statuses": {
+        "blocked": 4,
+        "concern": 2,
+        "missing": 0,
+        "quiet": 19,
+        "uncertain": 0
+      },
+      "tools": {
+        "brief": 24,
+        "call": 4,
+        "callers": 1,
+        "challenge": 2,
+        "contracts": 5,
+        "coverage": 9,
+        "files": 1,
+        "grep": 1,
+        "impact": 1,
+        "plan": 13,
+        "probe": 33,
+        "start": 25,
+        "tools": 25
+      },
+      "unchanged_alerts": 0,
+      "unknown": 55,
+      "unverified": 55,
+      "unverified_alerts": 0
+    },
+    "plain": {
+      "attempts": 62,
+      "changed": 46,
+      "comparable": 147,
+      "elapsed_seconds": {
+        "median": 22.833,
+        "n": 25,
+        "total": 664.339
+      },
+      "inconsistent": 0,
+      "inputs": 190,
+      "n": 25,
+      "observed_changed": 46,
+      "observed_same": 101,
+      "observed_unknown": 43,
+      "primary": 2,
+      "rejected": 0,
+      "rejected_tools": {},
+      "reviews_with_change": 16,
+      "reviews_with_comparable": 23,
+      "run_attempts": 36,
+      "run_rejected": 0,
+      "same": 101,
+      "statuses": {
+        "blocked": 3,
+        "concern": 3,
+        "missing": 0,
+        "quiet": 19,
+        "uncertain": 0
+      },
+      "tools": {
+        "call": 36,
+        "start": 25,
+        "status": 1
+      },
+      "unchanged_alerts": 0,
+      "unknown": 43,
+      "unverified": 43,
+      "unverified_alerts": 1
+    }
+  },
+  "paired": {
+    "both": 2,
+    "losses": 0,
+    "n": 25,
+    "neither": 23,
+    "ties": 25,
+    "wins": 0
+  }
+}
