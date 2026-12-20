@@ -1,4 +1,25 @@
-# Guarantee Lab v0.24
+# Guarantee Lab
+
+Guarantee Lab helps a reviewer compare two Python revisions, run approved inputs and trace a changed result into the functions that use it.
+
+[Use the library and CLI](v24/LIBRARY.md) · [Run an example](v24/examples/consumer.py) · [Read the v0.25 study](v25/README.md)
+
+## Does Guarantee Lab help an agent find more affected callers?
+
+**The two groups tied on all 20 changes in v0.25.** Reviewers with ordinary tools and reviewers with Guarantee Lab each found all 59 known caller changes. Both groups correctly reported no effect on the four controls.
+
+In one example, the credit for Anne-Marie North grows from `A. North` to `A.-M. North`. The new credit exceeds the nine characters available on a pocket edition's page header. The header gets shorter, displaying just `North`. Both reviewers caught it.
+
+The Guarantee Lab group had matching runtime traces for all 59 findings during review. Independent replay later confirmed the same links for the ordinary group. The study shows how to check a finding and leaves the benefit for discovery open.
+
+Inspect the [40 reviews](v25/trial/reviews) and [independent replays](v25/trial/replays) with Python 3.12 or later. These commands read saved evidence without running the reviewed projects.
+
+```sh
+python3 -B v25/study.py
+python3 -B v25/study.py --case iris
+```
+
+## Autonomous discovery in v0.24
 
 **Can an agent find the downstream effect of a code change on its own?** Guarantee Lab gives a reviewer tools to inspect two Python revisions, choose inputs, run approved checks and trace a changed result into a public caller.
 
