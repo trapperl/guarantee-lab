@@ -2,7 +2,15 @@
 
 Guarantee Lab helps a reviewer compare two Python revisions, run approved inputs and trace a changed result into the functions that use it.
 
-[Use the library and CLI](v24/LIBRARY.md) · [Run an example](v24/examples/consumer.py) · [Read the v0.25 study](v25/README.md)
+[Use the library and CLI](v24/LIBRARY.md) · [Run an example](v24/examples/consumer.py) · [Read the v0.26 pilot](v26/README.md)
+
+## A paired pilot on 25 recently merged Python pull requests
+
+**Both groups flagged the same two pull requests with reproducible compatibility concerns.** Reviewers with ordinary tools and reviewers with Guarantee Lab each observed a repeatable difference in 16 of 25 reviews. The distinction matters because many differences reflect what the change was meant to do.
+
+We recorded all 50 reviews before scoring. A separate check later reproduced a third concern involving a return type the original runner could not represent. The primary scores are unchanged. The study leaves upstream confirmation open.
+
+[Read the pilot and its limits](v26/README.md) · [Inspect the sampling rules](v26/PROTOCOL.md) · [Check the totals](v26/aggregate.json)
 
 ## Does Guarantee Lab help an agent find more affected callers?
 
