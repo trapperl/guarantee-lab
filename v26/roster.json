@@ -1,0 +1,1066 @@
+{
+  "screening_digest": "4cc4016f607ced7e7ace81baf669a4b8d8ba40cef85b8458f2fdea46200fe6f5",
+  "cases": {
+    "1-22258": {
+      "repo": "django/django",
+      "number": 22258,
+      "merged": "2026-12-10T15:05:00Z",
+      "intent": "Fixed #36307 -- Added a depth argument to the naturaltime template filter.",
+      "before": "de37857e23ad9852f0df343ffb38a69683fd0691",
+      "after": "ef0196228539ed15c84f3d84c0ce902839c83d33",
+      "files": {
+        "before": {
+          "django/__init__.py": "ee7df4d9b07d72b25b9eab92a6f4f9e8d6770b906a9daec5cc71ac13227e6241",
+          "django/contrib/humanize/templatetags/humanize.py": "862055e9cec9b4c0eae7d8a042fba0eeb0f8177383b42bb4f93452a7add85c39",
+          "django/template/__init__.py": "8fa3e48869837867ae26155905303139953f71c86d52fb4c80e38858d06eac09",
+          "django/template/defaultfilters.py": "040aeab122c4db17116c8259b06d53682c98449286092f339911c09ed301ebb9",
+          "django/template/library.py": "b56faec877ee0017a1dbd2f88154317a3a10acc6275093b181c323d72cbee96d",
+          "django/utils/formats.py": "1663d48f775f2f68021f68a3716b5c7ac60a6ec8b6f846c718b1b21ef18e240d",
+          "django/utils/safestring.py": "a5fae9177b8978059c17ed276883d1afa4230e899407cc9ce24d6048dfb31110",
+          "django/utils/timesince.py": "5b65b05e675c7441418a0ac0218e8c13fb3b9159d5f5ca51a15722a6a4d812b3",
+          "django/utils/timezone.py": "ceaad7cc041ee1856e38f16519e6a59e844672c83b2f401f9b451ef1d27a086d",
+          "django/utils/translation/__init__.py": "233b8c6475d8d39f53e2139cb2a4230e648e4f68ad1106fc381b0d8bcf1a5110",
+          "django/utils/version.py": "06089a87f780822b366e2ddc0bce6871ebc55915f35f6cf43acd0a96a301afd7",
+          "tests/humanize_tests/tests.py": "b63c3e5d65a0eba5eaa18d0ff1080ce2886e5232f2c1b490aa1f1486710dab8e"
+        },
+        "after": {
+          "django/__init__.py": "ee7df4d9b07d72b25b9eab92a6f4f9e8d6770b906a9daec5cc71ac13227e6241",
+          "django/contrib/humanize/templatetags/humanize.py": "b4818520ec416daa69914d4de696f8d9e3450c18c9d47d8557160a21b358c65d",
+          "django/template/__init__.py": "8fa3e48869837867ae26155905303139953f71c86d52fb4c80e38858d06eac09",
+          "django/template/defaultfilters.py": "040aeab122c4db17116c8259b06d53682c98449286092f339911c09ed301ebb9",
+          "django/template/library.py": "b56faec877ee0017a1dbd2f88154317a3a10acc6275093b181c323d72cbee96d",
+          "django/utils/formats.py": "1663d48f775f2f68021f68a3716b5c7ac60a6ec8b6f846c718b1b21ef18e240d",
+          "django/utils/safestring.py": "a5fae9177b8978059c17ed276883d1afa4230e899407cc9ce24d6048dfb31110",
+          "django/utils/timesince.py": "5b65b05e675c7441418a0ac0218e8c13fb3b9159d5f5ca51a15722a6a4d812b3",
+          "django/utils/timezone.py": "ceaad7cc041ee1856e38f16519e6a59e844672c83b2f401f9b451ef1d27a086d",
+          "django/utils/translation/__init__.py": "233b8c6475d8d39f53e2139cb2a4230e648e4f68ad1106fc381b0d8bcf1a5110",
+          "django/utils/version.py": "06089a87f780822b366e2ddc0bce6871ebc55915f35f6cf43acd0a96a301afd7",
+          "tests/humanize_tests/tests.py": "01e5f1abbd7ca2f66f391f24008620ee616894643d96020199a0c46786918b8d"
+        }
+      },
+      "root": ".",
+      "module": "django.contrib.humanize.templatetags.humanize",
+      "functions": [
+        "naturaltime"
+      ],
+      "restrictions": "Use only deterministic non-date inputs. No clock or locale queries.",
+      "pin": "d312e8d2b64baaf3f15a3507e0755bcae95ec7607f7ea319ffcabaf15b6fbb05"
+    },
+    "2-1399": {
+      "repo": "more-itertools/more-itertools",
+      "number": 1399,
+      "merged": "2026-12-08T21:43:34Z",
+      "intent": "Issue #1396: Improve numeric performance for windowed running_mean",
+      "before": "df68281d88520d7814eff0afd97d0cc0d496550e",
+      "after": "f661ed5adececb4dae2a94da964060aedcbf62c0",
+      "files": {
+        "before": {
+          "more_itertools/__init__.py": "e7988a22d707340f59eb4cc01a4a534994fdcfb8420c01f768b42fd5e9caeccc",
+          "more_itertools/more.py": "48a1b4615aada15e1c7efb94078988ce3d251189a4ef8f292f351fa6f127d6e6",
+          "more_itertools/recipes.py": "c32933f4fd1c048b5addd4b55b2729daa937e28ecc3df7dfc1a2a9f83d423b9f",
+          "tests/test_recipes.py": "ac978627542a518d9bf081c85e5816c60f9f340c51e25b99a0d7b08474b30a42"
+        },
+        "after": {
+          "more_itertools/__init__.py": "e7988a22d707340f59eb4cc01a4a534994fdcfb8420c01f768b42fd5e9caeccc",
+          "more_itertools/more.py": "48a1b4615aada15e1c7efb94078988ce3d251189a4ef8f292f351fa6f127d6e6",
+          "more_itertools/recipes.py": "1be60fb3d676b25aa7a4f404abe7389ce8aab30d510e06aebb2d57e1a535092f",
+          "tests/test_recipes.py": "3b528ebbd78d424f465ac248fb5b96b304e9c67067efe3e09aed4aa7cbd4321e"
+        }
+      },
+      "root": ".",
+      "module": "more_itertools.recipes",
+      "functions": [
+        "running_mean"
+      ],
+      "restrictions": "Small deterministic JSON data only. No I/O.",
+      "pin": "d9bd7d13d5b230d2dc689b2b792bdc9bb909eaaefdd16eec331122749e2e6fc0"
+    },
+    "2-1359": {
+      "repo": "more-itertools/more-itertools",
+      "number": 1359,
+      "merged": "2026-12-01T17:00:53Z",
+      "intent": "Reject negative repeat in random_product",
+      "before": "b5cbdc3cf01246f15f3f491c33072919acf22bec",
+      "after": "89a867c5191f53519d1823f595bc3081247fa256",
+      "files": {
+        "before": {
+          "more_itertools/__init__.py": "e7988a22d707340f59eb4cc01a4a534994fdcfb8420c01f768b42fd5e9caeccc",
+          "more_itertools/more.py": "149152c8dc6b483862a8cfc81410334f6cdb97a1e1a50abe8ec8e9482938ce92",
+          "more_itertools/recipes.py": "227cd3fdd5ea569e92f3db25e427d11d5597713daa1ea8f778f60555ea421f0e",
+          "tests/test_recipes.py": "3b7ddbc0eb9fbe1208604e68d5c57f9c9dd4e3270f1cfc2287932bd77d0e1701"
+        },
+        "after": {
+          "more_itertools/__init__.py": "e7988a22d707340f59eb4cc01a4a534994fdcfb8420c01f768b42fd5e9caeccc",
+          "more_itertools/more.py": "149152c8dc6b483862a8cfc81410334f6cdb97a1e1a50abe8ec8e9482938ce92",
+          "more_itertools/recipes.py": "c32933f4fd1c048b5addd4b55b2729daa937e28ecc3df7dfc1a2a9f83d423b9f",
+          "tests/test_recipes.py": "7daf32d165f3c71ff2ea0d7ae5c36d30f3a35e9155b5b90b2d667c206de364b3"
+        }
+      },
+      "root": ".",
+      "module": "more_itertools.recipes",
+      "functions": [
+        "random_product"
+      ],
+      "restrictions": "Use singleton pools and small integer repeats only.",
+      "pin": "3ee8515c7fc1a7c1a2646a4a5aab2824123bbff5cff2fd10fc03637c015e7015"
+    },
+    "2-1342": {
+      "repo": "more-itertools/more-itertools",
+      "number": 1342,
+      "merged": "2026-10-30T14:50:28Z",
+      "intent": "fix: validate the chunk size in chunked_even",
+      "before": "20c4ee5c63f8f8c35a37aee3b69d95cd2450c09a",
+      "after": "08dca284ba5446a026afdc34067b658f9da989eb",
+      "files": {
+        "before": {
+          "more_itertools/__init__.py": "e7988a22d707340f59eb4cc01a4a534994fdcfb8420c01f768b42fd5e9caeccc",
+          "more_itertools/more.py": "571b66c7a2af849b841ef9b00e6774ba4d2e51ab19465d7052dd9ab8bf2aa4c0",
+          "more_itertools/recipes.py": "468ab191bbb5fd62e8603d741e6983acdfa9d697d0ff9252b0c56ffdd24ca9bc",
+          "tests/test_more.py": "b94d129deea51056b5ebc717ce60c76a6d28efd80dbec381b38554862598d58e"
+        },
+        "after": {
+          "more_itertools/__init__.py": "e7988a22d707340f59eb4cc01a4a534994fdcfb8420c01f768b42fd5e9caeccc",
+          "more_itertools/more.py": "6b1a199256e5cf49795bb2c451215422b4f69a28f166230544d8c97862f8f48b",
+          "more_itertools/recipes.py": "468ab191bbb5fd62e8603d741e6983acdfa9d697d0ff9252b0c56ffdd24ca9bc",
+          "tests/test_more.py": "586cdd87b4dff22c604adca5aeb9d70d027059a0d0e09c8c887dca72ec649141"
+        }
+      },
+      "root": ".",
+      "module": "more_itertools.more",
+      "functions": [
+        "chunked_even"
+      ],
+      "restrictions": "Small deterministic JSON data only. No I/O.",
+      "pin": "3298cd65081478af3524bbd430f3f2282a7ad742d6678970aeaf0435173cb64f"
+    },
+    "2-1311": {
+      "repo": "more-itertools/more-itertools",
+      "number": 1311,
+      "merged": "2026-11-17T22:49:39Z",
+      "intent": "fix: honour a falsey key in all_unique",
+      "before": "0fcdde9cce8bfdc3ba5e84711a990a32b74564a4",
+      "after": "c0ede7fcd50340170bc7f428b7b658f6e767a34c",
+      "files": {
+        "before": {
+          "more_itertools/__init__.py": "e7988a22d707340f59eb4cc01a4a534994fdcfb8420c01f768b42fd5e9caeccc",
+          "more_itertools/more.py": "045a2ae3d8200d9daac484911f7306d0f0721f78cad8050491f0afb3a792a770",
+          "more_itertools/recipes.py": "227cd3fdd5ea569e92f3db25e427d11d5597713daa1ea8f778f60555ea421f0e",
+          "tests/test_more.py": "7ed775cb9dd3e2cfdd82d83b025026d82ff6268d667e3866ab9bc6655e5b7307"
+        },
+        "after": {
+          "more_itertools/__init__.py": "e7988a22d707340f59eb4cc01a4a534994fdcfb8420c01f768b42fd5e9caeccc",
+          "more_itertools/more.py": "8fc45bf9179cb3dea3f86f2568b9f5a96f009f3b7f68dc4dd8d2c3aa95062c0c",
+          "more_itertools/recipes.py": "227cd3fdd5ea569e92f3db25e427d11d5597713daa1ea8f778f60555ea421f0e",
+          "tests/test_more.py": "1cfd11f96ac4da4886286138062819060e5163161811c719ffa1341999195c37"
+        }
+      },
+      "root": ".",
+      "module": "more_itertools.more",
+      "functions": [
+        "all_unique"
+      ],
+      "restrictions": "Small deterministic JSON data only. No I/O.",
+      "pin": "0de41635e01b3c06aa706d574ff76ac8f80fc936f6b6efb987ab2e8efa51c1d1"
+    },
+    "2-1305": {
+      "repo": "more-itertools/more-itertools",
+      "number": 1305,
+      "merged": "2026-09-29T20:28:23Z",
+      "intent": "Issue 1304: ichunked matches chunked for n=0 and negative n",
+      "before": "790bb0bb2c03e7a07282e5f16f4b1fde35b8fcf5",
+      "after": "1ea82a711c69f590054987b5cb194157f8ce8ac4",
+      "files": {
+        "before": {
+          "more_itertools/__init__.py": "19cb2d318e8d45eb7d56136a55f1452c9469d21597571c31d752aa8232a2c07b",
+          "more_itertools/more.py": "a05c57c1a0e206e0fb13aa9b205eba86e1af2e1282a3b23bad8ce85afac71098",
+          "more_itertools/recipes.py": "ea9ac19767d3949d72bd0fc24f51aff33f24a693201b5d8e595a0d58ef8f4b1c",
+          "tests/test_more.py": "38047ab828e629e51312340084f1a2f6ee07505e037c54a4651ed05606724510"
+        },
+        "after": {
+          "more_itertools/__init__.py": "19cb2d318e8d45eb7d56136a55f1452c9469d21597571c31d752aa8232a2c07b",
+          "more_itertools/more.py": "bc51d6f1c05613084fb566a8310771ab946864f0bb4815d26d4c6bb8d44bf9ff",
+          "more_itertools/recipes.py": "ea9ac19767d3949d72bd0fc24f51aff33f24a693201b5d8e595a0d58ef8f4b1c",
+          "tests/test_more.py": "0cd2fcebc8b1d801bebeb8bea4a77ef105f5afc4c6cc16ac29fcad24ce0136cf"
+        }
+      },
+      "root": ".",
+      "module": "more_itertools.more",
+      "functions": [
+        "ichunked"
+      ],
+      "restrictions": "Small deterministic JSON data only. No I/O.",
+      "pin": "f79297f423e8deddc9a11bf3b8b0528efc9236dddf86ef9f6a24ea97729fbad7"
+    },
+    "3-1611": {
+      "repo": "pypa/packaging",
+      "number": 1611,
+      "merged": "2026-12-11T16:15:57Z",
+      "intent": "feat: add support for tvOS, watchOS and visionOS.",
+      "before": "7ca67dc89c204fd4773793da8d9cfb38b738ea07",
+      "after": "08c75d0881f9190add04c162b930c27b0fd759a3",
+      "files": {
+        "before": {
+          "src/packaging/__init__.py": "7105402e2c2f4ad251a04385bf0f025d4d965c806f8866429b4812b218a0a991",
+          "src/packaging/_elffile.py": "01fad840bc2d83297b1f2cb3be54c1314aa76b13c3b3a60b4b738e8a7de5d0e7",
+          "src/packaging/_manylinux.py": "f82a68151c0f950ef235e04045f4a476a0909fb32385fb75f570930f69110486",
+          "src/packaging/_musllinux.py": "e4bf2603703b17e280f7fae10a5017586d362d015cef2d632b99d64b8337b3f3",
+          "src/packaging/tags.py": "3df2e53eabe7c108d01da6229fbf075075318228c8b2455ff9ed846c9fc9b183",
+          "tests/test_tags.py": "70f2247d1c4ef0d109e2b90b15f972fa58063c0031837846e1dd6bb30383b3d2"
+        },
+        "after": {
+          "src/packaging/__init__.py": "7105402e2c2f4ad251a04385bf0f025d4d965c806f8866429b4812b218a0a991",
+          "src/packaging/_elffile.py": "01fad840bc2d83297b1f2cb3be54c1314aa76b13c3b3a60b4b738e8a7de5d0e7",
+          "src/packaging/_manylinux.py": "f82a68151c0f950ef235e04045f4a476a0909fb32385fb75f570930f69110486",
+          "src/packaging/_musllinux.py": "e4bf2603703b17e280f7fae10a5017586d362d015cef2d632b99d64b8337b3f3",
+          "src/packaging/tags.py": "612d75727fa70370e57b37f4d08799b2e8b7f2daf95efd0f5c7973f78c3c8eef",
+          "tests/test_tags.py": "d4ac373989b643914615e4a22bc4c6f0196caad671b90bf9c9d4c133e71948c0"
+        }
+      },
+      "root": "src",
+      "module": "packaging.tags",
+      "functions": [
+        "ios_platforms"
+      ],
+      "restrictions": "Always supply explicit version and multiarch. No host discovery inputs.",
+      "pin": "74b2d0e267d6e5013c71d0d0ec1e139d6756080d28784589704bceaa1f0eff49"
+    },
+    "3-1519": {
+      "repo": "pypa/packaging",
+      "number": 1519,
+      "merged": "2026-11-13T19:18:24Z",
+      "intent": "fix(dependency-groups): report self-inclusion for unnormalized include spellings",
+      "before": "8e21512a575ff7cab33e15f77d5f67f278271f07",
+      "after": "8efde605cc2666f4ab75e028b578b395ba288401",
+      "files": {
+        "before": {
+          "src/packaging/__init__.py": "bd88511068f82d7a5ecc0cc6f9cf4d519b6e3cc2828ac6e88d51acfda806e65e",
+          "src/packaging/_elffile.py": "01fad840bc2d83297b1f2cb3be54c1314aa76b13c3b3a60b4b738e8a7de5d0e7",
+          "src/packaging/_manylinux.py": "f82a68151c0f950ef235e04045f4a476a0909fb32385fb75f570930f69110486",
+          "src/packaging/_musllinux.py": "e4bf2603703b17e280f7fae10a5017586d362d015cef2d632b99d64b8337b3f3",
+          "src/packaging/_parser.py": "e941c5404e40567be568c86741732d76ba24e1fd0fa0472c92c4368df3334920",
+          "src/packaging/_ranges.py": "ccead4a604a138da86e2bbbcf1e35709b6c081a23b86a05914def6b8721b54b4",
+          "src/packaging/_tokenizer.py": "e5a9d4b3cada2e8ac4a7eebe35315cca6ae5d6e51775fde47ae104e1c198a0c0",
+          "src/packaging/dependency_groups.py": "c364d202f37cedecd2ee6d845b552be8451af08ae95e62a4c79a3c47eb67003d",
+          "src/packaging/errors.py": "7ed0edac73bb994d36983b3ff7d4a8fecc7f0122a629ba86bbe1f9cb399546c6",
+          "src/packaging/markers.py": "90f555c6cac159265ada11560175799a4b829ff0aae5d4e2576086332a69c7d7",
+          "src/packaging/ranges.py": "708c33d49120bb4166b76f8055b928fb4cb09654c944c4e2551bcd91bc573543",
+          "src/packaging/requirements.py": "b1746da2ded0b813f36003af597e64a687444a3e1e9f8cae37b71e0aacb36cea",
+          "src/packaging/specifiers.py": "e323a72de85ea60a6bbfccd11c89e6a07653b598fee9f38c25d51419c1e7f36c",
+          "src/packaging/tags.py": "7c1832ec00bd2d71a72ba8f11e58d6b8b76bf39f26c2c6fcab188523e1bcbc54",
+          "src/packaging/utils.py": "8773e7b9e7a9edb162dfc197336f7eb5ccd683acf985e6cab8025c01c4adce9c",
+          "src/packaging/version.py": "13465c192ac22fcffb43a68c36f4499df09e35a0c4a9edcea38398ba1a3e9812",
+          "tests/test_dependency_groups.py": "aba48de7042db552815fc1afb1d6609a6aad1a3b00501ce904efc7cf28a5521c"
+        },
+        "after": {
+          "src/packaging/__init__.py": "bd88511068f82d7a5ecc0cc6f9cf4d519b6e3cc2828ac6e88d51acfda806e65e",
+          "src/packaging/_elffile.py": "01fad840bc2d83297b1f2cb3be54c1314aa76b13c3b3a60b4b738e8a7de5d0e7",
+          "src/packaging/_manylinux.py": "f82a68151c0f950ef235e04045f4a476a0909fb32385fb75f570930f69110486",
+          "src/packaging/_musllinux.py": "e4bf2603703b17e280f7fae10a5017586d362d015cef2d632b99d64b8337b3f3",
+          "src/packaging/_parser.py": "e941c5404e40567be568c86741732d76ba24e1fd0fa0472c92c4368df3334920",
+          "src/packaging/_ranges.py": "ccead4a604a138da86e2bbbcf1e35709b6c081a23b86a05914def6b8721b54b4",
+          "src/packaging/_tokenizer.py": "e5a9d4b3cada2e8ac4a7eebe35315cca6ae5d6e51775fde47ae104e1c198a0c0",
+          "src/packaging/dependency_groups.py": "2e93125f81e523ed510ce054d64cfa2c41f676d82b5e3f57d259cd26bf97ca9b",
+          "src/packaging/errors.py": "7ed0edac73bb994d36983b3ff7d4a8fecc7f0122a629ba86bbe1f9cb399546c6",
+          "src/packaging/markers.py": "90f555c6cac159265ada11560175799a4b829ff0aae5d4e2576086332a69c7d7",
+          "src/packaging/ranges.py": "708c33d49120bb4166b76f8055b928fb4cb09654c944c4e2551bcd91bc573543",
+          "src/packaging/requirements.py": "b1746da2ded0b813f36003af597e64a687444a3e1e9f8cae37b71e0aacb36cea",
+          "src/packaging/specifiers.py": "e323a72de85ea60a6bbfccd11c89e6a07653b598fee9f38c25d51419c1e7f36c",
+          "src/packaging/tags.py": "7c1832ec00bd2d71a72ba8f11e58d6b8b76bf39f26c2c6fcab188523e1bcbc54",
+          "src/packaging/utils.py": "8773e7b9e7a9edb162dfc197336f7eb5ccd683acf985e6cab8025c01c4adce9c",
+          "src/packaging/version.py": "13465c192ac22fcffb43a68c36f4499df09e35a0c4a9edcea38398ba1a3e9812",
+          "tests/test_dependency_groups.py": "64f7e73c972d2bcbbb3c359b5ba28a1705a383475d422f9825e9275f928c5573"
+        }
+      },
+      "root": "src",
+      "module": "packaging.dependency_groups",
+      "functions": [
+        "resolve_dependency_groups"
+      ],
+      "restrictions": "Small deterministic JSON data only. No I/O.",
+      "pin": "6ca7afae6b3716f5cc78301ae4d91566600c103f75e467f73a0b4313adc45c21"
+    },
+    "3-1492": {
+      "repo": "pypa/packaging",
+      "number": 1492,
+      "merged": "2026-11-10T02:27:13Z",
+      "intent": "fix(dependency-groups): collect include errors from malformed groups",
+      "before": "bddb69038b25b974bdf27d06d500dc05b1f8f97e",
+      "after": "31b2d0131910196c9ef494a6ce2d0b12354efad6",
+      "files": {
+        "before": {
+          "src/packaging/__init__.py": "bd88511068f82d7a5ecc0cc6f9cf4d519b6e3cc2828ac6e88d51acfda806e65e",
+          "src/packaging/_elffile.py": "1f025f54c573f1a85740c4fbd908cc1d1fb0c177c14377ebf5f09d6cd5368780",
+          "src/packaging/_manylinux.py": "a39300be4712ee92b61b880c6424a0693822c6224f22773832ebd1533f24ff23",
+          "src/packaging/_musllinux.py": "0328fb827b1170c77df4c107d49be8df8d37262103490a61e8acad8a2f9cadff",
+          "src/packaging/_parser.py": "19c0416af450bef3b6899c4eb7b45d4564381bfa2c46b79149d86c2ae6b7f13f",
+          "src/packaging/_ranges.py": "ccead4a604a138da86e2bbbcf1e35709b6c081a23b86a05914def6b8721b54b4",
+          "src/packaging/_tokenizer.py": "3a2b0ceba8cdb62b63ab35502c6bd8e209f2fb8066b31484265f541be759bc06",
+          "src/packaging/dependency_groups.py": "bafc13a06b2596b86e1d9bb99daf4f0f97e5799d070a1df5658b4636d47efddf",
+          "src/packaging/errors.py": "4f40ab237cfa55cfa4c745b7c6f3d7737210cb70215bb115b83bcfecdec4cf4d",
+          "src/packaging/markers.py": "51f340d950d033f901bd18a7284648797a85af4477876b8d3394d58f65313087",
+          "src/packaging/ranges.py": "23702a282a9113927e4ec7c0462a50ee9e2b2482b1b66a30d2dfa964a7edbe79",
+          "src/packaging/requirements.py": "399ecf28f51728baefeca8ba04f864f598e34f819478750909f6e824842c5071",
+          "src/packaging/specifiers.py": "910567689a116deba2d9761efaad9265ee4480f47ae3089229bb904eccd50790",
+          "src/packaging/tags.py": "3f1200163bcddff3bcac0eace448f18ba0b3036853edb41a21c0c6c9f22b790b",
+          "src/packaging/utils.py": "7d5a53fd9a202499b5540fb2cfda75e00e94de51040edc71a80caaefbd1e1f03",
+          "src/packaging/version.py": "23265623c39afd27adff0f0f5837b881a9a99ac8e5ef677c3cf283978fc8693f",
+          "tests/test_dependency_groups.py": "e452a9285996656ae2c17b07e6e68cd9441f6c5b8cbe7870f0258357199cc2d2"
+        },
+        "after": {
+          "src/packaging/__init__.py": "bd88511068f82d7a5ecc0cc6f9cf4d519b6e3cc2828ac6e88d51acfda806e65e",
+          "src/packaging/_elffile.py": "1f025f54c573f1a85740c4fbd908cc1d1fb0c177c14377ebf5f09d6cd5368780",
+          "src/packaging/_manylinux.py": "a39300be4712ee92b61b880c6424a0693822c6224f22773832ebd1533f24ff23",
+          "src/packaging/_musllinux.py": "0328fb827b1170c77df4c107d49be8df8d37262103490a61e8acad8a2f9cadff",
+          "src/packaging/_parser.py": "19c0416af450bef3b6899c4eb7b45d4564381bfa2c46b79149d86c2ae6b7f13f",
+          "src/packaging/_ranges.py": "ccead4a604a138da86e2bbbcf1e35709b6c081a23b86a05914def6b8721b54b4",
+          "src/packaging/_tokenizer.py": "3a2b0ceba8cdb62b63ab35502c6bd8e209f2fb8066b31484265f541be759bc06",
+          "src/packaging/dependency_groups.py": "e41d5a13f4f408f059472d0105221c59c4500b31dbfe1e8f76467a0812291793",
+          "src/packaging/errors.py": "4f40ab237cfa55cfa4c745b7c6f3d7737210cb70215bb115b83bcfecdec4cf4d",
+          "src/packaging/markers.py": "51f340d950d033f901bd18a7284648797a85af4477876b8d3394d58f65313087",
+          "src/packaging/ranges.py": "23702a282a9113927e4ec7c0462a50ee9e2b2482b1b66a30d2dfa964a7edbe79",
+          "src/packaging/requirements.py": "399ecf28f51728baefeca8ba04f864f598e34f819478750909f6e824842c5071",
+          "src/packaging/specifiers.py": "910567689a116deba2d9761efaad9265ee4480f47ae3089229bb904eccd50790",
+          "src/packaging/tags.py": "3f1200163bcddff3bcac0eace448f18ba0b3036853edb41a21c0c6c9f22b790b",
+          "src/packaging/utils.py": "7d5a53fd9a202499b5540fb2cfda75e00e94de51040edc71a80caaefbd1e1f03",
+          "src/packaging/version.py": "23265623c39afd27adff0f0f5837b881a9a99ac8e5ef677c3cf283978fc8693f",
+          "tests/test_dependency_groups.py": "aba48de7042db552815fc1afb1d6609a6aad1a3b00501ce904efc7cf28a5521c"
+        }
+      },
+      "root": "src",
+      "module": "packaging.dependency_groups",
+      "functions": [
+        "resolve_dependency_groups"
+      ],
+      "restrictions": "Small deterministic JSON data only. No I/O.",
+      "pin": "b200a47eb95ef39f61fb18e1fd20b9b52534e428c9bf3b97196f1db375ab09f3"
+    },
+    "3-1481": {
+      "repo": "pypa/packaging",
+      "number": 1481,
+      "merged": "2026-11-11T22:30:44Z",
+      "intent": "fix(licenses): Reject non-ASCII LicenseRefs before normalization",
+      "before": "7f843b213ba9a19b6d2d45be5c1be2397443996b",
+      "after": "8c37b0476f9406aa4578b853bbbcf7af1967d703",
+      "files": {
+        "before": {
+          "src/packaging/__init__.py": "bd88511068f82d7a5ecc0cc6f9cf4d519b6e3cc2828ac6e88d51acfda806e65e",
+          "src/packaging/licenses/__init__.py": "4f1a1023f811f82c9e88d5abed48a605b1f861f20e389917640475eb4145ea7e",
+          "src/packaging/licenses/_spdx.py": "3535b48e8ea739daed1fed42f5a1814f5e6537516f749fb04846c75766a32c68",
+          "tests/test_licenses.py": "31a25b47b25d350976fc56247f9d176fe699ce21f3d5b278c5e3ab9511dc99a5"
+        },
+        "after": {
+          "src/packaging/__init__.py": "bd88511068f82d7a5ecc0cc6f9cf4d519b6e3cc2828ac6e88d51acfda806e65e",
+          "src/packaging/licenses/__init__.py": "b9da3276619a2f77c403ca2721f563475ce3dcef19a62a0b34f873bdff8e973c",
+          "src/packaging/licenses/_spdx.py": "3535b48e8ea739daed1fed42f5a1814f5e6537516f749fb04846c75766a32c68",
+          "tests/test_licenses.py": "4f880948bbfb098f2196ee6f5ff60acc4aa52c8eba320c99a4b77ed98c01275c"
+        }
+      },
+      "root": "src",
+      "module": "packaging.licenses",
+      "functions": [
+        "canonicalize_license_expression"
+      ],
+      "restrictions": "Small deterministic JSON data only. No I/O.",
+      "pin": "8990b46e037fd4136748f393553520830678d8aee186da12728d1faed2f807ed"
+    },
+    "3-1439": {
+      "repo": "pypa/packaging",
+      "number": 1439,
+      "merged": "2026-11-04T21:27:04Z",
+      "intent": "refactor(dependency-groups): validate includes before resolving",
+      "before": "6973aafb53dd00ae0e0bd767f884996bb11d2e99",
+      "after": "2d57ce2b15a85be2c2b07ad5831ed4921429edcb",
+      "files": {
+        "before": {
+          "src/packaging/__init__.py": "bd88511068f82d7a5ecc0cc6f9cf4d519b6e3cc2828ac6e88d51acfda806e65e",
+          "src/packaging/_elffile.py": "1f025f54c573f1a85740c4fbd908cc1d1fb0c177c14377ebf5f09d6cd5368780",
+          "src/packaging/_manylinux.py": "a39300be4712ee92b61b880c6424a0693822c6224f22773832ebd1533f24ff23",
+          "src/packaging/_musllinux.py": "0328fb827b1170c77df4c107d49be8df8d37262103490a61e8acad8a2f9cadff",
+          "src/packaging/_parser.py": "19c0416af450bef3b6899c4eb7b45d4564381bfa2c46b79149d86c2ae6b7f13f",
+          "src/packaging/_ranges.py": "ccead4a604a138da86e2bbbcf1e35709b6c081a23b86a05914def6b8721b54b4",
+          "src/packaging/_tokenizer.py": "3a2b0ceba8cdb62b63ab35502c6bd8e209f2fb8066b31484265f541be759bc06",
+          "src/packaging/dependency_groups.py": "6af9610126a2151c6bbf316ce050eb20e15dbb02f4c5ed9222a2b269607b77ae",
+          "src/packaging/errors.py": "4f40ab237cfa55cfa4c745b7c6f3d7737210cb70215bb115b83bcfecdec4cf4d",
+          "src/packaging/markers.py": "6caed9892e1ad58107511f2f56bf79e06cac937e6eeb818100a5f443e6de50f9",
+          "src/packaging/ranges.py": "39478d591a173f033100ed7deab2dfa54eaaf6b3da704e053c8313349ca9093f",
+          "src/packaging/requirements.py": "399ecf28f51728baefeca8ba04f864f598e34f819478750909f6e824842c5071",
+          "src/packaging/specifiers.py": "910567689a116deba2d9761efaad9265ee4480f47ae3089229bb904eccd50790",
+          "src/packaging/tags.py": "3f1200163bcddff3bcac0eace448f18ba0b3036853edb41a21c0c6c9f22b790b",
+          "src/packaging/utils.py": "7d5a53fd9a202499b5540fb2cfda75e00e94de51040edc71a80caaefbd1e1f03",
+          "src/packaging/version.py": "23265623c39afd27adff0f0f5837b881a9a99ac8e5ef677c3cf283978fc8693f",
+          "tests/test_dependency_groups.py": "e391a8d9569f5421ce7e40bc54d471bd778173ad0b6d9df60c98fb4c9de6eebb"
+        },
+        "after": {
+          "src/packaging/__init__.py": "bd88511068f82d7a5ecc0cc6f9cf4d519b6e3cc2828ac6e88d51acfda806e65e",
+          "src/packaging/_elffile.py": "1f025f54c573f1a85740c4fbd908cc1d1fb0c177c14377ebf5f09d6cd5368780",
+          "src/packaging/_manylinux.py": "a39300be4712ee92b61b880c6424a0693822c6224f22773832ebd1533f24ff23",
+          "src/packaging/_musllinux.py": "0328fb827b1170c77df4c107d49be8df8d37262103490a61e8acad8a2f9cadff",
+          "src/packaging/_parser.py": "19c0416af450bef3b6899c4eb7b45d4564381bfa2c46b79149d86c2ae6b7f13f",
+          "src/packaging/_ranges.py": "ccead4a604a138da86e2bbbcf1e35709b6c081a23b86a05914def6b8721b54b4",
+          "src/packaging/_tokenizer.py": "3a2b0ceba8cdb62b63ab35502c6bd8e209f2fb8066b31484265f541be759bc06",
+          "src/packaging/dependency_groups.py": "bafc13a06b2596b86e1d9bb99daf4f0f97e5799d070a1df5658b4636d47efddf",
+          "src/packaging/errors.py": "4f40ab237cfa55cfa4c745b7c6f3d7737210cb70215bb115b83bcfecdec4cf4d",
+          "src/packaging/markers.py": "6caed9892e1ad58107511f2f56bf79e06cac937e6eeb818100a5f443e6de50f9",
+          "src/packaging/ranges.py": "39478d591a173f033100ed7deab2dfa54eaaf6b3da704e053c8313349ca9093f",
+          "src/packaging/requirements.py": "399ecf28f51728baefeca8ba04f864f598e34f819478750909f6e824842c5071",
+          "src/packaging/specifiers.py": "910567689a116deba2d9761efaad9265ee4480f47ae3089229bb904eccd50790",
+          "src/packaging/tags.py": "3f1200163bcddff3bcac0eace448f18ba0b3036853edb41a21c0c6c9f22b790b",
+          "src/packaging/utils.py": "7d5a53fd9a202499b5540fb2cfda75e00e94de51040edc71a80caaefbd1e1f03",
+          "src/packaging/version.py": "23265623c39afd27adff0f0f5837b881a9a99ac8e5ef677c3cf283978fc8693f",
+          "tests/test_dependency_groups.py": "e452a9285996656ae2c17b07e6e68cd9441f6c5b8cbe7870f0258357199cc2d2"
+        }
+      },
+      "root": "src",
+      "module": "packaging.dependency_groups",
+      "functions": [
+        "resolve_dependency_groups"
+      ],
+      "restrictions": "Small deterministic JSON data only. No I/O.",
+      "pin": "b5a4eae98fc95b10dc5f30243710c0e9e0e5a769e6a03d165c377f029f56f8d8"
+    },
+    "5-1514": {
+      "repo": "python-babel/babel",
+      "number": 1514,
+      "merged": "2026-11-29T12:33:54Z",
+      "intent": "Remove more pytz compat code + regression fixes",
+      "before": "394f91a41e5e9582e4a61502be8269fe6bebb676",
+      "after": "01a8afa2bdf31e8678670a786397ef224a2d70b5",
+      "files": {
+        "before": {
+          "babel/__init__.py": "120d8d4dac21366d6bc1359bd38e6e117715bcc31b0cf4a2bbe167f6c950321e",
+          "babel/core.py": "7313178fd58fe725255f000e68e2a72c4c9c70ce156da5d4bf5b47ce392bf523",
+          "babel/dates.py": "63e69fd2e64a594b8df1ea985775ca8e06b4b2e23f5388b029dfe0925b9bb5c3",
+          "babel/localedata.py": "8c8f127b313329fceb1c1d77b5c27328a3e50315f7eaeda8e3ffa24b53ba1c97",
+          "babel/localtime/__init__.py": "12ec5924dbec7011fa80ce97285de904b59a7914cadc674d075d96c46de385a0",
+          "babel/localtime/_fallback.py": "f61d42170557de56a2036a1a660032c11a84af48212383ee4c204a90581b6a62",
+          "babel/localtime/_helpers.py": "a2d47ac6c7b737428450282e4944e6ee92028ba1c211d70325b23fc26bdee49c",
+          "babel/localtime/_unix.py": "133db77c0e31f51794aac13747fd502de0b5e94a7920e0eff713925652dbbe93",
+          "babel/plural.py": "7b99053b68b75c05c32744b36d464de7934f94c58ea9a122dbe3cf5501a3be4b",
+          "tests/test_dates.py": "e86e9b29e0031a1fc94226e465f94dfe1992232436693b7a8e3c05ccf76550fd",
+          "tests/test_localtime.py": "7a4ba587c11542e7fb0299291f9e5d07fbce7c2bdbfb717de0fae38c89499b74"
+        },
+        "after": {
+          "babel/__init__.py": "120d8d4dac21366d6bc1359bd38e6e117715bcc31b0cf4a2bbe167f6c950321e",
+          "babel/core.py": "7313178fd58fe725255f000e68e2a72c4c9c70ce156da5d4bf5b47ce392bf523",
+          "babel/dates.py": "ebffd5e5731ea1e5c9aa6f4061dc757a435b6522bf0f8fc9c1ba80991a0e116e",
+          "babel/localedata.py": "8c8f127b313329fceb1c1d77b5c27328a3e50315f7eaeda8e3ffa24b53ba1c97",
+          "babel/localtime/__init__.py": "12ec5924dbec7011fa80ce97285de904b59a7914cadc674d075d96c46de385a0",
+          "babel/localtime/_fallback.py": "f61d42170557de56a2036a1a660032c11a84af48212383ee4c204a90581b6a62",
+          "babel/localtime/_helpers.py": "a2d47ac6c7b737428450282e4944e6ee92028ba1c211d70325b23fc26bdee49c",
+          "babel/localtime/_unix.py": "133db77c0e31f51794aac13747fd502de0b5e94a7920e0eff713925652dbbe93",
+          "babel/plural.py": "7b99053b68b75c05c32744b36d464de7934f94c58ea9a122dbe3cf5501a3be4b",
+          "tests/test_dates.py": "79c5b1e228ed7753c9c966a58e1277ba25fcc67a7186e2c958c720f42eb9b451",
+          "tests/test_localtime.py": "1277bb49d238bc257e1820852d2a7735004e759cf241325e24de164bd5e446b6"
+        }
+      },
+      "root": ".",
+      "module": "babel.dates",
+      "functions": [
+        "get_timezone"
+      ],
+      "restrictions": "Only call get_timezone(\"\") with the empty string. No zone names or local queries.",
+      "pin": "4519ebd55bb370923acac7c8a46e5dda77d8d438c6ca48c81fb60e54689673b9"
+    },
+    "5-1443": {
+      "repo": "python-babel/babel",
+      "number": 1443,
+      "merged": "2026-11-09T10:56:35Z",
+      "intent": "Respect source encoding in JavaScript template extraction",
+      "before": "c210d07c664de500d6d13f33d067abc9a8432ccd",
+      "after": "93846a21b0ee321cf5004b110c024bf699475ee3",
+      "files": {
+        "before": {
+          "babel/__init__.py": "880b5a7a00a09e492a777b7899338def4d033f0e98bce7959fecdd58aac68443",
+          "babel/core.py": "35fd7504819155850d562ee773efb04f4fb543a1456eaf8b171d1294b7d5fcea",
+          "babel/dates.py": "46f5503ed91601eb051bd15a30e4b0e42b60cdc761f2b820b3d65391dcad2d54",
+          "babel/localedata.py": "8c8f127b313329fceb1c1d77b5c27328a3e50315f7eaeda8e3ffa24b53ba1c97",
+          "babel/localtime/__init__.py": "12ec5924dbec7011fa80ce97285de904b59a7914cadc674d075d96c46de385a0",
+          "babel/localtime/_fallback.py": "f61d42170557de56a2036a1a660032c11a84af48212383ee4c204a90581b6a62",
+          "babel/localtime/_helpers.py": "6662dcf26e3a5bedc6b6cb2d2c176bc3a054dd9852a1bf2f28793181c646f6ec",
+          "babel/localtime/_unix.py": "db65e475d93df148833f52e40c38efc532fd27fe545c81720dbc63fe00fe82ff",
+          "babel/messages/__init__.py": "2a6fa477b0051d3db7d468c5d7a4e51dd9569fbb37cd0875c40f526caaf19164",
+          "babel/messages/_compat.py": "0cdc8234cc07e6f5e097fa6aedc518cf755c442da020fa9e40b3b99cde677961",
+          "babel/messages/catalog.py": "6b190002035fb596fb10bb299d75f09db7550dbf366d0be44c3692b022ffe8ae",
+          "babel/messages/extract.py": "151649aecc90b750f46f4900552a241a29005201519115db2f1f4834d746414a",
+          "babel/messages/jslexer.py": "10b353d1da04af6d8acbfd4480a5317d9e9c56e3d4d12345a1aa5be17b2fda61",
+          "babel/messages/plurals.py": "3c6541ab31ab67b9dae141b8e12d1122b6d3f728e60e9df4ce1b2bd0087a0755",
+          "babel/plural.py": "7b99053b68b75c05c32744b36d464de7934f94c58ea9a122dbe3cf5501a3be4b",
+          "babel/util.py": "f99721f8a2da0198290b88c6195f2dc0a1fc47ca42c1def7d68cc4914508d6a8",
+          "tests/messages/test_js_extract.py": "0c42c8771c0ed1fce492c4637487afac4e3cc75522865ec15de235f4352134bb"
+        },
+        "after": {
+          "babel/__init__.py": "880b5a7a00a09e492a777b7899338def4d033f0e98bce7959fecdd58aac68443",
+          "babel/core.py": "35fd7504819155850d562ee773efb04f4fb543a1456eaf8b171d1294b7d5fcea",
+          "babel/dates.py": "46f5503ed91601eb051bd15a30e4b0e42b60cdc761f2b820b3d65391dcad2d54",
+          "babel/localedata.py": "8c8f127b313329fceb1c1d77b5c27328a3e50315f7eaeda8e3ffa24b53ba1c97",
+          "babel/localtime/__init__.py": "12ec5924dbec7011fa80ce97285de904b59a7914cadc674d075d96c46de385a0",
+          "babel/localtime/_fallback.py": "f61d42170557de56a2036a1a660032c11a84af48212383ee4c204a90581b6a62",
+          "babel/localtime/_helpers.py": "6662dcf26e3a5bedc6b6cb2d2c176bc3a054dd9852a1bf2f28793181c646f6ec",
+          "babel/localtime/_unix.py": "db65e475d93df148833f52e40c38efc532fd27fe545c81720dbc63fe00fe82ff",
+          "babel/messages/__init__.py": "2a6fa477b0051d3db7d468c5d7a4e51dd9569fbb37cd0875c40f526caaf19164",
+          "babel/messages/_compat.py": "0cdc8234cc07e6f5e097fa6aedc518cf755c442da020fa9e40b3b99cde677961",
+          "babel/messages/catalog.py": "6b190002035fb596fb10bb299d75f09db7550dbf366d0be44c3692b022ffe8ae",
+          "babel/messages/extract.py": "d662c51233277169100c8deafed92bffb15983920b1681bab03aaf543062daac",
+          "babel/messages/jslexer.py": "10b353d1da04af6d8acbfd4480a5317d9e9c56e3d4d12345a1aa5be17b2fda61",
+          "babel/messages/plurals.py": "3c6541ab31ab67b9dae141b8e12d1122b6d3f728e60e9df4ce1b2bd0087a0755",
+          "babel/plural.py": "7b99053b68b75c05c32744b36d464de7934f94c58ea9a122dbe3cf5501a3be4b",
+          "babel/util.py": "f99721f8a2da0198290b88c6195f2dc0a1fc47ca42c1def7d68cc4914508d6a8",
+          "tests/messages/test_js_extract.py": "39e57b9ddb70231004aa24b16ff446323d344fe6673f8665337bde05bc633ce6"
+        }
+      },
+      "root": ".",
+      "module": "babel.messages.extract",
+      "functions": [
+        "parse_template_string"
+      ],
+      "restrictions": "Ordinary short literal template strings, keyword mappings, comment lists and simple text encoding options only. No plugins, file inputs, external execution or code evaluation.",
+      "pin": "1efc7876e092aecd4b2bda59a75166a36d64a86666ff3c4f0bf354e477f4cc3b"
+    },
+    "5-1427": {
+      "repo": "python-babel/babel",
+      "number": 1427,
+      "merged": "2026-11-05T08:03:43Z",
+      "intent": "Support CLDR 49",
+      "before": "0c6f048bc06520f1caafa118a79c62200a5f1276",
+      "after": "b089b747ae9636b2622d295e0da0b5bbd3e72f03",
+      "files": {
+        "before": {
+          "babel/__init__.py": "880b5a7a00a09e492a777b7899338def4d033f0e98bce7959fecdd58aac68443",
+          "babel/core.py": "9dd639b1481f0201ad0316254b1456622b24b843c700269d4ea967861361ee33",
+          "babel/dates.py": "6c5e111ecdff1fb00275956c088be0200cd5b6bf96d6d1c079b9df9959472b6a",
+          "babel/localedata.py": "debc96745d7e2f17114f2bcb4bd5ab00c09d3b91e25544c365e66e8be0fd44d2",
+          "babel/localtime/__init__.py": "12ec5924dbec7011fa80ce97285de904b59a7914cadc674d075d96c46de385a0",
+          "babel/localtime/_fallback.py": "f61d42170557de56a2036a1a660032c11a84af48212383ee4c204a90581b6a62",
+          "babel/localtime/_helpers.py": "6662dcf26e3a5bedc6b6cb2d2c176bc3a054dd9852a1bf2f28793181c646f6ec",
+          "babel/localtime/_unix.py": "db65e475d93df148833f52e40c38efc532fd27fe545c81720dbc63fe00fe82ff",
+          "babel/plural.py": "7b99053b68b75c05c32744b36d464de7934f94c58ea9a122dbe3cf5501a3be4b",
+          "tests/test_dates.py": "4d7f4b87f1b19035c660aaefbaa7f62219d4f738085d240867324e2d17be3f98"
+        },
+        "after": {
+          "babel/__init__.py": "880b5a7a00a09e492a777b7899338def4d033f0e98bce7959fecdd58aac68443",
+          "babel/core.py": "caea5cc044a89f1b3505f2d6cc81b0343c004ae2cf36a9dbd651fc572dd72acd",
+          "babel/dates.py": "c1f87348174f70f31cbfacb09d273e100fa7d8586db5cadd8684850451e5473f",
+          "babel/localedata.py": "debc96745d7e2f17114f2bcb4bd5ab00c09d3b91e25544c365e66e8be0fd44d2",
+          "babel/localtime/__init__.py": "12ec5924dbec7011fa80ce97285de904b59a7914cadc674d075d96c46de385a0",
+          "babel/localtime/_fallback.py": "f61d42170557de56a2036a1a660032c11a84af48212383ee4c204a90581b6a62",
+          "babel/localtime/_helpers.py": "6662dcf26e3a5bedc6b6cb2d2c176bc3a054dd9852a1bf2f28793181c646f6ec",
+          "babel/localtime/_unix.py": "db65e475d93df148833f52e40c38efc532fd27fe545c81720dbc63fe00fe82ff",
+          "babel/plural.py": "7b99053b68b75c05c32744b36d464de7934f94c58ea9a122dbe3cf5501a3be4b",
+          "tests/test_dates.py": "83fd7c582cfb4066c94909b77b164c9f0eaf703fe7d1e71abfe927db5d010d7d"
+        }
+      },
+      "root": ".",
+      "module": "babel.dates",
+      "functions": [
+        "parse_date",
+        "parse_pattern"
+      ],
+      "restrictions": "Always supply an explicit pattern. No locale data, files or host discovery.",
+      "pin": "ef71c04bf2e08bbfdfe56761b6ce47f881dc4c649f24e67a294a6352bbe9f4f6"
+    },
+    "5-1425": {
+      "repo": "python-babel/babel",
+      "number": 1425,
+      "merged": "2026-11-04T06:11:41Z",
+      "intent": "pofile: Unescape the C escapes GNU gettext writes",
+      "before": "7576e5da9747336b5702f4414aff0bb84690450a",
+      "after": "378e85e9d001f958aa65686f85bef47b9160129c",
+      "files": {
+        "before": {
+          "babel/__init__.py": "880b5a7a00a09e492a777b7899338def4d033f0e98bce7959fecdd58aac68443",
+          "babel/core.py": "c7d8b6e99e5286dc51a0d0affe8bf75aae008d720def8c2e88aa1665236d6c7e",
+          "babel/dates.py": "0ba9365bdb2e92dd2558c336b913b0ed92a2cc9284f1337032837d3e9d4bf1f6",
+          "babel/localedata.py": "debc96745d7e2f17114f2bcb4bd5ab00c09d3b91e25544c365e66e8be0fd44d2",
+          "babel/localtime/__init__.py": "12ec5924dbec7011fa80ce97285de904b59a7914cadc674d075d96c46de385a0",
+          "babel/localtime/_fallback.py": "f61d42170557de56a2036a1a660032c11a84af48212383ee4c204a90581b6a62",
+          "babel/localtime/_helpers.py": "6662dcf26e3a5bedc6b6cb2d2c176bc3a054dd9852a1bf2f28793181c646f6ec",
+          "babel/localtime/_unix.py": "db65e475d93df148833f52e40c38efc532fd27fe545c81720dbc63fe00fe82ff",
+          "babel/messages/__init__.py": "2a6fa477b0051d3db7d468c5d7a4e51dd9569fbb37cd0875c40f526caaf19164",
+          "babel/messages/catalog.py": "74760e41d493b683d0cf54ba9db4fa323c5f1620a8709685f0c03b61b7a8ff09",
+          "babel/messages/plurals.py": "3c6541ab31ab67b9dae141b8e12d1122b6d3f728e60e9df4ce1b2bd0087a0755",
+          "babel/messages/pofile.py": "6816007da32725d0a1830463b342bd2c67dfb5e5c0002a0d2fcb289f64e65c23",
+          "babel/plural.py": "7b99053b68b75c05c32744b36d464de7934f94c58ea9a122dbe3cf5501a3be4b",
+          "babel/util.py": "f99721f8a2da0198290b88c6195f2dc0a1fc47ca42c1def7d68cc4914508d6a8",
+          "tests/messages/test_pofile.py": "686eb88fbb822b57bf1e1fd5b68729fa6c72ca2e95a077ab81055cfeff58f2fe"
+        },
+        "after": {
+          "babel/__init__.py": "880b5a7a00a09e492a777b7899338def4d033f0e98bce7959fecdd58aac68443",
+          "babel/core.py": "c7d8b6e99e5286dc51a0d0affe8bf75aae008d720def8c2e88aa1665236d6c7e",
+          "babel/dates.py": "0ba9365bdb2e92dd2558c336b913b0ed92a2cc9284f1337032837d3e9d4bf1f6",
+          "babel/localedata.py": "debc96745d7e2f17114f2bcb4bd5ab00c09d3b91e25544c365e66e8be0fd44d2",
+          "babel/localtime/__init__.py": "12ec5924dbec7011fa80ce97285de904b59a7914cadc674d075d96c46de385a0",
+          "babel/localtime/_fallback.py": "f61d42170557de56a2036a1a660032c11a84af48212383ee4c204a90581b6a62",
+          "babel/localtime/_helpers.py": "6662dcf26e3a5bedc6b6cb2d2c176bc3a054dd9852a1bf2f28793181c646f6ec",
+          "babel/localtime/_unix.py": "db65e475d93df148833f52e40c38efc532fd27fe545c81720dbc63fe00fe82ff",
+          "babel/messages/__init__.py": "2a6fa477b0051d3db7d468c5d7a4e51dd9569fbb37cd0875c40f526caaf19164",
+          "babel/messages/catalog.py": "74760e41d493b683d0cf54ba9db4fa323c5f1620a8709685f0c03b61b7a8ff09",
+          "babel/messages/plurals.py": "3c6541ab31ab67b9dae141b8e12d1122b6d3f728e60e9df4ce1b2bd0087a0755",
+          "babel/messages/pofile.py": "dbdcc9a5320dc664196845e40f6aefbea44db5d82b7a4c1e70e048a1b9099d96",
+          "babel/plural.py": "7b99053b68b75c05c32744b36d464de7934f94c58ea9a122dbe3cf5501a3be4b",
+          "babel/util.py": "f99721f8a2da0198290b88c6195f2dc0a1fc47ca42c1def7d68cc4914508d6a8",
+          "tests/messages/test_pofile.py": "538157c145a11ac02ee9d3a37c034d9baa1e17ebcf37ae03f51367c1022b1668"
+        }
+      },
+      "root": ".",
+      "module": "babel.messages.pofile",
+      "functions": [
+        "unescape",
+        "denormalize"
+      ],
+      "restrictions": "Small deterministic JSON data only. No I/O.",
+      "pin": "84f76a4e0245de5f6fc48da030b0233daf3761a7926ad4756d0d857d40bee000"
+    },
+    "5-1414": {
+      "repo": "python-babel/babel",
+      "number": 1414,
+      "merged": "2026-11-02T10:30:33Z",
+      "intent": "Normalize negative inputs in generated JavaScript plural rules",
+      "before": "8517068c6d09228dcfa10756738069252200ab89",
+      "after": "add1bc0667593d3b12c70c815c2c96f1b6c521d0",
+      "files": {
+        "before": {
+          "babel/__init__.py": "880b5a7a00a09e492a777b7899338def4d033f0e98bce7959fecdd58aac68443",
+          "babel/core.py": "c7d8b6e99e5286dc51a0d0affe8bf75aae008d720def8c2e88aa1665236d6c7e",
+          "babel/localedata.py": "debc96745d7e2f17114f2bcb4bd5ab00c09d3b91e25544c365e66e8be0fd44d2",
+          "babel/plural.py": "4d862c84c33d756a4adfce9f85e49740f8caea77b79c85451bb96729da25efa4",
+          "tests/test_plural.py": "f931400f326fa9346a91a8b2042b28290d9e2258f7e39a3b98342dc79425e541"
+        },
+        "after": {
+          "babel/__init__.py": "880b5a7a00a09e492a777b7899338def4d033f0e98bce7959fecdd58aac68443",
+          "babel/core.py": "c7d8b6e99e5286dc51a0d0affe8bf75aae008d720def8c2e88aa1665236d6c7e",
+          "babel/localedata.py": "debc96745d7e2f17114f2bcb4bd5ab00c09d3b91e25544c365e66e8be0fd44d2",
+          "babel/plural.py": "7b99053b68b75c05c32744b36d464de7934f94c58ea9a122dbe3cf5501a3be4b",
+          "tests/test_plural.py": "19a10857c3a4058db849b3cd9bccd1d26e5224593f8ca6f707f685c465c3d29c"
+        }
+      },
+      "root": ".",
+      "module": "babel.plural",
+      "functions": [
+        "to_javascript"
+      ],
+      "restrictions": "Plain mapping in, generated text out. Do not run generated code.",
+      "pin": "f08d39040642bb91cb6538e4f4074edff82e5170ac637768c1f63b87d9d302cb"
+    },
+    "6-15486": {
+      "repo": "pytest-dev/pytest",
+      "number": 15486,
+      "merged": "2026-11-29T06:18:24Z",
+      "intent": "approx: don't require abs() for non-numeric values when rel is passed",
+      "before": "98b6887efeeb73a0b0e3703c4e313824183a7f8a",
+      "after": "c04305d82d23fba9f9a9440b61f999eaeac03e87",
+      "files": {
+        "before": {
+          "src/_pytest/__init__.py": "e087512619d6e571b62a568990ec67e7f4c2f56790e6d5c3485eed6dbe2f12ca",
+          "src/_pytest/approx.py": "4af9a2363e9b3af5aed44cb57162ff69fc6528658f0072bc95694c1797093990",
+          "src/_pytest/warning_types.py": "b8849686cb50e2dbb34098719af00bb1f6f162f9e6eeb334a4bb6b55f3fe68df",
+          "testing/python/approx.py": "d5f58e46dc3d9e732111a8034aa6406eb88ce807de35fa041930d3dead8188fc"
+        },
+        "after": {
+          "src/_pytest/__init__.py": "e087512619d6e571b62a568990ec67e7f4c2f56790e6d5c3485eed6dbe2f12ca",
+          "src/_pytest/approx.py": "827a10b908e605bd70e97b081f8cbae37dae331552f3fa55770ec84b7b0d8285",
+          "src/_pytest/warning_types.py": "b8849686cb50e2dbb34098719af00bb1f6f162f9e6eeb334a4bb6b55f3fe68df",
+          "testing/python/approx.py": "82163c31ad68d94c8e98a79547a2fbd2de1ed6b43b0390fe532ef77178d25af2"
+        }
+      },
+      "root": "src",
+      "module": "_pytest.approx",
+      "functions": [
+        "approx"
+      ],
+      "restrictions": "Small deterministic JSON data only. No I/O.",
+      "pin": "36caffa426c96f6e0c2556faaa65483cdf6fe273cb340d5db7e07a852a10213c"
+    },
+    "6-15145": {
+      "repo": "pytest-dev/pytest",
+      "number": 15145,
+      "merged": "2026-10-10T22:03:01Z",
+      "intent": "Fix node duration formatting when rounding crosses a unit boundary",
+      "before": "4fa645fe43855630b4492fc3fdec13050152f4ef",
+      "after": "4e64e831268758cf0040c52c144e0f09f46cd8a3",
+      "files": {
+        "before": {
+          "src/_pytest/__init__.py": "e087512619d6e571b62a568990ec67e7f4c2f56790e6d5c3485eed6dbe2f12ca",
+          "src/_pytest/_code/__init__.py": "04a6e8c286100032a300999359d43c49240b6c106c874f9d663dd31a3b67eb23",
+          "src/_pytest/_code/code.py": "b419b9a65116fd1166a945842bd32a12ad8a62d05ac6ad41b79ba6a112e84b14",
+          "src/_pytest/_io/__init__.py": "a642c5dbd54416be8396bdde3ad24bf2c7f8ed12c5b7525fe17d436413e56267",
+          "src/_pytest/_io/wcwidth.py": "714109ef8521c1e202c1b2af536aba9e865c3600f442504407d09f6a41986aa0",
+          "src/_pytest/compat.py": "3b3f955b969c8d4794db70ae1b45f1ef525930ba4da86144fc7409bf394a806e",
+          "src/_pytest/config/__init__.py": "d297eaeba8f6ecfeb73acaa8eef2092203aa49343eb7c77ffedb8ef95b5717ab",
+          "src/_pytest/config/argparsing.py": "acde823d39ddfca971ae16978e540e6737e69b1e82348eab2f44e788c780be72",
+          "src/_pytest/nodeid.py": "d2d81ddfe17611de1bf73f135e69153c3396807940388255579dd14b14c55202",
+          "src/_pytest/nodes.py": "b135537fa611ecd46ecce3a6b51bace9aeefd56a58129fbdfdbf5a388b494287",
+          "src/_pytest/pathlib.py": "514a634ce07ff8f773e5951b47cd321e18699b8616ec8cc3a5bf6978615e3655",
+          "src/_pytest/reports.py": "54d893a797bddc572bbe81970375599e0fe8a99b3a2828add1532b502aa36451",
+          "src/_pytest/terminal.py": "7139dd94d856997270cbba04c0731e8d6722b6bfcc5c21cf81e491f7bd28258d",
+          "src/_pytest/timing.py": "62de28571e5296350624bc18fe2096f2feb064a55f33e1cc8d1e223c047db9d4",
+          "testing/test_terminal.py": "e65a5941380cb6181859f11db42fad5ece0e5712740ed1a93ca429d86aa9a51e"
+        },
+        "after": {
+          "src/_pytest/__init__.py": "e087512619d6e571b62a568990ec67e7f4c2f56790e6d5c3485eed6dbe2f12ca",
+          "src/_pytest/_code/__init__.py": "04a6e8c286100032a300999359d43c49240b6c106c874f9d663dd31a3b67eb23",
+          "src/_pytest/_code/code.py": "b419b9a65116fd1166a945842bd32a12ad8a62d05ac6ad41b79ba6a112e84b14",
+          "src/_pytest/_io/__init__.py": "a642c5dbd54416be8396bdde3ad24bf2c7f8ed12c5b7525fe17d436413e56267",
+          "src/_pytest/_io/wcwidth.py": "714109ef8521c1e202c1b2af536aba9e865c3600f442504407d09f6a41986aa0",
+          "src/_pytest/compat.py": "3b3f955b969c8d4794db70ae1b45f1ef525930ba4da86144fc7409bf394a806e",
+          "src/_pytest/config/__init__.py": "d297eaeba8f6ecfeb73acaa8eef2092203aa49343eb7c77ffedb8ef95b5717ab",
+          "src/_pytest/config/argparsing.py": "acde823d39ddfca971ae16978e540e6737e69b1e82348eab2f44e788c780be72",
+          "src/_pytest/nodeid.py": "d2d81ddfe17611de1bf73f135e69153c3396807940388255579dd14b14c55202",
+          "src/_pytest/nodes.py": "b135537fa611ecd46ecce3a6b51bace9aeefd56a58129fbdfdbf5a388b494287",
+          "src/_pytest/pathlib.py": "514a634ce07ff8f773e5951b47cd321e18699b8616ec8cc3a5bf6978615e3655",
+          "src/_pytest/reports.py": "54d893a797bddc572bbe81970375599e0fe8a99b3a2828add1532b502aa36451",
+          "src/_pytest/terminal.py": "c4f20c4310170ed27a4e378088df3a1e800afb8b8b47bc58698534acc69462a7",
+          "src/_pytest/timing.py": "62de28571e5296350624bc18fe2096f2feb064a55f33e1cc8d1e223c047db9d4",
+          "testing/test_terminal.py": "d16cb6bd52680fac2086f56dc01e112b442b2f8c90a2995e91c4a75ec06b6fd5"
+        }
+      },
+      "root": "src",
+      "module": "_pytest.terminal",
+      "functions": [
+        "format_node_duration"
+      ],
+      "restrictions": "Small deterministic JSON data only. No I/O.",
+      "pin": "790ad20bce4b0325cbc4be06a44950becc486c3a535cbc2d3e6e1b38bae9995b"
+    },
+    "3-1438": {
+      "repo": "pypa/packaging",
+      "number": 1438,
+      "merged": "2026-11-12T04:12:20Z",
+      "intent": "feat: allow set of extras",
+      "before": "491af5d517cdf6d72c2cf754f6eafd247ab8f559",
+      "after": "7d0611d420c80d4da99eb5c254e7c4acdbabbe30",
+      "files": {
+        "before": {
+          "src/packaging/__init__.py": "bd88511068f82d7a5ecc0cc6f9cf4d519b6e3cc2828ac6e88d51acfda806e65e",
+          "src/packaging/_elffile.py": "01fad840bc2d83297b1f2cb3be54c1314aa76b13c3b3a60b4b738e8a7de5d0e7",
+          "src/packaging/_manylinux.py": "f82a68151c0f950ef235e04045f4a476a0909fb32385fb75f570930f69110486",
+          "src/packaging/_musllinux.py": "e4bf2603703b17e280f7fae10a5017586d362d015cef2d632b99d64b8337b3f3",
+          "src/packaging/_parser.py": "511e3317a589608b9f639a252a72bcb0b0faa07a1f0b4114967d0caecc387c42",
+          "src/packaging/_ranges.py": "ccead4a604a138da86e2bbbcf1e35709b6c081a23b86a05914def6b8721b54b4",
+          "src/packaging/_tokenizer.py": "3a2b0ceba8cdb62b63ab35502c6bd8e209f2fb8066b31484265f541be759bc06",
+          "src/packaging/markers.py": "bd6575a0976d0fe38b18a57b4a9e4c7cfa1ff4ca2f66df87a578914f809b960f",
+          "src/packaging/ranges.py": "708c33d49120bb4166b76f8055b928fb4cb09654c944c4e2551bcd91bc573543",
+          "src/packaging/specifiers.py": "e323a72de85ea60a6bbfccd11c89e6a07653b598fee9f38c25d51419c1e7f36c",
+          "src/packaging/tags.py": "7c1832ec00bd2d71a72ba8f11e58d6b8b76bf39f26c2c6fcab188523e1bcbc54",
+          "src/packaging/utils.py": "dab6640b9c74093dd4e10480441f5a77c4a61fb32f3d54e11eac9bb7f380db2e",
+          "src/packaging/version.py": "9463cfeadb5ca3100bcaf678afa392ff98a3b85887f2d8dd2de7f5c232f1f1cb",
+          "tests/test_markers.py": "ed998206bfaa15ef1a3073471f7c88419e4ad5c4238256bd1c8c786037e85721"
+        },
+        "after": {
+          "src/packaging/__init__.py": "bd88511068f82d7a5ecc0cc6f9cf4d519b6e3cc2828ac6e88d51acfda806e65e",
+          "src/packaging/_elffile.py": "01fad840bc2d83297b1f2cb3be54c1314aa76b13c3b3a60b4b738e8a7de5d0e7",
+          "src/packaging/_manylinux.py": "f82a68151c0f950ef235e04045f4a476a0909fb32385fb75f570930f69110486",
+          "src/packaging/_musllinux.py": "e4bf2603703b17e280f7fae10a5017586d362d015cef2d632b99d64b8337b3f3",
+          "src/packaging/_parser.py": "511e3317a589608b9f639a252a72bcb0b0faa07a1f0b4114967d0caecc387c42",
+          "src/packaging/_ranges.py": "ccead4a604a138da86e2bbbcf1e35709b6c081a23b86a05914def6b8721b54b4",
+          "src/packaging/_tokenizer.py": "3a2b0ceba8cdb62b63ab35502c6bd8e209f2fb8066b31484265f541be759bc06",
+          "src/packaging/markers.py": "3646afd9c76f821d537e4ada8ffb57a939742e7608c5aa49b571a29dd70abbac",
+          "src/packaging/ranges.py": "708c33d49120bb4166b76f8055b928fb4cb09654c944c4e2551bcd91bc573543",
+          "src/packaging/specifiers.py": "e323a72de85ea60a6bbfccd11c89e6a07653b598fee9f38c25d51419c1e7f36c",
+          "src/packaging/tags.py": "7c1832ec00bd2d71a72ba8f11e58d6b8b76bf39f26c2c6fcab188523e1bcbc54",
+          "src/packaging/utils.py": "dab6640b9c74093dd4e10480441f5a77c4a61fb32f3d54e11eac9bb7f380db2e",
+          "src/packaging/version.py": "9463cfeadb5ca3100bcaf678afa392ff98a3b85887f2d8dd2de7f5c232f1f1cb",
+          "tests/test_markers.py": "d4890c038b04130dc37bf204820fa043777b9936d44cebd25fa49c33aabd7222"
+        }
+      },
+      "root": "src",
+      "module": "packaging.markers",
+      "functions": [
+        "prepare_environment"
+      ],
+      "restrictions": "Provide explicit overrides for all default host fields and only JSON extras. No environment discovery.",
+      "pin": "a21ea5a3752a3f2ab2d70649ce2461ff57991639396bac7067cbed2ded197258"
+    },
+    "5-1409": {
+      "repo": "python-babel/babel",
+      "number": 1409,
+      "merged": "2026-10-30T10:07:57Z",
+      "intent": "Decode JavaScript vertical-tab escapes during message extraction",
+      "before": "25208106e0184a631c0e490258668ffd6aaa1bf0",
+      "after": "0d2b26317c5a50d614bc059be9766b7c7aa35b27",
+      "files": {
+        "before": {
+          "babel/__init__.py": "880b5a7a00a09e492a777b7899338def4d033f0e98bce7959fecdd58aac68443",
+          "babel/core.py": "c7d8b6e99e5286dc51a0d0affe8bf75aae008d720def8c2e88aa1665236d6c7e",
+          "babel/dates.py": "63407534bb962f8168e1ead3bf0521c31a3812aaa573acfe3b58b3521f868582",
+          "babel/localedata.py": "debc96745d7e2f17114f2bcb4bd5ab00c09d3b91e25544c365e66e8be0fd44d2",
+          "babel/localtime/__init__.py": "12ec5924dbec7011fa80ce97285de904b59a7914cadc674d075d96c46de385a0",
+          "babel/localtime/_fallback.py": "f61d42170557de56a2036a1a660032c11a84af48212383ee4c204a90581b6a62",
+          "babel/localtime/_helpers.py": "6662dcf26e3a5bedc6b6cb2d2c176bc3a054dd9852a1bf2f28793181c646f6ec",
+          "babel/localtime/_unix.py": "db65e475d93df148833f52e40c38efc532fd27fe545c81720dbc63fe00fe82ff",
+          "babel/messages/__init__.py": "2a6fa477b0051d3db7d468c5d7a4e51dd9569fbb37cd0875c40f526caaf19164",
+          "babel/messages/catalog.py": "74760e41d493b683d0cf54ba9db4fa323c5f1620a8709685f0c03b61b7a8ff09",
+          "babel/messages/jslexer.py": "e0faa0ec5f019d91a20341f4e6f0d881109f12907da2fbad26a58fe5b4ee0d3f",
+          "babel/messages/plurals.py": "3c6541ab31ab67b9dae141b8e12d1122b6d3f728e60e9df4ce1b2bd0087a0755",
+          "babel/plural.py": "4d862c84c33d756a4adfce9f85e49740f8caea77b79c85451bb96729da25efa4",
+          "babel/util.py": "f99721f8a2da0198290b88c6195f2dc0a1fc47ca42c1def7d68cc4914508d6a8",
+          "tests/messages/test_js_extract.py": "f169353b9f884a86fa33e121380ca6173e11d86d15d9913ad6c8131b02705c07",
+          "tests/messages/test_jslexer.py": "c1a128b5ff27c411b373b5ec3d680a187e4c1d32199a1df6f1300e1c80a59be6"
+        },
+        "after": {
+          "babel/__init__.py": "880b5a7a00a09e492a777b7899338def4d033f0e98bce7959fecdd58aac68443",
+          "babel/core.py": "c7d8b6e99e5286dc51a0d0affe8bf75aae008d720def8c2e88aa1665236d6c7e",
+          "babel/dates.py": "63407534bb962f8168e1ead3bf0521c31a3812aaa573acfe3b58b3521f868582",
+          "babel/localedata.py": "debc96745d7e2f17114f2bcb4bd5ab00c09d3b91e25544c365e66e8be0fd44d2",
+          "babel/localtime/__init__.py": "12ec5924dbec7011fa80ce97285de904b59a7914cadc674d075d96c46de385a0",
+          "babel/localtime/_fallback.py": "f61d42170557de56a2036a1a660032c11a84af48212383ee4c204a90581b6a62",
+          "babel/localtime/_helpers.py": "6662dcf26e3a5bedc6b6cb2d2c176bc3a054dd9852a1bf2f28793181c646f6ec",
+          "babel/localtime/_unix.py": "db65e475d93df148833f52e40c38efc532fd27fe545c81720dbc63fe00fe82ff",
+          "babel/messages/__init__.py": "2a6fa477b0051d3db7d468c5d7a4e51dd9569fbb37cd0875c40f526caaf19164",
+          "babel/messages/catalog.py": "74760e41d493b683d0cf54ba9db4fa323c5f1620a8709685f0c03b61b7a8ff09",
+          "babel/messages/jslexer.py": "7261808d89babd5af961c820da1574953fe306a06bba6c033b8f521ee9e13583",
+          "babel/messages/plurals.py": "3c6541ab31ab67b9dae141b8e12d1122b6d3f728e60e9df4ce1b2bd0087a0755",
+          "babel/plural.py": "4d862c84c33d756a4adfce9f85e49740f8caea77b79c85451bb96729da25efa4",
+          "babel/util.py": "f99721f8a2da0198290b88c6195f2dc0a1fc47ca42c1def7d68cc4914508d6a8",
+          "tests/messages/test_js_extract.py": "e5dd93fc1212be38261bf7124fdf4c254de48364c09ff814fe3054985f45397c",
+          "tests/messages/test_jslexer.py": "3a316596f8df6b3efd83f93bf552ed0032b448f788e5966317a34243ddd6e044"
+        }
+      },
+      "root": ".",
+      "module": "babel.messages.jslexer",
+      "functions": [
+        "unquote_string"
+      ],
+      "restrictions": "Short quoted inert strings only. Never execute JavaScript.",
+      "pin": "d92cb2f2e8dd2a651da40af47156258de7ba513c4c1d5fbc0454e7578f355551"
+    },
+    "5-1394": {
+      "repo": "python-babel/babel",
+      "number": 1394,
+      "merged": "2026-10-26T04:22:51Z",
+      "intent": "Decode JavaScript Unicode code point escapes during extraction",
+      "before": "8fb9b188cbed6329a6e213fa63608a6816b3f071",
+      "after": "d8ea801854b0372b367f7c1b5359e3c68e59c746",
+      "files": {
+        "before": {
+          "babel/__init__.py": "880b5a7a00a09e492a777b7899338def4d033f0e98bce7959fecdd58aac68443",
+          "babel/core.py": "2a5a2d7dea59a1e808345637bb9907da554e02b0f0a132aad09738480105791d",
+          "babel/dates.py": "1a84067a652e4e571e869ee8bc8069aae292fe5a7b5e8552cf200c16d6621cdf",
+          "babel/localedata.py": "debc96745d7e2f17114f2bcb4bd5ab00c09d3b91e25544c365e66e8be0fd44d2",
+          "babel/localtime/__init__.py": "12ec5924dbec7011fa80ce97285de904b59a7914cadc674d075d96c46de385a0",
+          "babel/localtime/_fallback.py": "f61d42170557de56a2036a1a660032c11a84af48212383ee4c204a90581b6a62",
+          "babel/localtime/_helpers.py": "6662dcf26e3a5bedc6b6cb2d2c176bc3a054dd9852a1bf2f28793181c646f6ec",
+          "babel/localtime/_unix.py": "db65e475d93df148833f52e40c38efc532fd27fe545c81720dbc63fe00fe82ff",
+          "babel/messages/__init__.py": "2a6fa477b0051d3db7d468c5d7a4e51dd9569fbb37cd0875c40f526caaf19164",
+          "babel/messages/catalog.py": "74760e41d493b683d0cf54ba9db4fa323c5f1620a8709685f0c03b61b7a8ff09",
+          "babel/messages/jslexer.py": "fd1448d13f8c0dbcb7b01ca40387c4336f2a0d2070a9d8dfb054761d6e8696c0",
+          "babel/messages/plurals.py": "3c6541ab31ab67b9dae141b8e12d1122b6d3f728e60e9df4ce1b2bd0087a0755",
+          "babel/plural.py": "4d862c84c33d756a4adfce9f85e49740f8caea77b79c85451bb96729da25efa4",
+          "babel/util.py": "f99721f8a2da0198290b88c6195f2dc0a1fc47ca42c1def7d68cc4914508d6a8"
+        },
+        "after": {
+          "babel/__init__.py": "880b5a7a00a09e492a777b7899338def4d033f0e98bce7959fecdd58aac68443",
+          "babel/core.py": "2a5a2d7dea59a1e808345637bb9907da554e02b0f0a132aad09738480105791d",
+          "babel/dates.py": "1a84067a652e4e571e869ee8bc8069aae292fe5a7b5e8552cf200c16d6621cdf",
+          "babel/localedata.py": "debc96745d7e2f17114f2bcb4bd5ab00c09d3b91e25544c365e66e8be0fd44d2",
+          "babel/localtime/__init__.py": "12ec5924dbec7011fa80ce97285de904b59a7914cadc674d075d96c46de385a0",
+          "babel/localtime/_fallback.py": "f61d42170557de56a2036a1a660032c11a84af48212383ee4c204a90581b6a62",
+          "babel/localtime/_helpers.py": "6662dcf26e3a5bedc6b6cb2d2c176bc3a054dd9852a1bf2f28793181c646f6ec",
+          "babel/localtime/_unix.py": "db65e475d93df148833f52e40c38efc532fd27fe545c81720dbc63fe00fe82ff",
+          "babel/messages/__init__.py": "2a6fa477b0051d3db7d468c5d7a4e51dd9569fbb37cd0875c40f526caaf19164",
+          "babel/messages/catalog.py": "74760e41d493b683d0cf54ba9db4fa323c5f1620a8709685f0c03b61b7a8ff09",
+          "babel/messages/jslexer.py": "e0faa0ec5f019d91a20341f4e6f0d881109f12907da2fbad26a58fe5b4ee0d3f",
+          "babel/messages/plurals.py": "3c6541ab31ab67b9dae141b8e12d1122b6d3f728e60e9df4ce1b2bd0087a0755",
+          "babel/plural.py": "4d862c84c33d756a4adfce9f85e49740f8caea77b79c85451bb96729da25efa4",
+          "babel/util.py": "f99721f8a2da0198290b88c6195f2dc0a1fc47ca42c1def7d68cc4914508d6a8",
+          "tests/messages/test_js_unicode_codepoints.py": "ed24a6a51e2ea22f3534b8b454413ecb82e125dfaee0c8ebdfc3060f0324fe4e"
+        }
+      },
+      "root": ".",
+      "module": "babel.messages.jslexer",
+      "functions": [
+        "unquote_string"
+      ],
+      "restrictions": "Short quoted inert strings only. Never execute JavaScript.",
+      "pin": "f82eb2eb2168f462b39ebca616a09eb9e34297ed273c88d45ae9de9885be9209"
+    },
+    "5-1366": {
+      "repo": "python-babel/babel",
+      "number": 1366,
+      "merged": "2026-10-30T11:36:24Z",
+      "intent": "parse_time: handle 12 AM and 12 PM correctly on the 12-hour clock",
+      "before": "61ece80b1dfa3ca9206af46961e791a0c2de2d2a",
+      "after": "4a63ba5cebfb061f6f32c84888275b5179656c69",
+      "files": {
+        "before": {
+          "babel/__init__.py": "880b5a7a00a09e492a777b7899338def4d033f0e98bce7959fecdd58aac68443",
+          "babel/core.py": "c7d8b6e99e5286dc51a0d0affe8bf75aae008d720def8c2e88aa1665236d6c7e",
+          "babel/dates.py": "4d5e61a70bc7be5ba82dc09932212df3c5f7485cfcc9ac544e34329078e70879",
+          "babel/localedata.py": "debc96745d7e2f17114f2bcb4bd5ab00c09d3b91e25544c365e66e8be0fd44d2",
+          "babel/localtime/__init__.py": "12ec5924dbec7011fa80ce97285de904b59a7914cadc674d075d96c46de385a0",
+          "babel/localtime/_fallback.py": "f61d42170557de56a2036a1a660032c11a84af48212383ee4c204a90581b6a62",
+          "babel/localtime/_helpers.py": "6662dcf26e3a5bedc6b6cb2d2c176bc3a054dd9852a1bf2f28793181c646f6ec",
+          "babel/localtime/_unix.py": "db65e475d93df148833f52e40c38efc532fd27fe545c81720dbc63fe00fe82ff",
+          "babel/plural.py": "4d862c84c33d756a4adfce9f85e49740f8caea77b79c85451bb96729da25efa4",
+          "tests/test_dates.py": "fedc5400cd92653583d207c0908bde55ec414e2d7c3d29182b5ebe5610982b31"
+        },
+        "after": {
+          "babel/__init__.py": "880b5a7a00a09e492a777b7899338def4d033f0e98bce7959fecdd58aac68443",
+          "babel/core.py": "c7d8b6e99e5286dc51a0d0affe8bf75aae008d720def8c2e88aa1665236d6c7e",
+          "babel/dates.py": "0ba9365bdb2e92dd2558c336b913b0ed92a2cc9284f1337032837d3e9d4bf1f6",
+          "babel/localedata.py": "debc96745d7e2f17114f2bcb4bd5ab00c09d3b91e25544c365e66e8be0fd44d2",
+          "babel/localtime/__init__.py": "12ec5924dbec7011fa80ce97285de904b59a7914cadc674d075d96c46de385a0",
+          "babel/localtime/_fallback.py": "f61d42170557de56a2036a1a660032c11a84af48212383ee4c204a90581b6a62",
+          "babel/localtime/_helpers.py": "6662dcf26e3a5bedc6b6cb2d2c176bc3a054dd9852a1bf2f28793181c646f6ec",
+          "babel/localtime/_unix.py": "db65e475d93df148833f52e40c38efc532fd27fe545c81720dbc63fe00fe82ff",
+          "babel/plural.py": "4d862c84c33d756a4adfce9f85e49740f8caea77b79c85451bb96729da25efa4",
+          "tests/test_dates.py": "2dc326b96144719af92bebcf570300f3fa05061297dbfe43a7aac6f42def538d"
+        }
+      },
+      "root": ".",
+      "module": "babel.dates",
+      "functions": [
+        "parse_time"
+      ],
+      "restrictions": "Always supply an explicit pattern. No locale data, files or host discovery.",
+      "pin": "647d860361344d04e8518f21976a11eac3ae1388c514882535c5a4da4935b7aa"
+    },
+    "5-1288": {
+      "repo": "python-babel/babel",
+      "number": 1288,
+      "merged": "2026-10-30T10:57:36Z",
+      "intent": "Fix JS extractor line numbers being off on CRLF files",
+      "before": "e01a2360399cb3305dc6bac3240780413289aafa",
+      "after": "1208865ad8838f628f40acb6f292be28ea962fd7",
+      "files": {
+        "before": {
+          "babel/__init__.py": "880b5a7a00a09e492a777b7899338def4d033f0e98bce7959fecdd58aac68443",
+          "babel/core.py": "c7d8b6e99e5286dc51a0d0affe8bf75aae008d720def8c2e88aa1665236d6c7e",
+          "babel/dates.py": "63407534bb962f8168e1ead3bf0521c31a3812aaa573acfe3b58b3521f868582",
+          "babel/localedata.py": "debc96745d7e2f17114f2bcb4bd5ab00c09d3b91e25544c365e66e8be0fd44d2",
+          "babel/localtime/__init__.py": "12ec5924dbec7011fa80ce97285de904b59a7914cadc674d075d96c46de385a0",
+          "babel/localtime/_fallback.py": "f61d42170557de56a2036a1a660032c11a84af48212383ee4c204a90581b6a62",
+          "babel/localtime/_helpers.py": "6662dcf26e3a5bedc6b6cb2d2c176bc3a054dd9852a1bf2f28793181c646f6ec",
+          "babel/localtime/_unix.py": "db65e475d93df148833f52e40c38efc532fd27fe545c81720dbc63fe00fe82ff",
+          "babel/messages/__init__.py": "2a6fa477b0051d3db7d468c5d7a4e51dd9569fbb37cd0875c40f526caaf19164",
+          "babel/messages/catalog.py": "74760e41d493b683d0cf54ba9db4fa323c5f1620a8709685f0c03b61b7a8ff09",
+          "babel/messages/jslexer.py": "7261808d89babd5af961c820da1574953fe306a06bba6c033b8f521ee9e13583",
+          "babel/messages/plurals.py": "3c6541ab31ab67b9dae141b8e12d1122b6d3f728e60e9df4ce1b2bd0087a0755",
+          "babel/plural.py": "4d862c84c33d756a4adfce9f85e49740f8caea77b79c85451bb96729da25efa4",
+          "babel/util.py": "f99721f8a2da0198290b88c6195f2dc0a1fc47ca42c1def7d68cc4914508d6a8",
+          "tests/messages/test_js_extract.py": "e5dd93fc1212be38261bf7124fdf4c254de48364c09ff814fe3054985f45397c"
+        },
+        "after": {
+          "babel/__init__.py": "880b5a7a00a09e492a777b7899338def4d033f0e98bce7959fecdd58aac68443",
+          "babel/core.py": "c7d8b6e99e5286dc51a0d0affe8bf75aae008d720def8c2e88aa1665236d6c7e",
+          "babel/dates.py": "63407534bb962f8168e1ead3bf0521c31a3812aaa573acfe3b58b3521f868582",
+          "babel/localedata.py": "debc96745d7e2f17114f2bcb4bd5ab00c09d3b91e25544c365e66e8be0fd44d2",
+          "babel/localtime/__init__.py": "12ec5924dbec7011fa80ce97285de904b59a7914cadc674d075d96c46de385a0",
+          "babel/localtime/_fallback.py": "f61d42170557de56a2036a1a660032c11a84af48212383ee4c204a90581b6a62",
+          "babel/localtime/_helpers.py": "6662dcf26e3a5bedc6b6cb2d2c176bc3a054dd9852a1bf2f28793181c646f6ec",
+          "babel/localtime/_unix.py": "db65e475d93df148833f52e40c38efc532fd27fe545c81720dbc63fe00fe82ff",
+          "babel/messages/__init__.py": "2a6fa477b0051d3db7d468c5d7a4e51dd9569fbb37cd0875c40f526caaf19164",
+          "babel/messages/catalog.py": "74760e41d493b683d0cf54ba9db4fa323c5f1620a8709685f0c03b61b7a8ff09",
+          "babel/messages/jslexer.py": "10b353d1da04af6d8acbfd4480a5317d9e9c56e3d4d12345a1aa5be17b2fda61",
+          "babel/messages/plurals.py": "3c6541ab31ab67b9dae141b8e12d1122b6d3f728e60e9df4ce1b2bd0087a0755",
+          "babel/plural.py": "4d862c84c33d756a4adfce9f85e49740f8caea77b79c85451bb96729da25efa4",
+          "babel/util.py": "f99721f8a2da0198290b88c6195f2dc0a1fc47ca42c1def7d68cc4914508d6a8",
+          "tests/messages/test_js_extract.py": "0c42c8771c0ed1fce492c4637487afac4e3cc75522865ec15de235f4352134bb"
+        }
+      },
+      "root": ".",
+      "module": "babel.messages.jslexer",
+      "functions": [
+        "tokenize"
+      ],
+      "restrictions": "Short inert text only. No generated code execution.",
+      "pin": "ad7bd114393ffd3378fe8584180c822347b386b7cd4407349cdbca72ea54ce68"
+    },
+    "5-1282": {
+      "repo": "python-babel/babel",
+      "number": 1282,
+      "merged": "2026-11-04T10:50:03Z",
+      "intent": "Fix parse_date and parse_time to raise ParseError instead of ValueError",
+      "before": "01a520a0fb0643db88deeeb69ad2bda7283c5d5b",
+      "after": "344a3b47a77ab6681545e3e54fa7bf03adbc3a97",
+      "files": {
+        "before": {
+          "babel/__init__.py": "880b5a7a00a09e492a777b7899338def4d033f0e98bce7959fecdd58aac68443",
+          "babel/core.py": "9dd639b1481f0201ad0316254b1456622b24b843c700269d4ea967861361ee33",
+          "babel/dates.py": "9a47331821924217daae6141044cdeb17480a17a2042c12d6306f67c861727dc",
+          "babel/localedata.py": "debc96745d7e2f17114f2bcb4bd5ab00c09d3b91e25544c365e66e8be0fd44d2",
+          "babel/localtime/__init__.py": "12ec5924dbec7011fa80ce97285de904b59a7914cadc674d075d96c46de385a0",
+          "babel/localtime/_fallback.py": "f61d42170557de56a2036a1a660032c11a84af48212383ee4c204a90581b6a62",
+          "babel/localtime/_helpers.py": "6662dcf26e3a5bedc6b6cb2d2c176bc3a054dd9852a1bf2f28793181c646f6ec",
+          "babel/localtime/_unix.py": "db65e475d93df148833f52e40c38efc532fd27fe545c81720dbc63fe00fe82ff",
+          "babel/plural.py": "7b99053b68b75c05c32744b36d464de7934f94c58ea9a122dbe3cf5501a3be4b",
+          "tests/test_dates.py": "5f4d78dd3cd15ce1b3a9934e8979397d0fcedc0ce8668d3cef9fa8c675264dc4"
+        },
+        "after": {
+          "babel/__init__.py": "880b5a7a00a09e492a777b7899338def4d033f0e98bce7959fecdd58aac68443",
+          "babel/core.py": "9dd639b1481f0201ad0316254b1456622b24b843c700269d4ea967861361ee33",
+          "babel/dates.py": "6c5e111ecdff1fb00275956c088be0200cd5b6bf96d6d1c079b9df9959472b6a",
+          "babel/localedata.py": "debc96745d7e2f17114f2bcb4bd5ab00c09d3b91e25544c365e66e8be0fd44d2",
+          "babel/localtime/__init__.py": "12ec5924dbec7011fa80ce97285de904b59a7914cadc674d075d96c46de385a0",
+          "babel/localtime/_fallback.py": "f61d42170557de56a2036a1a660032c11a84af48212383ee4c204a90581b6a62",
+          "babel/localtime/_helpers.py": "6662dcf26e3a5bedc6b6cb2d2c176bc3a054dd9852a1bf2f28793181c646f6ec",
+          "babel/localtime/_unix.py": "db65e475d93df148833f52e40c38efc532fd27fe545c81720dbc63fe00fe82ff",
+          "babel/plural.py": "7b99053b68b75c05c32744b36d464de7934f94c58ea9a122dbe3cf5501a3be4b",
+          "tests/test_dates.py": "4d7f4b87f1b19035c660aaefbaa7f62219d4f738085d240867324e2d17be3f98"
+        }
+      },
+      "root": ".",
+      "module": "babel.dates",
+      "functions": [
+        "parse_date",
+        "parse_time"
+      ],
+      "restrictions": "Always supply an explicit pattern. No locale data, files or host discovery.",
+      "pin": "8c49c77259e8155d41d033e95c726a5edb03b3d5de450405a62a861d5b41019a"
+    },
+    "5-1221": {
+      "repo": "python-babel/babel",
+      "number": 1221,
+      "merged": "2026-10-30T09:50:18Z",
+      "intent": "Extract parametrized gettext from javascript files",
+      "before": "3fd4be962b1b0084c0ae66d8b1bedb13f2774227",
+      "after": "25208106e0184a631c0e490258668ffd6aaa1bf0",
+      "files": {
+        "before": {
+          "babel/__init__.py": "880b5a7a00a09e492a777b7899338def4d033f0e98bce7959fecdd58aac68443",
+          "babel/core.py": "c7d8b6e99e5286dc51a0d0affe8bf75aae008d720def8c2e88aa1665236d6c7e",
+          "babel/dates.py": "63407534bb962f8168e1ead3bf0521c31a3812aaa573acfe3b58b3521f868582",
+          "babel/localedata.py": "debc96745d7e2f17114f2bcb4bd5ab00c09d3b91e25544c365e66e8be0fd44d2",
+          "babel/localtime/__init__.py": "12ec5924dbec7011fa80ce97285de904b59a7914cadc674d075d96c46de385a0",
+          "babel/localtime/_fallback.py": "f61d42170557de56a2036a1a660032c11a84af48212383ee4c204a90581b6a62",
+          "babel/localtime/_helpers.py": "6662dcf26e3a5bedc6b6cb2d2c176bc3a054dd9852a1bf2f28793181c646f6ec",
+          "babel/localtime/_unix.py": "db65e475d93df148833f52e40c38efc532fd27fe545c81720dbc63fe00fe82ff",
+          "babel/messages/__init__.py": "2a6fa477b0051d3db7d468c5d7a4e51dd9569fbb37cd0875c40f526caaf19164",
+          "babel/messages/_compat.py": "0cdc8234cc07e6f5e097fa6aedc518cf755c442da020fa9e40b3b99cde677961",
+          "babel/messages/catalog.py": "74760e41d493b683d0cf54ba9db4fa323c5f1620a8709685f0c03b61b7a8ff09",
+          "babel/messages/extract.py": "4acdb073eb9889cc5a675b335c4d923e9591631e01c43eb0b11f8bd1514f77e3",
+          "babel/messages/jslexer.py": "e0faa0ec5f019d91a20341f4e6f0d881109f12907da2fbad26a58fe5b4ee0d3f",
+          "babel/messages/plurals.py": "3c6541ab31ab67b9dae141b8e12d1122b6d3f728e60e9df4ce1b2bd0087a0755",
+          "babel/plural.py": "4d862c84c33d756a4adfce9f85e49740f8caea77b79c85451bb96729da25efa4",
+          "babel/util.py": "f99721f8a2da0198290b88c6195f2dc0a1fc47ca42c1def7d68cc4914508d6a8",
+          "tests/messages/test_js_extract.py": "ed05ff538349d37a3c0988e0f1bf70eedbfbd31f7e9355b9855a5b2c97854bab"
+        },
+        "after": {
+          "babel/__init__.py": "880b5a7a00a09e492a777b7899338def4d033f0e98bce7959fecdd58aac68443",
+          "babel/core.py": "c7d8b6e99e5286dc51a0d0affe8bf75aae008d720def8c2e88aa1665236d6c7e",
+          "babel/dates.py": "63407534bb962f8168e1ead3bf0521c31a3812aaa573acfe3b58b3521f868582",
+          "babel/localedata.py": "debc96745d7e2f17114f2bcb4bd5ab00c09d3b91e25544c365e66e8be0fd44d2",
+          "babel/localtime/__init__.py": "12ec5924dbec7011fa80ce97285de904b59a7914cadc674d075d96c46de385a0",
+          "babel/localtime/_fallback.py": "f61d42170557de56a2036a1a660032c11a84af48212383ee4c204a90581b6a62",
+          "babel/localtime/_helpers.py": "6662dcf26e3a5bedc6b6cb2d2c176bc3a054dd9852a1bf2f28793181c646f6ec",
+          "babel/localtime/_unix.py": "db65e475d93df148833f52e40c38efc532fd27fe545c81720dbc63fe00fe82ff",
+          "babel/messages/__init__.py": "2a6fa477b0051d3db7d468c5d7a4e51dd9569fbb37cd0875c40f526caaf19164",
+          "babel/messages/_compat.py": "0cdc8234cc07e6f5e097fa6aedc518cf755c442da020fa9e40b3b99cde677961",
+          "babel/messages/catalog.py": "74760e41d493b683d0cf54ba9db4fa323c5f1620a8709685f0c03b61b7a8ff09",
+          "babel/messages/extract.py": "efd183ec222c1cd1e315a14d06b746ca44452f84637761ea8c7cbe8791aa9ee7",
+          "babel/messages/jslexer.py": "e0faa0ec5f019d91a20341f4e6f0d881109f12907da2fbad26a58fe5b4ee0d3f",
+          "babel/messages/plurals.py": "3c6541ab31ab67b9dae141b8e12d1122b6d3f728e60e9df4ce1b2bd0087a0755",
+          "babel/plural.py": "4d862c84c33d756a4adfce9f85e49740f8caea77b79c85451bb96729da25efa4",
+          "babel/util.py": "f99721f8a2da0198290b88c6195f2dc0a1fc47ca42c1def7d68cc4914508d6a8",
+          "tests/messages/test_js_extract.py": "f169353b9f884a86fa33e121380ca6173e11d86d15d9913ad6c8131b02705c07"
+        }
+      },
+      "root": ".",
+      "module": "babel.messages.extract",
+      "functions": [
+        "parse_template_string"
+      ],
+      "restrictions": "Ordinary short literal template strings, keyword mappings, comment lists and simple text encoding options only. No plugins, file inputs, external execution or code evaluation.",
+      "pin": "b14c3b2010dce927ef72646a8012652fa6ad0f3560fd0bddc022967f58c58880"
+    }
+  }
+}
