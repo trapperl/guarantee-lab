@@ -45,6 +45,9 @@ def inspect_limits():
 def double(n):
     return 2 * n
 
+def lazy_codec():
+    return bytes([0x8a]).decode("windows-1250")
+
 def caller(n):
     return double(n)
 """
@@ -94,6 +97,10 @@ class Isolation(unittest.TestCase):
         self.assertEqual(response["trace"]["status"], "matched")
         self.assertEqual([frame["function"] for frame in response["trace"]["frames"]],
                          ["caller", "double"])
+
+    def test_lazy_codec_after_chroot(self):
+        for run in (isolate.run, isolate.run_probe):
+            self.assertEqual(run(self.folder, _call("lazy_codec")), dict(kind="return", value="Š"))
 
     @unittest.skipUnless(sys.platform == "linux", "Requires Linux isolation")
     def test_linked_tree_rejected(self):

@@ -22,6 +22,7 @@ _WORKERS = {
 
 def _confine(snapshot):
     import ctypes as c
+    import encodings
     import errno
     import resource
     import sysconfig
@@ -69,6 +70,9 @@ def _confine(snapshot):
         resource.setrlimit(kind, (limit, limit))
     os.environ.clear()
     sys.path[:] = ["/runtime", "/runtime/lib-dynload"]
+    # Python imports this package at startup. Its submodules must resolve
+    # inside the mounted standard library after chroot, including lazy codecs.
+    encodings.__path__[:] = ["/runtime/encodings"]
 
     # All mounts are read-only. The only output is a bounded anonymous reply
     # file and /dev/null. No sockets, process creation, exec, mount, IPC,
