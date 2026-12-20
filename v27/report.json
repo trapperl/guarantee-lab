@@ -1,0 +1,311 @@
+{
+  "constructed": {
+    "changed": {
+      "contradicted": [
+        "csv_text/distorted",
+        "csv_text/lone-regional",
+        "csv_text/sleepy",
+        "csv_text/text-symbol",
+        "csv_text/vowel",
+        "minimum/distorted",
+        "minimum/lone-regional",
+        "minimum/sleepy",
+        "minimum/text-symbol",
+        "minimum/vowel",
+        "single/distorted",
+        "single/lone-regional",
+        "single/sleepy",
+        "single/text-symbol",
+        "single/vowel"
+      ]
+    }
+  },
+  "forecasts": {
+    "changed": {
+      "confirmed": [
+        "centered/distorted",
+        "centered/lone-regional",
+        "centered/sleepy",
+        "centered/text-symbol",
+        "centered/vowel",
+        "grid/distorted",
+        "grid/lone-regional",
+        "grid/sleepy",
+        "grid/text-symbol",
+        "grid/vowel",
+        "rows/distorted",
+        "rows/lone-regional",
+        "rows/sleepy",
+        "rows/text-symbol",
+        "rows/vowel"
+      ]
+    },
+    "same": {
+      "confirmed": [
+        "centered/accent",
+        "centered/accented-symbol",
+        "centered/family",
+        "centered/flag",
+        "centered/indic",
+        "centered/jamo",
+        "centered/joiner",
+        "centered/kanji",
+        "centered/keycap",
+        "centered/plain",
+        "centered/thumb",
+        "csv_text/accent",
+        "csv_text/accented-symbol",
+        "csv_text/distorted",
+        "csv_text/family",
+        "csv_text/flag",
+        "csv_text/indic",
+        "csv_text/jamo",
+        "csv_text/joiner",
+        "csv_text/kanji",
+        "csv_text/keycap",
+        "csv_text/lone-regional",
+        "csv_text/plain",
+        "csv_text/sleepy",
+        "csv_text/text-symbol",
+        "csv_text/thumb",
+        "csv_text/vowel",
+        "grid/accent",
+        "grid/accented-symbol",
+        "grid/family",
+        "grid/flag",
+        "grid/indic",
+        "grid/jamo",
+        "grid/joiner",
+        "grid/kanji",
+        "grid/keycap",
+        "grid/plain",
+        "grid/thumb",
+        "minimum/accent",
+        "minimum/accented-symbol",
+        "minimum/distorted",
+        "minimum/family",
+        "minimum/flag",
+        "minimum/indic",
+        "minimum/jamo",
+        "minimum/joiner",
+        "minimum/kanji",
+        "minimum/keycap",
+        "minimum/lone-regional",
+        "minimum/plain",
+        "minimum/sleepy",
+        "minimum/text-symbol",
+        "minimum/thumb",
+        "minimum/vowel",
+        "rows/accent",
+        "rows/accented-symbol",
+        "rows/family",
+        "rows/flag",
+        "rows/indic",
+        "rows/jamo",
+        "rows/joiner",
+        "rows/kanji",
+        "rows/keycap",
+        "rows/plain",
+        "rows/thumb",
+        "single/accent",
+        "single/accented-symbol",
+        "single/distorted",
+        "single/family",
+        "single/flag",
+        "single/indic",
+        "single/jamo",
+        "single/joiner",
+        "single/kanji",
+        "single/keycap",
+        "single/lone-regional",
+        "single/plain",
+        "single/sleepy",
+        "single/text-symbol",
+        "single/thumb",
+        "single/vowel"
+      ]
+    }
+  },
+  "versions": {
+    "0.2.13": {
+      "digest": "b06a2c5476f14ce3f70287064394a82d80a75f3fb3ae8dac7646f0f420648553",
+      "historical": {
+        "same": 12
+      },
+      "repeatable": 124,
+      "routes": {
+        "matched": 76,
+        "not_reached": 16,
+        "other_input": 4
+      }
+    },
+    "0.2.14": {
+      "assertions": {
+        "fail": 6,
+        "pass": 90
+      },
+      "changed_calls": [
+        "centered/distorted",
+        "centered/sleepy",
+        "grid/distorted",
+        "grid/sleepy",
+        "rows/distorted",
+        "rows/sleepy"
+      ],
+      "changed_inputs": [
+        "distorted",
+        "sleepy"
+      ],
+      "changed_width_routes": {
+        "matched": {
+          "changed": 6,
+          "same": 4
+        },
+        "not_reached": {
+          "same": 2
+        }
+      },
+      "changed_widths": [
+        "distorted",
+        "sleepy"
+      ],
+      "consumers": {
+        "changed": 6,
+        "same": 90
+      },
+      "digest": "50a3075ab87f6557dd4efb2fa5c35ff9a42a566a77cebad624dd56c4273e3a14",
+      "disagreements": [],
+      "historical": {
+        "changed": 1,
+        "same": 11
+      },
+      "repeatable": 124,
+      "routes": {
+        "matched": 76,
+        "not_reached": 16,
+        "other_input": 4
+      },
+      "widths": {
+        "changed": 2,
+        "same": 14
+      }
+    },
+    "0.3.0": {
+      "assertions": {
+        "fail": 6,
+        "pass": 90
+      },
+      "changed_calls": [
+        "centered/distorted",
+        "centered/sleepy",
+        "grid/distorted",
+        "grid/sleepy",
+        "rows/distorted",
+        "rows/sleepy"
+      ],
+      "changed_inputs": [
+        "distorted",
+        "sleepy"
+      ],
+      "changed_width_routes": {
+        "matched": {
+          "changed": 6,
+          "same": 4
+        },
+        "not_reached": {
+          "same": 2
+        }
+      },
+      "changed_widths": [
+        "distorted",
+        "sleepy"
+      ],
+      "consumers": {
+        "changed": 6,
+        "same": 90
+      },
+      "digest": "187de9c33d61890d67d82bff247e48ae970cf2694069dfe405b37e959f896811",
+      "disagreements": [],
+      "historical": {
+        "changed": 1,
+        "same": 11
+      },
+      "repeatable": 124,
+      "routes": {
+        "matched": 76,
+        "not_reached": 16,
+        "other_input": 4
+      },
+      "widths": {
+        "changed": 2,
+        "same": 14
+      }
+    },
+    "0.9.6": {
+      "assertions": {
+        "fail": 15,
+        "pass": 81
+      },
+      "changed_calls": [
+        "centered/distorted",
+        "centered/lone-regional",
+        "centered/sleepy",
+        "centered/text-symbol",
+        "centered/vowel",
+        "grid/distorted",
+        "grid/lone-regional",
+        "grid/sleepy",
+        "grid/text-symbol",
+        "grid/vowel",
+        "rows/distorted",
+        "rows/lone-regional",
+        "rows/sleepy",
+        "rows/text-symbol",
+        "rows/vowel"
+      ],
+      "changed_inputs": [
+        "distorted",
+        "lone-regional",
+        "sleepy",
+        "text-symbol",
+        "vowel"
+      ],
+      "changed_width_routes": {
+        "matched": {
+          "changed": 15,
+          "same": 10
+        },
+        "not_reached": {
+          "same": 5
+        }
+      },
+      "changed_widths": [
+        "distorted",
+        "lone-regional",
+        "sleepy",
+        "text-symbol",
+        "vowel"
+      ],
+      "consumers": {
+        "changed": 15,
+        "same": 81
+      },
+      "digest": "567093a0c17ed8edb0f96517f12423d2359162d647cb149bf1cf9f2c4eeb9641",
+      "disagreements": [],
+      "historical": {
+        "changed": 1,
+        "same": 11
+      },
+      "repeatable": 124,
+      "routes": {
+        "matched": 76,
+        "not_reached": 16,
+        "other_input": 4
+      },
+      "widths": {
+        "changed": 5,
+        "same": 11
+      }
+    }
+  }
+}
